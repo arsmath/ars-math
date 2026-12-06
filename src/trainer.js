@@ -7,6 +7,7 @@ const HINT={1:T`Сумма углов треугольника $180^\circ$; в �
  14:T`Сведи к простейшим уравнениям (замена, формулы двойного угла), отбор делай по окружности или двойным неравенством.`,15:T`Введи координаты или построй линейный угол. Расстояние до плоскости — через объём или перпендикуляр.`,16:T`Сначала ОДЗ, потом замена и метод интервалов. Следи за граничными точками.`,17:T`Запиши величину как функцию одной переменной, найди область определения, производную и её нули. Обоснуй максимум сменой знака производной с «+» на «−».`,18:T`Ищи подобные треугольники и пары равных углов. Для вычислений: теорема косинусов, формула Герона, площади.`,19:T`Нарисуй графики: где параметр — подвижная прямая или окружность. Считай точки пересечения.`,20:T`Смотри на чётность и остатки, ищи пример для «да» и инвариант для «нет».`};
 const EXAM_MS=(3*60+55)*60*1000;
 let BANK=null,BY={},DEMO_PRO=false;
+const newRun=()=>{const x=gameUse('life');if(x)toast('❤️ Доп. жизнь из магазина: у тебя 4 жизни');return{score:0,lives:3+x,max:3+x}};
 const HOME=location.origin+location.pathname.replace(/[^/]*$/,'');
 let stats=store.get('ars-stats',{})||{},p2s=store.get('ars-p2',{})||{},errs=store.get('ars-errs',[])||[],exams=store.get('ars-exams',{})||{};
 function save(){store.set('ars-stats',stats);store.set('ars-p2',p2s);store.set('ars-errs',errs);store.set('ars-exams',exams);sync()}
@@ -56,7 +57,7 @@ function checkCard(d,t){const inp=d.querySelector('input');const v=parse(inp.val
  const sol=d.querySelector('.sol');sol.hidden=false;sol.innerHTML=(ok?'':mistakeHint(v,t))+'<b>Решение.</b> '+t.sol;tex(sol);countToday(t.n);if(!ok&&!t.srs)srsAdd(t);
  const st=stats[t.n]||(stats[t.n]={ok:0,all:0});st.all++;if(ok)st.ok++;
  if(!t.gen){errs=errs.filter(x=>x!==t.id);if(!ok)errs.push(t.id)}
- if(window.ARS_HAPTIC)ARS_HAPTIC(ok);
+ if(window.ARS_HAPTIC)ARS_HAPTIC(ok);gameEv(ok?'ok':'bad',{n:t.n});
  if(ok){streak++;if(streak%5===0){celebrate();toast(`${streak} верных подряд! 🔥`)}}else streak=0;save();renderNumPicker();renderProgress();renderPlan();updStat();dispatchEvent(new Event('ars-engaged'));return ok}
 
 function revealP2(d,t,record){if(d.dataset.done)return;d.dataset.done=1;const mx=t.max||MAXP[t.n];const sol=d.querySelector('.sol');sol.hidden=false;
@@ -172,7 +173,7 @@ function finishExam(id){clearInterval(exTimer);const v=getVariant(id);const st=e
  let p1=0;v.tasks.forEach((t,i)=>{if(t.n>13)return;const a=parse(st.ans[i]||'');const ok=a!==null&&Math.abs(a-t.a)<1e-6;if(ok)p1++;
   const s=stats[t.n]||(stats[t.n]={ok:0,all:0});s.all++;if(ok)s.ok++;if(!t.gen){errs=errs.filter(x=>x!==t.id);if(!ok)errs.push(t.id)}});
  st.p1=p1;st.p2={};store.set(exKey(id),st);const time=v.ms?Math.min(v.ms,st.end-st.start):st.end-st.start;
- exams[id]={score:p1,p1,p2:0,time,date:st.end,custom:!!v.custom,max:maxOf(v.tasks)};save();showResults(id)}
+ exams[id]={score:p1,p1,p2:0,time,date:st.end,custom:!!v.custom,max:maxOf(v.tasks)};save();gameEv('exam',{p1});showResults(id)}
 
 function showResults(id){const v=getVariant(id);const st=examState(id)||{ans:{},p2:{}};if(!v){renderExamTab();return}const box=$('tab-exam');box.dataset.view='res';const tasks=v.tasks;const mx=maxOf(tasks);const full=!v.custom;
  box.innerHTML=`<div class="result"><div><div class="eyebrow">${v.title} · первичные баллы</div><div class="big"><span id="exTotal">0</span> / ${mx.p1+mx.p2}</div></div>${full?`<div><div class="eyebrow">≈ тестовые</div><div class="big red" id="exTest">0</div></div>`:''}${mx.p1?`<div><div class="eyebrow">часть 1</div><div class="big sm">${st.p1||0} / ${mx.p1}</div></div>`:''}${mx.p2?`<div><div class="eyebrow">часть 2</div><div class="big sm"><span id="exP2">0</span> / ${mx.p2}</div></div>`:''}<div><div class="eyebrow">время</div><div class="big sm">${hms((v.ms?Math.min(v.ms,(st.end||Date.now())-st.start):(st.end||Date.now())-st.start))}</div></div>
@@ -290,7 +291,7 @@ function renderDaily(){const box=$('daily');if(!box||!BANK)return;const st=store
  if(done&&streakD>=2){const sb=shareBtn('📸',{kicker:'Задача дня · серия',emoji:'🔥',big:streakD+' '+plural(streakD,'день','дня','дней'),sub:'Каждый день решаю задачу ЕГЭ по профильной математике. Присоединяйся!',cta:'Начни свою серию',text:`${streakD} ${plural(streakD,'день','дня','дней')} подряд решаю задачу дня ЕГЭ 🔥`,url:HOME+'?utm_source=streak#trainer'});sb.className='btn sm ghost';sb.title='Поделиться серией';box.querySelector('.dr').insertBefore(sb,$('dailyGo'))}
  $('dailyGo').onclick=()=>{const w=$('dailyTask');if(w.childElementCount){w.innerHTML='';return}
   const c=taskCard(t,{onCheck:ok=>{const s2=store.get('ars-daily',{})||{};if(s2.last===today||s2.tried===today)return;
-   if(ok){s2.streak=(s2.last===dayStr(y)?(s2.streak||0):0)+1;s2.last=today;s2.best=Math.max(s2.best||0,s2.streak);store.set('ars-daily',s2);PUSH.sync();celebrate();toast(`Задача дня решена! Серия: ${s2.streak} 🔥`)}
+   if(ok){s2.streak=(s2.last===dayStr(y)?(s2.streak||0):0)+1;s2.last=today;s2.best=Math.max(s2.best||0,s2.streak);store.set('ars-daily',s2);PUSH.sync();celebrate();toast(`Задача дня решена! Серия: ${s2.streak} 🔥`);gameEv('daily',{streak:s2.streak})}
    else{s2.tried=today;store.set('ars-daily',s2);toast('Не беда: разбери решение, завтра будет новая задача')}
    const keep=$('dailyTask').firstChild;renderDaily();$('dailyTask').appendChild(keep)}});
   w.appendChild(c)}}
@@ -300,16 +301,16 @@ let RUN=null;
 function renderRun(){const box=$('tab-run');if(!box)return;const best=store.get('ars-run-best',0);
  if(!RUN){box.innerHTML=`<div class="runlobby"><div class="big-emoji">🔥</div><h3>Марафон</h3><p class="muted">Случайные задания первой части подряд, каждый раз новые числа. Три ошибки — и забег окончен. Сколько решишь без остановки?</p>
   <div class="runstats"><div><b>${best}</b><span>твой рекорд</span></div><div><b>3</b><span>жизни</span></div><div><b>∞</b><span>заданий</span></div></div><div class="ctas" style="justify-content:center"><button class="btn red" type="button" id="runGo">Начать марафон</button><button class="btn ghost" type="button" id="blitzGo">⚡ Блиц: 2 минуты</button></div><p class="muted" style="font-size:.85rem">Блиц — сколько успеешь решить за 2 минуты. Крупный шрифт: удобно записать экран для ТикТока.</p></div>`;
-  $('runGo').onclick=()=>{RUN={score:0,lives:3};runNext()};$('blitzGo').onclick=blitzStart;return}
- if(RUN.lives<=0){const rec=RUN.score>best;if(rec){store.set('ars-run-best',RUN.score);celebrate()}
+  $('runGo').onclick=()=>{RUN=newRun();runNext()};$('blitzGo').onclick=blitzStart;return}
+ if(RUN.lives<=0){if(!RUN.g){RUN.g=1;gameEv('run',{score:RUN.score})}const rec=RUN.score>best;if(rec){store.set('ars-run-best',RUN.score);celebrate()}
   box.innerHTML=`<div class="runlobby"><div class="big-emoji">${rec?'🏆':RUN.score>=5?'💪':'🙂'}</div><h3>${rec?'Новый рекорд!':'Забег окончен'}</h3><p class="muted">Решено подряд: <b>${RUN.score}</b>. Рекорд: <b>${Math.max(best,RUN.score)}</b>. Ошибки из забега попали в статистику по номерам — подтяни слабые темы.</p>
    <div class="ctas" style="justify-content:center" id="runActs"><button class="btn red" type="button" id="runAgain">Ещё раз</button><button class="btn ghost" type="button" id="runOut">Выйти</button></div></div>`;
   const sc=RUN.score;$('runActs').appendChild(shareBtn('📸 Поделиться',{kicker:'Марафон ЕГЭ',emoji:rec?'🏆':'🔥',big:String(sc),sub:`${sc} ${plural(sc,'задача','задачи','задач')} ЕГЭ подряд без трёх ошибок. Сможешь больше?`,text:`Решил ${sc} задач ЕГЭ подряд в марафоне Arsinus. Сможешь больше?`,url:HOME+'?utm_source=run#trainer'}));
-  $('runAgain').onclick=()=>{RUN={score:0,lives:3};runNext()};$('runOut').onclick=()=>{RUN=null;renderRun()};return}}
+  $('runAgain').onclick=()=>{RUN=newRun();runNext()};$('runOut').onclick=()=>{RUN=null;renderRun()};return}}
 function runNext(){const box=$('tab-run');const n=1+Math.floor(Math.random()*13);const g=G[n]();const t={id:'r'+Date.now(),n,gen:1,type:g.type,q:g.q,a:g.a,sol:g.s,svg:g.svg};
- box.innerHTML=`<div class="runbar"><div><span class="eyebrow">Счёт</span><b id="runScore">${RUN.score}</b></div><div class="hearts" id="runHearts" aria-label="Жизни: ${RUN.lives}">${'❤️'.repeat(RUN.lives)}${'🖤'.repeat(3-RUN.lives)}</div><div><span class="eyebrow">Рекорд</span><b>${store.get('ars-run-best',0)}</b></div><button class="btn sm ghost" type="button" id="runStop">Сдаться</button></div><div class="tasks" id="runTask"></div>`;
+ box.innerHTML=`<div class="runbar"><div><span class="eyebrow">Счёт</span><b id="runScore">${RUN.score}</b></div><div class="hearts" id="runHearts" aria-label="Жизни: ${RUN.lives}">${'❤️'.repeat(RUN.lives)}${'🖤'.repeat(Math.max(0,(RUN.max||3)-RUN.lives))}</div><div><span class="eyebrow">Рекорд</span><b>${store.get('ars-run-best',0)}</b></div><button class="btn sm ghost" type="button" id="runStop">Сдаться</button></div><div class="tasks" id="runTask"></div>`;
  const c=taskCard(t,{onCheck:ok=>{if(ok){RUN.score++;if(RUN.score%5===0){celebrate();toast(`${RUN.score} подряд! 🔥`)}}else RUN.lives--;
-  $('runScore').textContent=RUN.score;$('runHearts').textContent='❤️'.repeat(Math.max(0,RUN.lives))+'🖤'.repeat(3-Math.max(0,RUN.lives));
+  $('runScore').textContent=RUN.score;$('runHearts').textContent='❤️'.repeat(Math.max(0,RUN.lives))+'🖤'.repeat(Math.max(0,(RUN.max||3)-Math.max(0,RUN.lives)));
   const nb=document.createElement('button');nb.type='button';nb.className='btn red';nb.textContent=RUN.lives>0?'Дальше →':'Итоги';nb.onclick=()=>RUN.lives>0?runNext():renderRun();
   c.querySelector('.tools').prepend(nb);setTimeout(()=>nb.focus({preventScroll:true}),50)}});
  $('runTask').appendChild(c);$('runStop').onclick=()=>{RUN.lives=0;renderRun()};const inp=c.querySelector('input');if(inp)setTimeout(()=>inp.focus({preventScroll:true}),60)}

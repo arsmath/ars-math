@@ -10,7 +10,7 @@ function srsDue(){const d=dayStr();return srsList().filter(x=>x.due<=d)}
 function srsGen(it){const f=it.type&&(GT[it.n]||[]).find(x=>x[0]===it.type);let g;if(f){g=f[1]();g.type=it.type}else g=G[it.n]();
  return{id:'srs'+Date.now(),n:it.n,gen:1,type:g.type,q:g.q,a:g.a,sol:g.s,svg:g.svg,srs:it.k}}
 function srsResult(k,ok){const L=srsList();const i=L.findIndex(x=>x.k===k);if(i<0)return;const it=L[i];
- if(ok){it.step++;if(it.step>=SRS_STEPS.length){L.splice(i,1);store.set('ars-srs-done',(store.get('ars-srs-done',0)||0)+1);toast('Тема закрыта: 3 верных ответа в разные дни 💪')}else it.due=dayAdd(SRS_STEPS[it.step])}
+ if(ok){gameEv('srs');it.step++;if(it.step>=SRS_STEPS.length){L.splice(i,1);store.set('ars-srs-done',(store.get('ars-srs-done',0)||0)+1);toast('Тема закрыта: 3 верных ответа в разные дни 💪')}else it.due=dayAdd(SRS_STEPS[it.step])}
  else{it.step=0;it.due=dayAdd(1)}
  store.set('ars-srs',L)}
 let SRS=null;

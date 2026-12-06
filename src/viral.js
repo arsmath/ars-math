@@ -3,9 +3,9 @@
 function rrect(x,X,Y,W,H,R){x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath()}
 function wrapText(x,text,maxW){const out=[];String(text).split('\n').forEach(par=>{let line='';par.split(' ').forEach(w=>{const t=line?line+' '+w:w;if(x.measureText(t).width>maxW&&line){out.push(line);line=w}else line=t});out.push(line)});return out}
 const CARD_FONT='Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
-function cardBg(x,W,H){x.fillStyle='#0b1020';x.fillRect(0,0,W,H);
- [[W*.15,H*.18,W*.75,'rgba(124,92,255,.55)'],[W*.95,H*.78,W*.8,'rgba(0,194,255,.32)'],[W*.1,H*.95,W*.5,'rgba(124,92,255,.25)']].forEach(([cx,cy,r,c])=>{const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,c);g.addColorStop(1,'rgba(11,16,32,0)');x.fillStyle=g;x.fillRect(0,0,W,H)});
- const lg=x.createLinearGradient(80,100,176,196);lg.addColorStop(0,'#7c5cff');lg.addColorStop(1,'#00c2ff');x.fillStyle=lg;rrect(x,80,100,96,96,24);x.fill();
+function cardBg(x,W,H){const S=cardSkin();x.fillStyle=S[0];x.fillRect(0,0,W,H);
+ [[W*.15,H*.18,W*.75,`rgba(${S[1]},.55)`],[W*.95,H*.78,W*.8,`rgba(${S[2]},.32)`],[W*.1,H*.95,W*.5,`rgba(${S[1]},.25)`]].forEach(([cx,cy,r,c])=>{const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,c);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H)});
+ const lg=x.createLinearGradient(80,100,176,196);lg.addColorStop(0,S[3]);lg.addColorStop(1,S[4]);x.fillStyle=lg;rrect(x,80,100,96,96,24);x.fill();
  x.fillStyle='#fff';x.font=`900 64px ${CARD_FONT}`;x.textAlign='center';x.textBaseline='middle';x.fillText('∑',128,150);
  x.textAlign='left';x.font=`800 60px ${CARD_FONT}`;x.fillText('Arsinus',200,152)}
 async function makeCard(o){const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
@@ -14,7 +14,7 @@ async function makeCard(o){const W=1080,H=1920,c=document.createElement('canvas'
  x.fillStyle='#a2aac6';x.font=`700 40px ${CARD_FONT}`;x.fillText(String(o.kicker||'').toUpperCase(),W/2,520);
  if(o.emoji){x.font=`170px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;x.fillText(o.emoji,W/2,760)}
  let fs=280;x.font=`900 ${fs}px ${CARD_FONT}`;while(x.measureText(o.big).width>960&&fs>80){fs-=10;x.font=`900 ${fs}px ${CARD_FONT}`}
- const g=x.createLinearGradient(W/2-400,0,W/2+400,0);g.addColorStop(0,'#9b85ff');g.addColorStop(1,'#22d3ff');x.fillStyle=g;x.fillText(o.big,W/2,1060);
+ const g=x.createLinearGradient(W/2-400,0,W/2+400,0);{const S=cardSkin();g.addColorStop(0,S[5]);g.addColorStop(1,S[6])}x.fillStyle=g;x.fillText(o.big,W/2,1060);
  x.fillStyle='#e8ebf7';x.font=`600 54px ${CARD_FONT}`;wrapText(x,o.sub||'',900).slice(0,5).forEach((l,i)=>x.fillText(l,W/2,1200+i*72));
  x.fillStyle='rgba(255,255,255,.07)';rrect(x,80,1560,W-160,250,36);x.fill();x.strokeStyle='rgba(255,255,255,.14)';x.lineWidth=2;x.stroke();
  x.fillStyle='#fff';x.font=`800 54px ${CARD_FONT}`;x.fillText(o.cta||'А ты сможешь лучше?',W/2,1665);
@@ -52,7 +52,7 @@ function quizStep(){const box=$('tab-quiz'),t=QZ.tasks[QZ.i];const left=Math.max
  const s=document.createElement('button');s.type='button';s.className='btn sm ghost';s.textContent='Пропустить';s.onclick=()=>go(true);
  tools.innerHTML='';tools.append(a,s);inp.addEventListener('keydown',e=>{if(e.key==='Enter')a.click()});
  $('qzTask').appendChild(c);setTimeout(()=>inp.focus({preventScroll:true}),60)}
-function quizFinish(){if(!QZ||QZ.done)return;clearInterval(renderQuiz.t);QZ.done=true;QZ.time=Math.min(QZ_T,Math.round((Date.now()-QZ.t0)/1000));
+function quizFinish(){if(!QZ||QZ.done)return;clearInterval(renderQuiz.t);QZ.done=true;gameEv('quiz');QZ.time=Math.min(QZ_T,Math.round((Date.now()-QZ.t0)/1000));
  const k=QZ.ok.filter(Boolean).length;const p1=Math.round(k*1.3),p2=k>=10?8:k>=9?6:k>=8?4:k>=6?2:0;QZ.test=toTest(Math.min(32,p1+p2));QZ.k=k;
  const prev=store.get('ars-quiz',null);store.set('ars-quiz',{test:QZ.test,k,date:Date.now(),best:Math.max(QZ.test,prev?prev.best||prev.test:0)});
  if(k>=7)celebrate();checkAch();quizResult();$('trainer').scrollIntoView({behavior:reduce?'auto':'smooth'})}
@@ -72,11 +72,11 @@ function quizResult(){const box=$('tab-quiz');const weak=[...new Set(QZ.tasks.fi
 
 /* =================== БЛИЦ: 2 МИНУТЫ, КРУПНО — УДОБНО ЗАПИСЫВАТЬ ЭКРАН =================== */
 const BZ_N=[2,4,7,8,9,10,12],BZ_T=120;let BZ=null;
-function blitzStart(){BZ={score:0,miss:0,t0:Date.now()};clearInterval(blitzStart.t);
- blitzStart.t=setInterval(()=>{if(!BZ)return clearInterval(blitzStart.t);const left=BZ_T-(Date.now()-BZ.t0)/1000;const c=$('bzClock');if(c){c.textContent=mmss(Math.max(0,Math.ceil(left)));c.classList.toggle('hot',left<=10)}if(left<=0)blitzEnd()},200);blitzNext()}
+function blitzStart(){BZ={score:0,miss:0,t0:Date.now(),T:BZ_T+30*gameUse('time')};if(BZ.T>BZ_T)toast('⏱️ +30 секунд из магазина');clearInterval(blitzStart.t);
+ blitzStart.t=setInterval(()=>{if(!BZ)return clearInterval(blitzStart.t);const left=(BZ.T||BZ_T)-(Date.now()-BZ.t0)/1000;const c=$('bzClock');if(c){c.textContent=mmss(Math.max(0,Math.ceil(left)));c.classList.toggle('hot',left<=10)}if(left<=0)blitzEnd()},200);blitzNext()}
 function blitzNext(){if(!BZ)return;const box=$('tab-run');let g,n;for(let k=0;k<30;k++){n=BZ_N[Math.floor(Math.random()*BZ_N.length)];g=G[n]();if(!g.svg)break}
  const t={id:'bz'+Date.now(),n,gen:1,type:g.type,q:g.q,a:g.a,sol:g.s,svg:g.svg};
- box.innerHTML=`<div class="runbar blitzbar"><div><span class="eyebrow">Верно</span><b id="bzScore">${BZ.score}</b></div><div class="bzclock" id="bzClock">${mmss(Math.max(0,Math.ceil(BZ_T-(Date.now()-BZ.t0)/1000)))}</div><div><span class="eyebrow">Рекорд</span><b>${store.get('ars-blitz-best',0)}</b></div></div><div class="tasks blitz" id="bzTask"></div>`;
+ box.innerHTML=`<div class="runbar blitzbar"><div><span class="eyebrow">Верно</span><b id="bzScore">${BZ.score}</b></div><div class="bzclock" id="bzClock">${mmss(Math.max(0,Math.ceil((BZ.T||BZ_T)-(Date.now()-BZ.t0)/1000)))}</div><div><span class="eyebrow">Рекорд</span><b>${store.get('ars-blitz-best',0)}</b></div></div><div class="tasks blitz" id="bzTask"></div>`;
  const c=taskCard(t,{exam:true});const tools=c.querySelector('.tools'),inp=c.querySelector('input');tools.innerHTML='';
  const go=skip=>{if(!BZ)return;const v=skip?null:parse(inp.value);if(!skip&&v===null){inp.focus();return}const ok=v!==null&&near(v,t.a);
   if(ok)BZ.score++;else BZ.miss++;const st=stats[t.n]||(stats[t.n]={ok:0,all:0});if(!skip){st.all++;if(ok)st.ok++;countToday(t.n);save()}
@@ -84,7 +84,7 @@ function blitzNext(){if(!BZ)return;const box=$('tab-run');let g,n;for(let k=0;k<
  const a=document.createElement('button');a.type='button';a.className='btn red';a.textContent='Ответ';a.onclick=()=>go(false);
  const s=document.createElement('button');s.type='button';s.className='btn ghost';s.textContent='Пропустить';s.onclick=()=>go(true);tools.append(a,s);
  inp.addEventListener('keydown',e=>{if(e.key==='Enter')a.click()});$('bzTask').appendChild(c);setTimeout(()=>inp.focus({preventScroll:true}),40)}
-function blitzEnd(){if(!BZ)return;clearInterval(blitzStart.t);const r=BZ;BZ=null;const best=store.get('ars-blitz-best',0),rec=r.score>best;if(rec){store.set('ars-blitz-best',r.score);celebrate()}checkAch();
+function blitzEnd(){if(!BZ)return;clearInterval(blitzStart.t);const r=BZ;BZ=null;gameEv('blitz',{score:r.score});const best=store.get('ars-blitz-best',0),rec=r.score>best;if(rec){store.set('ars-blitz-best',r.score);celebrate()}checkAch();
  const box=$('tab-run');box.innerHTML=`<div class="runlobby"><div class="big-emoji">${rec?'⚡':'⏱'}</div><h3>${rec?'Новый рекорд блица!':'Время вышло'}</h3><div class="qzbig">${r.score}</div><p class="muted">верных за 2 минуты · рекорд ${Math.max(best,r.score)}</p>
   <div class="ctas" style="justify-content:center" id="bzActs"><button class="btn ghost" type="button" id="bzAgain">Ещё раз</button><button class="btn ghost" type="button" id="bzOut">Выйти</button></div></div>`;
  const sb=shareBtn('📸 Поделиться',{kicker:'Блиц ЕГЭ · 2 минуты',emoji:'⚡',big:String(r.score),sub:`${r.score} ${plural(r.score,'верный ответ','верных ответа','верных ответов')} за 2 минуты. Побьёшь?`,text:`Решил ${r.score} задач ЕГЭ за 2 минуты в блице Arsinus. Побьёшь?`,url:HOME+'?utm_source=blitz#trainer'});sb.className='btn red';$('bzActs').prepend(sb);
@@ -115,7 +115,7 @@ const ACH=[
  ['school','🏫','За свою школу','Вступи в битву школ',()=>!!(ME&&ME.school)]];
 function checkAch(silent){const un=store.get('ars-ach',{})||{};const fresh=[];
  ACH.forEach(([id,,name,,test])=>{if(!un[id]){let ok=false;try{ok=test()}catch(e){}if(ok){un[id]=Date.now();fresh.push(name)}}});
- if(fresh.length){store.set('ars-ach',un);if(!silent){toast('🏅 Новая ачивка: '+fresh.join(', '));celebrate(70)}if(!$('tab-prog').hidden)renderAch()}}
+ if(fresh.length){store.set('ars-ach',un);if(!silent){toast('🏅 Новая ачивка: '+fresh.join(', '));celebrate(70);gameEv('ach',{n:fresh.length})}if(!$('tab-prog').hidden)renderAch()}}
 function renderAch(){const box=$('achBox');if(!box)return;const un=store.get('ars-ach',{})||{};const n=ACH.filter(a=>un[a[0]]).length;
  box.innerHTML=`<div class="pcard"><h3>Ачивки · ${n} из ${ACH.length}</h3><p class="muted">Нажми на открытую — получишь карточку для сторис.</p><div class="achs">${ACH.map(([id,e,name,desc])=>`<button type="button" class="ach${un[id]?' on':''}" data-a="${id}" ${un[id]?'':'disabled'} title="${desc}"><span>${e}</span><b>${name}</b><small>${desc}</small></button>`).join('')}</div></div>`;
  box.querySelectorAll('.ach.on').forEach(b=>b.onclick=()=>{const a=ACH.find(x=>x[0]===b.dataset.a);shareCard({kicker:'Ачивка в Arsinus',emoji:a[1],big:a[2],sub:a[3],text:`Новая ачивка в подготовке к ЕГЭ: «${a[2]}»`,url:HOME+'?utm_source=ach'})})}

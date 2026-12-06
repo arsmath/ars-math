@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script>window.ARS_TG={bot:""};</script>
+<script>window.ARS_TG={bot:"",channel:""};</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Arsinus — подготовка к ЕГЭ-2027 по профильной математике: тренажёр по всем 20 номерам, пробники с таймером 3:55, 3D-сечения и бесконечные аналоги задач.">
 <meta name="theme-color" content="#0b1020">
@@ -879,6 +879,53 @@ html:not(.has-ads) .ads-only{display:none}
 .tgapp header{padding-top:0}
 .static .pgrid2{grid-template-columns:1fr}
 
+/* ---- игра: сигмы, уровни, задания, магазин ---- */
+#game,.tabbar a.gtab{display:none}
+.static #game{display:block}.static .tabbar a.gtab{display:flex}
+.coinchip{display:inline-flex;align-items:center;gap:5px;height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:800 15px var(--f-body);cursor:pointer;position:relative;flex:none}
+.coinchip[hidden]{display:none}
+.coinchip span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#ffcf4d,#ff9d00);color:#3a2300;font-size:13px;font-weight:900}
+.coinchip.pop{animation:cpop .45s ease}
+@keyframes cpop{40%{transform:scale(1.15)}}
+.coinfly{position:absolute;right:6px;top:-4px;font:800 13px var(--f-body);color:#e9a400;pointer-events:none;animation:cfly .9s ease forwards}
+@keyframes cfly{to{transform:translateY(-26px);opacity:0}}
+.ghead{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch;margin:18px 0}
+.glv{flex:1 1 260px;display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.glv>div:last-child{flex:1;min-width:0}
+.glv-n{flex:none;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font:900 26px var(--f-body);color:#fff;background:linear-gradient(135deg,#7c5cff,#00c2ff);box-shadow:0 8px 22px rgba(124,92,255,.35)}
+.glv b{font-size:18px}.glv small{color:var(--muted);font-size:12px}
+.gbal{flex:0 1 180px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(255,207,77,.18),rgba(255,157,0,.12));border:1px solid rgba(255,170,0,.35);border-radius:18px;padding:12px 18px}
+.gbal span{font:900 18px var(--f-body);color:#e9a400}.gbal b{font:900 34px var(--f-body);line-height:1.1}.gbal small{color:var(--muted);font-size:12px}
+.gbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.gbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7c5cff,#00c2ff);transition:width .4s}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.ggrid .pcard h3{margin:0 0 4px}
+.gq{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.gq-t{display:flex;justify-content:space-between;gap:8px;font-size:14px}.gq-t span{color:var(--muted);white-space:nowrap}
+.gq .gbar{grid-column:1;margin:4px 0 0}
+.gq>button,.gq>.gq-r{grid-column:2;grid-row:1/3}
+.gq-r{font:800 14px var(--f-body);color:#e9a400}
+.gq.got{opacity:.6}.gq.got .gq-r{color:#1fae6b}
+.gchest{margin-top:12px;padding:12px;border-radius:14px;border:1px dashed var(--line);text-align:center;font-weight:700;color:var(--muted)}
+.gchest.open{border-style:solid;border-color:rgba(255,170,0,.5);color:var(--ink)}
+.gref{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+.gref b{font:900 28px var(--f-body);display:block;line-height:1}.gref span{color:var(--muted);font-size:13px}
+.gthx{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--blue-soft);display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.gch .ok{color:#1fae6b}
+.gshop{display:flex;flex-direction:column}
+.gitem{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.gi-e{font-size:26px;flex:none;width:34px;text-align:center}
+.gi-t{flex:1;min-width:0;display:flex;flex-direction:column;font-size:14px}.gi-t span{color:var(--muted);font-size:13px}.gi-t em{font-style:normal;color:#e9a400}
+.gitem>button{flex:none;white-space:nowrap}
+.gcoupon{margin-top:6px;border-top:2px solid rgba(255,170,0,.4)}
+.gcoupon code{font-weight:800;color:var(--ink)}
+.authad{display:flex;align-items:center;gap:14px;margin-top:16px;padding:16px;border-radius:18px;background:linear-gradient(135deg,rgba(124,92,255,.14),rgba(0,194,255,.1));border:1px solid rgba(124,92,255,.35)}
+.authad.sm{margin:0 auto 18px}
+.aa-ic{font-size:34px;flex:none}
+.aa-tx{flex:1;min-width:0;display:flex;flex-direction:column}.aa-tx span{color:var(--muted);font-size:13px}
+.authad button{flex:none}
+@media(max-width:520px){.authad{flex-wrap:wrap}.authad button{width:100%}.gbal{flex:1 1 100%;flex-direction:row;gap:8px}.gbal small{margin-left:auto}}
+
 </style>
 
 </head>
@@ -889,6 +936,7 @@ html:not(.has-ads) .ads-only{display:none}
     <a class="nl" href="#sections">Сечения</a><a class="nl" href="#trainer">Тренажёр</a><a class="nl" href="#mentor" data-ai-only="mentor">ИИ-ментор</a><a class="nl" href="#ege">ЕГЭ-2027</a><a class="nl" href="#price">Тарифы</a>
     <button class="installbtn" id="installBtn" type="button" hidden aria-label="Установить приложение">📲<span>Приложение</span></button>
     <div class="acct" id="acct"></div>
+    <button class="coinchip" id="coinChip" type="button" hidden aria-label="Мои сигмы"><span>Σ</span><b>0</b></button>
     <button class="themebtn" id="theme" type="button" aria-label="Сменить тему"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="display:block;margin:auto"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
   </nav>
 </div></header>
@@ -989,6 +1037,13 @@ html:not(.has-ads) .ads-only{display:none}
   <div id="tab-quiz" hidden></div>
   <div id="tab-exam" hidden></div>
   <div id="tab-prog" hidden></div>
+</div></section>
+
+<section id="game"><div class="wrap">
+  <div class="eyebrow">Награды</div>
+  <h2 style="margin-top:8px">Решай задачи — копи сигмы Σ</h2>
+  <p class="muted" style="max-width:640px">За верные ответы, задачу дня, марафон, блиц, дуэли и пробники начисляются сигмы. Трать их на заморозку серии, доп. жизни и купон на занятие.</p>
+  <div id="gameHub"></div>
 </div></section>
 
 <section id="mentor" data-ai-only="mentor"><div class="wrap mentor-sec">
@@ -1187,7 +1242,7 @@ html:not(.has-ads) .ads-only{display:none}
 <footer><div class="wrap"><span>© 2026 Arsinus · arsmath.ru<br><span id="sellerLine"></span></span><span class="legal"><a href="/oferta">Публичная оферта</a> · <a href="/privacy">Политика конфиденциальности</a></span></div></footer>
 
 <nav class="tabbar" aria-label="Разделы">
-  <a href="#sections"><span>🧊</span>3D</a><a href="#trainer"><span>📚</span>Тренажёр</a><a href="#mentor" data-ai-only="mentor"><span>🤖</span>Ментор</a><a href="#trainer" data-ai-off="mentor" data-tab-go="exam"><span>⏱️</span>Пробники</a><a href="#formulas"><span>📐</span>Формулы</a><a href="#price"><span>⭐</span>Тарифы</a>
+  <a href="#sections"><span>🧊</span>3D</a><a href="#trainer"><span>📚</span>Тренажёр</a><a href="#mentor" data-ai-only="mentor"><span>🤖</span>Ментор</a><a href="#trainer" data-ai-off="mentor" data-tab-go="exam"><span>⏱️</span>Пробники</a><a href="#formulas"><span>📐</span>Формулы</a><a href="#game" class="gtab"><span>🎁</span>Награды</a><a href="#price"><span>⭐</span>Тарифы</a>
 </nav>
 <button class="fab" id="fab" type="button"><span class="bot">∑</span><span class="t">ИИ-ментор</span></button>
 <div id="toast" class="toast" role="status" hidden></div>
@@ -1680,6 +1735,7 @@ const HINT={1:T`Сумма углов треугольника $180^\circ$; в �
  14:T`Сведи к простейшим уравнениям (замена, формулы двойного угла), отбор делай по окружности или двойным неравенством.`,15:T`Введи координаты или построй линейный угол. Расстояние до плоскости — через объём или перпендикуляр.`,16:T`Сначала ОДЗ, потом замена и метод интервалов. Следи за граничными точками.`,17:T`Запиши величину как функцию одной переменной, найди область определения, производную и её нули. Обоснуй максимум сменой знака производной с «+» на «−».`,18:T`Ищи подобные треугольники и пары равных углов. Для вычислений: теорема косинусов, формула Герона, площади.`,19:T`Нарисуй графики: где параметр — подвижная прямая или окружность. Считай точки пересечения.`,20:T`Смотри на чётность и остатки, ищи пример для «да» и инвариант для «нет».`};
 const EXAM_MS=(3*60+55)*60*1000;
 let BANK=null,BY={},DEMO_PRO=false;
+const newRun=()=>{const x=gameUse('life');if(x)toast('❤️ Доп. жизнь из магазина: у тебя 4 жизни');return{score:0,lives:3+x,max:3+x}};
 const HOME=location.origin+location.pathname.replace(/[^/]*$/,'');
 let stats=store.get('ars-stats',{})||{},p2s=store.get('ars-p2',{})||{},errs=store.get('ars-errs',[])||[],exams=store.get('ars-exams',{})||{};
 function save(){store.set('ars-stats',stats);store.set('ars-p2',p2s);store.set('ars-errs',errs);store.set('ars-exams',exams);sync()}
@@ -1729,7 +1785,7 @@ function checkCard(d,t){const inp=d.querySelector('input');const v=parse(inp.val
  const sol=d.querySelector('.sol');sol.hidden=false;sol.innerHTML=(ok?'':mistakeHint(v,t))+'<b>Решение.</b> '+t.sol;tex(sol);countToday(t.n);if(!ok&&!t.srs)srsAdd(t);
  const st=stats[t.n]||(stats[t.n]={ok:0,all:0});st.all++;if(ok)st.ok++;
  if(!t.gen){errs=errs.filter(x=>x!==t.id);if(!ok)errs.push(t.id)}
- if(window.ARS_HAPTIC)ARS_HAPTIC(ok);
+ if(window.ARS_HAPTIC)ARS_HAPTIC(ok);gameEv(ok?'ok':'bad',{n:t.n});
  if(ok){streak++;if(streak%5===0){celebrate();toast(`${streak} верных подряд! 🔥`)}}else streak=0;save();renderNumPicker();renderProgress();renderPlan();updStat();dispatchEvent(new Event('ars-engaged'));return ok}
 
 function revealP2(d,t,record){if(d.dataset.done)return;d.dataset.done=1;const mx=t.max||MAXP[t.n];const sol=d.querySelector('.sol');sol.hidden=false;
@@ -1845,7 +1901,7 @@ function finishExam(id){clearInterval(exTimer);const v=getVariant(id);const st=e
  let p1=0;v.tasks.forEach((t,i)=>{if(t.n>13)return;const a=parse(st.ans[i]||'');const ok=a!==null&&Math.abs(a-t.a)<1e-6;if(ok)p1++;
   const s=stats[t.n]||(stats[t.n]={ok:0,all:0});s.all++;if(ok)s.ok++;if(!t.gen){errs=errs.filter(x=>x!==t.id);if(!ok)errs.push(t.id)}});
  st.p1=p1;st.p2={};store.set(exKey(id),st);const time=v.ms?Math.min(v.ms,st.end-st.start):st.end-st.start;
- exams[id]={score:p1,p1,p2:0,time,date:st.end,custom:!!v.custom,max:maxOf(v.tasks)};save();showResults(id)}
+ exams[id]={score:p1,p1,p2:0,time,date:st.end,custom:!!v.custom,max:maxOf(v.tasks)};save();gameEv('exam',{p1});showResults(id)}
 
 function showResults(id){const v=getVariant(id);const st=examState(id)||{ans:{},p2:{}};if(!v){renderExamTab();return}const box=$('tab-exam');box.dataset.view='res';const tasks=v.tasks;const mx=maxOf(tasks);const full=!v.custom;
  box.innerHTML=`<div class="result"><div><div class="eyebrow">${v.title} · первичные баллы</div><div class="big"><span id="exTotal">0</span> / ${mx.p1+mx.p2}</div></div>${full?`<div><div class="eyebrow">≈ тестовые</div><div class="big red" id="exTest">0</div></div>`:''}${mx.p1?`<div><div class="eyebrow">часть 1</div><div class="big sm">${st.p1||0} / ${mx.p1}</div></div>`:''}${mx.p2?`<div><div class="eyebrow">часть 2</div><div class="big sm"><span id="exP2">0</span> / ${mx.p2}</div></div>`:''}<div><div class="eyebrow">время</div><div class="big sm">${hms((v.ms?Math.min(v.ms,(st.end||Date.now())-st.start):(st.end||Date.now())-st.start))}</div></div>
@@ -1963,7 +2019,7 @@ function renderDaily(){const box=$('daily');if(!box||!BANK)return;const st=store
  if(done&&streakD>=2){const sb=shareBtn('📸',{kicker:'Задача дня · серия',emoji:'🔥',big:streakD+' '+plural(streakD,'день','дня','дней'),sub:'Каждый день решаю задачу ЕГЭ по профильной математике. Присоединяйся!',cta:'Начни свою серию',text:`${streakD} ${plural(streakD,'день','дня','дней')} подряд решаю задачу дня ЕГЭ 🔥`,url:HOME+'?utm_source=streak#trainer'});sb.className='btn sm ghost';sb.title='Поделиться серией';box.querySelector('.dr').insertBefore(sb,$('dailyGo'))}
  $('dailyGo').onclick=()=>{const w=$('dailyTask');if(w.childElementCount){w.innerHTML='';return}
   const c=taskCard(t,{onCheck:ok=>{const s2=store.get('ars-daily',{})||{};if(s2.last===today||s2.tried===today)return;
-   if(ok){s2.streak=(s2.last===dayStr(y)?(s2.streak||0):0)+1;s2.last=today;s2.best=Math.max(s2.best||0,s2.streak);store.set('ars-daily',s2);PUSH.sync();celebrate();toast(`Задача дня решена! Серия: ${s2.streak} 🔥`)}
+   if(ok){s2.streak=(s2.last===dayStr(y)?(s2.streak||0):0)+1;s2.last=today;s2.best=Math.max(s2.best||0,s2.streak);store.set('ars-daily',s2);PUSH.sync();celebrate();toast(`Задача дня решена! Серия: ${s2.streak} 🔥`);gameEv('daily',{streak:s2.streak})}
    else{s2.tried=today;store.set('ars-daily',s2);toast('Не беда: разбери решение, завтра будет новая задача')}
    const keep=$('dailyTask').firstChild;renderDaily();$('dailyTask').appendChild(keep)}});
   w.appendChild(c)}}
@@ -1973,16 +2029,16 @@ let RUN=null;
 function renderRun(){const box=$('tab-run');if(!box)return;const best=store.get('ars-run-best',0);
  if(!RUN){box.innerHTML=`<div class="runlobby"><div class="big-emoji">🔥</div><h3>Марафон</h3><p class="muted">Случайные задания первой части подряд, каждый раз новые числа. Три ошибки — и забег окончен. Сколько решишь без остановки?</p>
   <div class="runstats"><div><b>${best}</b><span>твой рекорд</span></div><div><b>3</b><span>жизни</span></div><div><b>∞</b><span>заданий</span></div></div><div class="ctas" style="justify-content:center"><button class="btn red" type="button" id="runGo">Начать марафон</button><button class="btn ghost" type="button" id="blitzGo">⚡ Блиц: 2 минуты</button></div><p class="muted" style="font-size:.85rem">Блиц — сколько успеешь решить за 2 минуты. Крупный шрифт: удобно записать экран для ТикТока.</p></div>`;
-  $('runGo').onclick=()=>{RUN={score:0,lives:3};runNext()};$('blitzGo').onclick=blitzStart;return}
- if(RUN.lives<=0){const rec=RUN.score>best;if(rec){store.set('ars-run-best',RUN.score);celebrate()}
+  $('runGo').onclick=()=>{RUN=newRun();runNext()};$('blitzGo').onclick=blitzStart;return}
+ if(RUN.lives<=0){if(!RUN.g){RUN.g=1;gameEv('run',{score:RUN.score})}const rec=RUN.score>best;if(rec){store.set('ars-run-best',RUN.score);celebrate()}
   box.innerHTML=`<div class="runlobby"><div class="big-emoji">${rec?'🏆':RUN.score>=5?'💪':'🙂'}</div><h3>${rec?'Новый рекорд!':'Забег окончен'}</h3><p class="muted">Решено подряд: <b>${RUN.score}</b>. Рекорд: <b>${Math.max(best,RUN.score)}</b>. Ошибки из забега попали в статистику по номерам — подтяни слабые темы.</p>
    <div class="ctas" style="justify-content:center" id="runActs"><button class="btn red" type="button" id="runAgain">Ещё раз</button><button class="btn ghost" type="button" id="runOut">Выйти</button></div></div>`;
   const sc=RUN.score;$('runActs').appendChild(shareBtn('📸 Поделиться',{kicker:'Марафон ЕГЭ',emoji:rec?'🏆':'🔥',big:String(sc),sub:`${sc} ${plural(sc,'задача','задачи','задач')} ЕГЭ подряд без трёх ошибок. Сможешь больше?`,text:`Решил ${sc} задач ЕГЭ подряд в марафоне Arsinus. Сможешь больше?`,url:HOME+'?utm_source=run#trainer'}));
-  $('runAgain').onclick=()=>{RUN={score:0,lives:3};runNext()};$('runOut').onclick=()=>{RUN=null;renderRun()};return}}
+  $('runAgain').onclick=()=>{RUN=newRun();runNext()};$('runOut').onclick=()=>{RUN=null;renderRun()};return}}
 function runNext(){const box=$('tab-run');const n=1+Math.floor(Math.random()*13);const g=G[n]();const t={id:'r'+Date.now(),n,gen:1,type:g.type,q:g.q,a:g.a,sol:g.s,svg:g.svg};
- box.innerHTML=`<div class="runbar"><div><span class="eyebrow">Счёт</span><b id="runScore">${RUN.score}</b></div><div class="hearts" id="runHearts" aria-label="Жизни: ${RUN.lives}">${'❤️'.repeat(RUN.lives)}${'🖤'.repeat(3-RUN.lives)}</div><div><span class="eyebrow">Рекорд</span><b>${store.get('ars-run-best',0)}</b></div><button class="btn sm ghost" type="button" id="runStop">Сдаться</button></div><div class="tasks" id="runTask"></div>`;
+ box.innerHTML=`<div class="runbar"><div><span class="eyebrow">Счёт</span><b id="runScore">${RUN.score}</b></div><div class="hearts" id="runHearts" aria-label="Жизни: ${RUN.lives}">${'❤️'.repeat(RUN.lives)}${'🖤'.repeat(Math.max(0,(RUN.max||3)-RUN.lives))}</div><div><span class="eyebrow">Рекорд</span><b>${store.get('ars-run-best',0)}</b></div><button class="btn sm ghost" type="button" id="runStop">Сдаться</button></div><div class="tasks" id="runTask"></div>`;
  const c=taskCard(t,{onCheck:ok=>{if(ok){RUN.score++;if(RUN.score%5===0){celebrate();toast(`${RUN.score} подряд! 🔥`)}}else RUN.lives--;
-  $('runScore').textContent=RUN.score;$('runHearts').textContent='❤️'.repeat(Math.max(0,RUN.lives))+'🖤'.repeat(3-Math.max(0,RUN.lives));
+  $('runScore').textContent=RUN.score;$('runHearts').textContent='❤️'.repeat(Math.max(0,RUN.lives))+'🖤'.repeat(Math.max(0,(RUN.max||3)-Math.max(0,RUN.lives)));
   const nb=document.createElement('button');nb.type='button';nb.className='btn red';nb.textContent=RUN.lives>0?'Дальше →':'Итоги';nb.onclick=()=>RUN.lives>0?runNext():renderRun();
   c.querySelector('.tools').prepend(nb);setTimeout(()=>nb.focus({preventScroll:true}),50)}});
  $('runTask').appendChild(c);$('runStop').onclick=()=>{RUN.lives=0;renderRun()};const inp=c.querySelector('input');if(inp)setTimeout(()=>inp.focus({preventScroll:true}),60)}
@@ -2114,9 +2170,9 @@ function duelPlay(seed){const box=$('tab-duel');const tasks=duelTasks(seed);DUEL
   clearInterval(duelPlay.t);const time=Math.round((Date.now()-DUEL.t0)/1000);
   const ans=cards.map(c=>c.querySelector('input').value.trim());const ok=tasks.map((t,i)=>{const v=parse(ans[i]);return v!==null&&near(v,t.a)});
   tasks.forEach((t,i)=>{const st=stats[t.n]||(stats[t.n]={ok:0,all:0});st.all++;if(ok[i])st.ok++;else srsAdd(t);countToday(t.n)});save();
-  DUEL={...DUEL,play:false,res:{score:ok.filter(Boolean).length,time,ans,ok}};duelResult();$('trainer').scrollIntoView({behavior:reduce?'auto':'smooth'})}}
+  DUEL={...DUEL,play:false,res:{score:ok.filter(Boolean).length,time,ans,ok}};gameEv('duel');duelResult();$('trainer').scrollIntoView({behavior:reduce?'auto':'smooth'})}}
 function duelResult(){const box=$('tab-duel');const r=DUEL.res,ch=DUEL.challenge,name=store.get('ars-name','')||'Я';
- let verdict='',emo='⚔️';if(ch){const win=r.score>ch.score||(r.score===ch.score&&r.time<ch.time),draw=r.score===ch.score&&r.time===ch.time;emo=draw?'🤝':win?'🏆':'💪';verdict=draw?'Ничья!':win?`Ты победил ${esc(ch.name)}!`:`Победа за ${esc(ch.name)}. Реванш?`;if(win){celebrate();if(!DUEL.counted){DUEL.counted=1;store.set('ars-duel-wins',(store.get('ars-duel-wins',0)||0)+1);checkAch()}}}
+ let verdict='',emo='⚔️';if(ch){const win=r.score>ch.score||(r.score===ch.score&&r.time<ch.time),draw=r.score===ch.score&&r.time===ch.time;emo=draw?'🤝':win?'🏆':'💪';verdict=draw?'Ничья!':win?`Ты победил ${esc(ch.name)}!`:`Победа за ${esc(ch.name)}. Реванш?`;if(win){celebrate();if(!DUEL.counted){DUEL.counted=1;store.set('ars-duel-wins',(store.get('ars-duel-wins',0)||0)+1);checkAch();gameEv('duelwin')}}}
  const link0=HOME+'#duel='+DUEL.seed+'.'+r.score+'.'+r.time+'.'+encodeURIComponent(name),link=shareUrl(link0);
  box.innerHTML=`<div class="runlobby"><div class="big-emoji">${emo}</div><h3>${verdict||`${r.score} из 5 за ${mmss(r.time)}`}</h3>
   ${ch?`<div class="duelvs"><div class="${r.score>ch.score||(r.score===ch.score&&r.time<ch.time)?'w':''}"><span>${esc(name)}</span><b>${r.score}/5</b><em>${mmss(r.time)}</em></div><i>vs</i><div class="${ch.score>r.score||(r.score===ch.score&&ch.time<r.time)?'w':''}"><span>${esc(ch.name)}</span><b>${ch.score}/5</b><em>${mmss(ch.time)}</em></div></div>`:'<p class="muted">Теперь отправь ссылку другу: у него будут те же задачи, а твой результат он увидит до старта.</p>'}
@@ -2189,7 +2245,7 @@ function srsDue(){const d=dayStr();return srsList().filter(x=>x.due<=d)}
 function srsGen(it){const f=it.type&&(GT[it.n]||[]).find(x=>x[0]===it.type);let g;if(f){g=f[1]();g.type=it.type}else g=G[it.n]();
  return{id:'srs'+Date.now(),n:it.n,gen:1,type:g.type,q:g.q,a:g.a,sol:g.s,svg:g.svg,srs:it.k}}
 function srsResult(k,ok){const L=srsList();const i=L.findIndex(x=>x.k===k);if(i<0)return;const it=L[i];
- if(ok){it.step++;if(it.step>=SRS_STEPS.length){L.splice(i,1);store.set('ars-srs-done',(store.get('ars-srs-done',0)||0)+1);toast('Тема закрыта: 3 верных ответа в разные дни 💪')}else it.due=dayAdd(SRS_STEPS[it.step])}
+ if(ok){gameEv('srs');it.step++;if(it.step>=SRS_STEPS.length){L.splice(i,1);store.set('ars-srs-done',(store.get('ars-srs-done',0)||0)+1);toast('Тема закрыта: 3 верных ответа в разные дни 💪')}else it.due=dayAdd(SRS_STEPS[it.step])}
  else{it.step=0;it.due=dayAdd(1)}
  store.set('ars-srs',L)}
 let SRS=null;
@@ -2487,9 +2543,9 @@ function stepTrainer(n,box){const P=n===14?genStep14():genStep16();let i=0,errs=
 function rrect(x,X,Y,W,H,R){x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath()}
 function wrapText(x,text,maxW){const out=[];String(text).split('\n').forEach(par=>{let line='';par.split(' ').forEach(w=>{const t=line?line+' '+w:w;if(x.measureText(t).width>maxW&&line){out.push(line);line=w}else line=t});out.push(line)});return out}
 const CARD_FONT='Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
-function cardBg(x,W,H){x.fillStyle='#0b1020';x.fillRect(0,0,W,H);
- [[W*.15,H*.18,W*.75,'rgba(124,92,255,.55)'],[W*.95,H*.78,W*.8,'rgba(0,194,255,.32)'],[W*.1,H*.95,W*.5,'rgba(124,92,255,.25)']].forEach(([cx,cy,r,c])=>{const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,c);g.addColorStop(1,'rgba(11,16,32,0)');x.fillStyle=g;x.fillRect(0,0,W,H)});
- const lg=x.createLinearGradient(80,100,176,196);lg.addColorStop(0,'#7c5cff');lg.addColorStop(1,'#00c2ff');x.fillStyle=lg;rrect(x,80,100,96,96,24);x.fill();
+function cardBg(x,W,H){const S=cardSkin();x.fillStyle=S[0];x.fillRect(0,0,W,H);
+ [[W*.15,H*.18,W*.75,`rgba(${S[1]},.55)`],[W*.95,H*.78,W*.8,`rgba(${S[2]},.32)`],[W*.1,H*.95,W*.5,`rgba(${S[1]},.25)`]].forEach(([cx,cy,r,c])=>{const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,c);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H)});
+ const lg=x.createLinearGradient(80,100,176,196);lg.addColorStop(0,S[3]);lg.addColorStop(1,S[4]);x.fillStyle=lg;rrect(x,80,100,96,96,24);x.fill();
  x.fillStyle='#fff';x.font=`900 64px ${CARD_FONT}`;x.textAlign='center';x.textBaseline='middle';x.fillText('∑',128,150);
  x.textAlign='left';x.font=`800 60px ${CARD_FONT}`;x.fillText('Arsinus',200,152)}
 async function makeCard(o){const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
@@ -2498,7 +2554,7 @@ async function makeCard(o){const W=1080,H=1920,c=document.createElement('canvas'
  x.fillStyle='#a2aac6';x.font=`700 40px ${CARD_FONT}`;x.fillText(String(o.kicker||'').toUpperCase(),W/2,520);
  if(o.emoji){x.font=`170px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;x.fillText(o.emoji,W/2,760)}
  let fs=280;x.font=`900 ${fs}px ${CARD_FONT}`;while(x.measureText(o.big).width>960&&fs>80){fs-=10;x.font=`900 ${fs}px ${CARD_FONT}`}
- const g=x.createLinearGradient(W/2-400,0,W/2+400,0);g.addColorStop(0,'#9b85ff');g.addColorStop(1,'#22d3ff');x.fillStyle=g;x.fillText(o.big,W/2,1060);
+ const g=x.createLinearGradient(W/2-400,0,W/2+400,0);{const S=cardSkin();g.addColorStop(0,S[5]);g.addColorStop(1,S[6])}x.fillStyle=g;x.fillText(o.big,W/2,1060);
  x.fillStyle='#e8ebf7';x.font=`600 54px ${CARD_FONT}`;wrapText(x,o.sub||'',900).slice(0,5).forEach((l,i)=>x.fillText(l,W/2,1200+i*72));
  x.fillStyle='rgba(255,255,255,.07)';rrect(x,80,1560,W-160,250,36);x.fill();x.strokeStyle='rgba(255,255,255,.14)';x.lineWidth=2;x.stroke();
  x.fillStyle='#fff';x.font=`800 54px ${CARD_FONT}`;x.fillText(o.cta||'А ты сможешь лучше?',W/2,1665);
@@ -2536,7 +2592,7 @@ function quizStep(){const box=$('tab-quiz'),t=QZ.tasks[QZ.i];const left=Math.max
  const s=document.createElement('button');s.type='button';s.className='btn sm ghost';s.textContent='Пропустить';s.onclick=()=>go(true);
  tools.innerHTML='';tools.append(a,s);inp.addEventListener('keydown',e=>{if(e.key==='Enter')a.click()});
  $('qzTask').appendChild(c);setTimeout(()=>inp.focus({preventScroll:true}),60)}
-function quizFinish(){if(!QZ||QZ.done)return;clearInterval(renderQuiz.t);QZ.done=true;QZ.time=Math.min(QZ_T,Math.round((Date.now()-QZ.t0)/1000));
+function quizFinish(){if(!QZ||QZ.done)return;clearInterval(renderQuiz.t);QZ.done=true;gameEv('quiz');QZ.time=Math.min(QZ_T,Math.round((Date.now()-QZ.t0)/1000));
  const k=QZ.ok.filter(Boolean).length;const p1=Math.round(k*1.3),p2=k>=10?8:k>=9?6:k>=8?4:k>=6?2:0;QZ.test=toTest(Math.min(32,p1+p2));QZ.k=k;
  const prev=store.get('ars-quiz',null);store.set('ars-quiz',{test:QZ.test,k,date:Date.now(),best:Math.max(QZ.test,prev?prev.best||prev.test:0)});
  if(k>=7)celebrate();checkAch();quizResult();$('trainer').scrollIntoView({behavior:reduce?'auto':'smooth'})}
@@ -2556,11 +2612,11 @@ function quizResult(){const box=$('tab-quiz');const weak=[...new Set(QZ.tasks.fi
 
 /* =================== БЛИЦ: 2 МИНУТЫ, КРУПНО — УДОБНО ЗАПИСЫВАТЬ ЭКРАН =================== */
 const BZ_N=[2,4,7,8,9,10,12],BZ_T=120;let BZ=null;
-function blitzStart(){BZ={score:0,miss:0,t0:Date.now()};clearInterval(blitzStart.t);
- blitzStart.t=setInterval(()=>{if(!BZ)return clearInterval(blitzStart.t);const left=BZ_T-(Date.now()-BZ.t0)/1000;const c=$('bzClock');if(c){c.textContent=mmss(Math.max(0,Math.ceil(left)));c.classList.toggle('hot',left<=10)}if(left<=0)blitzEnd()},200);blitzNext()}
+function blitzStart(){BZ={score:0,miss:0,t0:Date.now(),T:BZ_T+30*gameUse('time')};if(BZ.T>BZ_T)toast('⏱️ +30 секунд из магазина');clearInterval(blitzStart.t);
+ blitzStart.t=setInterval(()=>{if(!BZ)return clearInterval(blitzStart.t);const left=(BZ.T||BZ_T)-(Date.now()-BZ.t0)/1000;const c=$('bzClock');if(c){c.textContent=mmss(Math.max(0,Math.ceil(left)));c.classList.toggle('hot',left<=10)}if(left<=0)blitzEnd()},200);blitzNext()}
 function blitzNext(){if(!BZ)return;const box=$('tab-run');let g,n;for(let k=0;k<30;k++){n=BZ_N[Math.floor(Math.random()*BZ_N.length)];g=G[n]();if(!g.svg)break}
  const t={id:'bz'+Date.now(),n,gen:1,type:g.type,q:g.q,a:g.a,sol:g.s,svg:g.svg};
- box.innerHTML=`<div class="runbar blitzbar"><div><span class="eyebrow">Верно</span><b id="bzScore">${BZ.score}</b></div><div class="bzclock" id="bzClock">${mmss(Math.max(0,Math.ceil(BZ_T-(Date.now()-BZ.t0)/1000)))}</div><div><span class="eyebrow">Рекорд</span><b>${store.get('ars-blitz-best',0)}</b></div></div><div class="tasks blitz" id="bzTask"></div>`;
+ box.innerHTML=`<div class="runbar blitzbar"><div><span class="eyebrow">Верно</span><b id="bzScore">${BZ.score}</b></div><div class="bzclock" id="bzClock">${mmss(Math.max(0,Math.ceil((BZ.T||BZ_T)-(Date.now()-BZ.t0)/1000)))}</div><div><span class="eyebrow">Рекорд</span><b>${store.get('ars-blitz-best',0)}</b></div></div><div class="tasks blitz" id="bzTask"></div>`;
  const c=taskCard(t,{exam:true});const tools=c.querySelector('.tools'),inp=c.querySelector('input');tools.innerHTML='';
  const go=skip=>{if(!BZ)return;const v=skip?null:parse(inp.value);if(!skip&&v===null){inp.focus();return}const ok=v!==null&&near(v,t.a);
   if(ok)BZ.score++;else BZ.miss++;const st=stats[t.n]||(stats[t.n]={ok:0,all:0});if(!skip){st.all++;if(ok)st.ok++;countToday(t.n);save()}
@@ -2568,7 +2624,7 @@ function blitzNext(){if(!BZ)return;const box=$('tab-run');let g,n;for(let k=0;k<
  const a=document.createElement('button');a.type='button';a.className='btn red';a.textContent='Ответ';a.onclick=()=>go(false);
  const s=document.createElement('button');s.type='button';s.className='btn ghost';s.textContent='Пропустить';s.onclick=()=>go(true);tools.append(a,s);
  inp.addEventListener('keydown',e=>{if(e.key==='Enter')a.click()});$('bzTask').appendChild(c);setTimeout(()=>inp.focus({preventScroll:true}),40)}
-function blitzEnd(){if(!BZ)return;clearInterval(blitzStart.t);const r=BZ;BZ=null;const best=store.get('ars-blitz-best',0),rec=r.score>best;if(rec){store.set('ars-blitz-best',r.score);celebrate()}checkAch();
+function blitzEnd(){if(!BZ)return;clearInterval(blitzStart.t);const r=BZ;BZ=null;gameEv('blitz',{score:r.score});const best=store.get('ars-blitz-best',0),rec=r.score>best;if(rec){store.set('ars-blitz-best',r.score);celebrate()}checkAch();
  const box=$('tab-run');box.innerHTML=`<div class="runlobby"><div class="big-emoji">${rec?'⚡':'⏱'}</div><h3>${rec?'Новый рекорд блица!':'Время вышло'}</h3><div class="qzbig">${r.score}</div><p class="muted">верных за 2 минуты · рекорд ${Math.max(best,r.score)}</p>
   <div class="ctas" style="justify-content:center" id="bzActs"><button class="btn ghost" type="button" id="bzAgain">Ещё раз</button><button class="btn ghost" type="button" id="bzOut">Выйти</button></div></div>`;
  const sb=shareBtn('📸 Поделиться',{kicker:'Блиц ЕГЭ · 2 минуты',emoji:'⚡',big:String(r.score),sub:`${r.score} ${plural(r.score,'верный ответ','верных ответа','верных ответов')} за 2 минуты. Побьёшь?`,text:`Решил ${r.score} задач ЕГЭ за 2 минуты в блице Arsinus. Побьёшь?`,url:HOME+'?utm_source=blitz#trainer'});sb.className='btn red';$('bzActs').prepend(sb);
@@ -2599,7 +2655,7 @@ const ACH=[
  ['school','🏫','За свою школу','Вступи в битву школ',()=>!!(ME&&ME.school)]];
 function checkAch(silent){const un=store.get('ars-ach',{})||{};const fresh=[];
  ACH.forEach(([id,,name,,test])=>{if(!un[id]){let ok=false;try{ok=test()}catch(e){}if(ok){un[id]=Date.now();fresh.push(name)}}});
- if(fresh.length){store.set('ars-ach',un);if(!silent){toast('🏅 Новая ачивка: '+fresh.join(', '));celebrate(70)}if(!$('tab-prog').hidden)renderAch()}}
+ if(fresh.length){store.set('ars-ach',un);if(!silent){toast('🏅 Новая ачивка: '+fresh.join(', '));celebrate(70);gameEv('ach',{n:fresh.length})}if(!$('tab-prog').hidden)renderAch()}}
 function renderAch(){const box=$('achBox');if(!box)return;const un=store.get('ars-ach',{})||{};const n=ACH.filter(a=>un[a[0]]).length;
  box.innerHTML=`<div class="pcard"><h3>Ачивки · ${n} из ${ACH.length}</h3><p class="muted">Нажми на открытую — получишь карточку для сторис.</p><div class="achs">${ACH.map(([id,e,name,desc])=>`<button type="button" class="ach${un[id]?' on':''}" data-a="${id}" ${un[id]?'':'disabled'} title="${desc}"><span>${e}</span><b>${name}</b><small>${desc}</small></button>`).join('')}</div></div>`;
  box.querySelectorAll('.ach.on').forEach(b=>b.onclick=()=>{const a=ACH.find(x=>x[0]===b.dataset.a);shareCard({kicker:'Ачивка в Arsinus',emoji:a[1],big:a[2],sub:a[3],text:`Новая ачивка в подготовке к ЕГЭ: «${a[2]}»`,url:HOME+'?utm_source=ach'})})}
@@ -2646,7 +2702,7 @@ const CARD_SITE=TGM&&TGM.bot?'@'+TGM.bot+' · тренажёр ЕГЭ в Telegra
 const b64u=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const unb64u=s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))));
 /* ссылка сайта → ссылка, которая открывает мини-приложение в Телеграме с тем же местом (дуэль, тест) */
-function shareUrl(url){if(!TGM||!TGM.bot)return url;
+function shareUrl(url){if(!TGM||!TGM.bot||/^https:\/\/t\.me\//.test(url))return url;
  let p='go';try{const u=new URL(url,location.href);const m=/^#duel=(.+)$/.exec(u.hash);
   if(m)p='d'+b64u(decodeURIComponent(m[1]));else if(u.searchParams.has('quiz'))p='quiz';else if(/#trainer/.test(u.hash))p='trainer'}catch(e){}
  return'https://t.me/'+TGM.bot+'?startapp='+p}
@@ -2658,6 +2714,7 @@ if(TGM){const html=document.documentElement;html.classList.add('static');DEMO_PR
  // параметр запуска из ссылки t.me/бот?startapp=… превращаем в обычный адрес сайта до старта тренажёра
  let sp=new URLSearchParams(location.search).get('tgWebAppStartParam');
  try{if(!sp&&TGW&&TGW.initDataUnsafe)sp=TGW.initDataUnsafe.start_param}catch(e){}
+ window.ARS_START=sp||'';
  if(sp){let h='';if(sp[0]==='d'&&sp.length>1){try{h='#duel='+unb64u(sp.slice(1)).replace(/^(\d+\.\d\.\d+\.?)(.*)$/,(a,b,c)=>b+encodeURIComponent(c))}catch(e){}}
   else if(sp==='quiz')h='#quiz';else if(sp==='trainer')h='#trainer';
   if(h)history.replaceState(null,'',location.pathname+h)}
@@ -2684,6 +2741,136 @@ if(TGM){const html=document.documentElement;html.classList.add('static');DEMO_PR
    if(/^https:\/\/t\.me\//.test(u))TGW.openTelegramLink(u);else TGW.openLink(u)},true);
   // лёгкая вибрация на верный/неверный ответ
   window.ARS_HAPTIC=ok=>{try{TGW.HapticFeedback.notificationOccurred(ok?'success':'error')}catch(e){}}}}
+
+/* =================== ИГРА: СИГМЫ Σ, УРОВНИ, КВЕСТЫ, МАГАЗИН, ДРУЗЬЯ =================== */
+/* Работает в статической версии (Telegram Mini App / GitHub Pages, window.ARS_TG).
+   Всё хранится у ученика в браузере: сервер не нужен. Валюта ничего не стоит в реальности,
+   поэтому «накрутка» вредит только самому накрутчику — защита от неё лёгкая (контрольная сумма в ссылках). */
+const GAME_CFG={
+ author:'snmbound',                         // ник автора в Telegram (без @)
+ authorName:'Арсений',
+ channel:TGM&&TGM.channel||'',               // канал (без @) — из tg-channel.txt или TG_CHANNEL при сборке
+ coupon:{cost:600,title:'Скидка 20% на первое занятие в мини-группе'},
+ reward:{ok:2,okCap:120,daily:15,dailyStep:5,run:1,blitz:2,duel:10,duelWin:15,exam:30,quiz:20,srs:3,ach:50,chest:50,invited:50,inviter:150,thanks:50,channel:30,author:20}};
+const GLVL=['Новичок','Ученик','Решала','Знаток','Хорошист','Отличник','Мастер','Профи','Гуру','Легенда ЕГЭ'];
+const QPOOL=[ // [id, текст, цель, награда]
+ ['ok10','Реши 10 задач верно',10,30],['ok20','Реши 20 задач верно',20,50],['num','Реши 3 задачи задания №{n}',3,30],
+ ['daily','Реши задачу дня',1,20],['run5','Набери 5+ в марафоне',5,30],['blitz6','Блиц: 6+ верных за 2 минуты',6,35],
+ ['duel','Сыграй дуэль с другом',1,25],['srs3','Повтори 3 старые ошибки',3,30],['exam','Напиши пробник целиком',1,60],['invite','Отправь другу приглашение',1,20]];
+const SHOP=[ // [id, эмодзи, название, описание, цена]
+ ['freeze','❄️','Заморозка серии','Пропустил день — серия задачи дня не сгорит. Срабатывает сама.',60],
+ ['life','❤️','Доп. жизнь','Следующий марафон начнёшь с 4 жизнями вместо 3.',25],
+ ['time','⏱️','+30 секунд к блицу','Следующий блиц будет длиться 2:30.',20],
+ ['skin_sun','🌅','Карточки «Закат»','Тёплые цвета для карточек в сторис.',120],
+ ['skin_neon','💚','Карточки «Неон»','Зелёный неон для карточек в сторис.',120],
+ ['skin_gold','👑','Карточки «Золото»','Золотые карточки для тех, кто дошёл до 5 уровня.',250]];
+const SKINS={def:['#0b1020','124,92,255','0,194,255','#7c5cff','#00c2ff','#9b85ff','#22d3ff'],
+ sun:['#1a0b14','255,94,98','255,170,60','#ff5e62','#ffaa3c','#ff8a7a','#ffc46b'],
+ neon:['#06140f','0,230,140','160,255,60','#00e68c','#a0ff3c','#3dffb0','#c8ff6b'],
+ gold:['#141008','255,196,60','255,140,0','#ffc43c','#ff8c00','#ffd977','#ffb347']};
+const cardSkin=()=>SKINS[(TGM&&(store.get('ars-game',{})||{}).skin)||'def']||SKINS.def;
+const gchk=s=>{let h=2166136261;for(const c of 'arsΣ'+s)h=Math.imul(h^c.charCodeAt(0),16777619);return(h>>>0).toString(36).slice(0,4)};
+let GS=null;
+function gLoad(){GS=store.get('ars-game',null);const fresh=!GS;
+ GS=Object.assign({bal:0,xp:0,day:null,inv:null,refs:[],thanked:0,ch:0,au:0,items:{},skins:[],skin:'def'},GS||{});
+ if(!GS.id)GS.id=Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');
+ return fresh}
+const gSave=()=>store.set('ars-game',GS);
+const gLevel=xp=>Math.floor(Math.sqrt((xp||0)/40))+1;
+const gNeed=l=>40*l*l; // xp до следующего уровня
+function gLink(p){return TGM&&TGM.bot?'https://t.me/'+TGM.bot+'?startapp='+p:HOME+'?s='+p}
+function gSeed(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^(h>>>15),2246822507);h=Math.imul(h^(h>>>13),3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+function gDay(){const d=dayStr();if(GS.day&&GS.day.d===d)return GS.day;
+ const r=gSeed(d+GS.id),pool=QPOOL.slice(),q=[];while(q.length<3){const it=pool.splice(Math.floor(r()*pool.length),1)[0];q.push({id:it[0],n:it[0]==='num'?1+Math.floor(r()*12):0})}
+ GS.day={d,ans:0,q:q.map(x=>({...x,p:0,c:0})),chest:0};gSave();return GS.day}
+function gAdd(sum,why,quiet){if(!TGM||!sum)return;const l0=gLevel(GS.xp);GS.bal+=sum;GS.xp+=sum;gSave();chipUpd(sum);
+ const l1=gLevel(GS.xp);if(l1>l0){celebrate(90);toast(`🎉 Новый уровень ${l1}: «${GLVL[Math.min(l1-1,GLVL.length-1)]}»!`)}
+ else if(!quiet)toast(`+${sum} Σ · ${why}`);renderGame()}
+function gQuest(id,inc,val){const D=gDay();let ch=false;
+ D.q.forEach(q=>{if(q.id!==id||q.c)return;const goal=QPOOL.find(x=>x[0]===id)[2];const np=val!=null?Math.max(q.p,val):q.p+inc;if(np!==q.p){q.p=Math.min(goal,np);ch=true}});
+ if(ch){gSave();renderGame()}}
+/* события из тренажёра */
+function gameEv(type,d){if(!TGM||!GS)return;d=d||{};const R=GAME_CFG.reward,D=gDay();
+ if(type==='ok'){if(D.ans<R.okCap){const s=Math.min(R.ok,R.okCap-D.ans);D.ans+=s;gAdd(s,'верный ответ',true)}gQuest('ok10',1);gQuest('ok20',1);D.q.forEach(q=>{if(q.id==='num'&&q.n===d.n)gQuest('num',1)})}
+ else if(type==='daily'){gAdd(R.daily+R.dailyStep*Math.min(d.streak||1,7),'задача дня');gQuest('daily',1)}
+ else if(type==='run'){if(d.score)gAdd(d.score*R.run,'марафон');gQuest('run5',0,d.score)}
+ else if(type==='blitz'){if(d.score)gAdd(d.score*R.blitz,'блиц');gQuest('blitz6',0,d.score)}
+ else if(type==='duel'){gAdd(R.duel,'дуэль');gQuest('duel',1)}
+ else if(type==='duelwin')gAdd(R.duelWin,'победа в дуэли');
+ else if(type==='exam'){gAdd(R.exam+(d.p1||0),'пробник');gQuest('exam',1)}
+ else if(type==='quiz')gAdd(R.quiz,'тест «Мой балл»');
+ else if(type==='srs'){gAdd(R.srs,'повторение',true);gQuest('srs3',1)}
+ else if(type==='ach')gAdd(R.ach*(d.n||1),'ачивка');
+ else if(type==='invite')gQuest('invite',1)}
+/* предметы из магазина: взять один, если есть */
+function gameUse(id){if(!TGM||!GS||!(GS.items[id]>0))return 0;GS.items[id]--;gSave();renderGame();return 1}
+/* заморозка серии: срабатывает при запуске, если пропущены дни */
+function gFreeze(){const st=store.get('ars-daily',{})||{};if(!st.last||!(st.streak>0)||!(GS.items.freeze>0))return;
+ const y=new Date();y.setDate(y.getDate()-1);const today=dayStr(),yd=dayStr(y);if(st.last===today||st.last===yd)return;
+ const miss=Math.round((new Date(yd)-new Date(st.last))/864e5);if(miss<1||miss>GS.items.freeze)return;
+ GS.items.freeze-=miss;st.last=yd;store.set('ars-daily',st);gSave();setTimeout(()=>toast(`❄️ Заморозка спасла серию ${st.streak} ${plural(st.streak,'день','дня','дней')}!`),1500)}
+/* поделиться ссылкой: в Телеграме — выбор чата, иначе — системное меню или копирование */
+async function gShare(text,url){if(TGW){TGW.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(text));return}
+ if(navigator.share){try{await navigator.share({text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(text+' '+url);toast('Ссылка скопирована — отправь её другу')}catch(e){prompt('Скопируй и отправь другу',text+' '+url)}}
+function gOpen(u){if(TGW)TGW.openTelegramLink(u);else window.open(u,'_blank','noopener')}
+const authorUrl=t=>'https://t.me/'+GAME_CFG.author+(t?'?text='+encodeURIComponent(t):'');
+/* реклама автора */
+function authorAd(compact){return`<div class="authad${compact?' sm':''}"><div class="aa-ic">👨‍🏫</div><div class="aa-tx"><b>${GAME_CFG.authorName} набирает учеников</b><span>Мини-группы по профильной математике: вторая часть 14–19, до 6 человек, сначала пробное занятие.</span></div><button class="btn sm red" type="button" data-author>Написать</button></div>`}
+function bindAuthor(root){root.querySelectorAll('[data-author]').forEach(b=>b.onclick=()=>{gOpen(authorUrl('Привет! Увидел тебя в Arsinus. Хочу на занятия по профильной математике.'));
+ if(!GS.au){GS.au=1;gSave();gAdd(GAME_CFG.reward.author,'за интерес к занятиям')}})}
+/* монетки в шапке */
+function chipUpd(plus){const c=$('coinChip');if(!c||!GS)return;c.hidden=false;c.querySelector('b').textContent=GS.bal;
+ if(plus){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');const f=document.createElement('span');f.className='coinfly';f.textContent='+'+plus;c.appendChild(f);setTimeout(()=>f.remove(),900)}}
+function renderGame(){const box=$('gameHub');if(!box||!GS)return;const D=gDay(),R=GAME_CFG.reward;
+ const lv=gLevel(GS.xp),a=gNeed(lv-1),b=gNeed(lv),pct=Math.round((GS.xp-a)/(b-a)*100);
+ const qs=D.q.map((q,i)=>{const P=QPOOL.find(x=>x[0]===q.id),goal=P[2],done=q.p>=goal;
+  return`<div class="gq${q.c?' got':''}"><div class="gq-t"><b>${P[1].replace('{n}',q.n)}</b><span>${q.c?'получено':`${q.p} / ${goal}`}</span></div><div class="gbar"><i style="width:${Math.round(q.p/goal*100)}%"></i></div>
+   ${q.c?'<span class="gq-r">✓</span>':done?`<button class="btn sm red" type="button" data-q="${i}">+${P[3]} Σ</button>`:`<span class="gq-r">+${P[3]} Σ</span>`}</div>`}).join('');
+ const allDone=D.q.every(q=>q.c);
+ const shop=SHOP.map(([id,e,name,desc,cost])=>{const skin=id.startsWith('skin_'),sk=id.slice(5),own=skin&&GS.skins.includes(sk),on=skin&&GS.skin===sk,cnt=!skin&&GS.items[id]||0,lock=id==='skin_gold'&&lv<5&&!own;
+  return`<div class="gitem"><div class="gi-e">${e}</div><div class="gi-t"><b>${name}${cnt?` <em>×${cnt}</em>`:''}</b><span>${desc}</span></div>${own?`<button class="btn sm ${on?'':'ghost'}" type="button" data-skin="${on?'def':sk}">${on?'Снять':'Надеть'}</button>`:`<button class="btn sm${GS.bal>=cost&&!lock?' red':' ghost'}" type="button" data-buy="${id}" ${lock?'disabled':''}>${lock?'с 5 ур.':cost+' Σ'}</button>`}</div>`}).join('');
+ const cp=GAME_CFG.coupon,code=GS.coupon;
+ box.innerHTML=`<div class="ghead"><div class="glv"><div class="glv-n">${lv}</div><div><div class="eyebrow">Уровень ${lv}</div><b>${GLVL[Math.min(lv-1,GLVL.length-1)]}</b><div class="gbar xp"><i style="width:${pct}%"></i></div><small>${GS.xp-a} / ${b-a} опыта до ${lv+1} уровня</small></div></div>
+  <div class="gbal"><span>Σ</span><b>${GS.bal}</b><small>сигм на счету</small></div></div>
+ <div class="ggrid">
+  <div class="pcard"><h3>Задания на сегодня</h3><p class="muted">Каждый день новые. Выполни все три — откроешь сундук.</p>${qs}
+   <div class="gchest${allDone?' open':''}">${D.chest?'🎁 Сундук открыт — приходи завтра за новыми заданиями':allDone?`<button class="btn red" type="button" id="gChest">🎁 Открыть сундук · +${R.chest} Σ</button>`:'🔒 Сундук: выполни все 3 задания'}</div></div>
+  <div class="pcard"><h3>Позови друзей — получи Σ</h3><p class="muted">Друг заходит по твоей ссылке и сразу получает <b>+${R.invited} Σ</b>. Когда он решит 5 задач и нажмёт «Поблагодарить», тебе придёт <b>+${R.inviter} Σ</b>.</p>
+   <div class="gref"><div><b>${GS.refs.length}</b><span>${plural(GS.refs.length,'друг','друга','друзей')} пришло</span></div><button class="btn red" type="button" id="gInv">Пригласить друга</button></div>
+   ${GS.inv&&!GS.thanked?(GS.ok5?`<div class="gthx"><span>Тебя пригласил друг. Поблагодари его — вам обоим по сигмам!</span><button class="btn sm red" type="button" id="gThx">Поблагодарить · +${R.thanks} Σ</button></div>`:`<div class="gthx"><span>Тебя пригласил друг. Реши ещё ${5-(GS.okN||0)} ${plural(5-(GS.okN||0),'задачу','задачи','задач')} — и сможешь его поблагодарить (+${R.thanks} Σ тебе и +${R.inviter} Σ ему).</span></div>`):''}</div>
+  ${GAME_CFG.channel?`<div class="pcard gch"><h3>📣 Канал Arsinus</h3><p class="muted">Разборы задач, лайфхаки к ЕГЭ и новые фишки тренажёра.</p>${GS.ch===2?'<b class="ok">✓ Ты подписан, +'+R.channel+' Σ получено</b>':GS.ch===1?`<button class="btn red" type="button" id="gChOk">Я подписался · +${R.channel} Σ</button>`:`<button class="btn red" type="button" id="gCh">Подписаться · +${R.channel} Σ</button>`}</div>`:''}
+  <div class="pcard"><h3>Магазин</h3><p class="muted">Трать сигмы на то, что помогает готовиться.</p><div class="gshop">${shop}</div>
+   <div class="gitem gcoupon"><div class="gi-e">🎓</div><div class="gi-t"><b>${cp.title}</b><span>${code?`Твой код: <code>${code}</code>. Напиши ${GAME_CFG.authorName} и назови его.`:`Купон от ${GAME_CFG.authorName}: напиши ему в Telegram с кодом.`}</span></div>${code?'<button class="btn sm red" type="button" id="gCpGo">Написать</button>':`<button class="btn sm${GS.bal>=cp.cost?' red':' ghost'}" type="button" id="gCp">${cp.cost} Σ</button>`}</div></div>
+ </div>${authorAd()}`;
+ box.querySelectorAll('[data-q]').forEach(btn=>btn.onclick=()=>{const q=D.q[+btn.dataset.q];if(q.c)return;q.c=1;gSave();gAdd(QPOOL.find(x=>x[0]===q.id)[3],'задание выполнено')});
+ if($('gChest'))$('gChest').onclick=()=>{D.chest=1;gSave();celebrate(160);gAdd(R.chest,'сундук открыт')};
+ $('gInv').onclick=()=>{gameEv('invite');gShare('Готовлюсь к ЕГЭ по профильной математике в Arsinus: задачи, дуэли и 3D. Заходи — получишь бонус 🎁',gLink('i'+GS.id))};
+ if($('gThx'))$('gThx').onclick=()=>{GS.thanked=1;gSave();gAdd(R.thanks,'спасибо другу');gShare('Спасибо, что позвал в Arsinus! Нажми — тебе придут сигмы 🎁',gLink('t'+GS.inv+'_'+GS.id+'_'+gchk(GS.inv+GS.id)))};
+ if($('gCh'))$('gCh').onclick=()=>{gOpen('https://t.me/'+GAME_CFG.channel);GS.ch=1;gSave();setTimeout(renderGame,600)};
+ if($('gChOk'))$('gChOk').onclick=()=>{GS.ch=2;gSave();gAdd(R.channel,'подписка на канал')};
+ box.querySelectorAll('[data-buy]').forEach(btn=>btn.onclick=()=>{const it=SHOP.find(x=>x[0]===btn.dataset.buy);if(GS.bal<it[4]){toast(`Не хватает ${it[4]-GS.bal} Σ. Решай задачи и выполняй задания!`);return}
+  GS.bal-=it[4];if(it[0].startsWith('skin_')){const sk=it[0].slice(5);GS.skins.push(sk);GS.skin=sk}else GS.items[it[0]]=(GS.items[it[0]]||0)+1;gSave();chipUpd();toast(`${it[1]} Куплено: ${it[2]}`);renderGame()});
+ box.querySelectorAll('[data-skin]').forEach(btn=>btn.onclick=()=>{GS.skin=btn.dataset.skin;gSave();renderGame();if(GS.skin!=='def')shareCard({kicker:'Новый стиль карточек',emoji:'🎨',big:'Ур. '+lv,sub:'Так теперь выглядят мои карточки в Arsinus',text:'Мой уровень в Arsinus — '+lv,url:gLink('i'+GS.id)})});
+ if($('gCp'))$('gCp').onclick=()=>{if(GS.bal<cp.cost){toast(`Не хватает ${cp.cost-GS.bal} Σ`);return}GS.bal-=cp.cost;GS.coupon='ARS-'+GS.id.toUpperCase()+'-'+gchk('c'+GS.id).toUpperCase();gSave();chipUpd();celebrate();renderGame()};
+ if($('gCpGo'))$('gCpGo').onclick=()=>gOpen(authorUrl(`Привет! У меня купон из Arsinus: ${GS.coupon} — «${cp.title}». Хочу записаться.`));
+ bindAuthor(box)}
+/* запуск */
+if(TGM){const fresh=gLoad();gFreeze();
+ const sp=window.ARS_START||new URLSearchParams(location.search).get('s')||'';
+ // пришёл по приглашению
+ if(/^i[a-z0-9]{6}$/.test(sp)&&sp.slice(1)!==GS.id&&!GS.inv&&fresh){GS.inv=sp.slice(1);gSave();setTimeout(()=>gAdd(GAME_CFG.reward.invited,'бонус за приглашение'),1200)}
+ // друг поблагодарил
+ const m=/^t([a-z0-9]{6})_([a-z0-9]{6})_([a-z0-9]{1,4})$/.exec(sp);
+ if(m&&m[1]===GS.id&&m[2]!==GS.id&&gchk(m[1]+m[2])===m[3]&&!GS.refs.includes(m[2])){GS.refs.push(m[2]);gSave();setTimeout(()=>{celebrate(160);gAdd(GAME_CFG.reward.inviter,'друг пришёл по твоей ссылке')},1200)}
+ if(/[?&]s=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);
+ // счётчик для «поблагодарить»: 5 верных ответов
+ addEventListener('ars-engaged',()=>{if(GS.inv&&!GS.ok5){const n=Object.values(stats).reduce((s,x)=>s+(x.ok||0),0);GS.okN=Math.min(5,n);if(n>=5)GS.ok5=1;gSave();renderGame()}});
+ chipUpd();
+ $('coinChip').onclick=()=>$('game').scrollIntoView({behavior:reduce?'auto':'smooth'});
+ // реклама автора под тренажёром
+ const tr=$('trainer');if(tr){const ad=document.createElement('div');ad.className='wrap';ad.innerHTML=authorAd(true);tr.after(ad);bindAuthor(ad)}
+ renderGame()}
 
 
 /* =================== ФОРМУЛЫ =================== */

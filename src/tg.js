@@ -9,7 +9,7 @@ const CARD_SITE=TGM&&TGM.bot?'@'+TGM.bot+' · тренажёр ЕГЭ в Telegra
 const b64u=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const unb64u=s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))));
 /* ссылка сайта → ссылка, которая открывает мини-приложение в Телеграме с тем же местом (дуэль, тест) */
-function shareUrl(url){if(!TGM||!TGM.bot)return url;
+function shareUrl(url){if(!TGM||!TGM.bot||/^https:\/\/t\.me\//.test(url))return url;
  let p='go';try{const u=new URL(url,location.href);const m=/^#duel=(.+)$/.exec(u.hash);
   if(m)p='d'+b64u(decodeURIComponent(m[1]));else if(u.searchParams.has('quiz'))p='quiz';else if(/#trainer/.test(u.hash))p='trainer'}catch(e){}
  return'https://t.me/'+TGM.bot+'?startapp='+p}
@@ -21,6 +21,7 @@ if(TGM){const html=document.documentElement;html.classList.add('static');DEMO_PR
  // параметр запуска из ссылки t.me/бот?startapp=… превращаем в обычный адрес сайта до старта тренажёра
  let sp=new URLSearchParams(location.search).get('tgWebAppStartParam');
  try{if(!sp&&TGW&&TGW.initDataUnsafe)sp=TGW.initDataUnsafe.start_param}catch(e){}
+ window.ARS_START=sp||'';
  if(sp){let h='';if(sp[0]==='d'&&sp.length>1){try{h='#duel='+unb64u(sp.slice(1)).replace(/^(\d+\.\d\.\d+\.?)(.*)$/,(a,b,c)=>b+encodeURIComponent(c))}catch(e){}}
   else if(sp==='quiz')h='#quiz';else if(sp==='trainer')h='#trainer';
   if(h)history.replaceState(null,'',location.pathname+h)}
