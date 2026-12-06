@@ -75,7 +75,7 @@ function renderNumPicker(){const mk=(a,b)=>{let h='';for(let n=a;n<=b;n++){const
  $('numPick').querySelectorAll('.nb').forEach(b=>b.onclick=()=>{streak=0;openNum(+b.dataset.n,0);$('numHead').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})})}
 function openNum(n,i){if(!BANK)return;cur={n,i};const list=BY[n]||[];const fr=list.filter(t=>!locked(t)).length;
  $('numPick').querySelectorAll('.nb').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));
- $('numHead').innerHTML=`<div><div class="eyebrow">Задание ${n}${n>13?` · часть 2 · до ${MAXP[n]} баллов`:' · часть 1'}</div><h3>${TOP[n]}${NEW[n]?' <span class="pill wip">новое в 2027</span>':''}</h3></div>
+ $('numHead').innerHTML=`<div><div class="eyebrow">Задание ${n}${n>13?` · часть 2 · до ${MAXP[n]} баллов`:' · часть 1'}</div><h3>${TOP[n]}${NEW[n]?' <span class="pill wip">новое в 2027</span>':''}</h3>${theoryBtn(n)}</div>
   <div class="dots" role="group" aria-label="Задачи банка">${list.map((t,k)=>`<button type="button" class="dot${locked(t)?' lk':''}" aria-pressed="${k===i}" aria-label="Задача ${k+1}${locked(t)?', PRO':''}">${locked(t)?'🔒':k+1}</button>`).join('')}</div>
   <div class="bankinfo">В банке ${list.length} · доступно тебе ${fr}${isPro()?'':' · остальное в PRO'}</div>`;
  $('numHead').querySelectorAll('.dot').forEach((b,k)=>b.onclick=()=>openNum(n,k));

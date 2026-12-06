@@ -1,0 +1,133 @@
+<!-- n: 4 -->
+<!-- title: Теория вероятностей -->
+<!-- file: ege-04-veroyatnost.pdf -->
+
+<section class="page">
+ <h1>Теория<br><mark>вероятностей</mark></h1>
+ <p class="hand" style="position:absolute;right:20mm;top:30mm;transform:rotate(-4deg);text-align:right">1 балл и 2 минуты,<br>если знаешь одну формулу ↘</p>
+ <p class="lead">В четвёртом задании почти всегда хватает одной формулы. Здесь она, два приёма к ней и ошибки, на которых чаще всего теряют этот балл.</p>
+
+ <div class="card tape" style="margin-top:10mm;display:grid;grid-template-columns:62mm 1fr;gap:8mm;align-items:center">
+  <div class="big" style="text-align:center">\(P(A)=\dfrac{m}{n}\)</div>
+  <div>
+   <h3>Главная формула</h3>
+   <p><b>n</b> — сколько всего равновозможных исходов.<br><b>m</b> — сколько из них подходят под условие.</p>
+   <p class="muted small" style="margin-top:2mm">Вероятность всегда от 0 до 1. Получилось 1,3 — ищи ошибку.</p>
+  </div>
+ </div>
+
+ <h2 style="margin-top:12mm">Как <mark>решать</mark></h2>
+ <ol class="steps">
+  <li><b>1.</b><span><b>Посчитай n.</b> Это все исходы: все билеты, все насосы, все 36 вариантов двух костей.</span></li>
+  <li><b>2.</b><span><b>Посчитай m.</b> Только те исходы, о которых спрашивают.</span></li>
+  <li><b>3.</b><span><b>Раздели m на n</b> и проверь, что ответ между 0 и 1. Округляй, только если об этом просят в условии.</span></li>
+ </ol>
+
+ <h2 style="margin-top:12mm">Два <mark>приёма</mark></h2>
+ <div class="grid2">
+  <div class="card">
+   <h3>Противоположное событие</h3>
+   <p>\(P(\overline{A})=1-P(A)\)</p>
+   <p class="small" style="margin-top:2mm">Бери, когда проще посчитать, что <i>не</i> случится. Из 1000 насосов 5 подтекают. Вероятность, что насос исправный:</p>
+   <p style="margin-top:1.5mm">\(1-\dfrac{5}{1000}=0{,}995\)</p>
+  </div>
+  <div class="card">
+   <h3>Сложение</h3>
+   <p>\(P(A\ \text{или}\ B)=P(A)+P(B)\)</p>
+   <p class="small" style="margin-top:2mm">Работает, если A и B не могут случиться одновременно. Ученик получит «5» с вероятностью 0,2, а «4» с вероятностью 0,45. Вероятность получить 4 или 5:</p>
+   <p style="margin-top:1.5mm">\(0{,}2+0{,}45=0{,}65\)</p>
+  </div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Разбираем <mark>типичные</mark> задачи</h2>
+
+ <div class="card">
+  <h3>Жеребьёвка</h3>
+  <p>В конкурсе 40 участников: 12 из Казани, 10 из Самары, остальные из Москвы. Порядок выступления определяют жребием. Найдите вероятность, что десятым выступит участник из Москвы.</p>
+  <p style="margin-top:2mm">Все 40 человек с равными шансами могут оказаться на десятом месте, поэтому \(n=40\). Москвичей \(m=40-12-10=18\).</p>
+  <p style="margin-top:1mm">\(P=\dfrac{18}{40}=0{,}45\)</p>
+  <span class="ans">Ответ: 0,45</span>
+  <p class="hand" style="position:absolute;right:7mm;bottom:5mm;font-size:15pt;transform:rotate(-3deg)">«десятым» ни на что не влияет</p>
+ </div>
+
+ <div class="card" style="margin-top:8mm">
+  <h3>Две игральные кости</h3>
+  <div class="row">
+   <div style="flex:1">
+    <p>Бросают две кости. Найдите вероятность, что в сумме выпадет 5 очков. Ответ округлите до сотых.</p>
+    <p style="margin-top:2mm">У каждой кости 6 граней, значит \(n=6\cdot 6=36\). Сумма 5 получается так: (1;4), (2;3), (3;2), (4;1). Это 4 разных исхода, поэтому \(m=4\).</p>
+    <p style="margin-top:1mm">\(P=\dfrac{4}{36}=\dfrac{1}{9}\approx 0{,}11\)</p>
+    <span class="ans">Ответ: 0,11</span>
+   </div>
+   <div>
+    <table class="dice" id="dice"></table>
+    <p class="hand" style="font-size:14pt;margin-top:1.5mm">все 36 сумм, жёлтые — пятёрки</p>
+   </div>
+  </div>
+ </div>
+
+ <div class="card" style="margin-top:8mm">
+  <h3>Монета три раза</h3>
+  <p>Монету бросают трижды. Найдите вероятность, что орёл выпадет ровно два раза.</p>
+  <p style="margin-top:2mm">Выписываем все исходы, их \(2^3=8\): ООО, <span class="ok">ООР</span>, <span class="ok">ОРО</span>, <span class="ok">РОО</span>, ОРР, РОР, РРО, РРР. Ровно два орла в трёх из них.</p>
+  <p style="margin-top:1mm">\(P=\dfrac{3}{8}=0{,}375\)</p>
+  <span class="ans">Ответ: 0,375</span>
+ </div>
+
+</section>
+
+<section class="page">
+ <h2 >Где теряют <mark>балл</mark></h2>
+ <ol class="steps">
+  <li><b>1.</b><span>Считают <span class="bad">(1;4) и (4;1) одним исходом</span>. Кости разные, исходы тоже <span class="ok">разные</span>.</span></li>
+  <li><b>2.</b><span>Берут в n только «остальные». Если 5 насосов из 1000 подтекают, то <span class="ok">n = 1000</span>, а <span class="bad">не 995</span>.</span></li>
+  <li><b>3.</b><span>Пишут в бланк обычную дробь. Нужна десятичная: <span class="ok">0,375</span>, а <span class="bad">не 3/8</span>.</span></li>
+  <li><b>4.</b><span>Округляют, когда не просят, или забывают округлить, когда в условии сказано «до сотых».</span></li>
+ </ol>
+
+ <h2 style="margin-top:12mm">Сколько всего <mark>исходов</mark></h2>
+ <p class="muted" style="margin:-3mm 0 5mm">Шпаргалка для n. Эти числа встречаются почти в каждом варианте.</p>
+ <div class="card"><table class="cheat">
+  <tr><td>Монету бросают k раз</td><td>\(2^k\)</td><td class="muted">2 раза — 4, 3 раза — 8</td></tr>
+  <tr><td>Кость бросают k раз</td><td>\(6^k\)</td><td class="muted">две кости — 36</td></tr>
+  <tr><td>Жребий среди N участников</td><td>\(N\)</td><td class="muted">номер места не важен</td></tr>
+  <tr><td>Билеты, насосы, ручки в коробке</td><td>всё вместе</td><td class="muted">и брак, и исправные</td></tr>
+ </table></div>
+
+ <div class="card yel" style="position:absolute;left:16mm;right:17mm;bottom:22mm;display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center">
+  <div>
+   <h3 style="font-size:14pt">Хочешь так же разобрать вторую часть?</h3>
+   <p>Приходи на пробное занятие: посмотрим твой уровень и найдём, где ты теряешь баллы. Занятия от 750 ₽ за час.</p>
+  </div>
+  <div style="text-align:right"><p class="hand" style="color:var(--ink);font-size:16pt">пиши в Telegram</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/snmbound" style="color:inherit;text-decoration:none">t.me/snmbound</a></p></div>
+ </div>
+
+</section>
+
+<section class="page">
+ <h2>Проверь <mark>себя</mark></h2>
+ <p class="muted" style="margin:-3mm 0 7mm">Восемь задач в формате ЕГЭ. Ответ впиши в клетки справа, а потом сверься с ответами внизу страницы.</p>
+ <ol class="steps tasks" style="gap:5mm">
+  <li><b>1.</b><span>В таксопарке 50 машин: 27 жёлтых, остальные зелёные. На вызов приехала случайная машина. Найдите вероятность, что она зелёная.</span></li>
+  <li><b>2.</b><span>Игральную кость бросают один раз. Найдите вероятность, что выпадет чётное число больше 2. Ответ округлите до сотых.</span></li>
+  <li><b>3.</b><span>В коробке 8 красных, 5 синих и 7 зелёных ручек. Наугад достают одну. Найдите вероятность, что она не красная.</span></li>
+  <li><b>4.</b><span>Монету бросают дважды. Найдите вероятность, что решка выпадет хотя бы один раз.</span></li>
+  <li><b>5.</b><span>Бросают две игральные кости. Найдите вероятность, что в сумме выпадет 10 очков. Ответ округлите до сотых.</span></li>
+  <li><b>6.</b><span>В турнире 12 команд: 4 из Европы, 5 из Азии и 3 из Африки. Порядок игр определяют жребием. Найдите вероятность, что первой сыграет команда из Азии. Ответ округлите до сотых.</span></li>
+  <li><b>7.</b><span>Вероятность, что новый чайник прослужит больше года, равна 0,93. Вероятность, что он прослужит больше двух лет, равна 0,81. Найдите вероятность, что чайник прослужит больше года, но меньше двух лет.</span></li>
+  <li><b>8.</b><span>На экзамене 30 билетов, Петя не выучил 3 из них. Найдите вероятность, что ему попадётся выученный билет.</span></li>
+ </ol>
+ <p class="hand" style="margin-top:3mm;font-size:15pt">в седьмой подумай, какие два события складываются ↗</p>
+
+ <div style="position:absolute;left:16mm;right:16mm;bottom:17mm;font-size:9pt;color:var(--muted)">
+  <b style="color:var(--ink)">Ответы:</b> 1) 0,46 &nbsp; 2) 0,33 &nbsp; 3) 0,6 &nbsp; 4) 0,75 &nbsp; 5) 0,08 &nbsp; 6) 0,42 &nbsp; 7) 0,12 &nbsp; 8) 0,9
+ </div>
+</section>
+
+<script>
+// таблица сумм двух костей: подсвечиваем сумму 5
+(function(){const t=document.getElementById('dice');let h='<tr><th>+</th>'+[1,2,3,4,5,6].map(i=>'<th>'+i+'</th>').join('')+'</tr>';
+ for(let a=1;a<=6;a++){h+='<tr><th>'+a+'</th>';for(let b=1;b<=6;b++)h+='<td'+(a+b===5?' class="hit"':'')+'>'+(a+b)+'</td>';h+='</tr>'}t.innerHTML=h})();
+</script>

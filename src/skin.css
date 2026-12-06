@@ -530,3 +530,15 @@ html.gated,html.gated body{overflow:hidden}
 .sg-box h3{margin:0;font:800 26px/1.15 var(--f-body);letter-spacing:-.025em}
 .sg-box .muted{margin:0;line-height:1.5}.sg-box .au-btn{justify-content:center}
 .sg-msg{min-height:1em;color:#dc2626;font-size:14px;margin:0}
+
+/* ---- конспекты PDF ---- */
+.thbtn{display:inline-flex;align-items:center;gap:7px;margin-top:10px}
+.thlist{margin:22px 0 26px}
+.thhead{display:flex;flex-direction:column;gap:4px;margin-bottom:14px}.thhead h3{font-size:1.1rem}.thhead .muted{font-size:.9rem}
+.thgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.thcard{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card,#fff);color:inherit;font:inherit;cursor:pointer;transition:border-color .15s,transform .15s}
+.thcard:hover{border-color:#2563eb;transform:translateY(-1px)}
+.thcard .thn{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#ffdf3d;color:#1b1a3a;font-weight:800;font-size:1.05rem}
+.thcard .tht{flex:1;display:flex;flex-direction:column;min-width:0}.thcard small{color:var(--muted);font-size:.8rem}
+.thcard svg{flex:none;color:#2563eb}
+.thsoon{font-size:.85rem;margin-top:10px}

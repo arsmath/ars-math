@@ -994,6 +994,18 @@ html.gated,html.gated body{overflow:hidden}
 .sg-box .muted{margin:0;line-height:1.5}.sg-box .au-btn{justify-content:center}
 .sg-msg{min-height:1em;color:#dc2626;font-size:14px;margin:0}
 
+/* ---- конспекты PDF ---- */
+.thbtn{display:inline-flex;align-items:center;gap:7px;margin-top:10px}
+.thlist{margin:22px 0 26px}
+.thhead{display:flex;flex-direction:column;gap:4px;margin-bottom:14px}.thhead h3{font-size:1.1rem}.thhead .muted{font-size:.9rem}
+.thgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.thcard{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card,#fff);color:inherit;font:inherit;cursor:pointer;transition:border-color .15s,transform .15s}
+.thcard:hover{border-color:#2563eb;transform:translateY(-1px)}
+.thcard .thn{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#ffdf3d;color:#1b1a3a;font-weight:800;font-size:1.05rem}
+.thcard .tht{flex:1;display:flex;flex-direction:column;min-width:0}.thcard small{color:var(--muted);font-size:.8rem}
+.thcard svg{flex:none;color:#2563eb}
+.thsoon{font-size:.85rem;margin-top:10px}
+
 </style>
 
 </head>
@@ -1211,6 +1223,7 @@ html.gated,html.gated body{overflow:hidden}
 <section id="formulas"><div class="wrap">
   <div class="eyebrow">Справочник</div>
   <h2 style="margin-top:8px">Формулы, которые нужны на экзамене</h2>
+  <div class="thlist" id="theoryList"></div>
   <input class="fsearch" id="fsearch" type="search" placeholder="Поиск: синус, сечение, матожидание…" aria-label="Поиск по формулам">
   <div class="fgroups" id="fgroups"></div>
 </div></section>
@@ -1796,6 +1809,7 @@ const SEC=(function(){
  function show(g){[...m.children].forEach((d,i)=>d.classList.toggle('on',G2[g].on.includes(i+1)));$('goaltext').textContent=G2[g].t+' Шкала перевода баллов на 2027 год ещё не опубликована, ориентир примерный.';document.querySelectorAll('.goals button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g==g))}
  document.querySelectorAll('.goals button').forEach(b=>b.onclick=()=>show(b.dataset.g));show(70)})();
 
+window.ARS_THEORY=[{"n": 4, "title": "Теория вероятностей", "file": "ege-04-veroyatnost.pdf", "pages": 4, "kb": 582}];
 /* =================== БАНК, ТРЕНАЖЁР, ПРОБНИКИ, ПРОГРЕСС =================== */
 const TOP={1:'Планиметрия',2:'Векторы',3:'Стереометрия',4:'Вероятность',5:'Сложная вероятность',6:'Случайные величины',7:'Уравнения',8:'Вычисления',9:'Функции и производная',10:'Моделирование',11:'Текстовые задачи',12:'Графики функций',13:'Финансы и кредиты',
  14:'Уравнения',15:'Стереометрия',16:'Неравенства',17:'Оптимизация',18:'Планиметрия',19:'Параметр',20:'Теория чисел'};
@@ -1873,7 +1887,7 @@ function renderNumPicker(){const mk=(a,b)=>{let h='';for(let n=a;n<=b;n++){const
  $('numPick').querySelectorAll('.nb').forEach(b=>b.onclick=()=>{streak=0;openNum(+b.dataset.n,0);$('numHead').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})})}
 function openNum(n,i){if(!BANK)return;cur={n,i};const list=BY[n]||[];const fr=list.filter(t=>!locked(t)).length;
  $('numPick').querySelectorAll('.nb').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));
- $('numHead').innerHTML=`<div><div class="eyebrow">Задание ${n}${n>13?` · часть 2 · до ${MAXP[n]} баллов`:' · часть 1'}</div><h3>${TOP[n]}${NEW[n]?' <span class="pill wip">новое в 2027</span>':''}</h3></div>
+ $('numHead').innerHTML=`<div><div class="eyebrow">Задание ${n}${n>13?` · часть 2 · до ${MAXP[n]} баллов`:' · часть 1'}</div><h3>${TOP[n]}${NEW[n]?' <span class="pill wip">новое в 2027</span>':''}</h3>${theoryBtn(n)}</div>
   <div class="dots" role="group" aria-label="Задачи банка">${list.map((t,k)=>`<button type="button" class="dot${locked(t)?' lk':''}" aria-pressed="${k===i}" aria-label="Задача ${k+1}${locked(t)?', PRO':''}">${locked(t)?'🔒':k+1}</button>`).join('')}</div>
   <div class="bankinfo">В банке ${list.length} · доступно тебе ${fr}${isPro()?'':' · остальное в PRO'}</div>`;
  $('numHead').querySelectorAll('.dot').forEach((b,k)=>b.onclick=()=>openNum(n,k));
@@ -2837,6 +2851,25 @@ const CLOUD=(function(){const CS=TGW&&TGW.isVersionAtLeast&&TGW.isVersionAtLeast
  addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&timer){clearTimeout(timer);push()}});
  pull();if(sessionStorage.getItem('ars-synced')){sessionStorage.removeItem('ars-synced');setTimeout(()=>toast('☁️ Прогресс загружен из Telegram'),1200)}
  return{push}})();
+
+/* =================== КОНСПЕКТЫ PDF =================== */
+/* Список собирает theory/make.js (public/theory/index.json), build.py кладёт его в window.ARS_THEORY.
+   Кнопка «Теория, PDF» появляется у номера, только если для него есть конспект. */
+function theoryOf(n){return(window.ARS_THEORY||[]).find(t=>t.n===n)||null}
+const TH_ICO='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>';
+function theoryBtn(n){return theoryOf(n)?`<button class="btn ghost sm thbtn" type="button" data-theory="${n}">${TH_ICO}Теория, PDF</button>`:''}
+function theoryGet(n){const t=theoryOf(n);if(!t)return;const url=new URL('theory/'+t.file,location.href).href;
+ if(TGW){ // в Телеграме: родное окно «Сохранить файл» (Telegram 8.0+), иначе открываем PDF в браузере
+  let done=false;try{if(TGW.isVersionAtLeast('8.0')&&TGW.downloadFile){TGW.downloadFile({url,file_name:t.file});done=true}}catch(e){}
+  if(!done)TGW.openLink(url);return}
+ const a=document.createElement('a');a.href=url;a.download=t.file;document.body.appendChild(a);a.click();a.remove();toast('Конспект скачивается')}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-theory]');if(b){e.preventDefault();theoryGet(+b.dataset.theory)}});
+// раздел «Конспекты по заданиям» над формулами
+(function(){const box=$('theoryList'),L=(window.ARS_THEORY||[]).slice().sort((a,b)=>a.n-b.n);if(!box)return;if(!L.length){box.hidden=true;return}
+ const pg=k=>k+' '+(k%10===1&&k%100!==11?'страница':k%10>=2&&k%10<=4&&(k%100<10||k%100>=20)?'страницы':'страниц');
+ box.innerHTML=`<div class="thhead"><h3>Конспекты по заданиям</h3><span class="muted">Теория, разборы и задачи для самопроверки. Можно распечатать.</span></div>
+ <div class="thgrid">${L.map(t=>`<button type="button" class="thcard" data-theory="${t.n}"><span class="thn">${t.n}</span><span class="tht"><b>${esc(t.title)}</b><small>${pg(t.pages)} · PDF</small></span>${TH_ICO}</button>`).join('')}</div>
+ ${L.length<20?'<p class="muted thsoon">Конспекты к остальным номерам скоро появятся.</p>':''}`})();
 
 /* =================== ИГРА: СИГМЫ Σ, УРОВНИ, КВЕСТЫ, МАГАЗИН, ДРУЗЬЯ =================== */
 /* Работает в статической версии (Telegram Mini App / GitHub Pages, window.ARS_TG).
