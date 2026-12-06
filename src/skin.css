@@ -478,10 +478,10 @@ html:not(.has-ads) .ads-only{display:none}
 .au-stats dt{font:800 30px/1 var(--f-body);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .au-stats dd{margin:6px 0 0;font-size:13px;line-height:1.35;color:var(--muted)}
 .au-stats.sm dt{font-size:22px}.au-stats.sm{margin-top:18px}
-.au-photo{position:relative;margin:0;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:var(--line)}
-.au-photo img{width:100%;height:100%;object-fit:cover;display:block}
-.au-photo figcaption{position:absolute;left:14px;bottom:14px;right:14px;max-width:280px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.94);color:#0f172a;backdrop-filter:blur(8px);display:flex;flex-direction:column;box-shadow:0 8px 30px rgba(15,23,42,.18)}
-.au-photo figcaption b{font-size:15px}.au-photo figcaption span{font-size:12.5px;color:#64748b}
+.au-photo{margin:0;display:flex;flex-direction:column;gap:12px}
+.au-photo img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:28px;background:var(--line)}
+.au-photo figcaption{display:flex;flex-direction:column;padding:0 4px}
+.au-photo figcaption b{font-size:15px}.au-photo figcaption span{font-size:13px;color:var(--muted,#64748b)}
 .au-sec{margin-top:56px}
 .au-res{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .au-res li{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line);align-items:start}
@@ -506,13 +506,13 @@ html:not(.has-ads) .ads-only{display:none}
 .au-cta .au-link{color:#e2e8f0}
 :root[data-theme="dark"] .au-cta{box-shadow:inset 0 0 0 1px rgba(148,163,184,.18)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .au-cta{box-shadow:inset 0 0 0 1px rgba(148,163,184,.18)}}
-@media(max-width:760px){.au-top{grid-template-columns:1fr;gap:28px}.au-photo{order:-1;aspect-ratio:1/1}
+@media(max-width:760px){.au-top{grid-template-columns:1fr;gap:28px}.au-photo{order:-1}
  .au-res li{grid-template-columns:1fr;gap:10px}.au-score b{font-size:42px}.au-sec,.au-cta{margin-top:44px}.au-btn{width:100%;justify-content:center}}
 /* короткая карточка */
 .acard{display:flex;align-items:center;gap:14px;margin:0 auto 20px;padding:14px 16px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
 #gameHub .acard,.sg-box .acard{margin:18px 0 0}
 .ac-ph{flex:none;width:52px;height:52px;border-radius:50%;overflow:hidden;background:var(--line);display:grid;place-items:center;font:800 20px var(--f-body)}
-.ac-ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.7)}
+.ac-ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.45)}
 .ac-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.ac-tx b{font-size:15px}.ac-tx span{font-size:13.5px;color:var(--muted);line-height:1.4}
 .ac-acts{flex:none;display:flex;align-items:center;gap:14px}
 .ac-acts a{font-size:14px;font-weight:600;color:var(--muted);text-decoration:none}.ac-acts a:hover{color:var(--ink)}
