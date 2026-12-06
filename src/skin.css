@@ -462,3 +462,4 @@ html:not(.has-ads) .ads-only{display:none}
 .aa-tx{flex:1;min-width:0;display:flex;flex-direction:column}.aa-tx span{color:var(--muted);font-size:13px}
 .authad button{flex:none}
 @media(max-width:520px){.authad{flex-wrap:wrap}.authad button{width:100%}.gbal{flex:1 1 100%;flex-direction:row;gap:8px}.gbal small{margin-left:auto}}
+.gsync{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:var(--blue-soft);font-size:14px}

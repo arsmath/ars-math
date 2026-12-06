@@ -48,3 +48,29 @@ if(TGM){const html=document.documentElement;html.classList.add('static');DEMO_PR
    if(/^https:\/\/t\.me\//.test(u))TGW.openTelegramLink(u);else TGW.openLink(u)},true);
   // лёгкая вибрация на верный/неверный ответ
   window.ARS_HAPTIC=ok=>{try{TGW.HapticFeedback.notificationOccurred(ok?'success':'error')}catch(e){}}}}
+/* ---- прогресс на всех устройствах: облачное хранилище Telegram (бесплатно, без сервера) ----
+   Все ключи ars-* собираются в один снимок, режутся на куски по 4000 символов и кладутся в CloudStorage бота.
+   При запуске: в облаке свежее — забираем и перезагружаемся; у нас свежее — отправляем. */
+const CLOUD=(function(){const CS=TGW&&TGW.isVersionAtLeast&&TGW.isVersionAtLeast('6.9')&&TGW.CloudStorage;if(!CS)return null;
+ const SKIP=['ars-sync-t','ars-install-hide'],CH=4000;
+ const call=(m,...a)=>new Promise((res,rej)=>{try{CS[m](...a,(e,v)=>e?rej(e):res(v))}catch(e){rej(e)}});
+ const snap=()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('ars-')&&!SKIP.includes(k))o[k]=localStorage.getItem(k)}return JSON.stringify(o)};
+ const lt=()=>+(localStorage.getItem('ars-sync-t')||0);
+ let busy=false,dirty=false,timer=null,ready=false; // ready — облако уже ответило
+ async function push(){if(busy||!ready){dirty=true;return}busy=true;
+  try{const t=Date.now(),s=snap(),n=Math.ceil(s.length/CH)||1;
+   for(let i=0;i<n;i++)await call('setItem','b'+i,s.slice(i*CH,(i+1)*CH));
+   await call('setItem','bn',String(n));await call('setItem','bt',String(t));localStorage.setItem('ars-sync-t',t)}
+  catch(e){}busy=false;if(dirty){dirty=false;later()}}
+ function later(){if(!ready)return;clearTimeout(timer);timer=setTimeout(push,2500)}
+ async function pull(){try{const m=await call('getItems',['bn','bt']);const n=+(m.bn||0),t=+(m.bt||0);
+   if(n&&t>lt()){const keys=Array.from({length:n},(_,i)=>'b'+i);const parts=await call('getItems',keys);const o=JSON.parse(keys.map(k=>parts[k]||'').join(''));
+    // в облаке свежее: заменяем локальный прогресс и перезапускаем страницу
+    const old=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('ars-')&&!SKIP.includes(k))old.push(k)}old.forEach(k=>localStorage.removeItem(k));
+    Object.entries(o).forEach(([k,v])=>localStorage.setItem(k,v));localStorage.setItem('ars-sync-t',t);sessionStorage.setItem('ars-synced','1');location.reload();return}
+   ready=true;if(!n||lt()>t||dirty){dirty=false;push()}}catch(e){ready=true}}
+ // любое сохранение прогресса → отправка в облако через 2,5 секунды
+ const set0=store.set;store.set=(k,v)=>{set0(k,v);if(ready&&k.startsWith('ars-')&&!SKIP.includes(k)){localStorage.setItem('ars-sync-t',Date.now());later()}else if(!ready)dirty=true};
+ addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&timer){clearTimeout(timer);push()}});
+ pull();if(sessionStorage.getItem('ars-synced')){sessionStorage.removeItem('ars-synced');setTimeout(()=>toast('☁️ Прогресс загружен из Telegram'),1200)}
+ return{push}})();
