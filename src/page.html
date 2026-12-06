@@ -1,0 +1,1151 @@
+<title>Arsinus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: тетрадь в клетку с красными полями. Главный момент — 3D-сечение, нарисованное как в учебнике (невидимые рёбра пунктиром). Ответы — в клеточки бланка ЕГЭ. */
+:root{
+  --paper:#f7f9ff; --grid:#e2e9f6; --card:#ffffff; --line:#cdd7ea;
+  --ink:#141f45; --muted:#56637f; --blue:#2647b5; --blue-soft:#e8edfb;
+  --pen:#d93a2b; --ok:#16804a; --ok-soft:#e3f4ea; --bad-soft:#fbe7e5; --warn:#b26a00;
+  --sec:rgba(217,58,43,.18);
+  --f-display:"Unbounded",system-ui,sans-serif;
+  --f-body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --f-hand:"Caveat","Segoe Print",cursive;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0d1628; --grid:#17243a; --card:#122039; --line:#283a59;
+  --ink:#e8eefa; --muted:#9aa9c4; --blue:#8eaeff; --blue-soft:#1b2a4a;
+  --pen:#ff6f61; --ok:#5fd69a; --ok-soft:#133526; --bad-soft:#3a1d1f; --warn:#f2b24c; --sec:rgba(255,111,97,.22); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0d1628; --grid:#17243a; --card:#122039; --line:#283a59;
+  --ink:#e8eefa; --muted:#9aa9c4; --blue:#8eaeff; --blue-soft:#1b2a4a;
+  --pen:#ff6f61; --ok:#5fd69a; --ok-soft:#133526; --bad-soft:#3a1d1f; --warn:#f2b24c; --sec:rgba(255,111,97,.22); color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0}
+body{background-color:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+a{color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:16px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.1;margin:0}
+h2{font-size:clamp(1.55rem,4.2vw,2.4rem);font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.05rem;font-weight:700}
+.eyebrow{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.sub{color:var(--muted);max-width:38em;margin:12px 0 0}
+section{padding-block:64px;scroll-margin-top:60px}
+.band{background:var(--card);border-block:1px solid var(--line)}
+.hand{font-family:var(--f-hand);color:var(--pen)}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:8;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+.logo{font-family:var(--f-display);font-weight:900;font-size:1.15rem;text-decoration:none;color:var(--ink);white-space:nowrap;letter-spacing:-.01em}
+.logo em{font-style:normal;color:var(--pen)}
+nav{display:flex;gap:18px;align-items:center}
+nav a.nl{text-decoration:none;color:var(--muted);font-size:.92rem}
+nav a.nl:hover{color:var(--ink)}
+.themebtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:1rem;flex:none}
+@media (max-width:860px){nav a.nl{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 1rem var(--f-body);padding:12px 20px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.red{background:var(--pen);border-color:var(--pen);color:#fff}
+.btn.sm{padding:7px 13px;font-size:.88rem;border-width:1.5px}
+.btn:hover{transform:translateY(-1px)}
+.btn[disabled]{opacity:.45;transform:none;cursor:default}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.chip{font:600 .85rem var(--f-body);border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+
+/* hero */
+.hero{padding-block:40px 48px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center}
+.hero .wrap>*{min-width:0}
+.margin{border-left:2px solid var(--pen);padding-left:20px}
+.hero h1{font-size:clamp(2.2rem,6.2vw,4.3rem);font-weight:900;letter-spacing:-.025em}
+.circled{position:relative;display:inline-block;color:var(--pen)}
+.circled svg{position:absolute;inset:-18% -8%;width:116%;height:136%;pointer-events:none;overflow:visible}
+.circled path{fill:none;stroke:var(--pen);stroke-width:3;stroke-linecap:round;stroke-dasharray:440;animation:draw 1.1s ease-out .3s backwards}
+@keyframes draw{from{stroke-dashoffset:440}}
+.lead{font-size:1.12rem;color:var(--muted);max-width:34em;margin:22px 0 26px}
+.nums4{display:grid;grid-template-columns:repeat(4,1fr);margin-top:32px;border:1.5px solid var(--ink);background:var(--card)}
+.nums4 div{padding:12px;border-left:1.5px solid var(--ink);min-width:0}
+.nums4 div:first-child{border-left:0}
+.nums4 b{display:block;font:800 1.5rem var(--f-display);font-variant-numeric:tabular-nums}
+.nums4 span{font-size:.78rem;color:var(--muted);line-height:1.3;display:block}
+@media (max-width:520px){.nums4{grid-template-columns:repeat(2,1fr)}.nums4 div:nth-child(3){border-left:0}.nums4 div:nth-child(n+3){border-top:1.5px solid var(--ink)}}
+
+/* section builder */
+.lab{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:14px;box-shadow:8px 8px 0 var(--ink);position:relative}
+.lab .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.lab .live{font:700 .7rem var(--f-mono);color:var(--pen);letter-spacing:.1em;display:flex;align-items:center;gap:6px}
+.lab .live i{width:8px;height:8px;border-radius:50%;background:var(--pen);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.canvasbox{position:relative;margin-top:10px;border:1px dashed var(--line);border-radius:8px;background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:16px 16px}
+#sec{display:block;width:100%;height:340px;touch-action:none;cursor:grab}
+#sec.drag{cursor:grabbing}
+.cv-hint{position:absolute;left:10px;bottom:8px;font:600 1.15rem var(--f-hand);color:var(--pen);pointer-events:none}
+.cv-note{position:absolute;right:10px;top:8px;font:.72rem var(--f-mono);color:var(--muted);pointer-events:none}
+.secinfo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.secinfo>div{min-width:0}
+.pts{font-size:.85rem;color:var(--muted);line-height:1.45}
+.pts b{color:var(--pen);font-family:var(--f-mono)}
+.res{border-left:3px solid var(--pen);padding-left:10px}
+.res .ty{font:700 .95rem var(--f-display)}
+.res .kv{font:.8rem var(--f-mono);color:var(--muted);line-height:1.6}
+.res .kv b{color:var(--ink)}
+.labbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+@media (max-width:480px){#sec{height:300px}.secinfo{grid-template-columns:1fr}.lab{box-shadow:5px 5px 0 var(--ink)}}
+
+/* features */
+.feat{display:grid;grid-template-columns:repeat(3,1fr);margin-top:30px;border-top:1.5px solid var(--ink)}
+.feat>a{padding:22px 20px 22px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);min-width:0}
+.feat>a:hover h3{color:var(--pen)}
+.feat .k{font:700 .74rem var(--f-mono);color:var(--pen);letter-spacing:.08em}
+.feat h3{margin-top:6px}
+.feat p{color:var(--muted);margin:6px 0 0;font-size:.95rem}
+@media (max-width:860px){.feat{grid-template-columns:1fr 1fr}}
+@media (max-width:540px){.feat{grid-template-columns:1fr}}
+
+/* trig circle */
+.twolab{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px;align-items:start}
+.twolab>*{min-width:0}
+.circle{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.circle svg{width:100%;max-width:340px;display:block;margin:0 auto;touch-action:none;user-select:none}
+.uc-grid{stroke:var(--line)} .uc-axis{stroke:var(--ink);stroke-width:1.2}
+.uc-ring{fill:none;stroke:var(--ink);stroke-width:1.6} .uc-r{stroke:var(--ink);stroke-width:1.6}
+.uc-cos{stroke:var(--blue);stroke-width:4;stroke-linecap:round} .uc-sin{stroke:var(--pen);stroke-width:4;stroke-linecap:round}
+.uc-arc{fill:none;stroke:var(--warn);stroke-width:2.5} .uc-dash{stroke:var(--muted);stroke-dasharray:3 3}
+.uc-tick{fill:var(--muted);font:10px var(--f-mono)}
+.uc-pt{fill:var(--card);stroke:var(--pen);stroke-width:3;cursor:grab} .uc-hit{fill:transparent;cursor:grab}
+.uc-read{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px;font-family:var(--f-mono)}
+.uc-read div{border:1px solid var(--line);border-radius:6px;padding:6px 8px;min-width:0}
+.uc-read small{display:block;font-size:.7rem;color:var(--muted)}
+.uc-read b{font-size:1rem;white-space:nowrap}
+.uc-read .s b{color:var(--pen)} .uc-read .c b{color:var(--blue)}
+.uc-ctl{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-size:.85rem;color:var(--muted);flex-wrap:wrap}
+.uc-ctl label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.soonbox{border:1.5px dashed var(--line);border-radius:10px;padding:20px;display:grid;gap:14px}
+.soonbox div{display:flex;gap:12px;align-items:baseline}
+.pill{font:700 .68rem var(--f-mono);padding:3px 8px;border-radius:999px;white-space:nowrap;letter-spacing:.04em}
+.pill.done{background:var(--ok-soft);color:var(--ok)} .pill.wip{background:var(--bad-soft);color:var(--pen)}
+@media (max-width:820px){.twolab{grid-template-columns:1fr}}
+
+/* goal */
+.goals{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.goals button{font:800 1.1rem var(--f-display);border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 18px;cursor:pointer}
+.goals button[aria-pressed="true"]{background:var(--pen);border-color:var(--pen);color:#fff}
+.goalmap{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin-top:22px}
+.goalmap div{aspect-ratio:1;max-width:100%;border:1.5px solid var(--line);display:grid;place-items:center;font:700 .82rem var(--f-mono);color:var(--muted);border-radius:4px;transition:all .2s;position:relative}
+.goalmap div small{position:absolute;bottom:1px;right:3px;font-size:.55rem;opacity:.8}
+.goalmap div.on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.goalmap div.p2{border-style:dashed}
+.goalmap div.p2.on{border-style:solid;background:var(--pen);border-color:var(--pen);color:#fff}
+@media (max-width:700px){.goalmap{grid-template-columns:repeat(10,1fr)}}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:6px;border-radius:2px}
+.goaltext{margin-top:16px;max-width:44em}
+.examfacts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.examfacts span{font:.85rem var(--f-mono);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px}
+.examfacts b{color:var(--pen)}
+
+/* trainer */
+.thead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.modes{display:flex;flex-wrap:wrap;max-width:100%;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:4px}
+.modes button{font:600 .92rem var(--f-body);border:0;background:transparent;color:var(--muted);padding:8px 14px;border-radius:7px;cursor:pointer}
+.modes button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.nums{display:grid;grid-template-columns:repeat(13,1fr);gap:6px;margin-top:20px}
+.nums button{font:700 .95rem var(--f-mono);border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:8px 0;cursor:pointer;position:relative;overflow:hidden}
+.nums button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.nums button i{position:absolute;left:0;bottom:0;height:3px;background:var(--ok)}
+@media (max-width:600px){.nums{grid-template-columns:repeat(7,1fr)}}
+.statline{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:.9rem;color:var(--muted)}
+.statline b{color:var(--ink);font-variant-numeric:tabular-nums}
+.tasks{display:grid;gap:16px;margin-top:22px}
+.task{border:1px solid var(--line);border-radius:8px;padding:18px 18px 18px 64px;position:relative;background:var(--paper);min-width:0}
+.task .no{position:absolute;left:14px;top:16px;width:34px;height:34px;border:1.5px solid var(--ink);display:grid;place-items:center;font:700 1rem var(--f-mono)}
+.task .topic{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-family:var(--f-mono)}
+.task .new{color:var(--pen);font-weight:700}
+.task .q{margin:6px 0 14px;font-size:1.05rem}
+.task sup,.task sub{font-size:.72em}
+.task>svg{display:block;max-width:240px;width:100%;margin:4px 0 14px}
+.answer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.answer label{font-size:.85rem;color:var(--muted)}
+.ans{font:700 1.1rem var(--f-mono);color:var(--blue);width:min(15em,100%);height:44px;border:1.5px solid var(--ink);border-radius:0;padding:0 0 0 .45em;letter-spacing:.9em;background-color:var(--card);
+  background-image:linear-gradient(90deg,transparent calc(1.5em - 1.5px),var(--line) calc(1.5em - 1.5px));background-size:1.5em 100%}
+.ans:disabled{opacity:1}
+.verdict{font:700 1.5rem var(--f-hand)}
+.linkbtn{font:600 .85rem var(--f-body);background:none;border:0;color:var(--blue);cursor:pointer;text-decoration:underline;padding:0}
+.task.ok{border-color:var(--ok);background:var(--ok-soft)}
+.task.bad{border-color:var(--pen);background:var(--bad-soft)}
+.task.ok .verdict{color:var(--ok)} .task.bad .verdict{color:var(--pen)}
+.sol{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);color:var(--muted);font-size:.95rem}
+.sol b{color:var(--ink)}
+.tfoot{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.result{margin-top:20px;border:2px solid var(--ink);border-radius:8px;padding:20px;display:flex;gap:24px;flex-wrap:wrap;align-items:center;background:var(--paper)}
+.result .big{font-family:var(--f-display);font-weight:800;font-size:2.4rem;font-variant-numeric:tabular-nums}
+.result p{margin:0;color:var(--muted);max-width:32em}
+.glab text{font:10px var(--f-mono);fill:var(--muted)}
+.g-grid{stroke:var(--line);stroke-width:1} .g-axis{stroke:var(--ink);stroke-width:1.4}
+.g-line{stroke:var(--blue);stroke-width:2.4;fill:none} .g-pt{fill:var(--pen)}
+
+/* trainer v2 */
+@media (max-width:560px){.thead .modes{width:100%}.thead .modes button{flex:1;padding:8px 6px;font-size:.85rem}}
+.msg{overflow-x:auto;position:relative}
+.task .q,.sol,.fx,.flip .f,.flip .b{position:relative}
+.sol{overflow-x:auto}
+html,body{overflow-x:clip}
+.muted{color:var(--muted)}
+.numpick{display:grid;gap:14px;margin-top:22px}
+.prow{display:grid;gap:8px}
+.nbs{display:grid;grid-template-columns:repeat(13,1fr);gap:6px}
+.nbs.p2{grid-template-columns:repeat(7,1fr);max-width:calc(7/13*100%)}
+.nb{position:relative;overflow:hidden;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:9px;padding:8px 4px 10px;cursor:pointer;text-align:center;min-width:0}
+.nb b{display:block;font:800 1.05rem var(--f-mono)}
+.nb small{display:block;font-size:.62rem;color:var(--muted);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nb i{position:absolute;left:0;bottom:0;height:3px;background:var(--ok)}
+.nb[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.nb[aria-pressed="true"] small{color:var(--paper);opacity:.75}
+.nbs.p2 .nb{border-style:dashed}
+.nbs.p2 .nb[aria-pressed="true"]{background:var(--pen);border-color:var(--pen);border-style:solid;color:#fff}
+@media (max-width:760px){.nbs{grid-template-columns:repeat(7,1fr)}.nbs.p2{max-width:none}.nb small{display:none}}
+.numhead{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-top:24px;padding-bottom:12px;border-bottom:1.5px solid var(--ink)}
+.numhead h3{font-size:1.4rem;margin-top:4px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dot{min-width:34px;height:34px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 .9rem var(--f-mono);cursor:pointer;padding:0 6px}
+.dot[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.dot.lk{opacity:.75;font-size:.75rem}
+.bankinfo{font-size:.82rem;color:var(--muted);width:100%}
+.task .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.task .note{font-size:.9rem;color:var(--muted);font-style:italic}
+.task .q{overflow-x:auto}
+.task mjx-container{font-size:105%!important}
+.sol .ref{padding:10px 12px;background:var(--card);border:1.5px solid var(--ink);border-radius:8px;margin-bottom:10px;color:var(--ink)}
+.sol .crit{margin-top:12px;display:grid;gap:6px;font-size:.88rem}
+.sol .crit b{color:var(--ink);font:700 .75rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
+.sol .crit div{padding-left:10px;border-left:2px solid var(--line)}
+.selfscore{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:.9rem;color:var(--ink)}
+.lockcard{overflow:hidden}
+.blurlines{display:grid;gap:10px;margin:10px 0 0;filter:blur(3px)}
+.blurlines i{display:block;height:12px;border-radius:6px;background:var(--line)}
+.lockmsg{display:grid;gap:6px;justify-items:start;margin-top:16px;font-size:.92rem}
+.lockmsg span:not(.pill){color:var(--muted)}
+.pill.pro{background:var(--pen);color:#fff}
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.vcard{background:var(--paper);border:1.5px solid var(--ink);border-radius:12px;padding:18px;display:grid;gap:8px;min-width:0}
+.vcard.lk{border-style:dashed;border-color:var(--line)}
+.vt{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.vt b{font:800 1.15rem var(--f-display)}
+.vm{font:.8rem var(--f-mono);color:var(--muted)}
+.vs{font-size:.92rem}
+@media (max-width:820px){.vgrid{grid-template-columns:1fr}}
+.exbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 56px);z-index:6;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:10px 14px;margin-top:16px;box-shadow:0 8px 20px -14px rgba(0,0,0,.4)}
+.clock{font:800 1.6rem var(--f-mono);font-variant-numeric:tabular-nums}
+.clock.warn{color:var(--pen)}
+.exprog{font-size:.9rem;color:var(--muted)} .exprog b{color:var(--ink)}
+.exact{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.exnav{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin-top:12px}
+.exnav a{display:grid;place-items:center;aspect-ratio:1;border:1.5px solid var(--line);border-radius:6px;font:700 .8rem var(--f-mono);color:var(--ink);text-decoration:none;max-width:100%}
+.exnav a.filled{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.exnav a.p2{border-style:dashed}
+@media (max-width:700px){.exnav{grid-template-columns:repeat(10,1fr)}}
+.result .big.sm{font-size:1.6rem}
+.restable{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:16px}
+.rr{display:grid;grid-template-columns:28px 1fr 1fr 18px;gap:6px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:.85rem var(--f-mono);background:var(--paper)}
+.rr span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rr.ok{border-color:var(--ok)} .rr.ok i{color:var(--ok)} .rr.bad{border-color:var(--pen)} .rr.bad i{color:var(--pen)}
+.rr i{font-style:normal;font-weight:700}
+.pgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;margin-top:20px;align-items:start}
+.pgrid>*{min-width:0}
+.pside{display:grid;gap:16px}
+.pcard{background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:18px;position:relative;min-width:0}
+.pcard h3{display:flex;gap:8px;align-items:center}
+.pcard.locked{border-style:dashed}
+.pbars{display:grid;gap:6px;margin-top:12px}
+.pbar{display:grid;grid-template-columns:24px 1fr 1.2fr 64px;gap:8px;align-items:center;font-size:.82rem}
+.pbar b{font-family:var(--f-mono)} .pbar span{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbar em{font:normal .78rem var(--f-mono);color:var(--muted);text-align:right}
+.track{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.track i{display:block;height:100%} .track i.g{background:var(--ok)} .track i.y{background:var(--warn)} .track i.r{background:var(--pen)}
+.fc{display:flex;align-items:baseline;gap:10px;margin:8px 0}
+.fc b{font:900 3rem var(--f-display);color:var(--pen)}
+.pcard.locked .fc b{filter:blur(6px)}
+.elist{display:grid;gap:6px;margin:10px 0}
+.elist.blur{filter:blur(4px);pointer-events:none;user-select:none}
+.erow{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 10px;cursor:pointer;font:.88rem var(--f-body)}
+.erow b{font-family:var(--f-mono)} .erow em{font-style:normal;color:var(--muted);font-size:.8rem}
+.hrow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.9rem}
+.hrow span{color:var(--muted)} .hrow em{font-style:normal;font-weight:700}
+@media (max-width:860px){.pgrid{grid-template-columns:1fr}.pbar{grid-template-columns:24px 1fr 1fr 56px}}
+.fx{text-align:right;color:var(--ink);font-size:.95rem;min-width:0;overflow-x:auto}
+.flip .f div,.flip .b div{font-size:1.25rem}
+
+/* constructor */
+.cons{margin-top:22px;border:2px solid var(--ink);border-radius:12px;padding:18px;background:var(--paper);display:grid;gap:14px}
+.cons-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.cons-h h3{font-size:1.25rem;margin-top:4px}
+.cchips{display:flex;gap:6px;flex-wrap:wrap}
+.cchips .chip{min-width:40px;font-family:var(--f-mono);font-weight:700}
+.cons-row{display:flex;gap:14px;flex-wrap:wrap;align-items:end}
+.sel{display:grid;gap:4px;font-size:.8rem;color:var(--muted)}
+.sel select{font:600 .92rem var(--f-body);padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.cons-f{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:12px}
+.exnav.many{grid-template-columns:repeat(auto-fill,minmax(32px,1fr))}
+.big.red{color:var(--pen)}
+.src{color:var(--blue);font-weight:700}
+.task .q img.timg{display:block;max-width:min(100%,420px);margin:10px 0;border-radius:6px;background:#fff}
+
+/* ai photo check */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ai-btn{background:var(--blue);border-color:var(--blue);color:#fff}
+.ai{margin-top:16px;border:2px solid var(--blue);border-radius:12px;padding:16px;background:var(--card);display:grid;gap:10px}
+.ai-h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.ai-left{font:.78rem var(--f-mono);color:var(--muted)}
+.ai p{margin:0}
+.ai-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ai-pick{position:relative}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.th{position:relative;width:84px;height:84px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th button{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;line-height:1}
+.ai-wait{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:.92rem}
+.ai-wait i{width:14px;height:14px;border-radius:50%;border:2px solid var(--blue);border-top-color:transparent;animation:spin .8s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ai-card{display:grid;gap:12px;border-top:1px dashed var(--line);padding-top:12px;position:relative}
+.ai-score{display:flex;align-items:baseline;gap:10px}
+.ai-score b{font:900 3rem var(--f-display);line-height:1}
+.ai-score.ok b{color:var(--ok)} .ai-score.mid b{color:var(--warn)} .ai-score.bad b{color:var(--pen)}
+.ai-score span{color:var(--muted)}
+.ai-crit div{margin-top:4px;padding-left:10px;border-left:3px solid var(--ink);font-size:.92rem}
+.ai-parts{display:grid;gap:6px}
+.ai-part{display:grid;grid-template-columns:auto auto 1fr;gap:8px;align-items:baseline;font-size:.92rem}
+.ai-part .st{font:700 .7rem var(--f-mono);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.st.ok{background:var(--ok-soft);color:var(--ok)} .st.mid{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)} .st.bad{background:var(--bad-soft);color:var(--pen)}
+.ai-list ul{margin:6px 0 0;padding-left:18px;font-size:.92rem}
+.ai-adv{font-size:.95rem}
+.ai-tr summary{font-size:.88rem;color:var(--blue)} .ai-tr summary::after{content:none}
+.ai-tr p{font-size:.88rem}
+.ai-note{font-size:.78rem;color:var(--muted)}
+@media (max-width:480px){.ai-part{grid-template-columns:auto 1fr}.ai-part span:last-child{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.ai-wait i{animation:none}}
+
+/* mentor */
+.mentor-sec{display:grid;grid-template-columns:1fr 1.1fr;gap:36px;align-items:start}
+.mentor-sec>*{min-width:0}
+.rules{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.rules li{display:flex;gap:12px;align-items:baseline}
+.rules b{font:700 .8rem var(--f-mono);color:var(--pen);flex:none;width:22px}
+.chat{background:var(--card);border:2px solid var(--ink);border-radius:12px;display:flex;flex-direction:column;height:520px;overflow:hidden}
+.chat .ch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.chat .ch .who{display:flex;gap:10px;align-items:center}
+.bot{width:34px;height:34px;border-radius:9px;background:var(--pen);color:#fff;display:grid;place-items:center;font:900 .95rem var(--f-display);flex:none}
+.chat .ch small{display:block;font-size:.75rem;color:var(--muted)}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:10px 13px;border-radius:12px;font-size:.95rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.ai{background:var(--blue-soft);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.me{background:var(--ink);color:var(--paper);align-self:flex-end;border-bottom-right-radius:4px}
+.msg.ctx{align-self:stretch;max-width:100%;background:transparent;border:1px dashed var(--line);color:var(--muted);font-size:.82rem}
+.msg.typing{color:var(--muted);font-style:italic}
+.demo-tag{align-self:center;font:.7rem var(--f-mono);color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.quick{display:flex;gap:6px;overflow-x:auto;padding:0 14px 10px}
+.quick .chip{font-size:.8rem}
+.chat form{display:flex;gap:8px;padding:10px 14px 14px;border-top:1px solid var(--line)}
+.chat textarea{flex:1;min-width:0;resize:none;font:500 .95rem var(--f-body);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--paper);color:var(--ink);height:44px;max-height:120px}
+.chat .left{font-size:.75rem;color:var(--muted)}
+@media (max-width:860px){.mentor-sec{grid-template-columns:1fr}.chat{height:480px}}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9;display:flex;align-items:center;gap:8px;background:var(--pen);color:#fff;border:0;border-radius:999px;padding:12px 18px 12px 12px;font:700 .95rem var(--f-body);cursor:pointer;box-shadow:0 10px 24px -8px rgba(217,58,43,.6)}
+.fab .bot{width:28px;height:28px;background:#fff;color:var(--pen);font-size:.8rem}
+
+/* formulas */
+.fsearch{width:100%;max-width:420px;font:500 1rem var(--f-body);padding:12px 14px;border:1.5px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink);margin-top:20px}
+.fgroups{columns:3 280px;column-gap:28px;margin-top:22px}
+.fgroup{break-inside:avoid;margin-bottom:24px}
+.fgroup h3{font-size:.9rem;border-bottom:1.5px solid var(--ink);padding-bottom:6px;margin-bottom:6px}
+.frow{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+.frow span{color:var(--muted)}
+.frow{align-items:center}
+
+/* cards */
+.deck{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:32px;align-items:center;margin-top:24px}
+.deck>*{min-width:0}
+.flip{perspective:900px;height:220px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border:2px solid var(--ink);border-radius:10px;background:var(--card);display:grid;place-items:center;text-align:center;padding:20px}
+.flip .b{transform:rotateY(180deg);background:var(--blue-soft)}
+.flip .f div{font:700 1.35rem var(--f-display)}
+.flip .b div{font:700 1.5rem var(--f-mono);color:var(--blue)}
+.flip small{position:absolute;top:10px;left:14px;font:.72rem var(--f-mono);color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.decktools{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.progress{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:14px}
+.progress i{display:block;height:100%;background:var(--ok);transition:width .3s}
+@media (max-width:720px){.deck{grid-template-columns:1fr}}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px;align-items:start}
+.plan{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:22px;min-width:0;position:relative}
+.plan.best{border:2px solid var(--ink);box-shadow:8px 8px 0 var(--pen)}
+.plan .sum{font:800 2rem var(--f-display);font-variant-numeric:tabular-nums;margin-top:8px}
+.plan .sum small{font:500 .9rem var(--f-body);color:var(--muted)}
+.plan ul{padding-left:18px;margin:14px 0 18px;color:var(--muted);font-size:.95rem}
+.plan li{margin-bottom:4px}
+.plan li b{color:var(--ink)}
+.badge{position:absolute;top:-12px;right:16px;background:var(--pen);color:#fff;font:700 .72rem var(--f-mono);padding:4px 10px;border-radius:999px;letter-spacing:.06em}
+.plan .row2{display:flex;gap:8px;flex-wrap:wrap}
+.plan .soonlist{border-top:1px dashed var(--line);padding-top:10px;margin:-4px 0 16px;font-size:.88rem;color:var(--muted)}
+.plan .soonlist b{color:var(--pen);font:700 .7rem var(--f-mono);letter-spacing:.06em}
+.limit{font-size:.88rem;color:var(--muted)} .limit b{color:var(--ink)}
+@media (max-width:900px){.plans{grid-template-columns:1fr}}
+
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.twocol>*{min-width:0}
+@media (max-width:820px){.twocol{grid-template-columns:1fr}}
+.st{list-style:none;padding:0;margin:18px 0 0}
+.st li{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px dashed var(--line)}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:700 1.2rem var(--f-mono);color:var(--pen)}
+details[open] summary::after{content:"−"}
+details p{color:var(--muted);margin:10px 0 0}
+
+.tg{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:24px;display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+.handle{font:700 clamp(1.4rem,5vw,2rem) var(--f-mono);user-select:all;word-break:break-all}
+footer{padding-block:28px 90px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.legal a{color:var(--muted)}
+
+/* account, toast, paywall */
+.acct{display:flex;align-items:center;gap:8px}
+.vkbtn{display:inline-flex;align-items:center;gap:8px;font:600 .9rem var(--f-body);background:#0077ff;color:#fff;border:0;border-radius:9px;padding:8px 14px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.vkbtn svg{width:18px;height:18px}
+.me{display:flex;align-items:center;gap:8px;font-size:.88rem;max-width:220px}
+.me img,.me .ph{width:30px;height:30px;border-radius:50%;object-fit:cover;background:var(--blue-soft);flex:none;display:grid;place-items:center;font:700 .8rem var(--f-display);color:var(--blue)}
+.me .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.me .pr{font:700 .65rem var(--f-mono);background:var(--pen);color:#fff;border-radius:999px;padding:2px 7px;letter-spacing:.05em}
+.lo{background:none;border:0;color:var(--muted);font:500 .82rem var(--f-body);cursor:pointer;text-decoration:underline;padding:0}
+@media (max-width:560px){.me .nm{display:none}}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:10px;z-index:20;max-width:calc(100% - 32px);font-size:.95rem;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
+.modal{position:fixed;inset:0;background:rgba(10,18,36,.55);display:grid;place-items:center;z-index:15;padding:16px}
+.modal .box{background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:24px;max-width:440px;width:100%}
+.modal h3{font-size:1.25rem;margin-bottom:8px}
+.modal p{color:var(--muted);margin:0 0 16px}
+
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero{padding-block:28px 40px}}
+@media (max-width:480px){.task{padding-left:16px;padding-top:58px}.task .no{left:16px}.uc-read{grid-template-columns:repeat(2,1fr)}.fab span.t{display:none}.fab{padding:12px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.circled path,.lab .live i{animation:none}.btn:hover{transform:none}.flip .in{transition:none}}
+</style>
+<style>
+%%SKIN%%
+</style>
+
+<header><div class="wrap">
+  <a class="logo" href="#top">Ar<em>sin</em>us</a>
+  <nav>
+    <a class="nl" href="#sections">Сечения</a><a class="nl" href="#trainer">Тренажёр</a><a class="nl" href="#mentor" data-ai-only="mentor">ИИ-ментор</a><a class="nl" href="#ege">ЕГЭ-2027</a><a class="nl" href="#price">Тарифы</a>
+    <button class="installbtn" id="installBtn" type="button" hidden aria-label="Установить приложение">📲<span>Приложение</span></button>
+    <div class="acct" id="acct"></div>
+    <button class="themebtn" id="theme" type="button" aria-label="Сменить тему"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="display:block;margin:auto"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+  </nav>
+</div></header>
+
+<main id="top">
+<section class="hero" id="sections"><div class="wrap">
+  <div class="margin">
+    <div class="eyebrow">ЕГЭ-2027 · профильная математика</div>
+    <h1 style="margin-top:14px">Хватит зубрить. <span class="circled">Покрути<svg viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M14 64 C 12 18, 180 6, 192 52 C 200 94, 64 114, 20 86 C 4 72, 18 38, 64 28"/></svg></span> сам.</h1>
+    <p class="lead">Строй сечения в 3D, решай бесконечный тренажёр первой части<span data-ai-only="mentor"> и разбирай задачи с ИИ-ментором, который не подсказывает ответ, а учит думать</span><span data-ai-off="mentor">, пиши пробники с таймером 3:55 и следи за прогнозом балла</span>.</p>
+    <div class="ctas">
+      <a class="btn red" href="#trainer">Начать бесплатно</a>
+      <a class="btn ghost" href="#mentor" data-ai-only="mentor">Спросить ментора</a><a class="btn ghost" href="#trainer" data-ai-off="mentor" data-tab-go="quiz">Мой балл за 5 минут</a>
+    </div>
+    <div class="nums4">
+      <div><b>20</b><span>заданий ЕГЭ-2027</span></div>
+      <div><b class="bankN">99</b><span>задач в банке по прототипам ФИПИ</span></div>
+      <div><b>3:55</b><span>пробники с таймером</span></div>
+      <div><b class="typeN">144</b><span>тип задач-аналогов с новыми числами</span></div>
+    </div>
+  </div>
+
+  <div class="lab" aria-label="3D-конструктор сечений">
+    <div class="top">
+      <div class="chips" id="figs" role="group" aria-label="Фигура"></div>
+      <div class="live"><i></i>3D · СЕЧЕНИЯ</div>
+    </div>
+    <div class="canvasbox">
+      <canvas id="sec" aria-label="Фигура и сечение. Нажимай на рёбра, чтобы ставить точки, тяни, чтобы вращать."></canvas>
+      <div class="cv-note" id="figNote"></div>
+      <div class="cv-hint" id="cvHint">тыкни в 3 ребра →</div>
+    </div>
+    <div class="labbar"><span class="eyebrow">Готовые:</span><div class="chips" id="presets"></div></div>
+    <div class="secinfo">
+      <div class="pts" id="ptsInfo"></div>
+      <div class="res" id="secRes"></div>
+    </div>
+    <div class="labbar">
+      <button class="btn sm ghost" id="secReset" type="button">Сбросить точки</button>
+      <button class="btn sm" id="secAsk" type="button">Разобрать с ментором</button>
+    </div>
+  </div>
+</div></section>
+
+<section id="features" class="band"><div class="wrap">
+  <div class="eyebrow">Возможности</div>
+  <h2 style="margin-top:8px">Всё для профиля. Без скучных учебников.</h2>
+  <div class="feat">
+    <a href="#sections"><div class="k">3D-СЕЧЕНИЯ</div><h3>Сечение любой фигуры за 3 касания</h3><p>Куб, пирамида, тетраэдр, призма. Видно форму, площадь и угол с основанием. Для задания 15 то, что надо.</p></a>
+    <a href="#mentor" data-ai-only="mentor"><div class="k">ИИ-МЕНТОР</div><h3>Не решает за тебя</h3><p>Задаёт наводящие вопросы и ловит ошибку в рассуждении. Можно скинуть задачу прямо из тренажёра.</p></a>
+    <a href="#trainer"><div class="k">ТРЕНАЖЁР ПО НОМЕРАМ</div><h3>Выбрал номер — решаешь его тип</h3><p>Все 20 номеров ЕГЭ-2027: банк задач по прототипам ФИПИ, решения, подсказки и бесконечные аналоги.</p></a>
+    <a href="#trainer"><div class="k">ПРОБНИКИ 3:55</div><h3>Как на настоящем экзамене</h3><p>20 заданий, таймер на 3 часа 55 минут, автопроверка первой части и самопроверка второй по критериям ФИПИ.</p></a>
+    <a href="#trainer" data-ai-only="photo"><div class="k">ПРОВЕРКА ФОТО</div><h3>ИИ проверяет вторую часть</h3><p>Сфоткал решение 14–20 — получил балл по критериям ФИПИ, список ошибок и что дописать до полного балла.</p></a>
+    <a href="#formulas"><div class="k">ФОРМУЛЫ И КАРТОЧКИ</div><h3>Всё, что знать наизусть</h3><p>Справочник с поиском и карточки «знаю / повторить».</p></a>
+  </div>
+</div></section>
+
+<section id="ege"><div class="wrap">
+  <div class="eyebrow">ЕГЭ-2027</div>
+  <h2 style="margin-top:8px">Какой балл тебе нужен?</h2>
+  <p class="sub">По проекту ФИПИ в 2027 году заданий станет 20. Выбери цель, и мы подсветим номера, которые нужно решать стабильно.</p>
+  <div class="examfacts"><span>часть 1: <b>1–13</b>, краткий ответ</span><span>часть 2: <b>14–20</b>, развёрнутое решение</span><span>максимум <b>33</b> первичных</span><span><b>3 ч 55 мин</b></span></div>
+  <div class="goals" role="group" aria-label="Целевой балл">
+    <button data-g="40">40+</button><button data-g="70" aria-pressed="true">70+</button><button data-g="80">80+</button><button data-g="90">90+</button>
+  </div>
+  <div class="goalmap" id="goalmap"></div>
+  <div class="legend"><span><i style="background:var(--ink)"></i>часть 1, 1 балл</span><span><i style="background:var(--pen)"></i>часть 2, балл в углу клетки</span></div>
+  <p class="goaltext" id="goaltext"></p>
+</div></section>
+
+<section id="trainer" class="band"><div class="wrap">
+  <div class="thead">
+    <div>
+      <div class="eyebrow">Тренажёр ЕГЭ-2027</div>
+      <h2 style="margin-top:8px">Решай по номерам или пиши пробник</h2>
+    </div>
+    <div class="modes" id="ttabs" role="group" aria-label="Режим тренажёра">
+      <button type="button" data-tab="num" aria-pressed="true">По номерам</button>
+      <button type="button" data-tab="run" aria-pressed="false">Марафон 🔥</button>
+      <button type="button" data-tab="duel" aria-pressed="false">Дуэль ⚔️</button>
+      <button type="button" data-tab="exam" aria-pressed="false">Пробники</button>
+      <button type="button" data-tab="prog" aria-pressed="false">Мой прогресс</button>
+    </div>
+  </div>
+  <div id="tab-num">
+    <div id="daily"></div>
+    <div id="srs"></div>
+    <div id="plan"></div>
+    <div class="numpick" id="numPick"></div>
+    <div class="numhead" id="numHead"></div>
+    <div class="tasks" id="numTask"><p class="muted">Загружаю задачи…</p></div>
+    <div class="tfoot" id="numFoot"></div>
+    <div class="statline" id="statline"></div>
+  </div>
+  <div id="tab-run" hidden></div>
+  <div id="tab-duel" hidden></div>
+  <div id="tab-hw" hidden></div>
+  <div id="tab-quiz" hidden></div>
+  <div id="tab-exam" hidden></div>
+  <div id="tab-prog" hidden></div>
+</div></section>
+
+<section id="mentor" data-ai-only="mentor"><div class="wrap mentor-sec">
+  <div>
+    <div class="eyebrow">ИИ-ментор</div>
+    <h2 style="margin-top:8px">Репетитор, который не спит и не даёт списать</h2>
+    <p class="sub">Пиши задачу, кидай свою идею решения или жми «Разобрать с ментором» в тренажёре. Ментор ведёт к ответу вопросами, как на хорошем занятии.</p>
+    <ul class="rules">
+      <li><b>01</b><span>Сначала спрашивает, что ты уже пробовал.</span></li>
+      <li><b>02</b><span>Даёт одну подсказку за раз, а не готовое решение.</span></li>
+      <li><b>03</b><span>Показывает, где ошибка в твоём рассуждении.</span></li>
+      <li><b>04</b><span>Объясняет на языке ЕГЭ: что и как оформить, чтобы не сняли балл.</span></li>
+    </ul>
+  </div>
+  <div class="chat" id="chat">
+    <div class="ch"><div class="who"><div class="bot">∑</div><div><b>Ментор Arsinus</b><small id="mentorState">онлайн</small></div></div><span class="left" id="mentorLeft"></span></div>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="quick" id="quick"></div>
+    <form id="mform"><textarea id="mtext" rows="1" placeholder="Напиши задачу или вопрос…" aria-label="Сообщение ментору"></textarea><button class="btn sm red" type="submit" id="msend">→</button></form>
+  </div>
+</div></section>
+
+<section id="lab" class="band"><div class="wrap">
+  <div class="eyebrow">Лаборатория</div>
+  <h2 style="margin-top:8px">Математика, которую видно</h2>
+  <p class="sub">Двигай, крути и проверяй руками то, что в учебнике дано формулой. Каждый тренажёр привязан к заданию ЕГЭ.</p>
+  <div class="chips labtabs" id="labTabs" role="tablist">
+    <button type="button" class="chip" data-lab="uc" aria-pressed="true">Тригонометрический круг</button>
+    <button type="button" class="chip" data-lab="par" aria-pressed="false">Параметр · 19</button>
+    <button type="button" class="chip" data-lab="tan" aria-pressed="false">Касательная · 9</button>
+    <button type="button" class="chip" data-lab="cr" aria-pressed="false">Кредит · 13</button>
+    <button type="button" class="chip" data-lab="pr" aria-pressed="false">Вероятность · 4, 5</button>
+    <button type="button" class="chip" data-lab="st" aria-pressed="false">Расстояния и углы · 15</button>
+  </div>
+  <div class="labp" data-labp="uc">
+  <div class="twolab">
+    <div class="circle" aria-label="Тригонометрический круг">
+      <div class="eyebrow" style="margin-bottom:6px">Тяни точку по кругу</div>
+      <svg id="uc" viewBox="-130 -130 260 260"></svg>
+      <div class="uc-read">
+        <div><small>угол</small><b id="ucDeg">60°</b></div><div><small>радианы</small><b id="ucRad">π/3</b></div>
+        <div class="s"><small>sin</small><b id="ucSin">√3/2</b></div><div class="c"><small>cos</small><b id="ucCos">1/2</b></div>
+      </div>
+      <div class="uc-ctl"><span>tg = <b id="ucTan" style="font-family:var(--f-mono);color:var(--ink)">√3</b></span><label><input type="checkbox" id="ucSnap" checked> шаг 15°</label></div>
+    </div>
+    <div class="labnote">
+      <b>Как пользоваться</b>
+      <p>Тяни точку по кругу: справа видны точные значения синуса, косинуса и тангенса. Синус — это высота точки, косинус — её сдвиг по горизонтали.</p>
+      <p>Пригодится в задании 6 (тригонометрические уравнения) и 14 (отбор корней на отрезке): отмечай на круге концы отрезка и смотри, какие корни в него попадают.</p>
+    </div>
+  </div></div>
+  <div class="labp" data-labp="par" hidden><div class="twolab">
+    <div class="circle"><svg id="parSvg" viewBox="0 0 320 240" role="img" aria-label="График к задаче с параметром"></svg>
+      <div class="lab-sl"><label for="parA">a = <b id="parAv">1</b></label><input type="range" id="parA" min="-6" max="8" step="0.1" value="1"></div>
+      <div class="parstrip" id="parStrip" aria-hidden="true"></div>
+    </div>
+    <div class="labnote"><div class="chips" id="parPick"></div><div id="parEq" class="lab-eq"></div><div class="lab-big" id="parCnt"></div><div id="parAns" class="parans"></div>
+      <p class="muted">Двигай «a» и смотри, сколько раз пересекаются графики. Полоса под графиком — готовый ответ: цвет показывает число решений при каждом a. Так решают параметр графически.</p></div>
+  </div></div>
+  <div class="labp" data-labp="tan" hidden><div class="twolab">
+    <div class="circle"><svg id="tanSvg" viewBox="0 0 320 240" role="img" aria-label="График функции и касательная"></svg>
+      <div class="lab-sl"><label for="tanX">x₀ = <b id="tanXv">1</b></label><input type="range" id="tanX" min="-3" max="3" step="0.05" value="1"></div>
+      <label class="lab-ck"><input type="checkbox" id="tanD"> показать график производной</label></div>
+    <div class="labnote"><div class="chips" id="tanPick"></div><div id="tanEq" class="lab-eq"></div>
+      <div class="lab-read"><div><small>f(x₀)</small><b id="tanY"></b></div><div><small>f′(x₀) = k</small><b id="tanK"></b></div><div><small>угол наклона</small><b id="tanAng"></b></div></div>
+      <div id="tanLine" class="lab-eq"></div><p id="tanTip" class="muted"></p></div>
+  </div></div>
+  <div class="labp" data-labp="cr" hidden><div class="twolab">
+    <div class="circle crform">
+      <label>Сумма кредита, тыс. ₽ <input type="number" id="crS" value="1000" min="1" max="100000" step="1"></label>
+      <label>Ставка, % годовых <input type="number" id="crR" value="10" min="0" max="100" step="0.5"></label>
+      <label>Срок, лет <input type="number" id="crN" value="4" min="1" max="30" step="1"></label>
+      <div class="chips" id="crMode"><button type="button" class="chip" data-m="d" aria-pressed="true">Долг уменьшается равномерно</button><button type="button" class="chip" data-m="a" aria-pressed="false">Равные платежи</button></div>
+      <svg id="crChart" viewBox="0 0 320 120" aria-hidden="true"></svg>
+    </div>
+    <div class="labnote"><div id="crSum" class="lab-read"></div><div class="crtable" id="crTable"></div><p class="muted" id="crTip"></p></div>
+  </div></div>
+  <div class="labp" data-labp="pr" hidden><div class="twolab">
+    <div class="circle"><div class="chips" id="prPick"></div><div class="prlast" id="prLast" aria-live="polite"></div>
+      <svg id="prChart" viewBox="0 0 320 150" aria-hidden="true"></svg>
+      <div class="ctas"><button class="btn sm" type="button" data-k="1">Бросить 1 раз</button><button class="btn sm" type="button" data-k="100">×100</button><button class="btn sm red" type="button" data-k="10000">×10 000</button><button class="btn sm ghost" type="button" data-k="0">Сброс</button></div></div>
+    <div class="labnote"><div id="prQ" class="lab-eq"></div><div class="lab-read"><div><small>опытов</small><b id="prN">0</b></div><div><small>частота</small><b id="prF">—</b></div><div><small>теория</small><b id="prT"></b></div></div><div id="prSol" class="muted"></div>
+      <p class="muted">Чем больше опытов, тем ближе частота к теоретической вероятности — это закон больших чисел. Кидай и смотри, как линия прижимается к пунктиру.</p></div>
+  </div></div>
+  <div class="labp" data-labp="st" hidden><div class="twolab">
+    <div class="circle"><svg id="stSvg" viewBox="-160 -160 320 320" role="img" aria-label="Куб с построением"></svg>
+      <div class="lab-sl"><label for="stA">ребро a = <b id="stAv">1</b></label><input type="range" id="stA" min="1" max="10" step="1" value="1"></div>
+      <p class="muted" style="margin:6px 0 0;font-size:.85rem">Крути куб пальцем или мышкой.</p></div>
+    <div class="labnote"><div class="chips" id="stPick"></div><div id="stQ" class="lab-eq"></div><div class="lab-big" id="stVal"></div><div id="stSol" class="stsol"></div></div>
+  </div></div>
+  <div class="soonline"><span class="pill done">ЕСТЬ</span> 3D-сечения куба, пирамиды и призмы для задания 15 — <a href="#sections">в начале страницы</a></div>
+</div></section>
+
+<div class="wrap adslot" hidden><div class="adlbl"><span>Реклама</span><a href="#price">Убрать рекламу — PRO</a></div><div class="adin"></div></div>
+<section id="formulas"><div class="wrap">
+  <div class="eyebrow">Справочник</div>
+  <h2 style="margin-top:8px">Формулы, которые нужны на экзамене</h2>
+  <input class="fsearch" id="fsearch" type="search" placeholder="Поиск: синус, сечение, матожидание…" aria-label="Поиск по формулам">
+  <div class="fgroups" id="fgroups"></div>
+</div></section>
+
+<section id="cards" class="band"><div class="wrap">
+  <div class="eyebrow">Карточки</div>
+  <h2 style="margin-top:8px">5 минут в день, чтобы не забыть базу</h2>
+  <div class="deck">
+    <div>
+      <div class="flip" id="flip" tabindex="0" role="button" aria-label="Перевернуть карточку">
+        <div class="in"><div class="f"><small id="cTopic"></small><div id="cFront"></div></div><div class="b"><small>ответ</small><div id="cBack"></div></div></div>
+      </div>
+      <div class="decktools"><button class="btn sm ghost" id="cAgain" type="button">Повторить ещё</button><button class="btn sm" id="cKnow" type="button">Знаю</button></div>
+    </div>
+    <div>
+      <p style="margin:0;color:var(--muted)">Нажми на карточку, чтобы перевернуть. Выученные уходят из колоды, остальные возвращаются в конец.</p>
+      <div class="progress"><i id="cBar" style="width:0"></i></div>
+      <p style="margin:8px 0 0;font-size:.9rem;color:var(--muted)">Выучено: <b id="cDone" style="color:var(--ink)">0</b> из <b id="cTotal" style="color:var(--ink)">0</b> · <button class="linkbtn" id="cReset" type="button">начать заново</button></p>
+    </div>
+  </div>
+</div></section>
+
+<section id="price"><div class="wrap">
+  <div class="eyebrow">Тарифы</div>
+  <h2 style="margin-top:8px">Тренируйся бесплатно. Хочешь больше — бери PRO.</h2>
+  <div class="plans">
+    <div class="plan">
+      <div class="eyebrow">Старт</div>
+      <div class="sum">0 ₽ <small>навсегда</small></div>
+      <ul><li>Весь функционал можно потрогать</li><li><b>3D-сечения</b> без ограничений</li><li><b class="bankFree">33</b> задачи из банка: первые в каждом номере</li><li>3 аналога в день</li><li><b>Пробник №1</b> с таймером 3:55</li><li>Свой вариант до 6 задач</li><li><span class="freeN">15</span> проверок ответа в день</li><li>ИИ-ментор: <span class="mFree">5</span> сообщений в день</li><li>ИИ-проверка фото второй части: <span class="phFree">1</span> в день</li><li>Точность по номерам</li></ul>
+      <a class="btn ghost" href="#trainer">Начать</a>
+    </div>
+    <div class="plan best">
+      <span class="badge">PRO</span>
+      <div class="eyebrow">Расширенный</div>
+      <div class="sum"><span class="pS">690</span> ₽ <small>за 90 дней</small></div>
+      <ul><li><b>Весь банк: <span class="bankN">99</span> задач</b> и бесконечные аналоги</li><li><b>Все пробники</b> (<span class="varN">3</span>, новые добавляются)</li><li><b>Конструктор вариантов</b> любого размера</li><li><b>Работа над ошибками</b>: все промахи в одном списке</li><li><b>Прогноз балла</b> по твоей статистике</li><li><b>ИИ-проверка фото второй части</b> по критериям ФИПИ: <span class="phPro">15</span> в день</li><li>ИИ-ментор: <b><span class="mPro">100</span> сообщений в день</b></li><li>Проверки без лимита</li><li>Прогресс в аккаунте VK на всех устройствах</li><li class="ads-only"><b>Без рекламы</b></li><li>Без автопродления</li></ul>
+      <div class="soonlist"><b>СКОРО В PRO</b><br>Дуэли с друзьями · интерактивы по параметру</div>
+      <div class="row2">
+        <button class="btn red" type="button" data-plan="season">90 дней · <span class="pS">690</span> ₽</button>
+        <button class="btn ghost" type="button" data-plan="month">30 дней · <span class="pM">290</span> ₽</button>
+      </div>
+      <p class="limit" id="premState" style="margin:12px 0 0"></p>
+    </div>
+    <div class="plan">
+      <div class="eyebrow">Мини-группа</div>
+      <div class="sum">1 125 ₽ <small>за занятие</small></div>
+      <ul><li>До 6 человек, 2 занятия по 1,5 ч в неделю</li><li>ПН 18:00 и ПТ 19:00</li><li>Вторая часть: 14–19</li><li>PRO на время занятий в подарок</li><li>Сначала пробное занятие</li></ul>
+      <a class="btn ghost" href="https://t.me/snmbound" target="_blank" rel="noopener">Записаться</a>
+    </div>
+  </div>
+  <div class="growth">
+    <div class="gcard">
+      <div class="eyebrow">Промокод</div>
+      <h3>Есть промокод от репетитора или блогера?</h3>
+      <form class="promo-row" id="promoForm"><input id="promoIn" placeholder="Например, GROUP2027" autocomplete="off" autocapitalize="characters" aria-label="Промокод"><button class="btn sm" type="submit">Применить</button></form>
+      <p class="muted" id="promoMsg">Скидка применится к оплате, а промокод на дни PRO включит подписку сразу.</p>
+    </div>
+    <div class="gcard ref" id="refBox"></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap twocol">
+  <div>
+    <div class="eyebrow">Статус продукта</div>
+    <h2 style="margin-top:8px">Что уже работает</h2>
+    <ul class="st">
+      <li><span class="pill done">ГОТОВО</span>3D-конструктор сечений: 4 фигуры</li>
+      <li><span class="pill done">ГОТОВО</span>Тренажёр по всем 20 номерам ЕГЭ-2027</li><li><span class="pill done">ГОТОВО</span>Пробники с таймером 3:55 и самопроверкой</li>
+      <li data-ai-only="mentor"><span class="pill done">ГОТОВО</span>ИИ-ментор с наводящими вопросами</li>
+      <li><span class="pill done">ГОТОВО</span>Вход через VK ID и подписка PRO</li>
+      <li><span class="pill done">ГОТОВО</span>Работа над ошибками и прогноз балла</li><li><span class="pill done">ГОТОВО</span>Конструктор своего варианта и перевод в тестовые баллы</li>
+      <li data-ai-only="photo"><span class="pill done">ГОТОВО</span>ИИ-проверка фото второй части по критериям ФИПИ</li>
+      <li><span class="pill done">ГОТОВО</span>Дуэли, блиц, ачивки и битва школ</li><li><span class="pill done">ГОТОВО</span>Вторая часть по шагам и умное повторение ошибок</li>
+    </ul>
+  </div>
+  <div id="faq">
+    <div class="eyebrow">Вопросы</div>
+    <h2 style="margin-top:8px">Частые вопросы</h2>
+    <details><summary>Нужна регистрация?</summary><p>Решать можно без входа, прогресс тогда хранится в браузере. Вход через VK ID сохраняет прогресс в аккаунте и открывает ИИ-ментора.</p></details>
+    <details><summary>Откуда задачи?</summary><p>Банк составлен по прототипам открытого банка заданий ФИПИ и по проекту демоверсии ЕГЭ-2027: те же формулировки и типы, нумерация 2027 года. Аналоги генерируются по этим прототипам: тот же тип задачи, новые числа.</p></details>
+    <details><summary>Как устроен пробник?</summary><p>20 заданий и таймер на 3 часа 55 минут, как на экзамене. Часть 1 проверяется сразу после завершения. Решения части 2 пишешь на листке, а потом сверяешь с эталоном и ставишь себе баллы по критериям ФИПИ.</p></details>
+    <details data-ai-only="mentor"><summary>ИИ-ментор просто даст ответ?</summary><p>Нет. Он устроен как репетитор: задаёт вопросы и даёт подсказки по шагам. Ответ ты находишь сам, поэтому он и запоминается.</p></details>
+    <details><summary>Что даёт подписка?</summary><p>Бесплатно доступен весь функционал, но с ограничениями: первые задачи каждого номера, один пробник, 3 аналога и 15 проверок в день. PRO открывает весь банк, все пробники, работу над ошибками, прогноз балла<span data-ai-only="mentor"> и 100 сообщений ментору в день</span>. Оплата на 30 или 90 дней, без автопродления.</p></details>
+    <details><summary>Работает с телефона?</summary><p>Да, сайт сделан в первую очередь под телефон. Сечения крутятся пальцем.</p></details>
+    <details data-ai-only="photo"><summary>Как ИИ проверяет вторую часть?</summary><p>Фотографируешь решение, и ИИ проверяет его как эксперт ЕГЭ: строго по критериям ФИПИ для этого номера. Показывает балл, ошибки и чего не хватает до полного балла. Это ориентир для тренировки, а не официальная оценка.</p></details>
+    <details><summary>Кто автор Arsinus?</summary><p>Арсений, репетитор профильной математики.</p></details>
+  </div>
+</div></section>
+
+<section id="signup"><div class="wrap">
+  <div class="tg">
+    <div><div class="eyebrow">Мини-группы и вопросы</div><div class="handle" id="handle">@snmbound</div></div>
+    <div class="ctas"><a class="btn" href="https://t.me/snmbound" target="_blank" rel="noopener">Написать в Телеграм</a><button class="btn ghost" id="copy" type="button">Скопировать ник</button></div>
+  </div>
+</div></section>
+</main>
+<div class="wrap adslot" hidden><div class="adlbl"><span>Реклама</span><a href="#price">Убрать рекламу — PRO</a></div><div class="adin"></div></div>
+<footer><div class="wrap"><span>© 2026 Arsinus · arsmath.ru<br><span id="sellerLine"></span></span><span class="legal"><a href="/oferta">Публичная оферта</a> · <a href="/privacy">Политика конфиденциальности</a></span></div></footer>
+
+<nav class="tabbar" aria-label="Разделы">
+  <a href="#sections"><span>🧊</span>3D</a><a href="#trainer"><span>📚</span>Тренажёр</a><a href="#mentor" data-ai-only="mentor"><span>🤖</span>Ментор</a><a href="#trainer" data-ai-off="mentor" data-tab-go="exam"><span>⏱️</span>Пробники</a><a href="#formulas"><span>📐</span>Формулы</a><a href="#price"><span>⭐</span>Тарифы</a>
+</nav>
+<button class="fab" id="fab" type="button"><span class="bot">∑</span><span class="t">ИИ-ментор</span></button>
+<div id="toast" class="toast" role="status" hidden></div>
+<div class="ibanner" id="ibanner" hidden role="dialog" aria-labelledby="ibT"><span class="ibic" aria-hidden="true">∑</span>
+ <div class="ibtx"><b id="ibT">Установи Arsinus на телефон</b><span>Задача дня с напоминаниями и тренажёр без интернета</span></div>
+ <button class="btn sm red" type="button" id="ibGo">Установить</button><button class="ibx" type="button" id="ibX" aria-label="Закрыть">×</button></div>
+<div class="modal" id="iosInstall" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="iosT"><h3 id="iosT">Установи Arsinus на iPhone</h3>
+ <ol class="iosteps"><li>Открой сайт в <b>Safari</b>. Если ты зашёл из VK или Telegram, нажми <b>«⋯»</b> → <b>«Открыть в Safari»</b>: из них установить нельзя.</li><li>Нажми <b>«Поделиться»</b> <span class="ishare" aria-hidden="true">⬆︎</span> внизу экрана.</li><li>Выбери <b>«На экран „Домой“»</b> и нажми <b>«Добавить»</b>.</li></ol>
+ <p>Иконка появится рядом с остальными приложениями: открывается на весь экран и работает даже без интернета.</p>
+ <div class="ctas"><button class="btn red" type="button" id="iosOk">Понятно</button></div></div></div>
+<div class="modal" id="paywall" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="pwT"><h3 id="pwT">Лимит на сегодня закончился</h3><p id="pwText"></p><div class="ctas"><a class="btn red" href="#price" id="pwGo">Смотреть PRO</a><button class="btn ghost" type="button" id="pwClose">Позже</button></div></div></div>
+
+<script>
+window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},options:{enableMenu:false},
+ startup:{typeset:false,ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>MathJax.typesetPromise([document.body])).catch(()=>{})}}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
+%%BANK%%
+<script>
+(function(){
+%%GENS%%
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* конфетти за успехи */
+function celebrate(count=140){if(reduce)return;let cv=$('confetti');if(!cv){cv=document.createElement('canvas');cv.id='confetti';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv)}
+ const dpr=devicePixelRatio||1,W=innerWidth,H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+ const C=['#7c5cff','#00c2ff','#2fd27a','#ffb020','#ff5c72'];const ps=Array.from({length:count},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,s:5+Math.random()*6,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:C[Math.floor(Math.random()*C.length)]}));
+ let f=0;(function tick(){ctx.clearRect(0,0,W,H);ps.forEach(p=>{p.vy+=.45;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore()});if(++f<160)requestAnimationFrame(tick);else ctx.clearRect(0,0,W,H)})()}
+
+/* theme */
+{const t=store.get('ars-theme',null);if(t)document.documentElement.dataset.theme=t}
+$('theme').onclick=()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';store.set('ars-theme',r.dataset.theme);SEC.draw()};
+
+/* =================== 3D-СЕЧЕНИЯ =================== */
+const SEC=(function(){
+ const s3=Math.sqrt(3);
+ const FIG={
+  cube:{t:'Куб',note:'ребро 1',v:{A:[0,0,0],B:[1,0,0],C:[1,1,0],D:[0,1,0],A1:[0,0,1],B1:[1,0,1],C1:[1,1,1],D1:[0,1,1]},
+   f:[['A','B','C','D'],['A1','B1','C1','D1'],['A','B','B1','A1'],['B','C','C1','B1'],['C','D','D1','C1'],['D','A','A1','D1']],
+   pre:[['Шестиугольник',[['A','B',.5],['B','C',.5],['A','A1',.5]]],['Пятиугольник',[['A','B',.5],['B','C',.5],['D','D1',1]]],['Треугольник',[['A','A1',1],['A','B',1],['A','D',1]]],['Прямоугольник',[['A','B',0],['B','C',1],['C','C1',1]]]]},
+  pyr:{t:'Пирамида',note:'основание 1×1, высота 1',v:{A:[0,0,0],B:[1,0,0],C:[1,1,0],D:[0,1,0],S:[.5,.5,1]},
+   f:[['A','B','C','D'],['A','B','S'],['B','C','S'],['C','D','S'],['D','A','S']],
+   pre:[['Параллельно основанию',[['S','A',.5],['S','B',.5],['S','C',.5]]],['Через диагональ',[['B','A',0],['D','A',0],['S','C',.5]]],['Трапеция',[['A','B',.5],['C','D',.5],['S','B',.5]]]]},
+  tet:{t:'Тетраэдр',note:'все рёбра 1',v:{A:[0,0,0],B:[1,0,0],C:[.5,s3/2,0],D:[.5,s3/6,Math.sqrt(2/3)]},
+   f:[['A','B','C'],['A','B','D'],['B','C','D'],['C','A','D']],
+   pre:[['Квадрат',[['A','C',.5],['A','D',.5],['B','C',.5]]],['Через ребро',[['C','A',0],['D','A',0],['A','B',.5]]]]},
+  pri:{t:'Призма',note:'правильная, все рёбра 1',v:{A:[0,0,0],B:[1,0,0],C:[.5,s3/2,0],A1:[0,0,1],B1:[1,0,1],C1:[.5,s3/2,1]},
+   f:[['A','B','C'],['A1','B1','C1'],['A','B','B1','A1'],['B','C','C1','B1'],['C','A','A1','C1']],
+   pre:[['Через A, B и C₁',[['A','B',0],['B','C',0],['C','C1',1]]],['Через середины',[['A','A1',.5],['B','B1',.5],['C','C1',.5]]],['Четырёхугольник',[['A','A1',.5],['B','B1',1],['B','C',.5]]]]}
+ };
+ const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k];
+ const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+ const len=a=>Math.hypot(a[0],a[1],a[2]),norm=a=>mul(a,1/len(a)),lerp=(a,b,t)=>add(a,mul(sub(b,a),t));
+ const lab=n=>n.replace('1','₁');
+ const FR=[[0,'0'],[1/4,'1:3'],[1/3,'1:2'],[1/2,'1:1'],[2/3,'2:1'],[3/4,'3:1'],[1,'1']];
+ const NAMES=['K','L','M'];
+ let touched=false,key='cube',F,pts=[],yaw=-.62,pitch=.38,auto=!reduce,lastUser=0,res=null;
+ const cv=$('sec'),ctx=cv.getContext('2d');
+
+ function build(k){key=k;const d=FIG[k];const c=Object.values(d.v).reduce((s,p)=>add(s,p),[0,0,0]).map(x=>x/Object.keys(d.v).length);
+  const faces=d.f.map(f=>{const P=f.map(n=>d.v[n]);let n=norm(cross(sub(P[1],P[0]),sub(P[2],P[0])));const fc=mul(P.reduce((s,p)=>add(s,p),[0,0,0]),1/P.length);if(dot(n,sub(fc,c))<0)n=mul(n,-1);return{names:f,n,d:dot(n,P[0])}});
+  const em=new Map();faces.forEach((f,fi)=>f.names.forEach((a,i)=>{const b=f.names[(i+1)%f.names.length];const kk=[a,b].sort().join('|');if(!em.has(kk))em.set(kk,{a,b,f:[]});em.get(kk).f.push(fi)}));
+  F={...d,c,faces,edges:[...em.values()]};pts=[];res=null;
+  $('figNote').textContent=d.t+': '+d.note;
+  $('figs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+  $('presets').innerHTML='';d.pre.forEach(([t,pp])=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=t;b.onclick=()=>{pts=pp.map(([a,b2,t2])=>mkPt(a,b2,t2));compute();stop();draw()};$('presets').appendChild(b)});
+  if(d.pre.length){pts=d.pre[0][1].map(([a,b2,t2])=>mkPt(a,b2,t2));}compute();draw()}
+ function mkPt(a,b,t){if(t>1-1e-9){a=b;t=0}const p=lerp(F.v[a],F.v[b],t);let desc;
+  if(t<1e-9)desc='вершина '+lab(a);else if(Math.abs(t-.5)<1e-9)desc='середина '+lab(a)+lab(b);else{const fr=FR.find(x=>Math.abs(x[0]-t)<1e-6);desc=`на ${lab(a)}${lab(b)}, ${lab(a)}X : X${lab(b)} = ${fr?fr[1]:fmt(+t.toFixed(2))+' : '+fmt(+(1-t).toFixed(2))}`}
+  return{p,desc}}
+ Object.entries(FIG).forEach(([k,d])=>{const b=document.createElement('button');b.className='chip';b.type='button';b.dataset.k=k;b.textContent=d.t;b.onclick=()=>{build(k);stop()};$('figs').appendChild(b)});
+
+ function compute(){res=null;if(pts.length<3)return;
+  const [a,b,c]=pts.map(x=>x.p);let n=cross(sub(b,a),sub(c,a));if(len(n)<1e-9){res={err:'Точки лежат на одной прямой. Через них проходит бесконечно много плоскостей.'};return}
+  n=norm(n);const d=dot(n,a),eps=1e-7,P=[];const put=p=>{if(!P.some(q=>len(sub(q,p))<1e-6))P.push(p)};
+  Object.values(F.v).forEach(v=>{if(Math.abs(dot(n,v)-d)<eps)put(v)});
+  F.edges.forEach(e=>{const A=F.v[e.a],B=F.v[e.b],da=dot(n,A)-d,db=dot(n,B)-d;if(da*db<0&&Math.abs(da)>eps&&Math.abs(db)>eps)put(lerp(A,B,da/(da-db)))});
+  if(P.length<3){res={err:'Плоскость только касается фигуры, сечения нет.'};return}
+  const ce=mul(P.reduce((s,p)=>add(s,p),[0,0,0]),1/P.length),u=norm(sub(P[0],ce)),w=cross(n,u);
+  P.sort((p,q)=>Math.atan2(dot(sub(p,ce),w),dot(sub(p,ce),u))-Math.atan2(dot(sub(q,ce),w),dot(sub(q,ce),u)));
+  const segs=P.map((p,i)=>{const q=P[(i+1)%P.length];const fi=F.faces.findIndex(f=>Math.abs(dot(f.n,p)-f.d)<1e-6&&Math.abs(dot(f.n,q)-f.d)<1e-6);return{p,q,fi}});
+  let S=[0,0,0];P.forEach((p,i)=>S=add(S,cross(p,P[(i+1)%P.length])));const area=Math.abs(dot(n,S))/2;
+  const sides=P.map((p,i)=>len(sub(P[(i+1)%P.length],p)));
+  const ang=Math.acos(Math.min(1,Math.abs(n[2])))*180/Math.PI;
+  const onFace=F.faces.some(f=>P.every(p=>Math.abs(dot(f.n,p)-f.d)<1e-6));
+  res={P,segs,area,per:sides.reduce((s,x)=>s+x,0),ang,type:classify(P,sides),onFace}}
+ function classify(P,s){const n=P.length,eq=(x,y)=>Math.abs(x-y)<1e-6;
+  if(n===3){const [a,b,c]=s;if(eq(a,b)&&eq(b,c))return'Правильный треугольник';const v=i=>sub(P[(i+1)%3],P[i]);for(let i=0;i<3;i++)if(Math.abs(dot(v(i),v((i+1)%3)))<1e-6)return eq(a,b)||eq(b,c)||eq(a,c)?'Прямоугольный равнобедренный треугольник':'Прямоугольный треугольник';return eq(a,b)||eq(b,c)||eq(a,c)?'Равнобедренный треугольник':'Треугольник'}
+  if(n===4){const v=i=>sub(P[(i+1)%4],P[i]),par=(x,y)=>len(cross(x,y))<1e-6*len(x)*len(y)+1e-9;const p1=par(v(0),v(2)),p2=par(v(1),v(3)),rt=Math.abs(dot(v(0),v(1)))<1e-6;
+   if(p1&&p2){const all=eq(s[0],s[1]);return rt?(all?'Квадрат':'Прямоугольник'):(all?'Ромб':'Параллелограмм')}
+   if(p1||p2){const legs=p1?[s[1],s[3]]:[s[0],s[2]];return eq(legs[0],legs[1])?'Равнобедренная трапеция':'Трапеция'}return'Четырёхугольник'}
+  if(n===5)return'Пятиугольник';if(n===6)return s.every(x=>eq(x,s[0]))?'Правильный шестиугольник':'Шестиугольник';return n+'-угольник'}
+
+ let W=0,H=0,dpr=1,sc=1;
+ function proj(p){const q=sub(p,F.c),cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+  const x1=q[0]*cy-q[1]*sy,y1=q[0]*sy+q[1]*cy,z1=q[2];const y2=y1*cp-z1*sp,z2=y1*sp+z1*cp;return[W/2+sc*x1,H/2-sc*z2+6,y2]}
+ const front=fi=>{const n=F.faces[fi].n,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);const y1=n[0]*sy+n[1]*cy;return y1*cp-n[2]*sp<0};
+ function resize(){dpr=Math.min(2,window.devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  const r=Math.max(...Object.values(F.v).map(p=>len(sub(p,F.c))));sc=Math.min(W,H)*.36/r;draw()}
+ function line(a,b,col,w,dash){ctx.beginPath();ctx.setLineDash(dash||[]);ctx.strokeStyle=col;ctx.lineWidth=w;ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}
+ function draw(){if(!F||!W)return;ctx.clearRect(0,0,W,H);const ink=css('--ink'),mu=css('--muted'),pen=css('--pen'),secf=css('--sec'),card=css('--card');
+  const fr=F.faces.map((_,i)=>front(i));const PV={};for(const k in F.v)PV[k]=proj(F.v[k]);
+  F.edges.forEach(e=>{if(!e.f.some(i=>fr[i]))line(PV[e.a],PV[e.b],mu,1.3,[5,5])});
+  if(res&&res.P){const Q=res.P.map(proj);ctx.setLineDash([]);ctx.beginPath();Q.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=secf;ctx.fill();
+   res.segs.forEach(s=>{const vis=s.fi<0||fr[s.fi];line(proj(s.p),proj(s.q),pen,vis?2.6:1.6,vis?[]:[4,4])})}
+  F.edges.forEach(e=>{if(e.f.some(i=>fr[i]))line(PV[e.a],PV[e.b],ink,2,[])});
+  ctx.setLineDash([]);ctx.font='600 15px "Golos Text",system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  const C2=proj(F.c);for(const k in PV){const p=PV[k];let dx=p[0]-C2[0],dy=p[1]-C2[1];const l=Math.hypot(dx,dy)||1;ctx.fillStyle=ink;ctx.fillText(lab(k),p[0]+dx/l*16,p[1]+dy/l*16)}
+  if(res&&res.P)res.P.forEach(p=>{const q=proj(p);ctx.beginPath();ctx.arc(q[0],q[1],2.6,0,7);ctx.fillStyle=pen;ctx.fill()});
+  pts.forEach((pt,i)=>{const q=proj(pt.p);ctx.beginPath();ctx.arc(q[0],q[1],6,0,7);ctx.fillStyle=card;ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=pen;ctx.stroke();
+   ctx.font='700 15px "JetBrains Mono",monospace';ctx.fillStyle=pen;ctx.fillText(NAMES[i],q[0]+13,q[1]-12)});
+  info()}
+ function info(){$('ptsInfo').innerHTML=pts.length?pts.map((p,i)=>`<b>${NAMES[i]}</b> — ${p.desc}`).join('<br>'):'Нажми на ребро, чтобы поставить точку.';
+  $('cvHint').hidden=touched;
+  if(!res){$('secRes').innerHTML=`<div class="ty">Ещё ${3-pts.length} ${['точки','точки','точка'][pts.length]||''}</div><div class="kv">Плоскость задаётся тремя точками, не лежащими на одной прямой.</div>`;return}
+  if(res.err){$('secRes').innerHTML=`<div class="ty">Нет сечения</div><div class="kv">${res.err}</div>`;return}
+  $('secRes').innerHTML=`<div class="ty">${res.type}${res.onFace?' (это грань)':''}</div><div class="kv">S = <b>${fmt(+res.area.toFixed(3))}</b> · P = <b>${fmt(+res.per.toFixed(3))}</b><br>угол с основанием: <b>${fmt(+res.ang.toFixed(1))}°</b></div>`}
+
+ // взаимодействие
+ let down=null,moved=false;
+ cv.addEventListener('pointerdown',e=>{touched=true;down={x:e.clientX,y:e.clientY,yaw,pitch};moved=false;cv.setPointerCapture(e.pointerId);stop()});
+ cv.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;if(!moved&&Math.hypot(dx,dy)>6){moved=true;cv.classList.add('drag')}
+  if(moved){yaw=down.yaw+dx*.01;pitch=Math.max(-1.2,Math.min(1.35,down.pitch+dy*.01));draw()}});
+ const up=e=>{if(!down)return;cv.classList.remove('drag');if(!moved)pick(e);down=null};
+ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',()=>{down=null;cv.classList.remove('drag')});
+ function pick(e){const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null;
+  F.edges.forEach(ed=>{const A=proj(F.v[ed.a]),B=proj(F.v[ed.b]);const vx=B[0]-A[0],vy=B[1]-A[1],L=vx*vx+vy*vy;let s=L?((x-A[0])*vx+(y-A[1])*vy)/L:0;s=Math.max(0,Math.min(1,s));
+   const d=Math.hypot(A[0]+vx*s-x,A[1]+vy*s-y);if(d<22&&(!best||d<best.d))best={d,ed,s}});
+  if(!best)return;let t=FR.reduce((m,f)=>Math.abs(f[0]-best.s)<Math.abs(m-best.s)?f[0]:m,0);
+  const np=mkPt(best.ed.a,best.ed.b,t);if(pts.some(p=>len(sub(p.p,np.p))<1e-6))return;
+  if(pts.length>=3)pts=[];pts.push(np);compute();draw()}
+ function stop(){auto=false;lastUser=performance.now()}
+ let vis=true;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(cv);
+ let tPrev=0;function loop(t){if(!auto&&!reduce&&!down&&t-lastUser>9000)auto=true;if(auto&&vis&&!down){yaw+=(t-tPrev)*.00025;draw()}tPrev=t;requestAnimationFrame(loop)}
+ $('secReset').onclick=()=>{pts=[];compute();draw()};
+ $('secAsk').onclick=()=>{const fig=FIG[key];let c=`Фигура: ${fig.t} (${fig.note}). Точки: ${pts.map((p,i)=>NAMES[i]+' — '+p.desc).join('; ')||'не выбраны'}.`;
+  if(res&&!res.err)c+=` Сечение: ${res.type.toLowerCase()}, площадь ≈ ${fmt(+res.area.toFixed(3))}.`;MENTOR.open(c,'Помоги понять, как построить это сечение по шагам и почему оно получается именно таким.')};
+ window.addEventListener('resize',resize);
+ build('cube');document.fonts&&document.fonts.ready.then(()=>draw());requestAnimationFrame(()=>{resize();requestAnimationFrame(loop)});
+ function load(fig,pp){build(fig);pts=pp.map(([a,b2,t2])=>mkPt(a,b2,t2));touched=true;compute();stop();draw()}
+ return{draw,load}})();
+
+/* =================== ТРИГ. КРУГ =================== */
+(function(){const svg=$('uc'),Rr=100;
+ let g='';for(let i=-120;i<=120;i+=20)g+=`<line class="uc-grid" x1="${i}" y1="-125" x2="${i}" y2="125"/><line class="uc-grid" x1="-125" y1="${i}" x2="125" y2="${i}"/>`;
+ svg.innerHTML=g+`<line class="uc-axis" x1="-125" y1="0" x2="125" y2="0"/><line class="uc-axis" x1="0" y1="-125" x2="0" y2="125"/><circle class="uc-ring" r="${Rr}"/>
+ <text class="uc-tick" x="103" y="13">1</text><text class="uc-tick" x="-120" y="13">−1</text><text class="uc-tick" x="5" y="-104">1</text><text class="uc-tick" x="5" y="113">−1</text>
+ <circle class="uc-hit" r="${Rr+25}"/><path class="uc-arc" id="ucA"/><line class="uc-dash" id="ucD1"/><line class="uc-cos" id="ucC"/><line class="uc-sin" id="ucS"/><line class="uc-r" id="ucL"/><circle class="uc-pt" r="8" id="ucP"/>`;
+ const ex={30:['1/2','√3/2'],45:['√2/2','√2/2'],60:['√3/2','1/2']};
+ const gcd=(a,b)=>b?gcd(b,a%b):a,fr=d=>{const k=gcd(d,180);const n=d/k,den=180/k;return(n===1?'':n)+'π'+(den===1?'':'/'+den)};
+ function exact(d){const q=Math.floor(d/90)%4,r=d%90;
+  if(r===0)return[['0','π/2','π','3π/2'][q],...[['0','1','0'],['1','0','—'],['0','−1','0'],['−1','0','—']][q]];
+  if(!ex[r])return null;const[s,c]=ex[r];let S,C;if(q===0){S=s;C=c}else if(q===1){S=c;C='−'+s}else if(q===2){S='−'+s;C='−'+c}else{S='−'+c;C=s}
+  const tv=Math.tan(d*Math.PI/180),sg=tv>0?'':'−',at=Math.abs(tv);const T=Math.abs(at-1)<1e-9?sg+'1':Math.abs(at-Math.sqrt(3))<1e-9?sg+'√3':sg+'√3/3';return[fr(d),S,C,T]}
+ const f2=x=>(Math.abs(x)<5e-4?0:x).toFixed(3).replace('.',',').replace('-','−');
+ const L=(id,x1,y1,x2,y2)=>{const e=$(id);e.setAttribute('x1',x1);e.setAttribute('y1',y1);e.setAttribute('x2',x2);e.setAttribute('y2',y2)};
+ function set(deg){deg=((deg%360)+360)%360;const a=deg*Math.PI/180,x=Rr*Math.cos(a),y=-Rr*Math.sin(a);
+  L('ucL',0,0,x,y);L('ucC',0,0,x,0);L('ucS',x,0,x,y);L('ucD1',x,y,0,y);$('ucP').setAttribute('cx',x);$('ucP').setAttribute('cy',y);
+  const r=26;$('ucA').setAttribute('d',deg<.5?'':`M ${r} 0 A ${r} ${r} 0 ${deg>180?1:0} 0 ${r*Math.cos(a)} ${-r*Math.sin(a)}`);
+  const e=exact(deg);$('ucDeg').textContent=deg+'°';
+  if(e){$('ucRad').textContent=e[0];$('ucSin').textContent=e[1];$('ucCos').textContent=e[2];$('ucTan').textContent=e[3]}
+  else{$('ucRad').textContent=f2(a);$('ucSin').textContent=f2(Math.sin(a));$('ucCos').textContent=f2(Math.cos(a));$('ucTan').textContent=Math.abs(Math.cos(a))<1e-3?'—':f2(Math.tan(a))}}
+ let drag=false;function pt(ev){const p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());let d=Math.atan2(-q.y,q.x)*180/Math.PI;if(d<0)d+=360;d=$('ucSnap').checked?Math.round(d/15)*15:Math.round(d);set(d%360)}
+ svg.addEventListener('pointerdown',e=>{drag=true;svg.setPointerCapture(e.pointerId);pt(e)});svg.addEventListener('pointermove',e=>{if(drag)pt(e)});
+ svg.addEventListener('pointerup',()=>drag=false);svg.addEventListener('pointercancel',()=>drag=false);set(60)})();
+
+/* =================== ЦЕЛЬ =================== */
+(function(){const PTS={14:2,15:3,16:2,17:2,18:3,19:4,20:4};
+ const G2={40:{on:[1,2,3,4,7,8,9,11],t:'Для 40+ хватит уверенной базы первой части: планиметрия, векторы, стереометрия, вероятность, уравнения, вычисления, производная и текстовые задачи. Главное — не терять баллы на арифметике.'},
+ 70:{on:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,16],t:'Для 70+ нужна вся первая часть без ошибок и задания 14 и 16 из второй. Это реально за учебный год регулярных занятий.'},
+ 80:{on:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17],t:'Для 80+ добавляются стереометрия 15 (тут помогут 3D-сечения) и новое задание 17 на оптимизацию (наибольшее значение в прикладной задаче через производную). Важно аккуратное оформление.'},
+ 90:{on:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],t:'Для 90+ нужна почти вся вторая часть, включая планиметрию 18 и параметр 19. Задача 20 на теорию чисел — запас прочности.'}};
+ const m=$('goalmap');for(let n=1;n<=20;n++){const d=document.createElement('div');d.innerHTML=n+(PTS[n]?`<small>${PTS[n]}</small>`:'');d.title=n>13?`Часть 2, до ${PTS[n]} баллов`:'Часть 1, 1 балл';if(n>13)d.classList.add('p2');m.appendChild(d)}
+ function show(g){[...m.children].forEach((d,i)=>d.classList.toggle('on',G2[g].on.includes(i+1)));$('goaltext').textContent=G2[g].t+' Шкала перевода баллов на 2027 год ещё не опубликована, ориентир примерный.';document.querySelectorAll('.goals button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g==g))}
+ document.querySelectorAll('.goals button').forEach(b=>b.onclick=()=>show(b.dataset.g));show(70)})();
+
+%%TRAINER%%
+
+/* =================== ФОРМУЛЫ =================== */
+const FM={'Тригонометрия':[['Основное тождество',T`\sin^2\alpha+\cos^2\alpha=1`],['Тангенс',T`\operatorname{tg}\alpha=\dfrac{\sin\alpha}{\cos\alpha}`],['Синус двойного угла',T`\sin2\alpha=2\sin\alpha\cos\alpha`],['Косинус двойного угла',T`\cos2\alpha=\cos^2\alpha-\sin^2\alpha`],['Связь с тангенсом',T`1+\operatorname{tg}^2\alpha=\dfrac{1}{\cos^2\alpha}`],['sin x = 0',T`x=\pi k`],['cos x = 0',T`x=\dfrac{\pi}{2}+\pi k`],['sin x = a',T`x=(-1)^k\arcsin a+\pi k`],['cos x = a',T`x=\pm\arccos a+2\pi k`]],
+'Степени и логарифмы':[['Произведение степеней',T`a^m\cdot a^n=a^{m+n}`],['Степень степени',T`(a^m)^n=a^{mn}`],['Определение логарифма',T`\log_a b=c\iff a^c=b`],['Логарифм произведения',T`\log_a(xy)=\log_a x+\log_a y`],['Логарифм степени',T`\log_a x^n=n\log_a x`],['Основное тождество',T`a^{\log_a b}=b`],['Переход к основанию',T`\log_a b=\dfrac{\log_c b}{\log_c a}`]],
+'Производная':[['Степенная функция',T`(x^n)'=nx^{n-1}`],['Синус',T`(\sin x)'=\cos x`],['Косинус',T`(\cos x)'=-\sin x`],['Экспонента',T`(e^x)'=e^x`],['Логарифм',T`(\ln x)'=\dfrac1x`],['Произведение',T`(uv)'=u'v+uv'`],['Частное',T`\left(\dfrac uv\right)'=\dfrac{u'v-uv'}{v^2}`],['Касательная',T`y=f(x_0)+f'(x_0)(x-x_0)`]],
+'Случайные величины':[['Матожидание',T`M(X)=x_1p_1+\dots+x_np_n`],['Сумма вероятностей',T`p_1+\dots+p_n=1`],['Дисперсия',T`D(X)=M(X^2)-\big(M(X)\big)^2`],['Стандартное отклонение',T`\sigma=\sqrt{D(X)}`],['Линейность',T`M(aX+b)=aM(X)+b`],['Биномиальное',T`M=np,\ \ D=np(1-p)`]],
+'Вероятность и проценты':[['Классическая',T`P=\dfrac mn`],['Противоположное событие',T`P(\bar A)=1-P(A)`],['Независимые события',T`P(AB)=P(A)\,P(B)`],['Объединение',T`P(A\cup B)=P(A)+P(B)-P(AB)`],['Полная вероятность',T`P(A)=\sum P(H_i)\,P(A\mid H_i)`],['Сложные проценты',T`S=S_0\left(1+\dfrac{p}{100}\right)^n`]],
+'Планиметрия':[['Площадь треугольника',T`S=\tfrac12ah`],['Через угол',T`S=\tfrac12ab\sin\gamma`],['Формула Герона',T`S=\sqrt{p(p-a)(p-b)(p-c)}`],['Теорема косинусов',T`c^2=a^2+b^2-2ab\cos\gamma`],['Теорема синусов',T`\dfrac{a}{\sin\alpha}=2R`],['Радиус вписанной',T`r=\dfrac Sp`],['Площадь трапеции',T`S=\dfrac{a+b}2\,h`]],
+'Стереометрия и сечения':[['Призма',T`V=S_{\text{осн}}h`],['Пирамида',T`V=\tfrac13S_{\text{осн}}h`],['Цилиндр',T`V=\pi R^2h`],['Конус',T`V=\tfrac13\pi R^2h`],['Шар',T`V=\tfrac43\pi R^3`],['Площадь сферы',T`S=4\pi R^2`],['Площадь сечения через проекцию',T`S=\dfrac{S_{\text{пр}}}{\cos\varphi}`],['Угол между прямыми',T`\cos\varphi=\dfrac{|\vec a\cdot\vec b|}{|\vec a||\vec b|}`]]};
+let fc=0;Object.values(FM).forEach(a=>fc+=a.length);
+function renderF(q){q=q.trim().toLowerCase();let h='';for(const[g,rows]of Object.entries(FM)){const r=rows.filter(([n,f])=>!q||(g+' '+n+' '+f).toLowerCase().includes(q));if(r.length)h+=`<div class="fgroup"><h3>${g}</h3>${r.map(([n,f])=>`<div class="frow"><span>${n}</span><span class="fx">$${f}$</span></div>`).join('')}</div>`}
+ $('fgroups').innerHTML=h||'<p style="color:var(--muted)">Ничего не нашлось. Попробуй другое слово.</p>';tex($('fgroups'))}
+let fT;$('fsearch').addEventListener('input',e=>{clearTimeout(fT);fT=setTimeout(()=>renderF(e.target.value),200)});renderF('');
+
+/* =================== КАРТОЧКИ =================== */
+const C=[['Тригонометрия',T`$\sin30^\circ$`,T`$\tfrac12$`],['Тригонометрия',T`$\cos30^\circ$`,T`$\tfrac{\sqrt3}{2}$`],['Тригонометрия',T`$\sin45^\circ$`,T`$\tfrac{\sqrt2}{2}$`],['Тригонометрия',T`$\operatorname{tg}60^\circ$`,T`$\sqrt3$`],['Тригонометрия',T`$\cos\pi$`,T`$-1$`],['Тригонометрия',T`$150^\circ$ в радианах`,T`$\tfrac{5\pi}{6}$`],['Тригонометрия',T`$\tfrac{2\pi}{3}$ в градусах`,T`$120^\circ$`],
+['Производная',T`$(x^3)'$`,T`$3x^2$`],['Производная',T`$(\sqrt x)'$`,T`$\dfrac{1}{2\sqrt x}$`],['Производная',T`$(\cos x)'$`,T`$-\sin x$`],['Производная',T`$(\ln x)'$`,T`$\tfrac1x$`],
+['Степени',T`$2^{10}$`,T`$1024$`],['Степени',T`$3^5$`,T`$243$`],['Логарифмы',T`$\log_2 64$`,T`$6$`],['Логарифмы',T`$\lg 0{,}001$`,T`$-3$`],
+['Случайные величины',T`$M(X)$ числа орлов при $10$ бросках`,T`$5$`],['Случайные величины',T`$D(X)$, $X\in\{0;1\}$, $p=0{,}5$`,T`$0{,}25$`],['Случайные величины',T`$\sigma$, если $D(X)=9$`,T`$3$`],
+['Стереометрия','Сколько сторон может быть у сечения куба','3, 4, 5 или 6'],['Стереометрия','Сечение куба через середины 6 рёбер','правильный шестиугольник'],['Стереометрия','Объём шара',T`$\tfrac43\pi R^3$`]];
+$('cTotal').textContent=C.length;
+let known=store.get('ars-known',[])||[];let queue;
+function rebuild(){queue=C.map((_,i)=>i).filter(i=>!known.includes(i));for(let i=queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]]}showCard()}
+function showCard(){const was=$('flip').classList.contains('on');$('flip').classList.remove('on');$('cDone').textContent=known.length;$('cBar').style.width=Math.round(known.length/C.length*100)+'%';
+ if(!queue.length){$('cTopic').textContent='колода пройдена';$('cFront').textContent='Всё выучено!';$('cBack').textContent='🎉';$('cKnow').disabled=true;$('cAgain').disabled=true;return}
+ $('cKnow').disabled=false;$('cAgain').disabled=false;const c=C[queue[0]];setTimeout(()=>{$('cTopic').textContent=c[0];$('cFront').innerHTML=c[1];$('cBack').innerHTML=c[2];tex($('flip'))},was?220:0)}
+const flip=()=>$('flip').classList.toggle('on');$('flip').onclick=flip;$('flip').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};
+$('cKnow').onclick=()=>{known.push(queue.shift());store.set('ars-known',known);sync();showCard()};
+$('cAgain').onclick=()=>{queue.push(queue.shift());showCard()};
+$('cReset').onclick=()=>{known=[];store.set('ars-known',known);sync();rebuild()};
+rebuild();
+
+/* =================== АККАУНТ, ЛИМИТЫ, ОПЛАТА =================== */
+let ME=null,CONF={freePerDay:15,mentorFree:5,mentorPro:100,photoFree:1,photoPro:15,plans:{month:{price:290},season:{price:690}}},ONLINE=false,syncTimer=null;
+/* ИИ не подключён (или это превью без сервера) — ментор и проверка фото полностью скрыты с сайта */
+document.documentElement.classList.add('no-mentor','no-photo'); // по умолчанию скрыто, чтобы не мелькало до ответа сервера
+const aiOff=k=>ONLINE?!!(CONF.ai&&CONF.ai[k]===false):true;
+function applyAI(){const html=document.documentElement;html.classList.toggle('no-mentor',aiOff('mentor'));html.classList.toggle('no-photo',aiOff('photo'));
+ // строки тарифов с лимитами ИИ
+ [['mentor','.mFree,.mPro'],['photo','.phFree,.phPro']].forEach(([k,sel])=>document.querySelectorAll(sel).forEach(e=>{const li=e.closest('li');if(li)li.setAttribute('data-ai-only',k)}))}
+async function api(url,opt={}){const o={method:opt.method||'GET',headers:{},credentials:'same-origin'};if(opt.body){o.headers['Content-Type']='application/json';o.body=JSON.stringify(opt.body)}
+ const r=await fetch(url,o);let d=null;try{d=await r.json()}catch(e){}return{status:r.status,ok:r.ok,data:d}}
+function toast(t){const el=$('toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,4200)}
+function sync(){if(!ME)return;clearTimeout(syncTimer);syncTimer=setTimeout(()=>{api('/api/progress',{method:'PUT',body:{data:{stats,known,p2s,errs,exams}}}).catch(()=>{})},800)}
+const fmtDate=ms=>new Date(ms).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+function paywall(text){$('pwText').textContent=text;$('paywall').hidden=false;$('pwClose').focus()}
+$('pwClose').onclick=()=>$('paywall').hidden=true;$('pwGo').onclick=()=>$('paywall').hidden=true;
+$('paywall').onclick=e=>{if(e.target.id==='paywall')$('paywall').hidden=true};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('paywall').hidden=true});
+async function gate(){
+ if(ME){if(ME.premium)return true;
+  try{const r=await api('/api/attempt',{method:'POST'});if(r.status===402){paywall(`Сегодня ты уже использовал ${CONF.freePerDay} бесплатных проверок. Завтра лимит обновится, а в PRO ограничений нет.`);return false}
+   if(r.ok&&r.data.user){ME=r.data.user;renderAcct()}}catch(e){}return true}
+ const k='ars-guest-'+new Date().toISOString().slice(0,10);const used=store.get(k,0);
+ if(ONLINE&&used>=CONF.freePerDay){paywall(`Бесплатные ${CONF.freePerDay} проверок на сегодня закончились. Войди через VK ID и бери PRO, чтобы решать без ограничений.`);return false}
+ store.set(k,used+1);return true}
+const VKSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.8 17.3c-5.5 0-8.7-3.8-8.8-10.1h2.8c.1 4.6 2.1 6.6 3.7 7V7.2h2.6v4c1.6-.2 3.3-2 3.8-4h2.6c-.4 2.4-2.2 4.2-3.5 5 1.3.6 3.3 2.2 4.1 5.1h-2.9c-.6-1.9-2.1-3.4-4.1-3.6v3.6z"/></svg>';
+function renderAcct(){const a=$('acct');
+ if(!ONLINE){a.innerHTML=`<a class="vkbtn" href="#price" id="vkDemo">${VKSVG}Войти</a>`;$('vkDemo').onclick=e=>{e.preventDefault();toast('Вход через VK заработает на arsmath.ru')}}
+ else if(!ME)a.innerHTML=`<a class="vkbtn" href="/auth/vk">${VKSVG}Войти</a>`;
+ else{const av=ME.avatar?`<img src="${esc(ME.avatar)}" alt="">`:`<span class="ph">${esc((ME.name||'У').trim()[0])}</span>`;
+  a.innerHTML=`<div class="me">${av}<span class="nm">${esc(ME.name)}</span>${ME.premium?'<span class="pr">PRO</span>':''}</div><button class="lo" id="logout" type="button">Выйти</button>`;
+  $('logout').onclick=async()=>{await api('/auth/logout',{method:'POST'}).catch(()=>{});ME=null;renderAcct();MENTOR.refresh();await loadBank();toast('Ты вышел из аккаунта')}}
+ const ps=$('premState');
+ if(!ONLINE){ps.innerHTML=DEMO_PRO?'Демо: PRO включён. <button class="linkbtn" id="demoPro" type="button">выключить</button>':'Оплата заработает на arsmath.ru. <button class="linkbtn" id="demoPro" type="button">Посмотреть, как выглядит PRO</button>';$('demoPro').onclick=()=>{DEMO_PRO=!DEMO_PRO;renderAcct();refreshAccess();toast(DEMO_PRO?'Демо: PRO включён, открыт весь банк и все пробники':'Демо PRO выключен')}}
+ else if(!ME)ps.textContent='Для оплаты нужно войти через VK ID.';
+ else if(ME.premium)ps.innerHTML=`PRO активен до <b>${fmtDate(ME.premiumUntil)}</b>. Можно продлить заранее, дни сложатся.`;
+ else ps.innerHTML=`Сегодня бесплатно осталось проверок: <b>${Math.max(0,ME.freePerDay-ME.attemptsToday)}</b> из ${ME.freePerDay}.`;
+ renderRef()}
+/* ---- промокоды ---- */
+let PROMO=null;
+function showPrices(){const pr=PROMO&&PROMO.kind==='discount'?PROMO.prices:null;
+ [['pS','season'],['pM','month']].forEach(([cls,k])=>document.querySelectorAll('.'+cls).forEach(e=>{const base=CONF.plans[k].price;e.innerHTML=pr&&pr[k]<base?`<s>${base}</s> ${pr[k]}`:base}))}
+async function applyPromo(code,silent){code=String(code||'').trim();if(!code)return;$('promoIn').value=code.toUpperCase();
+ if(!ONLINE){$('promoMsg').textContent='Промокоды заработают на arsmath.ru.';return}
+ const r=await api('/api/promo',{method:'POST',body:{code}}).catch(()=>null);
+ if(!r||!r.ok){PROMO=null;showPrices();$('promoMsg').textContent=(r&&r.data&&r.data.error)||'Не получилось проверить промокод';if(!silent)toast($('promoMsg').textContent);return}
+ const p=r.data;
+ if(p.kind==='discount'){PROMO=p;showPrices();$('promoMsg').innerHTML=`Промокод <b>${esc(p.code)}</b>: скидка ${p.value}% на любой тариф. Выбери тариф выше.`;if(!silent)toast(`Скидка ${p.value}% применена`);return}
+ PROMO=null;showPrices();
+ if(!ME){store.set('ars-promo',p.code);$('promoMsg').innerHTML=`Промокод <b>${esc(p.code)}</b> даёт ${p.value} дн. PRO. <a href="/auth/vk">Войди через VK ID</a>, и он активируется.`;return}
+ const rr=await api('/api/promo/redeem',{method:'POST',body:{code:p.code}}).catch(()=>null);
+ if(rr&&rr.ok){store.set('ars-promo',null);ME=rr.data.user;renderAcct();MENTOR.refresh();await loadBank();$('promoMsg').innerHTML=`Готово: +${rr.data.days} дн. PRO.`;toast(`PRO включён на ${rr.data.days} дн.!`);celebrate()}
+ else $('promoMsg').textContent=(rr&&rr.data&&rr.data.error)||'Не получилось активировать промокод'}
+$('promoForm').onsubmit=e=>{e.preventDefault();applyPromo($('promoIn').value)};
+
+/* ---- пригласи друга ---- */
+function renderRef(){const box=$('refBox');if(!box)return;const R=CONF.ref||{friendDays:7,rewardDays:30};
+ const head=`<div class="eyebrow">Пригласи друга</div><h3>Друг получит ${R.friendDays} дн. PRO, а ты — ${R.rewardDays} дн. после его первой оплаты</h3>`;
+ if(!ONLINE){box.innerHTML=head+'<p class="muted">Личная ссылка появится на arsmath.ru после входа через VK ID.</p>';return}
+ if(!ME){box.innerHTML=head+'<p class="muted">Войди, чтобы получить личную ссылку.</p><a class="vkbtn" href="/auth/vk">'+VKSVG+'Войти через VK</a>';return}
+ const link=location.origin+'/?ref='+ME.refCode;
+ box.innerHTML=head+`<div class="promo-row"><input id="refLink" readonly value="${esc(link)}" aria-label="Твоя реферальная ссылка"><button class="btn sm" id="refCopy" type="button">Копировать</button>${navigator.share?'<button class="btn sm red" id="refShare" type="button">Поделиться</button>':''}</div>
+  <p class="muted">Пришло по ссылке: <b>${ME.refInvited||0}</b> · оплатили: <b>${ME.refPaid||0}</b> · ты заработал <b>${(ME.refPaid||0)*R.rewardDays}</b> дн. PRO</p>`;
+ $('refCopy').onclick=async()=>{try{await navigator.clipboard.writeText(link);toast('Ссылка скопирована')}catch(e){$('refLink').select();toast('Выдели и скопируй ссылку')}};
+ if($('refShare'))$('refShare').onclick=()=>navigator.share({title:'Arsinus — ЕГЭ по профильной математике',text:`Готовлюсь к ЕГЭ по профилю на Arsinus. По моей ссылке — ${R.friendDays} дней PRO бесплатно:`,url:link}).catch(()=>{})}
+
+document.querySelectorAll('[data-plan]').forEach(b=>b.onclick=async()=>{
+ if(!ONLINE){toast('Оплата заработает на arsmath.ru');return}
+ if(!ME){location.href='/auth/vk';return}
+ b.disabled=true;try{const r=await api('/api/pay',{method:'POST',body:{plan:b.dataset.plan,promo:PROMO&&PROMO.kind==='discount'?PROMO.code:undefined}});if(r.ok&&r.data.url)location.href=r.data.url;else toast(r.data&&r.data.error||'Не получилось создать платёж')}catch(e){toast('Нет связи с сервером')}b.disabled=false});
+async function loadProgress(){try{const r=await api('/api/progress');if(!r.ok)return;const d=r.data.data;
+ if(d&&d.stats){stats=d.stats;known=Array.isArray(d.known)?d.known:known;p2s=d.p2s||p2s;errs=Array.isArray(d.errs)?d.errs:errs;exams=d.exams||exams;
+  store.set('ars-stats',stats);store.set('ars-known',known);store.set('ars-p2',p2s);store.set('ars-errs',errs);store.set('ars-exams',exams);rebuild();refreshAccess();if(BANK)renderNumPicker()}else sync()}catch(e){}}
+
+/* =================== ИИ-МЕНТОР =================== */
+const MENTOR=(function(){
+ let hist=[],ctxText='',sending=false;
+ const QUICK=['Как решать задание 6 про матожидание?','Объясни, как строить сечения куба','Что нужно для 70+ в 2027?','Проверь мою идею решения'];
+ const DEMO=[['me',T`В кубе $ABCDA_1B_1C_1D_1$ построй сечение через середины $AB$, $BC$ и точку $D_1$. Не понимаю, с чего начать`],
+  ['ai','Давай по шагам. Две точки, середины AB и BC, лежат в одной грани. Что можно сразу провести через них?'],
+  ['me','Отрезок между ними?'],
+  ['ai',T`Верно, это первая сторона сечения. Теперь продли прямую до пересечения с прямыми $AD$ и $CD$. Как найденные точки помогут дойти до $D_1$? Подсказка: в грани $AA_1D_1D$ у тебя уже две точки.`]];
+ function bubble(role,text){const d=document.createElement('div');d.className='msg '+role;d.textContent=text;if(role==='ai'||role==='me')tex(d);$('msgs').appendChild(d);$('msgs').scrollTop=$('msgs').scrollHeight;return d}
+ function reset(){$('msgs').innerHTML='';hist=[];
+  const off=aiOff('mentor');$('mtext').disabled=off;$('msend').disabled=off;$('mtext').placeholder=off?'Ментор появится совсем скоро…':'Напиши задачу или вопрос…';
+  if(off){const t=document.createElement('div');t.className='demo-tag';t.textContent='скоро · так будет выглядеть диалог';$('msgs').appendChild(t);DEMO.forEach(([r,x])=>bubble(r,x));$('mentorState').textContent='скоро';$('mentorLeft').textContent='';return}
+  if(!ONLINE){const t=document.createElement('div');t.className='demo-tag';t.textContent='пример диалога';$('msgs').appendChild(t);DEMO.forEach(([r,x])=>bubble(r,x));$('mentorState').textContent='демо: заработает на arsmath.ru';$('mentorLeft').textContent='';return}
+  bubble('ai',ME?`Привет, ${ME.name.split(' ')[0]}! Кидай задачу или вопрос. Я не дам готовый ответ, но помогу дойти до него самому.`:'Привет! Чтобы поговорить с ментором, войди через VK ID — это бесплатно.');
+  $('mentorState').textContent='онлайн';left()}
+ function left(n){if(!ME){$('mentorLeft').textContent='';return}if(ME.premium){$('mentorLeft').textContent='PRO';return}
+  const v=n!=null?n:ME.mentorLeft;$('mentorLeft').textContent=v!=null?`осталось сегодня: ${v}`:''}
+ $('quick').innerHTML=QUICK.map(q=>`<button class="chip" type="button">${q}</button>`).join('');
+ $('quick').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('mtext').value=b.textContent;$('mtext').focus()});
+ const ta=$('mtext');ta.addEventListener('input',()=>{ta.style.height='44px';ta.style.height=Math.min(120,ta.scrollHeight)+'px'});
+ ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('mform').requestSubmit()}});
+ $('mform').onsubmit=async e=>{e.preventDefault();const text=ta.value.trim();if(!text||sending)return;
+  if(aiOff('mentor')){toast('ИИ-ментор появится совсем скоро');return}
+  if(!ONLINE){toast('Ментор заработает, когда сайт будет на arsmath.ru');return}
+  if(!ME){toast('Войди через VK ID, чтобы писать ментору');setTimeout(()=>location.href='/auth/vk',900);return}
+  ta.value='';ta.style.height='44px';bubble('me',text);hist.push({role:'user',content:text});sending=true;$('msend').disabled=true;const ty=bubble('ai typing','думаю…');
+  try{const r=await api('/api/mentor',{method:'POST',body:{messages:hist.slice(-12),context:ctxText}});ty.remove();
+   if(r.status===503){bubble('ai',(r.data&&r.data.error)||'Ментор сейчас недоступен. Попробуй позже.');hist.pop()}
+   else if(r.status===402){bubble('ai',`На сегодня бесплатные сообщения закончились (${CONF.mentorFree} в день). В PRO — ${CONF.mentorPro} в день.`);paywall('Бесплатные сообщения ментору на сегодня закончились. В PRO их хватит на целый день занятий.');hist.pop()}
+   else if(r.ok){bubble('ai',r.data.reply);hist.push({role:'assistant',content:r.data.reply});left(r.data.left)}
+   else{bubble('ai',(r.data&&r.data.error)||'Не получилось ответить. Попробуй ещё раз.');hist.pop()}}
+  catch(err){ty.remove();bubble('ai','Нет связи с сервером. Проверь интернет и попробуй ещё раз.');hist.pop()}
+  sending=false;$('msend').disabled=false};
+ function open(context,question){$('mentor').scrollIntoView({behavior:reduce?'auto':'smooth'});
+  if(context){ctxText=context;const c=document.createElement('div');c.className='msg ctx';c.textContent='Контекст: '+context;$('msgs').appendChild(c);$('msgs').scrollTop=$('msgs').scrollHeight}
+  if(question)ta.value=question;setTimeout(()=>ta.focus({preventScroll:true}),400)}
+ $('fab').onclick=()=>open();
+ return{open,refresh:reset}})();
+
+/* =================== ПРИЛОЖЕНИЕ (PWA) =================== */
+const PWA=(function(){
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ let deferred=null;const btn=$('installBtn');
+ const show=()=>{btn.hidden=standalone()||!(deferred||(ios&&location.protocol==='https:'))};
+ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('/sw.js').catch(()=>{});
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;show()});
+ addEventListener('appinstalled',()=>{deferred=null;show();toast('Arsinus установлен — ищи иконку на экране телефона');celebrate()});
+ btn.onclick=async()=>{if(deferred){deferred.prompt();const r=await deferred.userChoice.catch(()=>null);deferred=null;show();if(r&&r.outcome==='accepted')toast('Устанавливаю…')}else if(ios){$('iosInstall').hidden=false;$('iosOk').focus()}};
+ $('iosOk').onclick=()=>$('iosInstall').hidden=true;$('iosInstall').onclick=e=>{if(e.target.id==='iosInstall')$('iosInstall').hidden=true};
+ addEventListener('offline',()=>toast('Нет интернета: тренажёр и задачи работают офлайн, ментор и оплата — когда связь вернётся'));
+ addEventListener('online',()=>toast('Связь восстановлена'));
+ show();if(standalone())document.documentElement.classList.add('pwa');
+ /* плашка «Установи приложение»: после первой решённой задачи или 25 секунд на сайте, не чаще раза в 2 недели */
+ const banner=$('ibanner'),HIDE='ars-install-hide';
+ const canBanner=()=>!standalone()&&!(window.ArsinusApp)&&(deferred||ios)&&(store.get(HIDE,0)||0)<Date.now();
+ function showBanner(){if(!banner.hidden||!canBanner())return;
+  $('ibGo').textContent=deferred?'Установить':'Как установить';banner.hidden=false;document.documentElement.classList.add('has-ib')}
+ function hideBanner(days){banner.hidden=true;document.documentElement.classList.remove('has-ib');store.set(HIDE,Date.now()+days*864e5)}
+ $('ibX').onclick=()=>hideBanner(14);
+ $('ibGo').onclick=async()=>{if(deferred){deferred.prompt();const r=await deferred.userChoice.catch(()=>null);deferred=null;show();hideBanner(r&&r.outcome==='accepted'?3650:14)}
+  else{$('iosInstall').hidden=false;$('iosOk').focus();hideBanner(14)}};
+ addEventListener('ars-engaged',()=>setTimeout(showBanner,1500),{once:true});
+ setTimeout(showBanner,25000);
+ addEventListener('appinstalled',()=>hideBanner(3650));
+ return{show,ios,standalone,iosHelp:()=>{$('iosInstall').hidden=false;$('iosOk').focus()}}})();
+
+/* ---- push: напоминание о задаче дня ---- */
+const PUSH=(function(){
+ // внутри Android-приложения напоминания ставит само приложение (window.ArsinusApp)
+ const NATIVE=window.ArsinusApp&&typeof window.ArsinusApp.setReminder==='function'?window.ArsinusApp:null;
+ if(NATIVE){document.documentElement.classList.add('app');
+  window.onArsinusReminder=h=>{store.set('ars-push',h?{hour:h}:null);if(typeof renderPushRow==='function')renderPushRow()}}
+ const ok=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&(location.protocol==='https:'||location.hostname==='localhost');
+ const key=b=>{const p='='.repeat((4-b.length%4)%4),r=atob((b+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0))};
+ async function sub(){if(!ok())return null;const r=await navigator.serviceWorker.ready;return r.pushManager.getSubscription()}
+ const daily=()=>store.get('ars-daily',{})||{};
+ async function enable(hour){
+  if(NATIVE){const d=daily();NATIVE.dailyState(d.last||'',d.streak||0);NATIVE.setReminder(hour);store.set('ars-push',{hour});return true}
+  if(!ONLINE){toast('Уведомления заработают на arsmath.ru');return false}
+  if(PWA.ios&&!PWA.standalone()){toast('На iPhone уведомления работают в установленном приложении');PWA.iosHelp();return false}
+  if(!ok()){toast('Этот браузер не поддерживает уведомления. Попробуй Chrome или Яндекс Браузер.');return false}
+  const perm=await Notification.requestPermission();
+  if(perm!=='granted'){toast('Уведомления запрещены. Разреши их в настройках браузера для arsmath.ru');return false}
+  try{const r=await navigator.serviceWorker.ready;let s=await r.pushManager.getSubscription();
+   if(!s){const k=await api('/api/push/key');s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key(k.data.key)})}
+   const d=daily();const res=await api('/api/push/subscribe',{method:'POST',body:{sub:s.toJSON(),hour,tz:-new Date().getTimezoneOffset(),streak:d.streak||0,lastDone:d.last||null,test:true}});
+   if(!res.ok)throw 0;store.set('ars-push',{hour});return true}
+  catch(e){toast('Не получилось включить уведомления. Попробуй ещё раз.');return false}}
+ async function disable(){if(NATIVE){NATIVE.cancelReminder();store.set('ars-push',null);return}try{const s=await sub();if(s){await api('/api/push/unsubscribe',{method:'POST',body:{endpoint:s.endpoint}}).catch(()=>{});await s.unsubscribe().catch(()=>{})}}catch(e){}store.set('ars-push',null)}
+ async function sync(){if(NATIVE){const d=daily();NATIVE.dailyState(d.last||'',d.streak||0);const h=NATIVE.reminderHour();store.set('ars-push',h?{hour:h}:null);return}try{const s=await sub();if(!s){if(store.get('ars-push',null)&&ok())store.set('ars-push',null);return}const d=daily();
+  api('/api/push/state',{method:'POST',body:{endpoint:s.endpoint,streak:d.streak||0,lastDone:d.last||null}}).catch(()=>{})}catch(e){}}
+ return{enable,disable,sync,native:!!NATIVE,on:()=>!!store.get('ars-push',null)}})();
+
+/* =================== СТАРТ =================== */
+(async function init(){
+ try{const c=await api('/api/config');if(!c.ok||!c.data||!c.data.plans)throw 0;ONLINE=true;CONF=c.data;
+  const m=await api('/api/me');ME=m.data.user}catch(e){ONLINE=false}
+ document.querySelectorAll('.freeN').forEach(e=>e.textContent=CONF.freePerDay);document.querySelectorAll('.mFree').forEach(e=>e.textContent=CONF.mentorFree);document.querySelectorAll('.mPro').forEach(e=>e.textContent=CONF.mentorPro);document.querySelectorAll('.phFree').forEach(e=>e.textContent=CONF.photoFree);document.querySelectorAll('.phPro').forEach(e=>e.textContent=CONF.photoPro);
+ showPrices();
+ $('sellerLine').textContent=CONF.seller?`Самозанятый ${CONF.seller.name}, ИНН ${CONF.seller.inn}`:'';
+ applyAI();renderAcct();MENTOR.refresh();await loadBank();if(ME)loadProgress();
+ if(ONLINE||PUSH.native)PUSH.sync().then(()=>renderPushRow());
+ const sp=new URLSearchParams(location.search);
+ if(sp.get('login_error'))toast('Не получилось войти: '+sp.get('login_error'));
+ if(sp.get('paid')){toast(ME&&ME.premium?'Оплата прошла, PRO включён!':'Проверяем оплату, это займёт до минуты…');
+  if(ME&&!ME.premium){let n=0;const t=setInterval(async()=>{n++;const m=await api('/api/me').catch(()=>null);if(m&&m.data.user&&m.data.user.premium){ME=m.data.user;renderAcct();MENTOR.refresh();loadBank();toast('Оплата прошла, PRO включён!');clearInterval(t)}if(n>12)clearInterval(t)},5000)}}
+ if(sp.get('ref')&&!ME)toast(`Тебя пригласил друг: войди через VK ID и получи ${(CONF.ref||{}).friendDays||7} дней PRO бесплатно`);
+ const promo=sp.get('promo')||(ME&&store.get('ars-promo',null));if(promo)applyPromo(promo,!sp.get('promo'));
+ if(sp.has('paid')||sp.has('login_error')||sp.has('ref')||sp.has('promo')||sp.has('utm_source'))history.replaceState(null,'',location.pathname+location.hash);
+})();
+
+$('copy').onclick=async()=>{const b=$('copy');try{await navigator.clipboard.writeText('@snmbound');b.textContent='Скопировано'}catch(e){const r=document.createRange();r.selectNodeContents($('handle'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Выделено'}setTimeout(()=>b.textContent='Скопировать ник',2000)};
+})();
+</script>

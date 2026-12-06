@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Arsinus</string>
+    <string name="channel_daily">Задача дня</string>
+    <string name="channel_daily_desc">Напоминание решить задачу дня, чтобы не прервать серию</string>
+</resources>

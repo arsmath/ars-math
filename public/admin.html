@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Arsinus · Админка</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{--paper:#f7f9ff;--card:#fff;--line:#cdd7ea;--ink:#141f45;--muted:#56637f;--blue:#2647b5;--pen:#d93a2b;--ok:#16804a;--ok-soft:#e3f4ea;--bad-soft:#fbe7e5;
+ --f-d:"Unbounded",system-ui,sans-serif;--f-b:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;--f-m:"JetBrains Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root{--paper:#0d1628;--card:#122039;--line:#283a59;--ink:#e8eefa;--muted:#9aa9c4;--blue:#8eaeff;--pen:#ff6f61;--ok:#5fd69a;--ok-soft:#133526;--bad-soft:#3a1d1f;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--f-b)}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+h1,h2{font-family:var(--f-d);margin:0}h1{font-size:1.4rem}h1 em{font-style:normal;color:var(--pen)}h2{font-size:1.05rem;margin-bottom:12px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.btn{font:600 .92rem var(--f-b);padding:9px 16px;border-radius:9px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}.btn.red{background:var(--pen);border-color:var(--pen);color:#fff}.btn.sm{padding:5px 10px;font-size:.82rem;border-width:1.5px}
+.btn:disabled{opacity:.5}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:start}.grid>*{min-width:0}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:18px}
+label{display:grid;gap:5px;font-size:.82rem;color:var(--muted);font-weight:600}
+input,select,textarea{font:500 .95rem var(--f-b);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:9px 11px;width:100%}
+textarea{font-family:var(--f-m);font-size:.88rem;min-height:110px;resize:vertical}
+.row{display:grid;grid-template-columns:110px 1fr 1fr;gap:10px}.row>*{min-width:0}
+@media (max-width:560px){.row{grid-template-columns:1fr 1fr}}
+form{display:grid;gap:12px}
+.hint{font-size:.78rem;color:var(--muted);font-weight:400}
+.chk{display:flex;gap:8px;align-items:center;color:var(--ink);font-weight:500}.chk input{width:auto}
+.prev{border:1.5px dashed var(--line);border-radius:10px;padding:14px;background:var(--paper);min-height:120px;overflow-x:auto}
+.prev .t{font:.72rem var(--f-m);color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.prev img{max-width:100%;display:block;margin:8px 0}
+.prev .s{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);color:var(--muted)}
+.msg{padding:10px 12px;border-radius:8px;font-size:.9rem}.msg.ok{background:var(--ok-soft);color:var(--ok)}.msg.err{background:var(--bad-soft);color:var(--pen)}
+.list{display:grid;gap:8px;margin-top:10px}
+.it{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:start;border:1px solid var(--line);border-radius:9px;padding:10px;background:var(--card)}
+.it b{font:800 1rem var(--f-m)}.it .q{font-size:.88rem;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.it .m{font-size:.75rem;color:var(--muted);margin-top:2px}.it .acts{display:flex;gap:6px}
+.pill{font:700 .66rem var(--f-m);padding:2px 7px;border-radius:999px;background:var(--ok-soft);color:var(--ok)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.login{max-width:380px;margin:12vh auto 0}
+.stats{display:flex;gap:16px;flex-wrap:wrap;font-size:.88rem;color:var(--muted)}.stats b{color:var(--ink)}
+.imgrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.imgrow img{max-height:70px;border-radius:6px;border:1px solid var(--line)}
+.tabs{display:flex;gap:4px;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:4px;margin-bottom:18px;width:max-content;max-width:100%;flex-wrap:wrap}
+.tabs button{font:600 .9rem var(--f-b);border:0;background:transparent;color:var(--muted);padding:7px 14px;border-radius:7px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.kpi{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px}.kpi small{display:block;color:var(--muted);font-size:.78rem}.kpi b{font:800 1.5rem var(--f-d)}
+table{width:100%;border-collapse:collapse;font-size:.88rem}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600;font-size:.8rem}td.n,th.n{text-align:right;font-family:var(--f-m)}
+.tw{overflow-x:auto}.code{font:700 .9rem var(--f-m)}
+.hnums{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:6px 0 12px}
+.hn{display:flex!important;gap:6px;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:.85rem}
+.hn input{width:auto!important;margin:0}.hn span{color:var(--muted)}
+.htab td.hok{color:#12a150;font-weight:700}.htab td.hbad{color:#e5384f}.htab .hsum td{border-top:2px solid var(--line);font-weight:600}
+</style>
+<script>
+window.MathJax={tex:{inlineMath:[['$','$']]},svg:{fontCache:'local'},options:{enableMenu:false},startup:{typeset:false}};
+</script>
+<script src="/vendor/mathjax/tex-svg.js" async></script>
+<script src="/gens.js"></script>
+</head>
+<body>
+<div class="wrap">
+ <div id="login" class="login card" hidden>
+  <h1>Ar<em>sin</em>us · админка</h1>
+  <form id="lf" style="margin-top:16px"><label>Пароль<input id="pw" type="password" autocomplete="current-password" required></label><button class="btn red" type="submit">Войти</button><div id="lmsg"></div></form>
+ </div>
+ <div id="app" hidden>
+  <div class="top"><h1>Ar<em>sin</em>us · админка</h1><div class="filters"><a class="btn ghost sm" href="/" style="text-decoration:none">На сайт</a><button class="btn ghost sm" id="logout" type="button">Выйти</button></div></div>
+  <div class="tabs" id="tabs"><button type="button" data-t="tTasks" aria-pressed="true">Задачи</button><button type="button" data-t="tPromos" aria-pressed="false">Промокоды</button><button type="button" data-t="tStats" aria-pressed="false">Статистика</button><button type="button" data-t="tHw" aria-pressed="false">Группы</button><button type="button" data-t="tVid" aria-pressed="false">Видео для ТикТока</button></div>
+  <div id="tPromos" hidden>
+   <div class="grid">
+    <div class="card"><h2>Новый промокод</h2>
+     <form id="pf">
+      <div class="row" style="grid-template-columns:1fr 1fr 1fr">
+       <label>Код<input id="pcode" placeholder="GROUP2027" required></label>
+       <label>Тип<select id="pkind"><option value="discount">Скидка, %</option><option value="days">Дни PRO бесплатно</option></select></label>
+       <label><span id="pvalL">Скидка, %</span><input id="pval" type="number" min="1" max="365" value="20" required></label>
+      </div>
+      <div class="row" style="grid-template-columns:1fr 1fr">
+       <label>Лимит активаций <span class="hint">0 — без лимита</span><input id="pmax" type="number" min="0" value="0"></label>
+       <label>Действует дней <span class="hint">0 — бессрочно</span><input id="pdays" type="number" min="0" value="0"></label>
+      </div>
+      <label>Заметка <span class="hint">Для себя: «мини-группа ПН», «блогер N»</span><input id="pnote"></label>
+      <div class="filters"><button class="btn red" type="submit">Создать</button><span class="hint">Ссылка с промокодом: <span class="code" id="plink">—</span></span></div>
+      <div id="pmsg"></div>
+     </form>
+    </div>
+    <div class="card"><h2>Все промокоды</h2><div class="tw"><table><thead><tr><th>Код</th><th>Что даёт</th><th class="n">Использован</th><th>До</th><th></th></tr></thead><tbody id="plist"></tbody></table></div></div>
+   </div>
+  </div>
+  <div id="tHw" hidden>
+   <div class="grid">
+    <div class="card"><h2>Новое домашнее задание</h2>
+     <p class="hint" style="margin-top:0">Задачи генерируются по выбранным номерам — у всех учеников один и тот же вариант. Сайт сам проверит ответы и соберёт таблицу результатов.</p>
+     <form id="hf">
+      <label>Название<input id="htitle" maxlength="80" placeholder="Группа ПН · вероятность" required></label>
+      <label>Номера первой части</label><div class="hnums" id="hnums"></div>
+      <div class="row" style="grid-template-columns:1fr 1fr">
+       <label>Задач на номер<select id="hper"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+       <label>Срок, дней <span class="hint">0 — без срока</span><input id="hdays" type="number" min="0" max="60" value="7"></label>
+      </div>
+      <div class="filters"><button class="btn red" type="submit">Создать задание</button></div>
+      <div id="hmsg"></div>
+     </form>
+    </div>
+    <div class="card"><h2>Задания</h2><div class="tw"><table><thead><tr><th>Задание</th><th>Код</th><th class="n">Сдали</th><th class="n">Средний %</th><th></th></tr></thead><tbody id="hlist"></tbody></table></div></div>
+   </div>
+   <div class="card" id="hdet" hidden style="margin-top:20px"></div>
+  </div>
+  <div id="tVid" hidden>
+   <div class="grid">
+    <div class="card"><h2>Видео-задача 9:16</h2>
+     <p class="hint" style="margin-top:0">Сайт сам делает ролик: крючок → задача с таймером → ответ и решение → призыв зайти на сайт. Скачай и выложи в ТикТок, Reels или VK Клипы, музыку добавь в приложении.</p>
+     <div class="row" style="grid-template-columns:1fr 1fr">
+      <label>Номер<select id="vn"><option value="0">Любой</option></select></label>
+      <label>Секунд на решение<select id="vsec"><option>10</option><option selected>15</option><option>20</option><option>30</option></select></label>
+     </div>
+     <label>Крючок (первые 2 секунды)<input id="vhook" maxlength="40" value="Реши за {s} секунд 👀"></label>
+     <label>Призыв в конце<input id="vcta" maxlength="50" value="Пиши ответ в комментах 👇"></label>
+     <div class="filters"><button class="btn ghost" type="button" id="vnew">Другая задача</button><button class="btn red" type="button" id="vrec">Записать видео</button><button class="btn ghost" type="button" id="vcover">Обложка PNG</button></div>
+     <div id="vmsg"></div><div id="vout"></div>
+     <p class="hint">Пока идёт запись, не переключай вкладку — браузер приостанавливает анимацию в фоне. В профиле ТикТока ставь ссылку <span class="code">arsmath.ru/?utm_source=tiktok</span> — в «Статистике» будет видно, сколько пришло из ТикТока.</p>
+    </div>
+    <div class="card" style="display:grid;justify-items:center"><canvas id="vcan" width="1080" height="1920" style="width:270px;height:480px;border-radius:14px;background:#0b1020"></canvas><div class="hint" id="vinfo" style="margin-top:8px"></div></div>
+   </div>
+  </div>
+  <div id="tStats" hidden>
+   <div class="filters" style="margin-bottom:14px"><span class="hint">Период:</span><select id="sper" style="width:auto"><option value="7">7 дней</option><option value="30" selected>30 дней</option><option value="90">90 дней</option><option value="0">всё время</option></select><span class="hint">Ссылки с меткой: arsmath.ru/?utm_source=<b>vk</b> — источник «vk».</span></div>
+   <div class="kpis" id="kpis"></div>
+   <div class="grid">
+    <div class="card"><h2>Источники</h2><div class="tw"><table><thead><tr><th>Источник</th><th class="n">Визиты</th><th class="n">Регистрации</th><th class="n">Платящие</th><th class="n">Выручка, ₽</th></tr></thead><tbody id="ssrc"></tbody></table></div></div>
+    <div style="display:grid;gap:20px">
+     <div class="card"><h2>ИИ: расход</h2>
+      <div class="stats" id="aiState"></div>
+      <div class="tw" style="margin-top:10px"><table><thead><tr><th>День</th><th class="n">Ментор</th><th class="n">Фото</th><th class="n">≈ ₽</th></tr></thead><tbody id="sai"></tbody></table></div>
+      <p class="hint" style="margin-top:8px">Цена запроса — примерная, задаётся в .env (MENTOR_COST_RUB, PHOTO_COST_RUB). Точный счёт — в кабинете провайдера модели.</p>
+     </div>
+     <div class="card"><h2>Рассылка push-уведомлений</h2>
+      <form id="bf">
+       <label>Заголовок<input id="btitle" maxlength="80" placeholder="Вышел Пробник №7 🔥" required></label>
+       <label>Текст<input id="bbody" maxlength="200" placeholder="20 заданий в формате ЕГЭ-2027 — проверь себя за 3:55"></label>
+       <label>Куда ведёт <span class="hint">Страница сайта: / , /#trainer , /#price</span><input id="burl" value="/#trainer"></label>
+       <div class="filters"><button class="btn red" type="submit" id="bgo">Отправить всем</button><span class="hint" id="bcount"></span></div>
+       <div id="bmsg"></div>
+      </form>
+     </div>
+     <div class="card"><h2>Рефералы</h2><div class="tw"><table><thead><tr><th>Кто пригласил</th><th class="n">Пришло</th><th class="n">Оплатили</th></tr></thead><tbody id="sref"></tbody></table></div></div>
+     <div class="card"><h2>Промокоды в оплатах</h2><div class="tw"><table><thead><tr><th>Код</th><th class="n">Оплат</th><th class="n">Выручка</th><th class="n">Скидка</th></tr></thead><tbody id="sprom"></tbody></table></div></div>
+     <div class="card"><h2>Оплаты по дням</h2><div class="tw"><table><thead><tr><th>День</th><th class="n">Оплат</th><th class="n">Выручка</th></tr></thead><tbody id="sday"></tbody></table></div></div>
+    </div>
+   </div>
+  </div>
+  <div class="grid" id="tTasks">
+   <div class="card">
+    <h2 id="ftitle">Новая задача</h2>
+    <form id="tf">
+     <div class="row">
+      <label>Номер<select id="n"></select></label>
+      <label>Источник<input id="src" list="srcs" placeholder="ФИПИ, открытый банк"><datalist id="srcs"><option value="ФИПИ, открытый банк"><option value="ФИПИ, демоверсия 2027"><option value="ФИПИ, открытый вариант"><option value="Авторская задача"></datalist></label>
+      <label class="chk" style="align-self:end;padding-bottom:10px"><input type="checkbox" id="free"> Бесплатная</label>
+     </div>
+     <label>Условие <span class="hint">Формулы в долларах: $\dfrac{1}{2}$, $x^2$, $\log_2 x$. Новая строка — перенос.</span><textarea id="q" required></textarea></label>
+     <div class="imgrow"><label class="btn ghost sm" style="display:inline-block;cursor:pointer">Рисунок<input type="file" id="img" accept="image/*" hidden></label><img id="imgPrev" alt="" hidden><button class="btn ghost sm" id="imgDel" type="button" hidden>Убрать рисунок</button><span class="hint">JPG, PNG, SVG до 2 МБ</span></div>
+     <div id="p1" class="row" style="grid-template-columns:1fr"><label>Ответ (число) <span class="hint">Дробь через запятую: 2,5</span><input id="a" inputmode="decimal"></label></div>
+     <div id="p2" hidden style="display:grid;gap:12px">
+      <label>Ответ <span class="hint">Как в эталоне: а) …; б) …</span><input id="ans"></label>
+      <label>Максимум баллов<input id="max" type="number" min="1" max="4"></label>
+      <label>Критерии <span class="hint">По строке на критерий, начиная с балла: «2 — обоснованно получен верный ответ». Пусто — стандартные для этого номера.</span><textarea id="crit" style="min-height:90px"></textarea></label>
+     </div>
+     <label>Решение<textarea id="sol" required></textarea></label>
+     <div class="filters"><button class="btn red" type="submit" id="save">Сохранить</button><button class="btn ghost" type="button" id="clr">Очистить</button></div>
+     <div id="fmsg"></div>
+    </form>
+   </div>
+   <div style="display:grid;gap:20px">
+    <div class="card"><h2>Как увидит ученик</h2><div class="prev" id="prev"></div></div>
+    <div class="card">
+     <h2>Добавленные задачи</h2>
+     <div class="stats" id="stats"></div>
+     <div class="filters" style="margin-top:10px"><select id="fn" style="width:auto"><option value="">Все номера</option></select><input id="fq" placeholder="Поиск по тексту" style="width:auto;flex:1"></div>
+     <div class="list" id="list"></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const MAXP={14:2,15:3,16:2,17:2,18:3,19:4,20:4};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nl=s=>esc(s).replace(/\r?\n/g,'<br>');
+async function api(url,method='GET',body){const r=await fetch(url,{method,headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,credentials:'same-origin'});let d={};try{d=await r.json()}catch(e){}return{ok:r.ok,status:r.status,d}}
+function tex(el){if(window.MathJax&&MathJax.typesetPromise){(MathJax.startup&&MathJax.startup.promise||Promise.resolve()).then(()=>{MathJax.typesetClear&&MathJax.typesetClear([el]);return MathJax.typesetPromise([el])}).catch(()=>{})}}
+let TASKS=[],editId=null,imgData=null,keepImg=false;
+for(let n=1;n<=20;n++){$('n').insertAdjacentHTML('beforeend',`<option value="${n}">${n}</option>`);$('fn').insertAdjacentHTML('beforeend',`<option value="${n}">${n}</option>`)}
+function part(){const n=+$('n').value;$('p1').hidden=n>13;$('p2').hidden=n<=13;if(n>13&&!$('max').value)$('max').value=MAXP[n]}
+$('n').onchange=()=>{$('max').value='';part();prev()};
+let pt;function prev(){clearTimeout(pt);pt=setTimeout(()=>{const n=+$('n').value;const img=imgData||(keepImg&&editId?`/img/u${editId}`:'');
+ $('prev').innerHTML=`<div class="t">Задание ${n}${$('src').value?' · '+esc($('src').value):''}</div><div>${nl($('q').value)||'<span style="color:var(--muted)">Условие появится здесь</span>'}</div>${img?`<img src="${img}" alt="">`:''}
+ <div class="s"><b>Ответ:</b> ${n<=13?esc($('a').value):nl($('ans').value)}<br><b>Решение.</b> ${nl($('sol').value)}</div>`;tex($('prev'))},300)}
+['q','a','ans','sol','src'].forEach(id=>$(id).addEventListener('input',prev));
+$('img').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>2.2e6){msg('fmsg','Картинка больше 2 МБ','err');return}
+ imgData=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f)});$('imgPrev').src=imgData;$('imgPrev').hidden=false;$('imgDel').hidden=false;keepImg=false;prev()};
+$('imgDel').onclick=()=>{imgData=null;keepImg=false;$('imgPrev').hidden=true;$('imgDel').hidden=true;$('img').value='';prev()};
+function msg(id,t,cls){$(id).innerHTML=t?`<div class="msg ${cls}">${esc(t)}</div>`:''}
+function resetForm(){editId=null;imgData=null;keepImg=false;$('tf').reset();$('imgPrev').hidden=true;$('imgDel').hidden=true;$('ftitle').textContent='Новая задача';$('save').textContent='Сохранить';part();prev()}
+$('clr').onclick=()=>{resetForm();msg('fmsg','')};
+$('tf').onsubmit=async e=>{e.preventDefault();const n=+$('n').value;
+ const body={n,src:$('src').value,free:$('free').checked,q:$('q').value,sol:$('sol').value,a:$('a').value,ans:$('ans').value,max:+$('max').value||MAXP[n],
+  crit:$('crit').value.split('\n').map(s=>s.trim()).filter(Boolean),img:imgData||undefined,keepImg};
+ $('save').disabled=true;const r=await api(editId?'/admin/api/tasks/'+editId:'/admin/api/tasks',editId?'PUT':'POST',body);$('save').disabled=false;
+ if(r.ok){msg('fmsg',editId?'Изменения сохранены. Ученики увидят их сразу.':'Задача добавлена. Ученики увидят её сразу.','ok');const keepSrc=$('src').value,keepN=$('n').value;resetForm();$('src').value=keepSrc;$('n').value=keepN;part();load()}
+ else msg('fmsg',r.d.error||'Не получилось сохранить','err')};
+async function load(){const r=await api('/admin/api/tasks');if(r.status===401){show(false);return}TASKS=r.d.tasks||[];
+ const by={};TASKS.forEach(t=>by[t.n]=(by[t.n]||0)+1);
+ $('stats').innerHTML=`<span>Встроенных: <b>${r.d.builtin}</b></span><span>Добавлено тобой: <b>${TASKS.length}</b></span><span>Бесплатных из них: <b>${TASKS.filter(t=>t.free).length}</b></span>`;render()}
+function render(){const fn=$('fn').value,fq=$('fq').value.trim().toLowerCase();
+ const list=TASKS.filter(t=>(!fn||t.n==fn)&&(!fq||(t.q+' '+(t.src||'')).toLowerCase().includes(fq)));
+ $('list').innerHTML=list.length?list.map(t=>`<div class="it"><b>${t.n}</b><div><div class="q">${esc(t.q)}</div><div class="m">${esc(t.src||'без источника')} · ответ: ${esc(t.n<=13?t.a:t.ans)}${t.has_img?' · рисунок':''} ${t.free?'<span class="pill">бесплатно</span>':''}</div></div><div class="acts"><button class="btn ghost sm" data-e="${t.id}" type="button">Изменить</button><button class="btn ghost sm" data-d="${t.id}" type="button">Удалить</button></div></div>`).join(''):'<p class="hint">Пока пусто. Добавь первую задачу слева.</p>';
+ $('list').querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>edit(+b.dataset.e));
+ $('list').querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{if(b.dataset.sure){await api('/admin/api/tasks/'+b.dataset.d,'DELETE');if(editId===+b.dataset.d)resetForm();load()}else{b.dataset.sure=1;b.textContent='Точно?';b.classList.add('red');setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Удалить';b.classList.remove('red')}},3000)}})}
+$('fn').onchange=render;$('fq').oninput=render;
+function edit(id){const t=TASKS.find(x=>x.id===id);if(!t)return;editId=id;imgData=null;keepImg=!!t.has_img;
+ $('n').value=t.n;$('src').value=t.src||'';$('free').checked=!!t.free;$('q').value=t.q;$('sol').value=t.sol;$('a').value=t.a??'';$('ans').value=t.ans||'';$('max').value=t.max||'';
+ $('crit').value=t.crit?JSON.parse(t.crit).join('\n'):'';if(t.has_img){$('imgPrev').src='/img/u'+id+'?'+Date.now();$('imgPrev').hidden=false;$('imgDel').hidden=false}else{$('imgPrev').hidden=true;$('imgDel').hidden=true}
+ $('ftitle').textContent='Задача №'+id;$('save').textContent='Сохранить изменения';part();prev();msg('fmsg','');window.scrollTo({top:0,behavior:'smooth'})}
+function show(on){$('login').hidden=on;$('app').hidden=!on;if(on){part();prev();load()}else $('pw').focus()}
+/* ---- вкладки ---- */
+$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('tabs').querySelectorAll('button').forEach(x=>{x.setAttribute('aria-pressed',x===b);$(x.dataset.t).hidden=x!==b});
+ if(b.dataset.t==='tPromos')loadPromos();if(b.dataset.t==='tStats')loadStats();if(b.dataset.t==='tHw')loadHw();if(b.dataset.t==='tVid')vidInit()});
+/* ---- промокоды ---- */
+const rub=n=>Number(n||0).toLocaleString('ru-RU');
+const pkind=()=>{const d=$('pkind').value==='days';$('pvalL').textContent=d?'Дней PRO':'Скидка, %';$('pval').max=d?365:90};
+$('pkind').onchange=pkind;$('pcode').oninput=()=>{const c=$('pcode').value.trim().toUpperCase();$('plink').textContent=c?location.origin+'/?promo='+c:'—'};
+$('pf').onsubmit=async e=>{e.preventDefault();const r=await api('/admin/api/promos','POST',{code:$('pcode').value,kind:$('pkind').value,value:+$('pval').value,maxUses:+$('pmax').value,validDays:+$('pdays').value,note:$('pnote').value});
+ if(r.ok){msg('pmsg','Промокод '+r.d.code+' создан. Ссылка: '+location.origin+'/?promo='+r.d.code,'ok');$('pcode').value='';$('pnote').value='';loadPromos()}else msg('pmsg',r.d.error||'Не получилось создать','err')};
+async function loadPromos(){const r=await api('/admin/api/promos');if(r.status===401){show(false);return}const list=r.d.promos||[];
+ $('plist').innerHTML=list.length?list.map(p=>`<tr><td><span class="code">${esc(p.code)}</span>${p.note?`<div class="hint">${esc(p.note)}</div>`:''}</td><td>${p.kind==='days'?p.value+' дн. PRO':'−'+p.value+'%'}</td><td class="n">${p.used}${p.max_uses?' / '+p.max_uses:''}</td><td>${p.expires?new Date(p.expires).toLocaleDateString('ru-RU'):'бессрочно'}</td><td><button class="btn ghost sm" data-del="${esc(p.code)}" type="button">Удалить</button></td></tr>`).join(''):'<tr><td colspan="5" class="hint">Промокодов пока нет.</td></tr>';
+ $('plist').querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Точно?';b.classList.add('red');return}await api('/admin/api/promos/'+encodeURIComponent(b.dataset.del),'DELETE');loadPromos()})}
+/* ---- группы: домашние задания ---- */
+const HTOP={1:'Планиметрия',2:'Векторы',3:'Стереометрия',4:'Вероятность',5:'Сложная вероятность',6:'Случайные величины',7:'Уравнения',8:'Вычисления',9:'Производная',10:'Моделирование',11:'Текстовые',12:'Графики',13:'Финансы'};
+$('hnums').innerHTML=Object.entries(HTOP).map(([n,t])=>`<label class="hn"><input type="checkbox" value="${n}"><b>${n}</b><span>${t}</span></label>`).join('');
+const hwLink=(c,extra='')=>location.origin+'/?hw='+c+extra;
+$('hf').onsubmit=async e=>{e.preventDefault();const nums=[...$('hnums').querySelectorAll('input:checked')].map(x=>+x.value);
+ if(!nums.length){msg('hmsg','Отметь хотя бы один номер','err');return}
+ const r=await api('/admin/api/hw','POST',{title:$('htitle').value,nums,per:+$('hper').value,deadlineDays:+$('hdays').value});
+ if(r.ok){msg('hmsg','Готово! Ссылка для учеников: '+hwLink(r.d.code),'ok');$('htitle').value='';loadHw();openHw(r.d.code)}else msg('hmsg',r.d.error||'Не получилось создать','err')};
+async function loadHw(){const r=await api('/admin/api/hw');if(r.status===401){show(false);return}const list=r.d.hw||[];
+ $('hlist').innerHTML=list.length?list.map(h=>`<tr><td><b>${esc(h.title)}</b><div class="hint">№ ${h.nums.join(', ')} · по ${h.per} · ${h.deadline?'до '+new Date(h.deadline).toLocaleDateString('ru-RU'):'без срока'}</div></td><td><span class="code">${h.code}</span></td><td class="n">${h.subs}</td><td class="n">${h.avg==null?'—':h.avg+'%'}</td><td><button class="btn ghost sm" data-o="${h.code}" type="button">Открыть</button></td></tr>`).join(''):'<tr><td colspan="5" class="hint">Заданий пока нет. Создай первое слева.</td></tr>';
+ $('hlist').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>openHw(b.dataset.o))}
+async function openHw(code){const r=await api('/admin/api/hw/'+code);if(!r.ok)return;const {hw,tasks,subs}=r.d;const box=$('hdet');box.hidden=false;
+ const link=hwLink(code);const best={};subs.forEach(s=>{const k=s.name.toLowerCase();if(!best[k]||s.score>best[k].score)best[k]=s});const rows=Object.values(best).sort((a,b)=>b.score-a.score||a.time_ms-b.time_ms);
+ const per=tasks.map((t,i)=>rows.length?Math.round(rows.filter(s=>s.res[i]).length/rows.length*100):null);
+ box.innerHTML=`<div class="top" style="margin:0 0 10px"><h2 style="margin:0">${esc(hw.title)}</h2><div class="filters"><button class="btn ghost sm" type="button" id="hcopy">Скопировать ссылку</button><a class="btn ghost sm" target="_blank" rel="noopener" href="${hwLink(code,'&print=1')}" style="text-decoration:none">Печать для учеников</a><a class="btn ghost sm" target="_blank" rel="noopener" href="${hwLink(code,'&print=1&key='+hw.key)}" style="text-decoration:none">Печать с ответами</a><button class="btn ghost sm" type="button" id="hdel">Удалить</button></div></div>
+  <p class="hint">Ссылка для учеников: <span class="code">${esc(link)}</span>. Отправь её в беседу группы. В таблице — лучшая попытка каждого ученика.</p>
+  <div class="tw"><table class="htab"><thead><tr><th>Ученик</th>${tasks.map((t,i)=>`<th class="n" title="${esc(HTOP[t.n]||'')}: ${esc(t.type||'')}">${i+1}<div class="hint">№${t.n}</div></th>`).join('')}<th class="n">Итог</th><th class="n">Время</th><th>Когда</th></tr></thead>
+  <tbody>${rows.length?rows.map(s=>`<tr><td>${esc(s.name)}</td>${s.res.map((ok,i)=>`<td class="n ${ok?'hok':'hbad'}" title="ответ: ${esc(s.answers[i]||'—')}">${ok?'✓':esc(s.answers[i]||'—')}</td>`).join('')}<td class="n"><b>${s.score}/${s.total}</b></td><td class="n">${Math.round(s.time_ms/60000)} мин</td><td class="hint">${new Date(s.created_at).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</td></tr>`).join(''):`<tr><td colspan="${tasks.length+4}" class="hint">Пока никто не сдал.</td></tr>`}
+  <tr class="hsum"><td>Решили, %</td>${per.map(x=>`<td class="n ${x==null?'':x<50?'hbad':x>=80?'hok':''}">${x==null?'—':x+'%'}</td>`).join('')}<td colspan="3" class="hint">Правильные ответы: ${tasks.map((t,i)=>`${i+1}) ${String(t.a).replace('.',',')}`).join('; ')}</td></tr></tbody></table></div>
+  ${subs.length>rows.length?`<p class="hint">Всего попыток: ${subs.length} (некоторые решали несколько раз).</p>`:''}`;
+ $('hcopy').onclick=async()=>{try{await navigator.clipboard.writeText(link);$('hcopy').textContent='Скопировано'}catch(e){prompt('Ссылка',link)}};
+ $('hdel').onclick=async()=>{if(!$('hdel').dataset.sure){$('hdel').dataset.sure=1;$('hdel').textContent='Удалить вместе с результатами?';$('hdel').classList.add('red');return}
+  await api('/admin/api/hw/'+code,'DELETE');box.hidden=true;loadHw()}}
+/* ---- видео для ТикТока: рисуем на canvas и записываем MediaRecorder ---- */
+const VF='Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',VW=1080,VH=1920;let VT=null,VLAY=null,vInit=false;
+function vrr(x,X,Y,W,H,R){x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath()}
+function vbg(x){x.fillStyle='#0b1020';x.fillRect(0,0,VW,VH);[[VW*.15,VH*.15,VW*.75,'rgba(124,92,255,.5)'],[VW*.95,VH*.8,VW*.8,'rgba(0,194,255,.3)']].forEach(([cx,cy,r,c])=>{const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,c);g.addColorStop(1,'rgba(11,16,32,0)');x.fillStyle=g;x.fillRect(0,0,VW,VH)});
+ const lg=x.createLinearGradient(80,100,170,190);lg.addColorStop(0,'#7c5cff');lg.addColorStop(1,'#00c2ff');x.fillStyle=lg;vrr(x,80,110,84,84,20);x.fill();x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.font=`900 56px ${VF}`;x.fillText('∑',122,154);
+ x.textAlign='left';x.font=`800 52px ${VF}`;x.fillText('Arsinus',186,154);x.textAlign='right';x.fillStyle='#a2aac6';x.font=`600 36px ${VF}`;x.fillText('arsmath.ru',VW-80,154)}
+// текст с формулами → набор «токенов»: слова и картинки формул (MathJax SVG без foreignObject не портит canvas)
+async function vtokens(html,color){const out=[];const txt=html.replace(/<br\s*\/?>/gi,' \n ').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
+ const parts=txt.split(/(\$[^$]+\$)/);await MathJax.startup.promise;
+ for(const p of parts){if(!p)continue;if(p[0]==='$'&&p.length>2){const node=MathJax.tex2svg(p.slice(1,-1),{display:false});const svg=node.querySelector('svg');
+   const w=parseFloat(svg.getAttribute('width')),h=parseFloat(svg.getAttribute('height'));const va=parseFloat((svg.getAttribute('style')||'').replace(/.*vertical-align:\s*/,''))||0;
+   svg.setAttribute('xmlns','http://www.w3.org/2000/svg');svg.setAttribute('color',color);svg.style.color=color;
+   const src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.outerHTML.replace(/currentColor/g,color));
+   const img=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});if(img)out.push({img,wex:w,hex:h,vex:va})}
+  else p.split(/(\s+)/).forEach(w=>{if(w.includes('\n'))out.push({br:1});else if(w.trim())out.push({w})})}
+ return out}
+function vlayout(x,toks,size,maxW){const ex=size*.52;const lines=[[]];let lw=0;const sp=size*.28;x.font=`600 ${size}px ${VF}`;
+ for(const t of toks){if(t.br){lines.push([]);lw=0;continue}const w=t.img?t.wex*ex:x.measureText(t.w).width;if(lw+w>maxW&&lines[lines.length-1].length){lines.push([]);lw=0}lines[lines.length-1].push({...t,pw:w});lw+=w+sp}
+ const mh=Math.max(0,...toks.filter(t=>t.img).map(t=>t.hex*ex));return{lines:lines.filter(l=>l.length),size,ex,sp,lh:Math.max(size*1.45,mh*1.2)}}
+function vfit(x,toks,maxW,maxH,sizes){for(const s of sizes){const L=vlayout(x,toks,s,maxW);if(L.lines.length*L.lh<=maxH)return L}return vlayout(x,toks,sizes[sizes.length-1],maxW)}
+function vdraw(x,L,y0,color,align='center'){x.fillStyle=color;x.font=`600 ${L.size}px ${VF}`;x.textBaseline='alphabetic';x.textAlign='left';
+ L.lines.forEach((ln,i)=>{const tw=ln.reduce((s,t)=>s+t.pw,0)+L.sp*(ln.length-1);let cx=align==='center'?(VW-tw)/2:90;const base=y0+i*L.lh+L.size;
+  ln.forEach(t=>{if(t.img){const h=t.hex*L.ex;x.drawImage(t.img,cx,base-h-t.vex*L.ex,t.pw,h)}else x.fillText(t.w,cx,base);cx+=t.pw+L.sp})});x.textAlign='center';return y0+L.lines.length*L.lh}
+async function vnew(){const sel=+$('vn').value;let t;for(let k=0;k<40;k++){const n=sel||1+Math.floor(Math.random()*12);const g=G[n]();if(!g.svg&&String(g.q).length<330){t={n,...g};break}}
+ if(!t){msg('vmsg','Для этого номера все задачи с рисунком — выбери другой','err');return}
+ VT=t;const x=$('vcan').getContext('2d');VLAY={q:await vtokens(t.q,'#ffffff'),s:await vtokens(t.s,'#e8ebf7')};
+ $('vinfo').textContent=`Задание ${t.n} · ${t.type} · ответ ${String(t.a).replace('.',',')}`;vframe(x,(+$('vsec').value+2.6)*1000);msg('vmsg','')}
+function vdur(){const S=+$('vsec').value;return{hook:2600,solve:S*1000,ans:5000,cta:3200,S}}
+function vframe(x,t){const D=vdur();vbg(x);const q=VLAY.q,T=VT;x.textAlign='center';
+ const fade=(a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
+ if(t<D.hook){const k=fade(0,400);x.globalAlpha=k;x.fillStyle='#a2aac6';x.font=`700 44px ${VF}`;x.textBaseline='alphabetic';x.fillText(`ЕГЭ · ПРОФИЛЬ · ЗАДАНИЕ ${T.n}`,VW/2,760);
+  const hook=$('vhook').value.replace('{s}',D.S);x.fillStyle='#fff';let fs=110;x.font=`900 ${fs}px ${VF}`;while(x.measureText(hook).width>940&&fs>50){fs-=6;x.font=`900 ${fs}px ${VF}`}
+  const sc=1+.08*(1-k);x.save();x.translate(VW/2,930);x.scale(sc,sc);x.fillText(hook,0,0);x.restore();x.globalAlpha=1;return}
+ const t1=t-D.hook;
+ // задача
+ x.fillStyle='rgba(255,255,255,.06)';vrr(x,60,300,VW-120,1000,40);x.fill();x.fillStyle='#a2aac6';x.font=`700 38px ${VF}`;x.textAlign='center';x.textBaseline='alphabetic';x.fillText(`ЗАДАНИЕ ${T.n} · ${String(T.type||'').toUpperCase()}`,VW/2,380);
+ const L=vfit(x,q,VW-200,820,[66,60,54,48,44,40,36]);const qh=L.lines.length*L.lh;vdraw(x,L,300+80+(900-qh)/2,'#ffffff');
+ if(t1<D.solve){const left=D.solve-t1,frac=left/D.solve;const cy=1560;
+  x.lineWidth=22;x.strokeStyle='rgba(255,255,255,.1)';x.beginPath();x.arc(VW/2,cy,130,0,Math.PI*2);x.stroke();
+  const g=x.createLinearGradient(VW/2-130,0,VW/2+130,0);g.addColorStop(0,'#7c5cff');g.addColorStop(1,'#00c2ff');x.strokeStyle=left<3000?'#ff5c72':g;x.lineCap='round';
+  x.beginPath();x.arc(VW/2,cy,130,-Math.PI/2,-Math.PI/2+Math.PI*2*frac);x.stroke();x.fillStyle='#fff';x.font=`900 120px ${VF}`;x.textBaseline='middle';x.fillText(String(Math.ceil(left/1000)),VW/2,cy+6);
+  x.textBaseline='alphabetic';x.fillStyle='#a2aac6';x.font=`600 44px ${VF}`;x.fillText('Поставь на паузу, если не успеваешь',VW/2,1790);return}
+ const t2=t1-D.solve;
+ if(t2<D.ans){const k=fade(0,350);x.globalAlpha=k;x.fillStyle='rgba(47,210,122,.14)';vrr(x,60,1340,VW-120,480,40);x.fill();
+  x.fillStyle='#2fd27a';x.font=`900 92px ${VF}`;x.textBaseline='alphabetic';x.fillText('Ответ: '+String(T.a).replace('.',',').replace('-','−'),VW/2,1450);
+  const S=vfit(x,VLAY.s,VW-200,300,[44,40,36,32,28]);vdraw(x,S,1490,'#e8ebf7');x.globalAlpha=1;return}
+ const k=fade(D.solve+D.ans+D.hook,D.solve+D.ans+D.hook+400);x.globalAlpha=k;x.fillStyle='#0b1020ee';x.fillRect(0,1330,VW,590);
+ x.fillStyle='#fff';x.font=`900 72px ${VF}`;x.textBaseline='alphabetic';x.fillText($('vcta').value,VW/2,1480);
+ x.fillStyle='#a2aac6';x.font=`600 46px ${VF}`;x.fillText('Тысячи таких задач и пробники ЕГЭ —',VW/2,1580);
+ const g=x.createLinearGradient(VW/2-260,0,VW/2+260,0);g.addColorStop(0,'#9b85ff');g.addColorStop(1,'#22d3ff');x.fillStyle=g;x.font=`900 84px ${VF}`;x.fillText('arsmath.ru',VW/2,1700);x.globalAlpha=1}
+function vidInit(){if(vInit)return;vInit=true;$('vn').innerHTML+=Object.entries(HTOP).filter(([n])=>n<=12).map(([n,t])=>`<option value="${n}">${n} · ${t}</option>`).join('');
+ const prev=()=>{if(VT)vframe($('vcan').getContext('2d'),(+$('vsec').value+2.6)*1000)};['vhook','vcta','vsec'].forEach(id=>$(id).addEventListener('input',prev));
+ $('vnew').onclick=vnew;$('vn').onchange=vnew;
+ $('vcover').onclick=()=>{if(!VT)return;const c=$('vcan');vframe(c.getContext('2d'),1200);c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`arsinus-oblozhka-${VT.n}.png`;a.click();prev()})};
+ $('vrec').onclick=async()=>{if(!VT)return;const c=$('vcan'),x=c.getContext('2d');if(!c.captureStream||!window.MediaRecorder){msg('vmsg','Этот браузер не умеет записывать видео. Открой админку в Chrome или Safari на компьютере.','err');return}
+  const types=['video/mp4;codecs=avc1.42E01E','video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'];const mime=types.find(t=>MediaRecorder.isTypeSupported(t))||'';
+  const D=vdur(),total=D.hook+D.solve+D.ans+D.cta;const st=c.captureStream(30);const rec=new MediaRecorder(st,mime?{mimeType:mime,videoBitsPerSecond:6e6}:{});const chunks=[];
+  rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};const b=$('vrec');b.disabled=true;$('vnew').disabled=true;
+  const done=new Promise(r=>rec.onstop=r);rec.start(250);const t0=performance.now();
+  await new Promise(res=>{const step=()=>{const t=performance.now()-t0;vframe(x,Math.min(t,total-1));b.textContent=`Запись… ${Math.ceil((total-t)/1000)} с`;if(t<total)requestAnimationFrame(step);else res()};requestAnimationFrame(step)});
+  rec.stop();await done;b.disabled=false;$('vnew').disabled=false;b.textContent='Записать видео';
+  const ext=(rec.mimeType||mime).includes('mp4')?'mp4':'webm';const blob=new Blob(chunks,{type:rec.mimeType||mime||'video/webm'});const url=URL.createObjectURL(blob);
+  $('vout').innerHTML=`<div class="msg ok">Готово! <a href="${url}" download="arsinus-zadanie-${VT.n}.${ext}">Скачать видео (${ext.toUpperCase()}, ${(blob.size/1e6).toFixed(1)} МБ)</a>${ext==='webm'?'<br>Формат WebM загружается в ТикТок с компьютера (tiktok.com/upload). Для телефона запиши в Safari или новом Chrome — будет MP4.':''}</div><video src="${url}" controls playsinline style="width:200px;border-radius:10px;margin-top:8px"></video>`};
+ const wait=()=>window.MathJax&&MathJax.tex2svg?MathJax.startup.promise.then(vnew):setTimeout(wait,300);wait()}
+/* ---- статистика ---- */
+$('sper').onchange=loadStats;
+$('bf').onsubmit=async e=>{e.preventDefault();if(!$('bgo').dataset.sure){$('bgo').dataset.sure=1;$('bgo').textContent='Точно отправить всем?';setTimeout(()=>{delete $('bgo').dataset.sure;$('bgo').textContent='Отправить всем'},4000);return}
+ delete $('bgo').dataset.sure;$('bgo').disabled=true;$('bgo').textContent='Отправляю…';
+ const r=await api('/admin/api/push','POST',{title:$('btitle').value,body:$('bbody').value,url:$('burl').value});$('bgo').disabled=false;$('bgo').textContent='Отправить всем';
+ if(r.ok)msg('bmsg',`Доставлено: ${r.d.sent} из ${r.d.total}. Отписавшихся убрано: ${r.d.removed}. Ошибок: ${r.d.failed}.`,'ok');else msg('bmsg',r.d.error||'Не получилось отправить','err');loadStats()};
+async function loadStats(){const r=await api('/admin/api/stats?days='+$('sper').value);if(r.status===401){show(false);return}const d=r.d,t=d.totals;
+ const conv=t.users?Math.round(t.payers/t.users*1000)/10:0;
+ $('kpis').innerHTML=[['Визиты',rub(t.visits)],['Регистрации',rub(t.users)],['Платящие',rub(t.payers)],['Конверсия в оплату',conv+'%'],['Выручка',rub(t.revenue)+' ₽'],['Активный PRO сейчас',rub(t.activePro)],['Подписаны на push',rub(t.pushSubs)],['В Telegram-боте',rub(t.tgUsers||0)]].map(([k,v])=>`<div class="kpi"><small>${k}</small><b>${v}</b></div>`).join('');
+ const empty=c=>`<tr><td colspan="${c}" class="hint">Пока нет данных.</td></tr>`;
+ $('ssrc').innerHTML=d.sources.length?d.sources.map(s=>`<tr><td>${esc(s.source)}</td><td class="n">${rub(s.visits)}</td><td class="n">${rub(s.signups)}</td><td class="n">${rub(s.payers)}</td><td class="n">${rub(s.revenue)}</td></tr>`).join(''):empty(5);
+ $('sref').innerHTML=d.referrers.length?d.referrers.map(x=>`<tr><td>${esc(x.name)} <span class="hint code">${esc(x.code||'')}</span></td><td class="n">${x.invited}</td><td class="n">${x.paid}</td></tr>`).join(''):empty(3);
+ $('sprom').innerHTML=d.promos.length?d.promos.map(x=>`<tr><td class="code">${esc(x.code)}</td><td class="n">${x.payments}</td><td class="n">${rub(x.revenue)}</td><td class="n">${rub(x.discount)}</td></tr>`).join(''):empty(4);
+ $('bcount').textContent='Получат: '+rub(t.pushSubs);
+ const ai=d.ai;if(ai){const st=(on,today,cap)=>on?`<span class="pill">включён</span> сегодня <b>${today}</b> из ${cap}`:'<span class="pill" style="background:var(--bad-soft);color:var(--pen)">выключен — на сайте «скоро»</span>';
+  $('aiState').innerHTML=`<span>Ментор: ${st(ai.mentor,ai.today.mentor,ai.mentorCap)}</span><span>Фото: ${st(ai.photo,ai.today.photo,ai.photoCap)}</span><span>За период: <b>≈ ${rub(ai.total.cost)} ₽</b> (${rub(ai.total.mentor)} сообщ., ${rub(ai.total.photo)} фото)</span>`;
+  $('sai').innerHTML=ai.daily.length?ai.daily.map(x=>`<tr><td>${esc(x.day)}</td><td class="n">${rub(x.mentor)}</td><td class="n">${rub(x.photo)}</td><td class="n">${rub(x.cost)}</td></tr>`).join(''):empty(4)}
+ $('sday').innerHTML=d.daily.length?d.daily.map(x=>`<tr><td>${esc(x.day)}</td><td class="n">${x.payments}</td><td class="n">${rub(x.revenue)}</td></tr>`).join(''):empty(3)}
+$('lf').onsubmit=async e=>{e.preventDefault();const r=await api('/admin/api/login','POST',{password:$('pw').value});if(r.ok)show(true);else msg('lmsg',r.d.error||'Не получилось войти','err')};
+$('logout').onclick=async()=>{await api('/admin/api/logout','POST');show(false)};
+api('/admin/api/me').then(r=>show(!!(r.d&&r.d.admin))).catch(()=>show(false));
+})();
+</script>
+</body>
+</html>

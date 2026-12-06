@@ -1,0 +1,58 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Подпись релиза: android/keystore.properties (не коммитить!) или переменные окружения в CI
+def ks = new Properties()
+def ksFile = rootProject.file('keystore.properties')
+if (ksFile.exists()) ksFile.withInputStream { ks.load(it) }
+def sec = { String k, String env -> ks.getProperty(k) ?: System.getenv(env) }
+
+android {
+    namespace 'ru.arsmath.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'ru.arsmath.app'
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+        // адрес сайта, который открывает приложение
+        buildConfigField 'String', 'SITE_URL', '"https://arsmath.ru"'
+    }
+
+    signingConfigs {
+        release {
+            def store = sec('storeFile', 'ARSINUS_KEYSTORE')
+            if (store) {
+                storeFile file(store)
+                storePassword sec('storePassword', 'ARSINUS_KEYSTORE_PASSWORD')
+                keyAlias sec('keyAlias', 'ARSINUS_KEY_ALIAS')
+                keyPassword sec('keyPassword', 'ARSINUS_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (signingConfigs.release.storeFile) signingConfig signingConfigs.release
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.13.1'
+}

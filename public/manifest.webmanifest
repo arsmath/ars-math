@@ -1,0 +1,23 @@
+{
+  "name": "Arsinus — ЕГЭ по профильной математике",
+  "short_name": "Arsinus",
+  "description": "Тренажёр ЕГЭ-2027 по профильной математике: задачи с решениями, пробники 3:55, 3D-сечения и бесконечные аналоги.",
+  "lang": "ru",
+  "id": "/",
+  "start_url": "/?utm_source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "categories": ["education"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Тренажёр", "url": "/?utm_source=pwa#trainer", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "3D-сечения", "url": "/?utm_source=pwa#sections", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
