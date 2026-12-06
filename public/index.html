@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Arsinus — подготовка к ЕГЭ-2027 по профильной математике: тренажёр по всем 20 номерам, пробники с таймером 3:55, 3D-сечения и бесконечные аналоги задач.">
+<meta name="description" content="Arsinus — подготовка к ЕГЭ по профильной математике: тренажёр по всем 19 номерам, пробники с таймером 3:55, 3D-сечения и бесконечные аналоги задач.">
 <meta name="theme-color" content="#0b1020">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -34,7 +34,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Arsinus">
 <meta property="og:title" content="Arsinus — профильная математика, которую можно покрутить">
-<meta property="og:description" content="Тренажёр ЕГЭ-2027 по номерам, пробники 3:55, 3D-сечения и бесконечные аналоги. Бесплатно.">
+<meta property="og:description" content="Тренажёр ЕГЭ по номерам, пробники 3:55, 3D-сечения и бесконечные аналоги. Бесплатно.">
 <meta property="og:url" content="https://arsmath.ru/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236d4dff'/%3E%3Ctext x='32' y='46' font-family='Arial' font-weight='900' font-size='40' text-anchor='middle' fill='white'%3E%E2%88%91%3C/text%3E%3C/svg%3E">
 <title>Arsinus</title>
@@ -179,7 +179,7 @@ nav a.nl:hover{color:var(--ink)}
 .goals{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
 .goals button{font:800 1.1rem var(--f-display);border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 18px;cursor:pointer}
 .goals button[aria-pressed="true"]{background:var(--pen);border-color:var(--pen);color:#fff}
-.goalmap{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin-top:22px}
+.goalmap{display:grid;grid-template-columns:repeat(19,1fr);gap:4px;margin-top:22px}
 .goalmap div{aspect-ratio:1;max-width:100%;border:1.5px solid var(--line);display:grid;place-items:center;font:700 .82rem var(--f-mono);color:var(--muted);border-radius:4px;transition:all .2s;position:relative}
 .goalmap div small{position:absolute;bottom:1px;right:3px;font-size:.55rem;opacity:.8}
 .goalmap div.on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
@@ -1032,7 +1032,7 @@ html.gated,html.gated body{overflow:hidden}
 <header><div class="wrap">
   <a class="logo" href="#top">Ar<em>sin</em>us</a>
   <nav>
-    <a class="nl" href="#sections">Сечения</a><a class="nl" href="#trainer">Тренажёр</a><a class="nl" href="#mentor" data-ai-only="mentor">ИИ-ментор</a><a class="nl" href="#ege">ЕГЭ-2027</a><a class="nl" href="#price">Тарифы</a>
+    <a class="nl" href="#sections">Сечения</a><a class="nl" href="#trainer">Тренажёр</a><a class="nl" href="#mentor" data-ai-only="mentor">ИИ-ментор</a><a class="nl" href="#ege">ЕГЭ</a><a class="nl" href="#price">Тарифы</a>
     <button class="installbtn" id="installBtn" type="button" hidden aria-label="Установить приложение">📲<span>Приложение</span></button>
     <div class="acct" id="acct"></div>
     <button class="coinchip" id="coinChip" type="button" hidden aria-label="Мои сигмы"><span>Σ</span><b>0</b></button>
@@ -1043,7 +1043,7 @@ html.gated,html.gated body{overflow:hidden}
 <main id="top">
 <section class="hero" id="sections"><div class="wrap">
   <div class="margin">
-    <div class="eyebrow">ЕГЭ-2027 · профильная математика</div>
+    <div class="eyebrow">ЕГЭ · профильная математика</div>
     <h1 style="margin-top:14px">Хватит зубрить. <span class="circled">Покрути<svg viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M14 64 C 12 18, 180 6, 192 52 C 200 94, 64 114, 20 86 C 4 72, 18 38, 64 28"/></svg></span> сам.</h1>
     <p class="lead">Строй сечения в 3D, решай бесконечный тренажёр первой части<span data-ai-only="mentor"> и разбирай задачи с ИИ-ментором, который не подсказывает ответ, а учит думать</span><span data-ai-off="mentor">, пиши пробники с таймером 3:55 и следи за прогнозом балла</span>.</p>
     <div class="ctas">
@@ -1051,7 +1051,7 @@ html.gated,html.gated body{overflow:hidden}
       <a class="btn ghost" href="#mentor" data-ai-only="mentor">Спросить ментора</a><a class="btn ghost" href="#trainer" data-ai-off="mentor" data-tab-go="quiz">Мой балл за 5 минут</a>
     </div>
     <div class="nums4">
-      <div><b>20</b><span>заданий ЕГЭ-2027</span></div>
+      <div><b>19</b><span>заданий ЕГЭ, все в тренажёре</span></div>
       <div><b class="bankN">99</b><span>задач в банке по прототипам ФИПИ</span></div>
       <div><b>3:55</b><span>пробники с таймером</span></div>
       <div><b class="typeN">144</b><span>тип задач-аналогов с новыми числами</span></div>
@@ -1086,18 +1086,18 @@ html.gated,html.gated body{overflow:hidden}
   <div class="feat">
     <a href="#sections"><div class="k">3D-СЕЧЕНИЯ</div><h3>Сечение любой фигуры за 3 касания</h3><p>Куб, пирамида, тетраэдр, призма. Видно форму, площадь и угол с основанием. Для задания 15 то, что надо.</p></a>
     <a href="#mentor" data-ai-only="mentor"><div class="k">ИИ-МЕНТОР</div><h3>Не решает за тебя</h3><p>Задаёт наводящие вопросы и ловит ошибку в рассуждении. Можно скинуть задачу прямо из тренажёра.</p></a>
-    <a href="#trainer"><div class="k">ТРЕНАЖЁР ПО НОМЕРАМ</div><h3>Выбрал номер — решаешь его тип</h3><p>Все 20 номеров ЕГЭ-2027: банк задач по прототипам ФИПИ, решения, подсказки и бесконечные аналоги.</p></a>
-    <a href="#trainer"><div class="k">ПРОБНИКИ 3:55</div><h3>Как на настоящем экзамене</h3><p>20 заданий, таймер на 3 часа 55 минут, автопроверка первой части и самопроверка второй по критериям ФИПИ.</p></a>
-    <a href="#trainer" data-ai-only="photo"><div class="k">ПРОВЕРКА ФОТО</div><h3>ИИ проверяет вторую часть</h3><p>Сфоткал решение 14–20 — получил балл по критериям ФИПИ, список ошибок и что дописать до полного балла.</p></a>
+    <a href="#trainer"><div class="k">ТРЕНАЖЁР ПО НОМЕРАМ</div><h3>Выбрал номер — решаешь его тип</h3><p>Все 19 номеров ЕГЭ: банк задач по прототипам ФИПИ, решения, подсказки и бесконечные аналоги.</p></a>
+    <a href="#trainer"><div class="k">ПРОБНИКИ 3:55</div><h3>Как на настоящем экзамене</h3><p>19 заданий, таймер на 3 часа 55 минут, автопроверка первой части и самопроверка второй по критериям ФИПИ.</p></a>
+    <a href="#trainer" data-ai-only="photo"><div class="k">ПРОВЕРКА ФОТО</div><h3>ИИ проверяет вторую часть</h3><p>Сфоткал решение 13–19 — получил балл по критериям ФИПИ, список ошибок и что дописать до полного балла.</p></a>
     <a href="#formulas"><div class="k">ФОРМУЛЫ И КАРТОЧКИ</div><h3>Всё, что знать наизусть</h3><p>Справочник с поиском и карточки «знаю / повторить».</p></a>
   </div>
 </div></section>
 
 <section id="ege"><div class="wrap">
-  <div class="eyebrow">ЕГЭ-2027</div>
+  <div class="eyebrow">ЕГЭ по профилю</div>
   <h2 style="margin-top:8px">Какой балл тебе нужен?</h2>
-  <p class="sub">По проекту ФИПИ в 2027 году заданий станет 20. Выбери цель, и мы подсветим номера, которые нужно решать стабильно.</p>
-  <div class="examfacts"><span>часть 1: <b>1–13</b>, краткий ответ</span><span>часть 2: <b>14–20</b>, развёрнутое решение</span><span>максимум <b>33</b> первичных</span><span><b>3 ч 55 мин</b></span></div>
+  <p class="sub">В экзамене 19 заданий. Выбери цель, и мы подсветим номера, которые нужно решать стабильно.</p>
+  <div class="examfacts"><span>часть 1: <b>1–12</b>, краткий ответ</span><span>часть 2: <b>13–19</b>, развёрнутое решение</span><span>максимум <b>32</b> первичных</span><span><b>3 ч 55 мин</b></span></div>
   <div class="goals" role="group" aria-label="Целевой балл">
     <button data-g="40">40+</button><button data-g="70" aria-pressed="true">70+</button><button data-g="80">80+</button><button data-g="90">90+</button>
   </div>
@@ -1109,7 +1109,7 @@ html.gated,html.gated body{overflow:hidden}
 <section id="trainer" class="band"><div class="wrap">
   <div class="thead">
     <div>
-      <div class="eyebrow">Тренажёр ЕГЭ-2027</div>
+      <div class="eyebrow">Тренажёр ЕГЭ</div>
       <h2 style="margin-top:8px">Решай по номерам или пиши пробник</h2>
     </div>
     <div class="modes" id="ttabs" role="group" aria-label="Режим тренажёра">
@@ -1311,7 +1311,7 @@ html.gated,html.gated body{overflow:hidden}
     <h2 style="margin-top:8px">Что уже работает</h2>
     <ul class="st">
       <li><span class="pill done">ГОТОВО</span>3D-конструктор сечений: 4 фигуры</li>
-      <li><span class="pill done">ГОТОВО</span>Тренажёр по всем 20 номерам ЕГЭ-2027</li><li><span class="pill done">ГОТОВО</span>Пробники с таймером 3:55 и самопроверкой</li>
+      <li><span class="pill done">ГОТОВО</span>Тренажёр по всем 19 номерам ЕГЭ</li><li><span class="pill done">ГОТОВО</span>Пробники с таймером 3:55 и самопроверкой</li>
       <li data-ai-only="mentor"><span class="pill done">ГОТОВО</span>ИИ-ментор с наводящими вопросами</li>
       <li><span class="pill done">ГОТОВО</span>Вход через VK ID и подписка PRO</li>
       <li><span class="pill done">ГОТОВО</span>Работа над ошибками и прогноз балла</li><li><span class="pill done">ГОТОВО</span>Конструктор своего варианта и перевод в тестовые баллы</li>
@@ -1323,8 +1323,8 @@ html.gated,html.gated body{overflow:hidden}
     <div class="eyebrow">Вопросы</div>
     <h2 style="margin-top:8px">Частые вопросы</h2>
     <details><summary>Нужна регистрация?</summary><p>Решать можно без входа, прогресс тогда хранится в браузере. Вход через VK ID сохраняет прогресс в аккаунте и открывает ИИ-ментора.</p></details>
-    <details><summary>Откуда задачи?</summary><p>Банк составлен по прототипам открытого банка заданий ФИПИ и по проекту демоверсии ЕГЭ-2027: те же формулировки и типы, нумерация 2027 года. Аналоги генерируются по этим прототипам: тот же тип задачи, новые числа.</p></details>
-    <details><summary>Как устроен пробник?</summary><p>20 заданий и таймер на 3 часа 55 минут, как на экзамене. Часть 1 проверяется сразу после завершения. Решения части 2 пишешь на листке, а потом сверяешь с эталоном и ставишь себе баллы по критериям ФИПИ.</p></details>
+    <details><summary>Откуда задачи?</summary><p>Банк составлен по прототипам открытого банка заданий ФИПИ : те же формулировки, типы и нумерация, что на экзамене. Аналоги генерируются по этим прототипам: тот же тип задачи, новые числа.</p></details>
+    <details><summary>Как устроен пробник?</summary><p>19 заданий и таймер на 3 часа 55 минут, как на экзамене. Часть 1 проверяется сразу после завершения. Решения части 2 пишешь на листке, а потом сверяешь с эталоном и ставишь себе баллы по критериям ФИПИ.</p></details>
     <details data-ai-only="mentor"><summary>ИИ-ментор просто даст ответ?</summary><p>Нет. Он устроен как репетитор: задаёт вопросы и даёт подсказки по шагам. Ответ ты находишь сам, поэтому он и запоминается.</p></details>
     <details><summary>Что даёт подписка?</summary><p>Бесплатно доступен весь функционал, но с ограничениями: первые задачи каждого номера, один пробник, 3 аналога и 15 проверок в день. PRO открывает весь банк, все пробники, работу над ошибками, прогноз балла<span data-ai-only="mentor"> и 100 сообщений ментору в день</span>. Оплата на 30 или 90 дней, без автопродления.</p></details>
     <details><summary>Работает с телефона?</summary><p>Да, сайт сделан в первую очередь под телефон. Сечения крутятся пальцем.</p></details>
@@ -1365,7 +1365,7 @@ window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{font
 
 <script>
 (function(){
-/* Генератор задач 1–13 (ЕГЭ-2027) по типам прототипов открытого банка.
+/* Генератор задач части 1 по типам прототипов открытого банка.
    Формулировки и числа — собственные. Формулы — LaTeX в $...$.
    GT[n] — список [название типа, функция]; G[n]() — случайный тип этого номера. */
 const T=String.raw;
@@ -1523,7 +1523,7 @@ const GT={
 };
 const G={};for(const n in GT)G[n]=()=>{const[name,fn]=P(GT[n]);const t=fn();t.type=name;return t};
 
-/* Дополнительные типы задач 1–13 (ЕГЭ-2027) по прототипам открытого банка ФИПИ.
+/* Дополнительные типы задач части 1 по прототипам открытого банка ФИПИ.
    Формулировки и числа собственные, генерируются случайно. Подключается после gens.js
    и добавляет типы в GT[n]; формат тот же: {q, a, s, svg?}. */
 const GX={
@@ -1669,6 +1669,13 @@ const GX={
 ],
 };
 for(const n in GX)GT[n].push(...GX[n]);
+/* Генераторы писались под проект 2027 (20 номеров). Переводим в нумерацию ЕГЭ: 19 заданий, часть 1 — 1–12.
+   Бывший 9 делится на 8 (производная) и 12 (наибольшее/наименьшее), проценты из бывшего 13 идут в 10,
+   «случайные величины» и кредиты (во второй части это задание 16) в генератор части 1 не входят. */
+(function(){const o=Object.assign({},GT),ex=/Наименьш|наибольш|экстремум|минимум|максимум|k²\/x/;for(const k in GT)delete GT[k];
+ Object.assign(GT,{1:o[1],2:o[2],3:o[3],4:o[4],5:o[5],6:o[7],7:o[8],8:o[9].filter(t=>!ex.test(t[0])),9:o[10],
+  10:o[11].concat(o[13].filter(t=>/[Вв]клад|Налог|скидка|Акции/.test(t[0]))),11:o[12],12:o[9].filter(t=>ex.test(t[0]))});
+ for(const k in G)delete G[k];for(const n in GT)G[n]=()=>{const[name,fn]=P(GT[n]);const t=fn();t.type=name;return t}})();
 
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -1819,28 +1826,33 @@ const SEC=(function(){
  svg.addEventListener('pointerup',()=>drag=false);svg.addEventListener('pointercancel',()=>drag=false);set(60)})();
 
 /* =================== ЦЕЛЬ =================== */
-(function(){const PTS={14:2,15:3,16:2,17:2,18:3,19:4,20:4};
- const G2={40:{on:[1,2,3,4,7,8,9,11],t:'Для 40+ хватит уверенной базы первой части: планиметрия, векторы, стереометрия, вероятность, уравнения, вычисления, производная и текстовые задачи. Главное — не терять баллы на арифметике.'},
- 70:{on:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,16],t:'Для 70+ нужна вся первая часть без ошибок и задания 14 и 16 из второй. Это реально за учебный год регулярных занятий.'},
- 80:{on:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17],t:'Для 80+ добавляются стереометрия 15 (тут помогут 3D-сечения) и новое задание 17 на оптимизацию (наибольшее значение в прикладной задаче через производную). Важно аккуратное оформление.'},
- 90:{on:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],t:'Для 90+ нужна почти вся вторая часть, включая планиметрию 18 и параметр 19. Задача 20 на теорию чисел — запас прочности.'}};
- const m=$('goalmap');for(let n=1;n<=20;n++){const d=document.createElement('div');d.innerHTML=n+(PTS[n]?`<small>${PTS[n]}</small>`:'');d.title=n>13?`Часть 2, до ${PTS[n]} баллов`:'Часть 1, 1 балл';if(n>13)d.classList.add('p2');m.appendChild(d)}
- function show(g){[...m.children].forEach((d,i)=>d.classList.toggle('on',G2[g].on.includes(i+1)));$('goaltext').textContent=G2[g].t+' Шкала перевода баллов на 2027 год ещё не опубликована, ориентир примерный.';document.querySelectorAll('.goals button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g==g))}
+(function(){const PTS={13:2,14:3,15:2,16:2,17:3,18:4,19:4};
+ const G2={40:{on:[1,2,3,4,6,7,8,10],t:'Для 40+ хватит уверенной базы первой части: планиметрия, векторы, стереометрия, вероятность, уравнения, вычисления, производная и текстовые задачи. Главное — не терять баллы на арифметике.'},
+ 70:{on:[1,2,3,4,5,6,7,8,9,10,11,12,13,15],t:'Для 70+ нужна вся первая часть без ошибок и задания 13 и 15 из второй. Это реально за учебный год регулярных занятий.'},
+ 80:{on:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],t:'Для 80+ добавляются стереометрия 14 (тут помогут 3D-сечения) и экономическая задача 16. Важно аккуратное оформление.'},
+ 90:{on:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],t:'Для 90+ нужна почти вся вторая часть, включая планиметрию 17 и параметр 18. Задача 19 на теорию чисел — запас прочности.'}};
+ const m=$('goalmap');for(let n=1;n<=19;n++){const d=document.createElement('div');d.innerHTML=n+(PTS[n]?`<small>${PTS[n]}</small>`:'');d.title=n>12?`Часть 2, до ${PTS[n]} баллов`:'Часть 1, 1 балл';if(n>12)d.classList.add('p2');m.appendChild(d)}
+ function show(g){[...m.children].forEach((d,i)=>d.classList.toggle('on',G2[g].on.includes(i+1)));$('goaltext').textContent=G2[g].t+' Перевод в тестовые баллы по шкале прошлых лет.';document.querySelectorAll('.goals button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g==g))}
  document.querySelectorAll('.goals button').forEach(b=>b.onclick=()=>show(b.dataset.g));show(70)})();
 
 window.ARS_THEORY=[{"n": 4, "title": "Теория вероятностей", "file": "ege-04-veroyatnost.pdf", "pages": 4, "kb": 608}];
 /* =================== БАНК, ТРЕНАЖЁР, ПРОБНИКИ, ПРОГРЕСС =================== */
-const TOP={1:'Планиметрия',2:'Векторы',3:'Стереометрия',4:'Вероятность',5:'Сложная вероятность',6:'Случайные величины',7:'Уравнения',8:'Вычисления',9:'Функции и производная',10:'Моделирование',11:'Текстовые задачи',12:'Графики функций',13:'Финансы и кредиты',
- 14:'Уравнения',15:'Стереометрия',16:'Неравенства',17:'Оптимизация',18:'Планиметрия',19:'Параметр',20:'Теория чисел'};
-const MAXP={14:2,15:3,16:2,17:2,18:3,19:4,20:4};
-const NEW={6:1,13:1,17:1};
-const HINT={1:T`Сумма углов треугольника $180^\circ$; в прямоугольном: $\sin A=\dfrac{a}{c}$, $\cos A=\dfrac{b}{c}$, $c^2=a^2+b^2$.`,2:T`$\vec a\cdot\vec b=x_1x_2+y_1y_2=|\vec a||\vec b|\cos\varphi$, $|\vec a|=\sqrt{x^2+y^2}$.`,3:T`$V_{\text{пар}}=abc$, $V_{\text{конуса}}=\tfrac13\pi R^2h$; при подобии с коэффициентом $k$ объём меняется в $k^3$ раз.`,4:T`$P=\dfrac{m}{n}$: благоприятные исходы делим на все.`,5:T`Независимые события перемножаются: $P(AB)=P(A)P(B)$. «Хотя бы один» считай через $1-P(\text{ни одного})$.`,6:T`$M(X)=\sum x_ip_i$, $\sum p_i=1$, $D(X)=M(X^2)-(M(X))^2$; для $n$ бросков монеты $M=np$, $D=np(1-p)$.`,7:T`Приведи к одному основанию или используй $\log_a b=c\iff a^c=b$. Не забывай проверку.`,8:T`$a^m a^n=a^{m+n}$, $\log_a x+\log_a y=\log_a xy$, $a^{\log_a b}=b$.`,9:T`Ищи $y'=0$. Максимум: знак $y'$ меняется с «+» на «−». Наибольшее/наименьшее — сравни экстремумы и концы отрезка.`,10:T`Подставь известные величины в формулу и вырази нужную. Для «не менее» решай неравенство.`,11:T`Время $=\dfrac{S}{v}$. По течению $v+u$, против $v-u$. Проценты: умножай на $(1\pm\tfrac{p}{100})$.`,12:T`Найди параметры по отмеченным точкам с целыми координатами, затем подставь нужный $x$.`,13:T`Кредит с равными платежами: $x(q^{n-1}+\dots+q+1)=Sq^n$, где $q=1+\tfrac{r}{100}$. Дифференцированный: долг убывает равномерно, проценты — арифметическая прогрессия. Изменение на $p\%$ — умножение на $(1\pm\tfrac{p}{100})$.`,
- 14:T`Сведи к простейшим уравнениям (замена, формулы двойного угла), отбор делай по окружности или двойным неравенством.`,15:T`Введи координаты или построй линейный угол. Расстояние до плоскости — через объём или перпендикуляр.`,16:T`Сначала ОДЗ, потом замена и метод интервалов. Следи за граничными точками.`,17:T`Запиши величину как функцию одной переменной, найди область определения, производную и её нули. Обоснуй максимум сменой знака производной с «+» на «−».`,18:T`Ищи подобные треугольники и пары равных углов. Для вычислений: теорема косинусов, формула Герона, площади.`,19:T`Нарисуй графики: где параметр — подвижная прямая или окружность. Считай точки пересечения.`,20:T`Смотри на чётность и остатки, ищи пример для «да» и инвариант для «нет».`};
+/* ЕГЭ по профильной математике: 19 заданий. Часть 1 — 1–12 (краткий ответ), часть 2 — 13–19.
+   Часть текстов писалась под проект 2027 года (20 номеров): to19 (src/hints.js) переводит такие словари в нумерацию ЕГЭ. */
+const TOP={1:'Планиметрия',2:'Векторы',3:'Стереометрия',4:'Вероятность',5:'Сложная вероятность',6:'Уравнения',7:'Вычисления',8:'Производная',9:'Прикладные задачи',10:'Текстовые задачи',11:'Графики функций',12:'Наибольшее и наименьшее',
+ 13:'Уравнения',14:'Стереометрия',15:'Неравенства',16:'Экономическая задача',17:'Планиметрия',18:'Параметр',19:'Теория чисел'};
+const MAXP={13:2,14:3,15:2,16:2,17:3,18:4,19:4};
+const NEW={};
+const HINT=to19({1:T`Сумма углов треугольника $180^\circ$; в прямоугольном: $\sin A=\dfrac{a}{c}$, $\cos A=\dfrac{b}{c}$, $c^2=a^2+b^2$.`,2:T`$\vec a\cdot\vec b=x_1x_2+y_1y_2=|\vec a||\vec b|\cos\varphi$, $|\vec a|=\sqrt{x^2+y^2}$.`,3:T`$V_{\text{пар}}=abc$, $V_{\text{конуса}}=\tfrac13\pi R^2h$; при подобии с коэффициентом $k$ объём меняется в $k^3$ раз.`,4:T`$P=\dfrac{m}{n}$: благоприятные исходы делим на все.`,5:T`Независимые события перемножаются: $P(AB)=P(A)P(B)$. «Хотя бы один» считай через $1-P(\text{ни одного})$.`,6:T`$M(X)=\sum x_ip_i$, $\sum p_i=1$, $D(X)=M(X^2)-(M(X))^2$; для $n$ бросков монеты $M=np$, $D=np(1-p)$.`,7:T`Приведи к одному основанию или используй $\log_a b=c\iff a^c=b$. Не забывай проверку.`,8:T`$a^m a^n=a^{m+n}$, $\log_a x+\log_a y=\log_a xy$, $a^{\log_a b}=b$.`,9:T`Ищи $y'=0$. Максимум: знак $y'$ меняется с «+» на «−». Наибольшее/наименьшее — сравни экстремумы и концы отрезка.`,10:T`Подставь известные величины в формулу и вырази нужную. Для «не менее» решай неравенство.`,11:T`Время $=\dfrac{S}{v}$. По течению $v+u$, против $v-u$. Проценты: умножай на $(1\pm\tfrac{p}{100})$.`,12:T`Найди параметры по отмеченным точкам с целыми координатами, затем подставь нужный $x$.`,13:T`Кредит с равными платежами: $x(q^{n-1}+\dots+q+1)=Sq^n$, где $q=1+\tfrac{r}{100}$. Дифференцированный: долг убывает равномерно, проценты — арифметическая прогрессия. Изменение на $p\%$ — умножение на $(1\pm\tfrac{p}{100})$.`,
+ 14:T`Сведи к простейшим уравнениям (замена, формулы двойного угла), отбор делай по окружности или двойным неравенством.`,15:T`Введи координаты или построй линейный угол. Расстояние до плоскости — через объём или перпендикуляр.`,16:T`Сначала ОДЗ, потом замена и метод интервалов. Следи за граничными точками.`,17:T`Запиши величину как функцию одной переменной, найди область определения, производную и её нули. Обоснуй максимум сменой знака производной с «+» на «−».`,18:T`Ищи подобные треугольники и пары равных углов. Для вычислений: теорема косинусов, формула Герона, площади.`,19:T`Нарисуй графики: где параметр — подвижная прямая или окружность. Считай точки пересечения.`,20:T`Смотри на чётность и остатки, ищи пример для «да» и инвариант для «нет».`},{12:9});
 const EXAM_MS=(3*60+55)*60*1000;
 let BANK=null,BY={},DEMO_PRO=false;
 const newRun=()=>{const x=gameUse('life');if(x)toast('❤️ Доп. жизнь из магазина: у тебя 4 жизни');return{score:0,lives:3+x,max:3+x}};
 const HOME=location.origin+location.pathname.replace(/[^/]*$/,'');
 let stats=store.get('ars-stats',{})||{},p2s=store.get('ars-p2',{})||{},errs=store.get('ars-errs',[])||[],exams=store.get('ars-exams',{})||{};
+// прогресс, набранный при нумерации проекта 2027 (20 номеров), переводим в нумерацию ЕГЭ (19 номеров) один раз
+if(store.get('ars-fmt',0)!==19){stats=to19(stats);p2s=to19(p2s);Object.values(exams).forEach(e=>{if(e&&e.p2map)e.p2map=to19(e.p2map)});errs=[];
+ store.set('ars-stats',stats);store.set('ars-p2',p2s);store.set('ars-exams',exams);store.set('ars-errs',errs);store.set('ars-srs',[]);store.set('ars-fmt',19)}
 function save(){store.set('ars-stats',stats);store.set('ars-p2',p2s);store.set('ars-errs',errs);store.set('ars-exams',exams);sync()}
 const isPro=()=>!!((typeof ME!=='undefined'&&ME&&ME.premium)||DEMO_PRO);
 const locked=t=>!t||t.locked||(!t.free&&!t.gen&&!isPro());
@@ -1866,7 +1878,7 @@ function lockedCard(n){const d=document.createElement('article');d.className='ta
  <div class="lockmsg"><span class="pill pro">PRO</span><b>Эта задача доступна в PRO</b><span>В бесплатном доступе первые задачи каждого номера. В PRO — весь банк и бесконечные аналоги.</span><button class="btn sm red" type="button">Открыть PRO</button></div>`;
  d.querySelector('button').onclick=toPrice;return d}
 
-function taskCard(t,o={}){const n=t.n,p2=n>13;const d=document.createElement('article');d.className='task'+(p2?' p2':'');
+function taskCard(t,o={}){const n=t.n,p2=n>12;const d=document.createElement('article');d.className='task'+(p2?' p2':'');
  d.innerHTML=`<div class="no">${n}</div><div class="topic">Задание ${n} · ${TOP[n]}${NEW[n]?' · <span class="new">новое в 2027</span>':''}${t.gen?` · <span class="new">аналог${t.type?': '+t.type.toLowerCase():''}</span>`:''}${p2?` · до ${t.max||MAXP[n]} баллов`:''}${t.src?` · <span class="src">${esc(t.src)}</span>`:''}</div>
  <div class="q">${t.q}</div>${t.svg||''}
  ${p2?`<div class="answer"><span class="note">Решение пишешь на листке, как на экзамене.</span></div>`:`<div class="answer"><label for="a_${t.id}">Ответ:</label><input class="ans" id="a_${t.id}" inputmode="decimal" autocomplete="off" maxlength="10"><span class="verdict" aria-live="polite"></span></div>`}
@@ -1900,19 +1912,19 @@ function revealP2(d,t,record){if(d.dataset.done)return;d.dataset.done=1;const mx
 
 /* ---------- по номерам ---------- */
 let cur={n:1,i:0},streak=0,analogsToday=()=>store.get('ars-an-'+new Date().toISOString().slice(0,10),0);
-function renderNumPicker(){const mk=(a,b)=>{let h='';for(let n=a;n<=b;n++){const s=stats[n],q=p2s[n];const pct=n<=13?(s&&s.all?Math.round(s.ok/s.all*100):0):(q&&q.max?Math.round(q.sum/q.max*100):0);
+function renderNumPicker(){const mk=(a,b)=>{let h='';for(let n=a;n<=b;n++){const s=stats[n],q=p2s[n];const pct=n<=12?(s&&s.all?Math.round(s.ok/s.all*100):0):(q&&q.max?Math.round(q.sum/q.max*100):0);
   h+=`<button type="button" class="nb" data-n="${n}" aria-pressed="${n===cur.n}" title="${TOP[n]}"><b>${n}</b><small>${TOP[n]}</small><i style="width:${pct}%"></i></button>`}return h};
- $('numPick').innerHTML=`<div class="prow"><span class="eyebrow">Часть 1 · краткий ответ</span><div class="nbs">${mk(1,13)}</div></div><div class="prow"><span class="eyebrow">Часть 2 · развёрнутое решение</span><div class="nbs p2">${mk(14,20)}</div></div>`;
+ $('numPick').innerHTML=`<div class="prow"><span class="eyebrow">Часть 1 · краткий ответ</span><div class="nbs">${mk(1,12)}</div></div><div class="prow"><span class="eyebrow">Часть 2 · развёрнутое решение</span><div class="nbs p2">${mk(13,19)}</div></div>`;
  $('numPick').querySelectorAll('.nb').forEach(b=>b.onclick=()=>{streak=0;openNum(+b.dataset.n,0);$('numHead').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})})}
 function openNum(n,i){if(!BANK)return;cur={n,i};const list=BY[n]||[];const fr=list.filter(t=>!locked(t)).length;
  $('numPick').querySelectorAll('.nb').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));
- $('numHead').innerHTML=`<div><div class="eyebrow">Задание ${n}${n>13?` · часть 2 · до ${MAXP[n]} баллов`:' · часть 1'}</div><h3>${TOP[n]}${NEW[n]?' <span class="pill wip">новое в 2027</span>':''}</h3>${theoryBtn(n)}</div>
+ $('numHead').innerHTML=`<div><div class="eyebrow">Задание ${n}${n>12?` · часть 2 · до ${MAXP[n]} баллов`:' · часть 1'}</div><h3>${TOP[n]}${NEW[n]?' <span class="pill wip">новое в 2027</span>':''}</h3>${theoryBtn(n)}</div>
   <div class="dots" role="group" aria-label="Задачи банка">${list.map((t,k)=>`<button type="button" class="dot${locked(t)?' lk':''}" aria-pressed="${k===i}" aria-label="Задача ${k+1}${locked(t)?', PRO':''}">${locked(t)?'🔒':k+1}</button>`).join('')}</div>
   <div class="bankinfo">В банке ${list.length} · доступно тебе ${fr}${isPro()?'':' · остальное в PRO'}</div>`;
  $('numHead').querySelectorAll('.dot').forEach((b,k)=>b.onclick=()=>openNum(n,k));
  const t=list[i];$('numTask').innerHTML='';$('numTask').appendChild(locked(t)?lockedCard(n):taskCard(t));
- const an=n<=13;const left=isPro()?'∞':Math.max(0,3-analogsToday());
- $('numFoot').innerHTML=`<button class="btn ghost sm" id="prevT" type="button" ${i===0?'disabled':''}>← Назад</button><button class="btn sm" id="nextT" type="button" ${i>=list.length-1?'disabled':''}>Следующая →</button>${an?`<button class="btn sm red" id="anT" type="button">Аналог · ${left}</button>`:''}${n===14||n===16?'<button class="btn sm red" id="stepT" type="button">🪜 Решить по шагам</button>':''}`;
+ const an=n<=12;const left=isPro()?'∞':Math.max(0,3-analogsToday());
+ $('numFoot').innerHTML=`<button class="btn ghost sm" id="prevT" type="button" ${i===0?'disabled':''}>← Назад</button><button class="btn sm" id="nextT" type="button" ${i>=list.length-1?'disabled':''}>Следующая →</button>${an?`<button class="btn sm red" id="anT" type="button">Аналог · ${left}</button>`:''}${n===13||n===15?'<button class="btn sm red" id="stepT" type="button">🪜 Решить по шагам</button>':''}`;
  if($('stepT'))$('stepT').onclick=()=>{$('numHead').querySelectorAll('.dot').forEach(b=>b.setAttribute('aria-pressed','false'));stepTrainer(n,$('numTask'));$('numTask').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})};
  $('prevT').onclick=()=>openNum(n,i-1);$('nextT').onclick=()=>openNum(n,i+1);
  if(an)$('anT').onclick=()=>{if(!isPro()){const u=analogsToday();if(u>=3){paywall('Бесплатно — 3 аналога в день. В PRO аналогов сколько угодно: каждый раз новые числа к любому номеру.');return}store.set('ars-an-'+new Date().toISOString().slice(0,10),u+1)}
@@ -1925,31 +1937,31 @@ function updStat(){const tot=Object.values(stats).reduce((a,s)=>[a[0]+s.ok,a[1]+
 /* ---------- пробники и свой вариант ---------- */
 const exKey=v=>'ars-exam-'+v;
 function examState(v){return store.get(exKey(v),null)}
-/* примерный перевод: шкала прошлых лет (32 первичных), официальной шкалы на 2027 год нет */
+/* перевод первичных баллов в тестовые по шкале прошлых лет (32 первичных) */
 const SCALE_OLD=[0,6,11,17,22,27,34,40,46,52,58,64,70,72,74,76,78,80,82,84,86,88,90,92,94,95,96,97,98,99,100,100,100];
 const toTest=p=>SCALE_OLD[Math.max(0,Math.min(32,p))];
 function getVariant(id){
  if(id==='custom'){const c=store.get('ars-custom',null);return c?{id,custom:true,title:'Свой вариант',tasks:c.tasks,ms:c.ms}:null}
  const v=BANK.variants.find(x=>x.id===id);if(!v)return null;return{id,title:v.title,free:v.free,tasks:v.tasks.map(tid=>BANK.tasks.find(t=>t.id===tid)),ms:EXAM_MS}}
-const maxOf=tasks=>({p1:tasks.filter(t=>t.n<=13).length,p2:tasks.filter(t=>t.n>13).reduce((a,t)=>a+(t.max||MAXP[t.n]),0)});
+const maxOf=tasks=>({p1:tasks.filter(t=>t.n<=12).length,p2:tasks.filter(t=>t.n>12).reduce((a,t)=>a+(t.max||MAXP[t.n]),0)});
 function activeExam(){const ids=['custom',...BANK.variants.map(v=>v.id)];return ids.find(id=>{const s=examState(id);return s&&!s.done})}
 
 const dur=ms=>{const m=Math.round(ms/60000),h=Math.floor(m/60),r=m%60;return(h?h+' ч':'')+(h&&r?' ':'')+(r?r+' мин':'')||'0 мин'};
-let cons={nums:new Set([1,2,3,4,5,6,7,8,9,10,11,12,13]),per:1,time:'auto'};
+let cons={nums:new Set([1,2,3,4,5,6,7,8,9,10,11,12]),per:1,time:'auto'};
 function renderExamTab(){if(!BANK)return;const box=$('tab-exam');
  if(box.dataset.view==='run'&&activeExam())return;
  box.dataset.view='lobby';const pro=isPro();
- if(!cons.init){cons.nums=new Set(Array.from({length:pro?13:6},(_,k)=>k+1));cons.init=1}
+ if(!cons.init){cons.nums=new Set(Array.from({length:pro?12:6},(_,k)=>k+1));cons.init=1}
  const cs=examState('custom'),cr=exams.custom;
- box.innerHTML=`<p class="sub" style="margin-top:0">Пробники — 20 заданий в формате ЕГЭ-2027 с таймером на 3 часа 55 минут. Или собери свой вариант из нужных номеров. Часть 1 проверяется автоматически, часть 2 — по критериям ФИПИ сам или через ИИ по фото. Можно закрыть страницу: таймер и ответы сохранятся.</p>
+ box.innerHTML=`<p class="sub" style="margin-top:0">Пробники — 19 заданий в формате ЕГЭ с таймером на 3 часа 55 минут. Или собери свой вариант из нужных номеров. Часть 1 проверяется автоматически, часть 2 — по критериям ФИПИ сам или через ИИ по фото. Можно закрыть страницу: таймер и ответы сохранятся.</p>
  <div class="vgrid">${BANK.variants.map(v=>{const s=examState(v.id),r=exams[v.id],lk=!v.free&&!pro;
   let st='Не начат',act='Начать';if(s&&!s.done){st=`Идёт · осталось ${hms(s.start+EXAM_MS-Date.now())}`;act='Продолжить'}else if(r){st=`Результат: <b>${r.score} из 33</b> · ≈${toTest(r.score)} тестовых`;act='Решить заново'}
-  return`<div class="vcard${lk?' lk':''}"><div class="vt"><b>${v.title}</b>${v.free?'<span class="pill done">бесплатно</span>':isPro()?'':'<span class="pill pro">PRO</span>'}</div><div class="vm">20 заданий · 3:55 · максимум 33 балла</div><div class="vs">${st}</div>
+  return`<div class="vcard${lk?' lk':''}"><div class="vt"><b>${v.title}</b>${v.free?'<span class="pill done">бесплатно</span>':isPro()?'':'<span class="pill pro">PRO</span>'}</div><div class="vm">19 заданий · 3:55 · максимум 32 балла</div><div class="vs">${st}</div>
   <div class="ctas">${lk?'<button class="btn sm red" data-pro>Открыть в PRO</button>':`<button class="btn sm${s&&!s.done?' red':''}" data-start="${v.id}">${act}</button>${r?`<button class="btn sm ghost" data-res="${v.id}">Разбор</button>`:''}`}</div></div>`}).join('')}</div>
  <div class="cons">
   <div class="cons-h"><div><div class="eyebrow">Конструктор</div><h3>Собери свой вариант</h3></div>${pro?'':'<span class="pill pro">до 6 задач бесплатно · в PRO без ограничений</span>'}</div>
-  <div class="prow"><span class="eyebrow">Номера · часть 1</span><div class="cchips">${Array.from({length:13},(_,k)=>k+1).map(n=>`<button type="button" class="chip" data-cn="${n}" aria-pressed="${cons.nums.has(n)}" title="${TOP[n]}">${n}</button>`).join('')}</div></div>
-  <div class="prow"><span class="eyebrow">Номера · часть 2</span><div class="cchips">${Array.from({length:7},(_,k)=>k+14).map(n=>`<button type="button" class="chip" data-cn="${n}" aria-pressed="${cons.nums.has(n)}" title="${TOP[n]}">${n}</button>`).join('')}</div></div>
+  <div class="prow"><span class="eyebrow">Номера · часть 1</span><div class="cchips">${Array.from({length:12},(_,k)=>k+1).map(n=>`<button type="button" class="chip" data-cn="${n}" aria-pressed="${cons.nums.has(n)}" title="${TOP[n]}">${n}</button>`).join('')}</div></div>
+  <div class="prow"><span class="eyebrow">Номера · часть 2</span><div class="cchips">${Array.from({length:7},(_,k)=>k+13).map(n=>`<button type="button" class="chip" data-cn="${n}" aria-pressed="${cons.nums.has(n)}" title="${TOP[n]}">${n}</button>`).join('')}</div></div>
   <div class="cons-row">
    <label class="sel">Задач на номер<select id="cPer">${[1,2,3,5].map(k=>`<option value="${k}"${cons.per===k?' selected':''}>${k}</option>`).join('')}</select></label>
    <label class="sel">Таймер<select id="cTime"><option value="auto"${cons.time==='auto'?' selected':''}>по нормам ЕГЭ</option><option value="0"${cons.time==='0'?' selected':''}>без таймера</option><option value="1800000"${cons.time==='1800000'?' selected':''}>30 минут</option><option value="3600000"${cons.time==='3600000'?' selected':''}>1 час</option><option value="${EXAM_MS}"${cons.time===String(EXAM_MS)?' selected':''}>3:55</option></select></label>
@@ -1960,17 +1972,17 @@ function renderExamTab(){if(!BANK)return;const box=$('tab-exam');
  box.querySelectorAll('[data-pro]').forEach(b=>b.onclick=()=>paywall('Пробники №2 и дальше доступны в PRO. Пробник №1 — бесплатно, попробуй его.'));
  box.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{const id=b.dataset.start,s=examState(id);if(!s||s.done)store.set(exKey(id),{start:Date.now(),ans:{},done:false});runExam(id)});
  box.querySelectorAll('[data-res]').forEach(b=>b.onclick=()=>showResults(b.dataset.res));
- const est=()=>{const ts=[...cons.nums].reduce((a,n)=>a+cons.per*(n<=13?6:25),0);return ts*60000};
+ const est=()=>{const ts=[...cons.nums].reduce((a,n)=>a+cons.per*(n<=12?6:25),0);return ts*60000};
  const sum=()=>{const n=cons.nums.size*cons.per;const tm=cons.time==='auto'?est():+cons.time;$('cSum').textContent=n?`${n} ${n%10===1&&n%100!==11?'задача':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'задачи':'задач'} · ${tm?'таймер '+dur(tm):'без таймера'}${!pro&&n>6?' · бесплатно до 6 задач':''}`:'Выбери хотя бы один номер'};
  box.querySelectorAll('[data-cn]').forEach(b=>b.onclick=()=>{const n=+b.dataset.cn;cons.nums.has(n)?cons.nums.delete(n):cons.nums.add(n);b.setAttribute('aria-pressed',cons.nums.has(n));sum()});
- box.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const q=b.dataset.q;cons.nums=new Set(q==='p1'?Array.from({length:13},(_,k)=>k+1):q==='p2'?Array.from({length:7},(_,k)=>k+14):q==='all'?Array.from({length:20},(_,k)=>k+1):[]);
+ box.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const q=b.dataset.q;cons.nums=new Set(q==='p1'?Array.from({length:12},(_,k)=>k+1):q==='p2'?Array.from({length:7},(_,k)=>k+13):q==='all'?Array.from({length:19},(_,k)=>k+1):[]);
   box.querySelectorAll('[data-cn]').forEach(x=>x.setAttribute('aria-pressed',cons.nums.has(+x.dataset.cn)));sum()});
  $('cPer').onchange=e=>{cons.per=+e.target.value;sum()};$('cTime').onchange=e=>{cons.time=e.target.value;sum()};
  if($('cCont'))$('cCont').onclick=()=>runExam('custom');if($('cRes'))$('cRes').onclick=()=>showResults('custom');
  $('cGo').onclick=()=>{const nums=[...cons.nums].sort((a,b)=>a-b);if(!nums.length){toast('Выбери хотя бы один номер');return}
   const total=nums.length*cons.per;if(!pro&&total>6){paywall('Бесплатно — свой вариант до 6 задач. В PRO собирай варианты любого размера из всего банка и бесконечных аналогов.');return}
   const tasks=[];let k=0;for(const n of nums){const pool=(BY[n]||[]).filter(t=>!locked(t));const used=new Set();
-   for(let i=0;i<cons.per;i++){let t;if(n<=13&&(i>=pool.length||Math.random()<.6)){const g=G[n]();t={id:'cg'+Date.now()+'_'+(k++),n,gen:1,q:g.q,a:g.a,sol:g.s,svg:g.svg}}
+   for(let i=0;i<cons.per;i++){let t;if(n<=12&&(i>=pool.length||Math.random()<.6)){const g=G[n]();t={id:'cg'+Date.now()+'_'+(k++),n,gen:1,q:g.q,a:g.a,sol:g.s,svg:g.svg}}
     else{const left=pool.filter(x=>!used.has(x.id));if(!left.length)break;t=P(left);used.add(t.id)}tasks.push(t)}}
   if(!tasks.length){toast('Для выбранных номеров нет доступных задач');return}
   if(tasks.length<total)toast(`Собрано задач: ${tasks.length}. В части 2 ${pro?'в банке':'бесплатно'} пока не хватает задач на выбранное количество.`);
@@ -1982,12 +1994,12 @@ function runExam(id){const v=getVariant(id);const s=examState(id);if(!v||!s){ren
  if(tasks.some(t=>locked(t))){paywall('Этот пробник доступен в PRO.');store.set(exKey(id),null);renderExamTab();return}
  const mx=maxOf(tasks);
  box.innerHTML=`<div class="exbar" id="exbar"><div><div class="eyebrow">${v.title}</div><b class="clock" id="clock">${v.ms?hms(v.ms):'без таймера'}</b></div><div class="exprog" id="exprog"></div><div class="exact" id="exact"><button class="btn sm red" id="exFinish" type="button">Завершить</button></div></div>
- <div class="exnav${tasks.length>20?' many':''}" id="exnav">${tasks.map((t,i)=>`<a href="#ex_${i}" data-i="${i}" class="${t.n>13?'p2':''}" title="Задание ${t.n}">${t.n}</a>`).join('')}</div><div class="tasks" id="exTasks"></div>
+ <div class="exnav${tasks.length>20?' many':''}" id="exnav">${tasks.map((t,i)=>`<a href="#ex_${i}" data-i="${i}" class="${t.n>12?'p2':''}" title="Задание ${t.n}">${t.n}</a>`).join('')}</div><div class="tasks" id="exTasks"></div>
  <div class="tfoot"><button class="btn red" id="exFinish2" type="button">Завершить и проверить</button><span class="muted">Ответы сохраняются автоматически.</span></div>`;
  const wrap=$('exTasks');tasks.forEach((t,i)=>{const c=taskCard(t,{exam:true});c.id='ex_'+i;wrap.appendChild(c);
   const inp=c.querySelector('input');if(inp){inp.value=s.ans[i]||'';inp.addEventListener('input',()=>{const st=examState(id);st.ans[i]=inp.value;store.set(exKey(id),st);prog()})}});
  $('exnav').querySelectorAll('a').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById('ex_'+a.dataset.i).scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})});
- function prog(){const st=examState(id);const done=tasks.filter((t,i)=>t.n<=13&&(st.ans[i]||'').trim()).length;$('exprog').innerHTML=mx.p1?`Часть 1: <b>${done} / ${mx.p1}</b>`:'Часть 2: решения на листке';
+ function prog(){const st=examState(id);const done=tasks.filter((t,i)=>t.n<=12&&(st.ans[i]||'').trim()).length;$('exprog').innerHTML=mx.p1?`Часть 1: <b>${done} / ${mx.p1}</b>`:'Часть 2: решения на листке';
   $('exnav').querySelectorAll('a').forEach(a=>a.classList.toggle('filled',!!(st.ans[a.dataset.i]||'').trim()))}
  prog();
  const ask=()=>{$('exact').innerHTML=`<span class="muted">Точно завершить?</span><button class="btn sm red" id="exYes" type="button">Да</button><button class="btn sm ghost" id="exNo" type="button">Нет</button>`;
@@ -2001,17 +2013,17 @@ function runExam(id){const v=getVariant(id);const s=examState(id);if(!v||!s){ren
  $('trainer').scrollIntoView({behavior:reduce?'auto':'smooth'})}
 
 function finishExam(id){clearInterval(exTimer);const v=getVariant(id);const st=examState(id);st.done=true;st.end=Date.now();
- let p1=0;v.tasks.forEach((t,i)=>{if(t.n>13)return;const a=parse(st.ans[i]||'');const ok=a!==null&&Math.abs(a-t.a)<1e-6;if(ok)p1++;
+ let p1=0;v.tasks.forEach((t,i)=>{if(t.n>12)return;const a=parse(st.ans[i]||'');const ok=a!==null&&Math.abs(a-t.a)<1e-6;if(ok)p1++;
   const s=stats[t.n]||(stats[t.n]={ok:0,all:0});s.all++;if(ok)s.ok++;if(!t.gen){errs=errs.filter(x=>x!==t.id);if(!ok)errs.push(t.id)}});
  st.p1=p1;st.p2={};store.set(exKey(id),st);const time=v.ms?Math.min(v.ms,st.end-st.start):st.end-st.start;
  exams[id]={score:p1,p1,p2:0,time,date:st.end,custom:!!v.custom,max:maxOf(v.tasks)};save();gameEv('exam',{p1});showResults(id)}
 
 function showResults(id){const v=getVariant(id);const st=examState(id)||{ans:{},p2:{}};if(!v){renderExamTab();return}const box=$('tab-exam');box.dataset.view='res';const tasks=v.tasks;const mx=maxOf(tasks);const full=!v.custom;
  box.innerHTML=`<div class="result"><div><div class="eyebrow">${v.title} · первичные баллы</div><div class="big"><span id="exTotal">0</span> / ${mx.p1+mx.p2}</div></div>${full?`<div><div class="eyebrow">≈ тестовые</div><div class="big red" id="exTest">0</div></div>`:''}${mx.p1?`<div><div class="eyebrow">часть 1</div><div class="big sm">${st.p1||0} / ${mx.p1}</div></div>`:''}${mx.p2?`<div><div class="eyebrow">часть 2</div><div class="big sm"><span id="exP2">0</span> / ${mx.p2}</div></div>`:''}<div><div class="eyebrow">время</div><div class="big sm">${hms((v.ms?Math.min(v.ms,(st.end||Date.now())-st.start):(st.end||Date.now())-st.start))}</div></div>
- <p>${mx.p2?'Оцени вторую часть по критериям: нажми, сколько баллов поставил бы эксперт, или проверь фото через ИИ. ':''}${full?'Тестовые баллы — примерный перевод по шкале прошлых лет: официальной шкалы на 2027 год с 33 первичными баллами пока нет.':''}</p></div>
- ${mx.p1?`<div class="restable">${tasks.map((t,i)=>{if(t.n>13)return'';const a=st.ans[i]||'',pv=parse(a),ok=pv!==null&&Math.abs(pv-t.a)<1e-6;return`<div class="rr ${ok?'ok':'bad'}"><b>${t.n}</b><span>${a?esc(a):'—'}</span><span>${fmt(t.a)}</span><i>${ok?'✓':'✗'}</i></div>`}).join('')}</div>`:''}
+ <p>${mx.p2?'Оцени вторую часть по критериям: нажми, сколько баллов поставил бы эксперт, или проверь фото через ИИ. ':''}${full?'Тестовые баллы — перевод по шкале прошлых лет, официальная шкала на 2027 год может немного отличаться.':''}</p></div>
+ ${mx.p1?`<div class="restable">${tasks.map((t,i)=>{if(t.n>12)return'';const a=st.ans[i]||'',pv=parse(a),ok=pv!==null&&Math.abs(pv-t.a)<1e-6;return`<div class="rr ${ok?'ok':'bad'}"><b>${t.n}</b><span>${a?esc(a):'—'}</span><span>${fmt(t.a)}</span><i>${ok?'✓':'✗'}</i></div>`}).join('')}</div>`:''}
  <div class="tasks" id="resP2"></div><div class="tfoot"><button class="btn" id="exBack" type="button">К вариантам</button>${mx.p1?'<button class="btn ghost" id="exP1" type="button">Разбор части 1</button>':''}</div><div class="tasks" id="resP1"></div>`;
- tasks.forEach((t,i)=>{if(t.n<=13)return;let c;c=taskCard(t,{exam:true,photo:true,onScore:sc=>{const b=c.querySelector('.selfscore [data-p="'+sc+'"]');if(b)b.click()}});revealP2(c,t,false);const m=t.max||MAXP[t.n];const ss=document.createElement('div');ss.className='selfscore';
+ tasks.forEach((t,i)=>{if(t.n<=12)return;let c;c=taskCard(t,{exam:true,photo:true,onScore:sc=>{const b=c.querySelector('.selfscore [data-p="'+sc+'"]');if(b)b.click()}});revealP2(c,t,false);const m=t.max||MAXP[t.n];const ss=document.createElement('div');ss.className='selfscore';
   ss.innerHTML=`<span>Баллы за задание ${t.n}:</span><div class="chips">${Array.from({length:m+1},(_,k)=>`<button type="button" class="chip" data-p="${k}" aria-pressed="${(st.p2||{})[i]===k}">${k}</button>`).join('')}</div>`;c.appendChild(ss);
   ss.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const s2=examState(id);s2.p2=s2.p2||{};s2.p2[i]=+b.dataset.p;store.set(exKey(id),s2);ss.querySelectorAll('[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));tot()});$('resP2').appendChild(c)});
  function tot(){const s2=examState(id)||{p2:{}};const p2=Object.values(s2.p2||{}).reduce((a,b)=>a+b,0);if($('exP2'))$('exP2').textContent=p2;$('exTotal').textContent=(s2.p1||0)+p2;if($('exTest'))$('exTest').textContent=toTest((s2.p1||0)+p2);
@@ -2019,16 +2031,16 @@ function showResults(id){const v=getVariant(id);const st=examState(id)||{ans:{},
  tot();
  if(full){const sb=shareBtn('📸 Поделиться',()=>{const sc=+$('exTotal').textContent||0,ts=toTest(sc);return{kicker:v.title+' · пробник ЕГЭ',emoji:ts>=80?'🏆':ts>=60?'💪':'📝',big:ts+' баллов',sub:`${sc} первичных из 33 в пробнике с таймером 3:55`,text:`Написал пробник ЕГЭ по профилю на ${ts} баллов. Проверь себя:`,url:HOME+'?utm_source=exam#trainer'}});box.querySelector('.tfoot').appendChild(sb)}
  $('exBack').onclick=()=>{renderExamTab()};
- if($('exP1'))$('exP1').onclick=()=>{const w=$('resP1');if(w.childElementCount){w.innerHTML='';return}tasks.forEach((t,i)=>{if(t.n>13)return;const c=taskCard(t,{exam:true});const inp=c.querySelector('input');inp.value=st.ans[i]||'';const pv=parse(inp.value);const ok=pv!==null&&Math.abs(pv-t.a)<1e-6;
+ if($('exP1'))$('exP1').onclick=()=>{const w=$('resP1');if(w.childElementCount){w.innerHTML='';return}tasks.forEach((t,i)=>{if(t.n>12)return;const c=taskCard(t,{exam:true});const inp=c.querySelector('input');inp.value=st.ans[i]||'';const pv=parse(inp.value);const ok=pv!==null&&Math.abs(pv-t.a)<1e-6;
   c.classList.add(ok?'ok':'bad');inp.disabled=true;c.querySelector('.verdict').textContent=ok?'верно!':'ответ: '+fmt(t.a);const so=c.querySelector('.sol');so.hidden=false;so.innerHTML='<b>Решение.</b> '+t.sol;tex(so);w.appendChild(c)})};
  $('trainer').scrollIntoView({behavior:reduce?'auto':'smooth'})}
 
 /* ---------- прогресс ---------- */
-function forecast(){let p1=0;for(let n=1;n<=13;n++){const s=stats[n];if(s&&s.all>=2)p1+=s.ok/s.all}
- let p2=0;for(let n=14;n<=20;n++){const s=p2s[n];let r=s&&s.max?s.sum/s.max:null;const ex=Object.values(exams).filter(e=>e.p2map&&e.p2map[n]!=null);if(ex.length){const er=ex.reduce((a,e)=>a+e.p2map[n],0)/(ex.length*MAXP[n]);r=r==null?er:(r+er)/2}if(r!=null)p2+=r*MAXP[n]}
+function forecast(){let p1=0;for(let n=1;n<=12;n++){const s=stats[n];if(s&&s.all>=2)p1+=s.ok/s.all}
+ let p2=0;for(let n=13;n<=19;n++){const s=p2s[n];let r=s&&s.max?s.sum/s.max:null;const ex=Object.values(exams).filter(e=>e.p2map&&e.p2map[n]!=null);if(ex.length){const er=ex.reduce((a,e)=>a+e.p2map[n],0)/(ex.length*MAXP[n]);r=r==null?er:(r+er)/2}if(r!=null)p2+=r*MAXP[n]}
  return{p1:Math.round(p1),p2:Math.round(p2),total:Math.round(p1+p2)}}
 function renderProgress(){const box=$('tab-prog');if(!box)return;
- let bars='';for(let n=1;n<=20;n++){const s=n<=13?stats[n]:p2s[n];const pct=s?(n<=13?(s.all?s.ok/s.all:0):(s.max?s.sum/s.max:0)):0;const cnt=s?(n<=13?`${s.ok}/${s.all}`:`${s.sum}/${s.max} б.`):'—';
+ let bars='';for(let n=1;n<=19;n++){const s=n<=12?stats[n]:p2s[n];const pct=s?(n<=12?(s.all?s.ok/s.all:0):(s.max?s.sum/s.max:0)):0;const cnt=s?(n<=12?`${s.ok}/${s.all}`:`${s.sum}/${s.max} б.`):'—';
   bars+=`<div class="pbar"><b>${n}</b><span>${TOP[n]}</span><div class="track"><i style="width:${Math.round(pct*100)}%" class="${pct>=.8?'g':pct>=.5?'y':'r'}"></i></div><em>${cnt}</em></div>`}
  const f=forecast(),pro=isPro();
  const errList=errs.slice(-30).reverse().map(id=>{const t=BANK&&BANK.tasks.find(x=>x.id===id);return t?`<button type="button" class="erow" data-id="${id}"><b>${t.n}</b><span>${TOP[t.n]}</span><em>задача ${t.idx+1}</em></button>`:''}).join('');
@@ -2037,7 +2049,7 @@ function renderProgress(){const box=$('tab-prog');if(!box)return;
   <div class="pcard"><h3>Точность по номерам</h3><p class="muted">Часть 1 — доля верных ответов, часть 2 — баллы по самопроверке.</p><div class="pbars">${bars}</div></div>
   <div class="pside">
    <div class="pcard${pro?'':' locked'}"><h3>Прогноз первичного балла ${pro?'':'<span class="pill pro">PRO</span>'}</h3>
-    <div class="fc"><b>${pro?f.total:'??'}</b><span>из 33 первичных</span></div><p class="muted">${pro?`Часть 1: ≈${f.p1} из 13, часть 2: ≈${f.p2} из 20. Считаем по твоей точности в тренажёре и пробниках. Чем больше решаешь, тем точнее.`:'Считаем прогноз по твоей точности в каждом номере и результатам пробников.'}</p>
+    <div class="fc"><b>${pro?f.total:'??'}</b><span>из 32 первичных</span></div><p class="muted">${pro?`Часть 1: ≈${f.p1} из 12, часть 2: ≈${f.p2} из 20. Считаем по твоей точности в тренажёре и пробниках. Чем больше решаешь, тем точнее.`:'Считаем прогноз по твоей точности в каждом номере и результатам пробников.'}</p>
     ${pro?'':'<button class="btn sm red" type="button" data-topro>Открыть прогноз</button>'}</div>
    <div class="pcard${pro?'':' locked'}"><h3>Работа над ошибками ${pro?'':'<span class="pill pro">PRO</span>'}</h3>
     <p class="muted">${errs.length?`Задач на разбор: <b>${errs.length}</b>. ${pro?'Нажми, чтобы решить заново.':'В PRO они собраны в список: решаешь заново, пока не получится.'}`:'Ошибок пока нет. Решай задачи, и сюда попадут те, где ты ошибся.'}</p>
@@ -2111,7 +2123,7 @@ function renderAI(el,r,t,onScore,demo){const st={'верно':'ok','частич
 /* ---------- задача дня: одна и та же у всех, новая каждый день ---------- */
 const dayStr=(d=new Date())=>new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
 function seeded(seed,fn){const orig=Math.random;let a=seed>>>0;Math.random=()=>{a=(a+0x6d2b79f5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296};try{return fn()}finally{Math.random=orig}}
-function dailyTask(){const d=dayStr();let h=2166136261;for(const c of d)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;const n=h%13+1;
+function dailyTask(){const d=dayStr();let h=2166136261;for(const c of d)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;const n=h%12+1;
  const g=seeded(h,()=>G[n]());return{id:'day'+d,n,gen:1,type:g.type,q:g.q,a:g.a,sol:g.s,svg:g.svg}}
 function renderDaily(){const box=$('daily');if(!box||!BANK)return;const st=store.get('ars-daily',{})||{},today=dayStr();
  const y=new Date();y.setDate(y.getDate()-1);const alive=st.last===today||st.last===dayStr(y);const streakD=alive?(st.streak||0):0;
@@ -2127,7 +2139,7 @@ function renderDaily(){const box=$('daily');if(!box||!BANK)return;const st=store
    const keep=$('dailyTask').firstChild;renderDaily();$('dailyTask').appendChild(keep)}});
   w.appendChild(c)}}
 
-/* ---------- марафон: случайные задания 1–13, три жизни ---------- */
+/* ---------- марафон: случайные задания 1–12, три жизни ---------- */
 let RUN=null;
 function renderRun(){const box=$('tab-run');if(!box)return;const best=store.get('ars-run-best',0);
  if(!RUN){box.innerHTML=`<div class="runlobby"><div class="big-emoji">🔥</div><h3>Марафон</h3><p class="muted">Случайные задания первой части подряд, каждый раз новые числа. Три ошибки — и забег окончен. Сколько решишь без остановки?</p>
@@ -2138,7 +2150,7 @@ function renderRun(){const box=$('tab-run');if(!box)return;const best=store.get(
    <div class="ctas" style="justify-content:center" id="runActs"><button class="btn red" type="button" id="runAgain">Ещё раз</button><button class="btn ghost" type="button" id="runOut">Выйти</button></div></div>`;
   const sc=RUN.score;$('runActs').appendChild(shareBtn('📸 Поделиться',{kicker:'Марафон ЕГЭ',emoji:rec?'🏆':'🔥',big:String(sc),sub:`${sc} ${plural(sc,'задача','задачи','задач')} ЕГЭ подряд без трёх ошибок. Сможешь больше?`,text:`Решил ${sc} задач ЕГЭ подряд в марафоне Arsinus. Сможешь больше?`,url:HOME+'?utm_source=run#trainer'}));
   $('runAgain').onclick=()=>{RUN=newRun();runNext()};$('runOut').onclick=()=>{RUN=null;renderRun()};return}}
-function runNext(){const box=$('tab-run');const n=1+Math.floor(Math.random()*13);const g=G[n]();const t={id:'r'+Date.now(),n,gen:1,type:g.type,q:g.q,a:g.a,sol:g.s,svg:g.svg};
+function runNext(){const box=$('tab-run');const n=1+Math.floor(Math.random()*12);const g=G[n]();const t={id:'r'+Date.now(),n,gen:1,type:g.type,q:g.q,a:g.a,sol:g.s,svg:g.svg};
  box.innerHTML=`<div class="runbar"><div><span class="eyebrow">Счёт</span><b id="runScore">${RUN.score}</b></div><div class="hearts" id="runHearts" aria-label="Жизни: ${RUN.lives}">${'❤️'.repeat(RUN.lives)}${'🖤'.repeat(Math.max(0,(RUN.max||3)-RUN.lives))}</div><div><span class="eyebrow">Рекорд</span><b>${store.get('ars-run-best',0)}</b></div><button class="btn sm ghost" type="button" id="runStop">Сдаться</button></div><div class="tasks" id="runTask"></div>`;
  const c=taskCard(t,{onCheck:ok=>{if(ok){RUN.score++;if(RUN.score%5===0){celebrate();toast(`${RUN.score} подряд! 🔥`)}}else RUN.lives--;
   $('runScore').textContent=RUN.score;$('runHearts').textContent='❤️'.repeat(Math.max(0,RUN.lives))+'🖤'.repeat(Math.max(0,(RUN.max||3)-Math.max(0,RUN.lives)));
@@ -2173,7 +2185,10 @@ const MISTAKE={
  pi:'Ответ отличается на множитель π. Когда в условии просят «ответ, делённый на π», π в ответ не пишут — и наоборот.',
  round:'Очень близко! Похоже, округление сделано слишком рано. Считай точно и округляй только в самом конце.',
 };
-const TOPIC_TIP={1:'Нарисуй чертёж и подпиши все известные величины — большинство задач планиметрии решается одной теоремой или определением синуса/косинуса.',
+/* перевод словарей из нумерации проекта 2027 (20 номеров) в нумерацию ЕГЭ (19 номеров); dup — номер, текст которого скопировать */
+function to19(o,dup){const N27={1:1,2:2,3:3,4:4,5:5,7:6,8:7,9:8,10:9,11:10,12:11,13:16,14:13,15:14,16:15,18:17,19:18,20:19},r={};
+ for(const k in o)if(N27[k]&&r[N27[k]]===undefined)r[N27[k]]=o[k];for(const k in dup||{})if(o[dup[k]]!==undefined)r[k]=o[dup[k]];return r}
+const TOPIC_TIP=to19({1:'Нарисуй чертёж и подпиши все известные величины — большинство задач планиметрии решается одной теоремой или определением синуса/косинуса.',
  2:'Распиши координаты векторов и действуй по формулам: сумма — покоординатно, скалярное произведение — x₁x₂ + y₁y₂, длина — корень из суммы квадратов.',
  3:'Проверь формулу объёма или площади: множители ½ и ⅓ теряются чаще всего. Посмотри, как изменился каждый размер.',
  4:'Вероятность = благоприятные исходы / все исходы. Если исходов немного — выпиши их все явно.',
@@ -2185,7 +2200,7 @@ const TOPIC_TIP={1:'Нарисуй чертёж и подпиши все изв�
  10:'Подставь числа в формулу аккуратно, следи за единицами измерения и за тем, какую величину спрашивают.',
  11:'Составь таблицу «скорость · время = работа (путь)» и проверь полученный ответ по условию задачи.',
  12:'Находи коэффициенты по точкам графика с целыми координатами и проверяй по ещё одной точке.',
- 13:'Выпиши долг на конец каждого года в таблицу — в лаборатории есть калькулятор кредита, сверь с ним.'};
+ 13:'Выпиши долг на конец каждого года в таблицу — в лаборатории есть калькулятор кредита, сверь с ним.'},{12:9});
 function mistakeKind(v,a){if(!isFinite(v)||!isFinite(a))return null;
  if(a!==0&&near(v,-a))return'sign';
  if(a!==0&&(near(v,a*100)||near(v,a/100)))return'pct';
@@ -2212,10 +2227,10 @@ function countToday(n){const d=dayStr();let c=store.get('ars-today',null);if(!c|
 function todayCnt(n){const c=store.get('ars-today',null);return c&&c.d===dayStr()?(c.n[n]||0):0}
 
 /* =================== ПЛАН ДО ЭКЗАМЕНА =================== */
-const PLAN_ON={40:[1,2,3,4,7,8,9,11],70:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,16],80:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17],90:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]};
+const PLAN_ON={40:[1,2,3,4,6,7,8,10],70:[1,2,3,4,5,6,7,8,9,10,11,12,13,15],80:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],90:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]};
 function planCalc(p){const days=Math.max(0,Math.ceil((new Date(p.date+'T09:00:00')-new Date())/864e5));
  const on=PLAN_ON[p.goal]||PLAN_ON[70];const acc=n=>{const s=stats[n];return s&&s.all>=3?s.ok/s.all:null};
- const need=on.filter(n=>n<=13).map(n=>{const a=acc(n);return{n,a,w:a===null?.7:1-a}}).sort((x,y)=>y.w-x.w);
+ const need=on.filter(n=>n<=12).map(n=>{const a=acc(n);return{n,a,w:a===null?.7:1-a}}).sort((x,y)=>y.w-x.w);
  const ready=Math.round(need.reduce((s,x)=>s+(x.a||0),0)/need.length*100);
  const per=days>180?6:days>60?9:12;
  // слабые темы первыми; каждый день набор немного меняется, чтобы повторять всё
@@ -2223,7 +2238,7 @@ function planCalc(p){const days=Math.max(0,Math.ceil((new Date(p.date+'T09:00:00
  const top=pool.slice(0,Math.min(pool.length,6));const sh=parseInt(dayStr().replace(/-/g,''),10)%Math.max(1,top.length);
  const pick=[];for(let i=0;i<k;i++)pick.push(top[(sh+i)%top.length]);
  const wsum=pick.reduce((s,x)=>s+x.w+.2,0);const items=pick.map(x=>({n:x.n,cnt:Math.max(2,Math.round(per*(x.w+.2)/wsum))}));
- const p2=on.filter(n=>n>13);let p2n=null;if(p2.length){const sc=n=>{const q=p2s[n];return q&&q.max?q.sum/q.max:0};p2n=p2.slice().sort((x,y)=>sc(x)-sc(y))[sh%Math.min(2,p2.length)]}
+ const p2=on.filter(n=>n>12);let p2n=null;if(p2.length){const sc=n=>{const q=p2s[n];return q&&q.max?q.sum/q.max:0};p2n=p2.slice().sort((x,y)=>sc(x)-sc(y))[sh%Math.min(2,p2.length)]}
  return{days,ready,items,p2n,need}}
 function renderPlan(){const box=$('plan');if(!box)return;const p=store.get('ars-plan',null);
  if(!p){box.innerHTML=`<div class="plancard intro"><div><div class="eyebrow">План подготовки</div><b>Скажи цель и дату — посчитаю, что решать каждый день</b><p class="muted">План строится по твоим слабым номерам и пересчитывается сам, когда ты решаешь задачи.</p></div><button class="btn sm red" type="button" id="planGo">Составить план</button></div>`;$('planGo').onclick=()=>planForm();return}
@@ -2249,7 +2264,7 @@ function planForm(){const p=store.get('ars-plan',null)||{goal:70,date:'2027-06-0
 /* =================== ДУЭЛЬ ПО ССЫЛКЕ =================== */
 /* Ссылка #duel=зерно.счёт.секунды.имя — у друга те же 5 задач, сервер не нужен */
 let DUEL=null;
-function duelTasks(seed){return seeded(seed,()=>{const all=[1,2,3,4,5,6,7,8,9,10,11,12,13];const nums=[];while(nums.length<5){const n=all.splice(Math.floor(Math.random()*all.length),1)[0];nums.push(n)}nums.sort((a,b)=>a-b);
+function duelTasks(seed){return seeded(seed,()=>{const all=[1,2,3,4,5,6,7,8,9,10,11,12];const nums=[];while(nums.length<5){const n=all.splice(Math.floor(Math.random()*all.length),1)[0];nums.push(n)}nums.sort((a,b)=>a-b);
  return nums.map((n,i)=>{const g=G[n]();return{id:'du'+seed+'_'+i,n,gen:1,type:g.type,q:g.q,a:g.a,sol:g.s,svg:g.svg}})})}
 const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 function duelFromHash(){const m=/^#duel=(\d+)\.(\d)\.(\d+)\.?(.*)$/.exec(location.hash);if(!m)return null;let name='Друг';try{name=decodeURIComponent(m[4]).slice(0,30)||'Друг'}catch(e){}return{seed:+m[1]>>>0,score:+m[2],time:+m[3],name}}
@@ -2341,7 +2356,7 @@ addEventListener('hashchange',()=>{const ch=duelFromHash();if(ch&&!(DUEL&&DUEL.p
 const SRS_STEPS=[1,3,7];
 const dayAdd=d=>{const x=new Date();x.setDate(x.getDate()+d);return dayStr(x)};
 const srsList=()=>store.get('ars-srs',[])||[];
-function srsAdd(t){if(!t||t.n>13)return;const L=srsList(),k=t.n+'|'+(t.type||'');let it=L.find(x=>x.k===k);
+function srsAdd(t){if(!t||t.n>12)return;const L=srsList(),k=t.n+'|'+(t.type||'');let it=L.find(x=>x.k===k);
  if(it){it.step=0;it.due=dayAdd(1)}else L.push({k,n:t.n,type:t.type||'',step:0,due:dayAdd(1)});
  store.set('ars-srs',L.slice(-60));renderSrs()}
 function srsDue(){const d=dayStr();return srsList().filter(x=>x.due<=d)}
@@ -2371,7 +2386,7 @@ function srsNext(){const box=$('srs');if(!SRS)return;
   const nb=document.createElement('button');nb.type='button';nb.className='btn red';nb.textContent=SRS.i<SRS.q.length?'Дальше →':'Готово';nb.onclick=srsNext;c.querySelector('.tools').prepend(nb);setTimeout(()=>nb.focus({preventScroll:true}),50)}});
  $('srsTask').appendChild(c)}
 
-/* =================== ВТОРАЯ ЧАСТЬ ПО ШАГАМ (14 и 16) — без ИИ =================== */
+/* =================== ВТОРАЯ ЧАСТЬ ПО ШАГАМ (13 и 15) — без ИИ =================== */
 /* Задача генерируется с новыми числами, решение разбито на шаги-развилки. Видно, на каком шаге ошибка, и как оформить ответ. */
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
 function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -2400,7 +2415,7 @@ function genStep14(){
  const alts=[...new Set([shifted.map(piT).join(';\\ '),[...new Set(wrongS)].sort((a,b)=>a-b).map(piT).join(';\\ ')||piT(S),roots.concat([S]).filter((v,i,a)=>a.indexOf(v)===i).sort((a,b)=>a-b).map(piT).join(';\\ ')])].filter(x=>x!==rootsT).slice(0,2);
  const q=`а) Решите уравнение $${eq}$.<br>б) Укажите корни этого уравнения, принадлежащие отрезку $${seg}$.`;
  const ff='\\'+f+' x',oo='\\'+o+'^2 x';
- return{n:14,q,steps:[
+ return{n:13,q,steps:[
   {q:'С чего начать?',opts:[`Заменить $${oo}$ на $1-${'\\'+f}^2 x$ — получится уравнение с одной функцией`,`Поделить обе части на $${ff}$`,'Возвести обе части в квадрат'],why:`Основное тождество $\\sin^2x+\\cos^2x=1$ даёт уравнение только с $${ff}$. Делить на $${ff}$ нельзя — можно потерять корни, где $${ff}=0$.`},
   {q:`Сделай замену $t=${ff}$. Какое уравнение получилось?`,opts:[`$2t^2${lin(b,'t')}${sgn(c)}=0$`,`$2t^2${lin(-b,'t')}${sgn(c)}=0$`,`$2t^2${lin(b,'t')}${sgn(-c)}=0$`],why:`$2(1-t^2)${lin(-b,'t')}${sgnz(-(c+2))}=0 \\iff 2t^2${lin(b,'t')}${sgn(c)}=0$.`},
   {q:'Найди корни квадратного уравнения.',opts:[`$t=${halfT(r1)},\\ t=${r2}$`,`$t=${halfT(-r1)},\\ t=${-r2}$`,`$t=${halfT(r1)},\\ t=${-r2}$`],why:`Дискриминант $D=${b*b-8*c}=${Math.sqrt(b*b-8*c)}^2$, корни $t=\\frac{${-b}\\pm${Math.sqrt(b*b-8*c)}}{4}$.`},
@@ -2420,7 +2435,7 @@ function genStep16(){
  const iv=(l,lb,rr,rb)=>`${lb}${l};\\ ${rr}${rb}`;
  const ans=iv(qq,'(',s,']');
  const quad=`x^2${lin(-(p+qq),'x')}${sgnz(p*qq-N)}\\le0`;
- return{n:16,q:`Решите неравенство $${L}$.`,steps:[
+ return{n:15,q:`Решите неравенство $${L}$.`,steps:[
   {q:'Какая область допустимых значений?',opts:[`$x>${qq}$`,`$x>${p}$`,`$${p}<x<${qq}$`],why:`Под логарифмом только положительные числа: $${xm(p)}>0$ и $${xm(qq)}>0$, то есть $x>${qq}$.`},
   {q:'Сумма логарифмов — логарифм произведения. Какое неравенство получится?',opts:[`$(${xm(p)})(${xm(qq)})\\le ${N}$`,`$(${xm(p)})(${xm(qq)})\\ge ${N}$`,`$(${xm(p)})+(${xm(qq)})\\le ${N}$`],why:inv?`$${rhs}=\\log_{${B}}${N}$. Основание $${B}<1$ — функция убывает, знак неравенства меняется: $\\ge$ превращается в $\\le$.`:`$${rhs}=\\log_{${a}}${N}$. Основание $${a}>1$ — функция возрастает, знак сохраняется.`},
   {q:`Раскрой скобки: $${quad}$. Корни?`,opts:[`$x=${r},\\ x=${s}$`,`$x=${-r},\\ x=${-s}$`,`$x=${p},\\ x=${qq}$`,`$x=${r+1},\\ x=${s+1}$`],k:3,why:`По теореме Виета: сумма $${p+qq}$, произведение $${p*qq-N}$.`},
@@ -2429,7 +2444,7 @@ function genStep16(){
   answer:`<b>Ответ:</b> $${ans}$.`,
   tpl:[`ОДЗ: $x>${qq}$.`,`На ОДЗ неравенство равносильно $(${xm(p)})(${xm(qq)})\\le${N}$ ${inv?`(основание $${B}<1$, знак меняется)`:''}, т.е. $${quad}$, откуда $${r}\\le x\\le${s}$.`,`С учётом ОДЗ: $${qq}<x\\le${s}$.`]}}
 
-function stepTrainer(n,box){const P=n===14?genStep14():genStep16();let i=0,errs=0,failAt=null;
+function stepTrainer(n,box){const P=n===13?genStep14():genStep16();let i=0,errs=0,failAt=null;
  box.innerHTML=`<article class="task p2 stepper"><div class="no">${n}</div><div class="topic">Задание ${n} · ${TOP[n]} · <span class="new">по шагам</span></div><div class="q">${P.q}</div><div class="stlist"></div><div class="stend" hidden></div></article>`;
  const list=box.querySelector('.stlist'),end=box.querySelector('.stend');tex(box);
  function step(){const S=P.steps[i];const el=document.createElement('div');el.className='sstep';
@@ -2675,7 +2690,7 @@ async function shareCard(o){const c=await makeCard(o);const blob=await new Promi
 function shareBtn(label,o){const b=document.createElement('button');b.type='button';b.className='btn ghost';b.textContent=label||'📸 Поделиться';b.onclick=async()=>{b.disabled=true;try{await shareCard(typeof o==='function'?o():o)}finally{b.disabled=false}};return b}
 
 /* =================== ТЕСТ «КАКОЙ У ТЕБЯ БАЛЛ» =================== */
-const QZ_N=[1,2,4,5,7,8,9,10,11,12],QZ_T=300;let QZ=null;
+const QZ_N=[1,2,4,5,6,7,8,9,10,11],QZ_T=300;let QZ=null;
 function renderQuiz(){const box=$('tab-quiz');if(!box)return;if(QZ&&!QZ.done)return quizStep();if(QZ&&QZ.done)return quizResult();
  const last=store.get('ars-quiz',null);
  box.innerHTML=`<div class="runlobby"><div class="big-emoji">🎯</div><h3>Какой у тебя балл ЕГЭ?</h3><p class="muted">10 задач первой части, 5 минут. В конце — примерный прогноз тестового балла и темы, которые стоит подтянуть.</p>
@@ -2714,7 +2729,7 @@ function quizResult(){const box=$('tab-quiz');const weak=[...new Set(QZ.tasks.fi
   c.querySelector('.verdict').textContent=QZ.ok[i]?'верно!':'ответ: '+fmt(t.a);const so=c.querySelector('.sol');so.hidden=false;const v=parse(inp.value);so.innerHTML=(!QZ.ok[i]&&v!==null?mistakeHint(v,t):'')+'<b>Решение.</b> '+t.sol;tex(so);w.appendChild(c)})}}
 
 /* =================== БЛИЦ: 2 МИНУТЫ, КРУПНО — УДОБНО ЗАПИСЫВАТЬ ЭКРАН =================== */
-const BZ_N=[2,4,7,8,9,10,12],BZ_T=120;let BZ=null;
+const BZ_N=[2,4,6,7,8,9,11],BZ_T=120;let BZ=null;
 function blitzStart(){BZ={score:0,miss:0,t0:Date.now(),T:BZ_T+30*gameUse('time')};if(BZ.T>BZ_T)toast('⏱️ +30 секунд из магазина');clearInterval(blitzStart.t);
  blitzStart.t=setInterval(()=>{if(!BZ)return clearInterval(blitzStart.t);const left=(BZ.T||BZ_T)-(Date.now()-BZ.t0)/1000;const c=$('bzClock');if(c){c.textContent=mmss(Math.max(0,Math.ceil(left)));c.classList.toggle('hot',left<=10)}if(left<=0)blitzEnd()},200);blitzNext()}
 function blitzNext(){if(!BZ)return;const box=$('tab-run');let g,n;for(let k=0;k<30;k++){n=BZ_N[Math.floor(Math.random()*BZ_N.length)];g=G[n]();if(!g.svg)break}
@@ -2741,7 +2756,7 @@ const ACH=[
  ['ok10','✏️','Разогрев','10 верных ответов',()=>okSum()>=10],
  ['ok100','💯','Сотка','100 верных ответов',()=>okSum()>=100],
  ['ok500','🧠','Машина','500 верных ответов',()=>okSum()>=500],
- ['all13','🗺️','Вся первая часть','Верный ответ в каждом номере 1–13',()=>Array.from({length:13},(_,i)=>i+1).every(n=>(stats[n]||{}).ok>0)],
+ ['all12','🗺️','Вся первая часть','Верный ответ в каждом номере 1–12',()=>Array.from({length:12},(_,i)=>i+1).every(n=>(stats[n]||{}).ok>0)],
  ['day3','🔥','Три дня подряд','Задача дня 3 дня подряд',()=>dmax()>=3],
  ['day7','🔥','Неделя','Задача дня 7 дней подряд',()=>dmax()>=7],
  ['day30','🌋','Месяц','Задача дня 30 дней подряд',()=>dmax()>=30],
@@ -3186,7 +3201,7 @@ async function loadProgress(){try{const r=await api('/api/progress');if(!r.ok)re
 /* =================== ИИ-МЕНТОР =================== */
 const MENTOR=(function(){
  let hist=[],ctxText='',sending=false;
- const QUICK=['Как решать задание 6 про матожидание?','Объясни, как строить сечения куба','Что нужно для 70+ в 2027?','Проверь мою идею решения'];
+ const QUICK=['Как решать задание 12 на наибольшее значение?','Объясни, как строить сечения куба','Что нужно для 70+?','Проверь мою идею решения'];
  const DEMO=[['me',T`В кубе $ABCDA_1B_1C_1D_1$ построй сечение через середины $AB$, $BC$ и точку $D_1$. Не понимаю, с чего начать`],
   ['ai','Давай по шагам. Две точки, середины AB и BC, лежат в одной грани. Что можно сразу провести через них?'],
   ['me','Отрезок между ними?'],

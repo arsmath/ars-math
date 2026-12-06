@@ -23,7 +23,7 @@ HEAD = '''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Arsinus — подготовка к ЕГЭ-2027 по профильной математике: тренажёр по всем 20 номерам, пробники с таймером 3:55, 3D-сечения и бесконечные аналоги задач.">
+<meta name="description" content="Arsinus — подготовка к ЕГЭ по профильной математике: тренажёр по всем 19 номерам, пробники с таймером 3:55, 3D-сечения и бесконечные аналоги задач.">
 <meta name="theme-color" content="#0b1020">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -54,7 +54,7 @@ HEAD = '''<!doctype html>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Arsinus">
 <meta property="og:title" content="Arsinus — профильная математика, которую можно покрутить">
-<meta property="og:description" content="Тренажёр ЕГЭ-2027 по номерам, пробники 3:55, 3D-сечения и бесконечные аналоги. Бесплатно.">
+<meta property="og:description" content="Тренажёр ЕГЭ по номерам, пробники 3:55, 3D-сечения и бесконечные аналоги. Бесплатно.">
 <meta property="og:url" content="https://arsmath.ru/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236d4dff'/%3E%3Ctext x='32' y='46' font-family='Arial' font-weight='900' font-size='40' text-anchor='middle' fill='white'%3E%E2%88%91%3C/text%3E%3C/svg%3E">
 '''

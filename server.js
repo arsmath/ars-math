@@ -471,7 +471,7 @@ loadBank();
 db.exec(`CREATE TABLE IF NOT EXISTS admin_tasks(
   id INTEGER PRIMARY KEY AUTOINCREMENT, n INTEGER NOT NULL, q TEXT NOT NULL, a REAL, ans TEXT, sol TEXT NOT NULL,
   crit TEXT, max INTEGER, src TEXT, img TEXT, img_type TEXT, free INTEGER DEFAULT 0, created_at INTEGER NOT NULL)`);
-const MAXP = { 14: 2, 15: 3, 16: 2, 17: 2, 18: 3, 19: 4, 20: 4 };
+const MAXP = { 13: 2, 14: 3, 15: 2, 16: 2, 17: 3, 18: 4, 19: 4 };
 const safeText = (t) => String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\r?\n/g, '<br>');
 let FULL = null;
 function bankTasks() {
@@ -484,7 +484,7 @@ function bankTasks() {
     const base = BANK.tasks.find((t) => t.n === r.n && t.crit);
     const t = { id: 'u' + r.id, n: r.n, idx: idx - 1, free: !!r.free, src: r.src || '',
       q: safeText(r.q) + (r.img ? `<img class="timg" src="/img/u${r.id}" alt="Рисунок к задаче">` : ''), sol: safeText(r.sol) };
-    if (r.n <= 13) t.a = r.a;
+    if (r.n <= 12) t.a = r.a;
     else { t.ans = safeText(r.ans); t.max = r.max || MAXP[r.n]; t.crit = r.crit ? JSON.parse(r.crit) : (base ? base.crit : []); }
     return t;
   });
@@ -551,7 +551,7 @@ app.post('/api/check-photo', needUser, async (req, res) => {
   const task = bankTasks().find((t) => t.id === req.body?.taskId);
   if (!CFG.ai.photo) return res.status(503).json({ error: 'ИИ-проверка фото появится совсем скоро', soon: true });
   if (globalUsed('photo_usage') >= CFG.ai.photoCap) return res.status(503).json({ error: 'На сегодня проверки фото закончились у всех. Возвращайся завтра!' });
-  if (!task || task.n < 14) return res.status(400).json({ error: 'Проверка по фото работает для заданий 14–20' });
+  if (!task || task.n < 13) return res.status(400).json({ error: 'Проверка по фото работает для заданий 13–19' });
   if (!task.free && !isPremium(u)) return res.status(403).json({ error: 'Эта задача доступна в PRO' });
   if (photoLeft(u) <= 0) return res.status(402).json({ error: 'limit' });
   const images = (Array.isArray(req.body?.images) ? req.body.images : []).slice(0, 4)
@@ -592,11 +592,11 @@ app.post('/api/check-photo', needUser, async (req, res) => {
 });
 
 // ---- ИИ-ментор ----
-const MENTOR_PROMPT = `Ты — ИИ-ментор сервиса Arsinus для подготовки к ЕГЭ по профильной математике 2027 года.
-Структура экзамена по проекту ФИПИ 2027: 20 заданий. Часть 1 — задания 1–13 с кратким ответом по 1 баллу
-(1 планиметрия, 2 векторы, 3 стереометрия, 4 вероятность, 5 сложная вероятность, 6 случайные величины: распределение, матожидание, дисперсия,
-7 уравнения, 8 вычисления: степени и логарифмы, 9 функции и производная, 10 моделирование, 11 текстовые задачи, 12 графики функций, 13 экономическая задача: кредиты, вклады, личные финансы).
-Часть 2 — задания 14–20 с развёрнутым решением: 14 уравнения (2 балла), 15 стереометрия (3), 16 неравенства (2), 17 оптимизация в прикладной задаче через производную (2), 18 планиметрия (3), 19 параметр (4), 20 теория чисел (4). Максимум 33 первичных балла, 3 ч 55 мин.
+const MENTOR_PROMPT = `Ты — ИИ-ментор сервиса Arsinus для подготовки к ЕГЭ по профильной математике.
+Структура экзамена: 19 заданий. Часть 1 — задания 1–12 с кратким ответом по 1 баллу
+(1 планиметрия, 2 векторы, 3 стереометрия, 4 вероятность, 5 сложная вероятность, 6 уравнения, 7 вычисления: степени, логарифмы, тригонометрия,
+8 производная и первообразная, 9 прикладные задачи (формулы), 10 текстовые задачи, 11 графики функций, 12 наибольшее и наименьшее значение функции).
+Часть 2 — задания 13–19 с развёрнутым решением: 13 уравнения (2 балла), 14 стереометрия (3), 15 неравенства (2), 16 экономическая задача: кредиты, вклады, оптимизация (2), 17 планиметрия (3), 18 параметр (4), 19 теория чисел (4). Максимум 32 первичных балла.
 Правила:
 - Ты как хороший репетитор: веди ученика вопросами и подсказками по одному шагу. Не выдавай готовое решение и ответ сразу.
 - Сначала узнай, что ученик уже понял или пробовал. Если он прислал своё решение — найди конкретное место ошибки.
@@ -779,17 +779,17 @@ app.post('/admin/api/logout', (req, res) => { ADMIN_TOKENS.delete(req.cookies.ar
 const adminJson = express.json({ limit: '4mb' });
 function readTask(b) {
   const n = +b.n;
-  if (!(n >= 1 && n <= 20)) throw new Error('Номер задания от 1 до 20');
+  if (!(n >= 1 && n <= 19)) throw new Error('Номер задания от 1 до 19');
   const q = String(b.q || '').trim(), sol = String(b.sol || '').trim();
   if (!q) throw new Error('Заполни условие');
   if (!sol) throw new Error('Заполни решение');
   let a = null, ans = null;
-  if (n <= 13) { a = Number(String(b.a ?? '').replace(',', '.').replace('−', '-')); if (!Number.isFinite(a)) throw new Error('Ответ к заданиям 1–13 — число, например 2,5'); }
+  if (n <= 12) { a = Number(String(b.a ?? '').replace(',', '.').replace('−', '-')); if (!Number.isFinite(a)) throw new Error('Ответ к заданиям 1–12 — число, например 2,5'); }
   else { ans = String(b.ans || '').trim(); if (!ans) throw new Error('Заполни ответ'); }
   let img = null, imgType = null;
   if (b.img) { const m = /^data:(image\/(?:jpeg|png|webp|gif|svg\+xml));base64,(.+)$/.exec(b.img); if (!m) throw new Error('Картинка: JPG, PNG, WEBP, GIF или SVG'); imgType = m[1]; img = m[2]; if (img.length > 3e6) throw new Error('Картинка слишком большая'); }
   const crit = Array.isArray(b.crit) && b.crit.filter(Boolean).length ? JSON.stringify(b.crit.filter(Boolean).map(String)) : null;
-  return { n, q, a, ans, sol, crit, max: n > 13 ? (+b.max || MAXP[n]) : null, src: String(b.src || '').slice(0, 120), img, imgType, keepImg: !!b.keepImg, free: b.free ? 1 : 0 };
+  return { n, q, a, ans, sol, crit, max: n > 12 ? (+b.max || MAXP[n]) : null, src: String(b.src || '').slice(0, 120), img, imgType, keepImg: !!b.keepImg, free: b.free ? 1 : 0 };
 }
 app.get('/admin/api/tasks', needAdmin, (req, res) => {
   res.json({ tasks: db.prepare('SELECT id,n,q,a,ans,sol,crit,max,src,free,created_at,(img IS NOT NULL) AS has_img FROM admin_tasks ORDER BY id DESC').all(),
@@ -836,10 +836,10 @@ const vapidSubject = process.env.VAPID_SUBJECT
   || (CFG.baseUrl.startsWith('https') ? CFG.baseUrl : 'mailto:admin@' + new URL(CFG.baseUrl).hostname);
 webpush.setVapidDetails(vapidSubject, VAPID.publicKey, VAPID.privateKey);
 
-const TOPIC = { 1: 'Планиметрия', 2: 'Векторы', 3: 'Стереометрия', 4: 'Вероятность', 5: 'Сложная вероятность', 6: 'Случайные величины', 7: 'Уравнения',
-  8: 'Вычисления', 9: 'Функции и производная', 10: 'Моделирование', 11: 'Текстовые задачи', 12: 'Графики функций', 13: 'Финансы и кредиты' };
+const TOPIC = { 1: 'Планиметрия', 2: 'Векторы', 3: 'Стереометрия', 4: 'Вероятность', 5: 'Сложная вероятность', 6: 'Уравнения',
+  7: 'Вычисления', 8: 'Производная', 9: 'Прикладные задачи', 10: 'Текстовые задачи', 11: 'Графики функций', 12: 'Наибольшее и наименьшее' };
 // номер задачи дня — та же формула, что на сайте
-function dailyNum(day) { let h = 2166136261; for (const c of day) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; return h % 13 + 1; }
+function dailyNum(day) { let h = 2166136261; for (const c of day) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; return h % 12 + 1; }
 const localNow = (tz) => new Date(Date.now() + tz * 60000);
 const dayOf = (d) => d.toISOString().slice(0, 10);
 const plural = (n, a, b, c) => (n % 10 === 1 && n % 100 !== 11 ? a : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? b : c);
@@ -1014,9 +1014,9 @@ const HW_ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 app.post('/admin/api/hw', needAdmin, adminJson, (req, res) => {
   const b = req.body || {};
   const title = String(b.title || '').trim().slice(0, 80) || 'Домашнее задание';
-  const nums = [...new Set((Array.isArray(b.nums) ? b.nums : []).map(Number).filter((n) => n >= 1 && n <= 13))].sort((x, y) => x - y);
+  const nums = [...new Set((Array.isArray(b.nums) ? b.nums : []).map(Number).filter((n) => n >= 1 && n <= 12))].sort((x, y) => x - y);
   const per = Math.min(5, Math.max(1, Math.round(+b.per || 1)));
-  if (!nums.length) return res.status(400).json({ error: 'Выбери хотя бы один номер (1–13)' });
+  if (!nums.length) return res.status(400).json({ error: 'Выбери хотя бы один номер (1–12)' });
   let code;
   do { code = Array.from(crypto.randomBytes(6), (x) => HW_ABC[x % HW_ABC.length]).join(''); } while (hwGet.get(code));
   const days = Math.max(0, +b.deadlineDays || 0);

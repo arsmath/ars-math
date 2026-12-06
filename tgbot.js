@@ -47,10 +47,10 @@ module.exports = function startBot({ db, token, site, botName, GENS, seededRun, 
   // задача дня — та же, что на сайте (то же «зерно» по дате)
   function dailyTask(day) {
     let h = 2166136261; for (const c of day) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
-    const n = h % 13 + 1; const g = seededRun(h, () => GENS.G[n]());
+    const n = h % 12 + 1; const g = seededRun(h, () => GENS.G[n]());
     return { n, type: g.type, q: g.q, a: g.a, s: g.s, svg: g.svg || '', day };
   }
-  function randomTask(n) { n = n || 1 + Math.floor(Math.random() * 13); const g = GENS.G[n](); return { n, type: g.type, q: g.q, a: g.a, s: g.s, svg: g.svg || '' }; }
+  function randomTask(n) { n = n || 1 + Math.floor(Math.random() * 12); const g = GENS.G[n](); return { n, type: g.type, q: g.q, a: g.a, s: g.s, svg: g.svg || '' }; }
 
   async function sendTask(chat, t, intro) {
     Q.cur.run(JSON.stringify(t), chat);
@@ -106,7 +106,7 @@ module.exports = function startBot({ db, token, site, botName, GENS, seededRun, 
     return send(chat, `${caption}${hint ? `\n\n🧭 ${esc(hint)}` : ''}\n\n<b>Решение.</b> ${esc(plain(cur.s))}`, { reply_markup: kb });
   }
 
-  const numsKb = () => ({ inline_keyboard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].reduce((rows, n, i) => { if (i % 4 === 0) rows.push([]); rows[rows.length - 1].push({ text: `${n} · ${TOPIC[n].split(' ')[0]}`, callback_data: 'n:' + n }); return rows; }, []) });
+  const numsKb = () => ({ inline_keyboard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].reduce((rows, n, i) => { if (i % 4 === 0) rows.push([]); rows[rows.length - 1].push({ text: `${n} · ${TOPIC[n].split(' ')[0]}`, callback_data: 'n:' + n }); return rows; }, []) });
   const hoursKb = (u) => ({ inline_keyboard: [[7, 8, 9, 15, 16], [17, 18, 19, 20, 21], [22]].map((r) => r.map((h) => ({ text: (u.remind && u.hour === h ? '✅ ' : '') + h + ':00', callback_data: 'h:' + h }))).concat([[{ text: u.remind ? '🔕 Выключить' : 'Сейчас выключены', callback_data: 'h:off' }]]) });
 
   async function onMessage(m) {
@@ -121,7 +121,7 @@ module.exports = function startBot({ db, token, site, botName, GENS, seededRun, 
     if (text === '/day' || text === '🎯 Задача дня') return sendDaily(chat);
     if (text === '/random' || text === '🎲 Случайная задача') return sendTask(chat, randomTask());
     if (text === '/num' || text === '📚 По номеру') return send(chat, 'Выбери номер задания:', { reply_markup: numsKb() });
-    if (/^\/n\d+$/.test(text)) { const n = +text.slice(2); if (n >= 1 && n <= 13) return sendTask(chat, randomTask(n)); }
+    if (/^\/n\d+$/.test(text)) { const n = +text.slice(2); if (n >= 1 && n <= 12) return sendTask(chat, randomTask(n)); }
     if (text === '/stats' || text === '📊 Мой прогресс') {
       const st = u.last_done === today() || u.last_done === yesterday() ? u.streak : 0;
       return send(chat, `📊 <b>Твой прогресс в боте</b>\nРешено задач: <b>${u.solved}</b>, верно: <b>${u.ok}</b>${u.solved ? ` (${Math.round(u.ok / u.solved * 100)}%)` : ''}\nСерия задачи дня: <b>${st}</b> 🔥 · рекорд: ${u.best}\n\nПробники, 3D-сечения, вторая часть по шагам и подробная статистика — на сайте.`, { reply_markup: { inline_keyboard: [[{ text: '🌐 Открыть arsmath.ru', url: link('#trainer') }]] } });
@@ -137,7 +137,7 @@ module.exports = function startBot({ db, token, site, botName, GENS, seededRun, 
     await call('answerCallbackQuery', { callback_query_id: c.id }).catch(() => {});
     if (d === 'rnd') return sendTask(chat, randomTask());
     if (d === 'nums') return send(chat, 'Выбери номер задания:', { reply_markup: numsKb() });
-    if (d.startsWith('n:')) { const n = +d.slice(2); if (n >= 1 && n <= 13) return sendTask(chat, randomTask(n)); }
+    if (d.startsWith('n:')) { const n = +d.slice(2); if (n >= 1 && n <= 12) return sendTask(chat, randomTask(n)); }
     if (d.startsWith('h:')) {
       const off = d === 'h:off', h = off ? 19 : Math.min(23, Math.max(0, +d.slice(2)));
       Q.hour.run(h, off ? 0 : 1, chat); const u = Q.get.get(chat);

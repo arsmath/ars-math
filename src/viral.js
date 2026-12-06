@@ -32,7 +32,7 @@ async function shareCard(o){const c=await makeCard(o);const blob=await new Promi
 function shareBtn(label,o){const b=document.createElement('button');b.type='button';b.className='btn ghost';b.textContent=label||'📸 Поделиться';b.onclick=async()=>{b.disabled=true;try{await shareCard(typeof o==='function'?o():o)}finally{b.disabled=false}};return b}
 
 /* =================== ТЕСТ «КАКОЙ У ТЕБЯ БАЛЛ» =================== */
-const QZ_N=[1,2,4,5,7,8,9,10,11,12],QZ_T=300;let QZ=null;
+const QZ_N=[1,2,4,5,6,7,8,9,10,11],QZ_T=300;let QZ=null;
 function renderQuiz(){const box=$('tab-quiz');if(!box)return;if(QZ&&!QZ.done)return quizStep();if(QZ&&QZ.done)return quizResult();
  const last=store.get('ars-quiz',null);
  box.innerHTML=`<div class="runlobby"><div class="big-emoji">🎯</div><h3>Какой у тебя балл ЕГЭ?</h3><p class="muted">10 задач первой части, 5 минут. В конце — примерный прогноз тестового балла и темы, которые стоит подтянуть.</p>
@@ -71,7 +71,7 @@ function quizResult(){const box=$('tab-quiz');const weak=[...new Set(QZ.tasks.fi
   c.querySelector('.verdict').textContent=QZ.ok[i]?'верно!':'ответ: '+fmt(t.a);const so=c.querySelector('.sol');so.hidden=false;const v=parse(inp.value);so.innerHTML=(!QZ.ok[i]&&v!==null?mistakeHint(v,t):'')+'<b>Решение.</b> '+t.sol;tex(so);w.appendChild(c)})}}
 
 /* =================== БЛИЦ: 2 МИНУТЫ, КРУПНО — УДОБНО ЗАПИСЫВАТЬ ЭКРАН =================== */
-const BZ_N=[2,4,7,8,9,10,12],BZ_T=120;let BZ=null;
+const BZ_N=[2,4,6,7,8,9,11],BZ_T=120;let BZ=null;
 function blitzStart(){BZ={score:0,miss:0,t0:Date.now(),T:BZ_T+30*gameUse('time')};if(BZ.T>BZ_T)toast('⏱️ +30 секунд из магазина');clearInterval(blitzStart.t);
  blitzStart.t=setInterval(()=>{if(!BZ)return clearInterval(blitzStart.t);const left=(BZ.T||BZ_T)-(Date.now()-BZ.t0)/1000;const c=$('bzClock');if(c){c.textContent=mmss(Math.max(0,Math.ceil(left)));c.classList.toggle('hot',left<=10)}if(left<=0)blitzEnd()},200);blitzNext()}
 function blitzNext(){if(!BZ)return;const box=$('tab-run');let g,n;for(let k=0;k<30;k++){n=BZ_N[Math.floor(Math.random()*BZ_N.length)];g=G[n]();if(!g.svg)break}
@@ -98,7 +98,7 @@ const ACH=[
  ['ok10','✏️','Разогрев','10 верных ответов',()=>okSum()>=10],
  ['ok100','💯','Сотка','100 верных ответов',()=>okSum()>=100],
  ['ok500','🧠','Машина','500 верных ответов',()=>okSum()>=500],
- ['all13','🗺️','Вся первая часть','Верный ответ в каждом номере 1–13',()=>Array.from({length:13},(_,i)=>i+1).every(n=>(stats[n]||{}).ok>0)],
+ ['all12','🗺️','Вся первая часть','Верный ответ в каждом номере 1–12',()=>Array.from({length:12},(_,i)=>i+1).every(n=>(stats[n]||{}).ok>0)],
  ['day3','🔥','Три дня подряд','Задача дня 3 дня подряд',()=>dmax()>=3],
  ['day7','🔥','Неделя','Задача дня 7 дней подряд',()=>dmax()>=7],
  ['day30','🌋','Месяц','Задача дня 30 дней подряд',()=>dmax()>=30],

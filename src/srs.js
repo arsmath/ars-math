@@ -3,7 +3,7 @@
 const SRS_STEPS=[1,3,7];
 const dayAdd=d=>{const x=new Date();x.setDate(x.getDate()+d);return dayStr(x)};
 const srsList=()=>store.get('ars-srs',[])||[];
-function srsAdd(t){if(!t||t.n>13)return;const L=srsList(),k=t.n+'|'+(t.type||'');let it=L.find(x=>x.k===k);
+function srsAdd(t){if(!t||t.n>12)return;const L=srsList(),k=t.n+'|'+(t.type||'');let it=L.find(x=>x.k===k);
  if(it){it.step=0;it.due=dayAdd(1)}else L.push({k,n:t.n,type:t.type||'',step:0,due:dayAdd(1)});
  store.set('ars-srs',L.slice(-60));renderSrs()}
 function srsDue(){const d=dayStr();return srsList().filter(x=>x.due<=d)}

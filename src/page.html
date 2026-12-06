@@ -140,7 +140,7 @@ nav a.nl:hover{color:var(--ink)}
 .goals{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
 .goals button{font:800 1.1rem var(--f-display);border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 18px;cursor:pointer}
 .goals button[aria-pressed="true"]{background:var(--pen);border-color:var(--pen);color:#fff}
-.goalmap{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin-top:22px}
+.goalmap{display:grid;grid-template-columns:repeat(19,1fr);gap:4px;margin-top:22px}
 .goalmap div{aspect-ratio:1;max-width:100%;border:1.5px solid var(--line);display:grid;place-items:center;font:700 .82rem var(--f-mono);color:var(--muted);border-radius:4px;transition:all .2s;position:relative}
 .goalmap div small{position:absolute;bottom:1px;right:3px;font-size:.55rem;opacity:.8}
 .goalmap div.on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
@@ -447,7 +447,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <header><div class="wrap">
   <a class="logo" href="#top">Ar<em>sin</em>us</a>
   <nav>
-    <a class="nl" href="#sections">Сечения</a><a class="nl" href="#trainer">Тренажёр</a><a class="nl" href="#mentor" data-ai-only="mentor">ИИ-ментор</a><a class="nl" href="#ege">ЕГЭ-2027</a><a class="nl" href="#price">Тарифы</a>
+    <a class="nl" href="#sections">Сечения</a><a class="nl" href="#trainer">Тренажёр</a><a class="nl" href="#mentor" data-ai-only="mentor">ИИ-ментор</a><a class="nl" href="#ege">ЕГЭ</a><a class="nl" href="#price">Тарифы</a>
     <button class="installbtn" id="installBtn" type="button" hidden aria-label="Установить приложение">📲<span>Приложение</span></button>
     <div class="acct" id="acct"></div>
     <button class="coinchip" id="coinChip" type="button" hidden aria-label="Мои сигмы"><span>Σ</span><b>0</b></button>
@@ -458,7 +458,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <main id="top">
 <section class="hero" id="sections"><div class="wrap">
   <div class="margin">
-    <div class="eyebrow">ЕГЭ-2027 · профильная математика</div>
+    <div class="eyebrow">ЕГЭ · профильная математика</div>
     <h1 style="margin-top:14px">Хватит зубрить. <span class="circled">Покрути<svg viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M14 64 C 12 18, 180 6, 192 52 C 200 94, 64 114, 20 86 C 4 72, 18 38, 64 28"/></svg></span> сам.</h1>
     <p class="lead">Строй сечения в 3D, решай бесконечный тренажёр первой части<span data-ai-only="mentor"> и разбирай задачи с ИИ-ментором, который не подсказывает ответ, а учит думать</span><span data-ai-off="mentor">, пиши пробники с таймером 3:55 и следи за прогнозом балла</span>.</p>
     <div class="ctas">
@@ -466,7 +466,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <a class="btn ghost" href="#mentor" data-ai-only="mentor">Спросить ментора</a><a class="btn ghost" href="#trainer" data-ai-off="mentor" data-tab-go="quiz">Мой балл за 5 минут</a>
     </div>
     <div class="nums4">
-      <div><b>20</b><span>заданий ЕГЭ-2027</span></div>
+      <div><b>19</b><span>заданий ЕГЭ, все в тренажёре</span></div>
       <div><b class="bankN">99</b><span>задач в банке по прототипам ФИПИ</span></div>
       <div><b>3:55</b><span>пробники с таймером</span></div>
       <div><b class="typeN">144</b><span>тип задач-аналогов с новыми числами</span></div>
@@ -501,18 +501,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="feat">
     <a href="#sections"><div class="k">3D-СЕЧЕНИЯ</div><h3>Сечение любой фигуры за 3 касания</h3><p>Куб, пирамида, тетраэдр, призма. Видно форму, площадь и угол с основанием. Для задания 15 то, что надо.</p></a>
     <a href="#mentor" data-ai-only="mentor"><div class="k">ИИ-МЕНТОР</div><h3>Не решает за тебя</h3><p>Задаёт наводящие вопросы и ловит ошибку в рассуждении. Можно скинуть задачу прямо из тренажёра.</p></a>
-    <a href="#trainer"><div class="k">ТРЕНАЖЁР ПО НОМЕРАМ</div><h3>Выбрал номер — решаешь его тип</h3><p>Все 20 номеров ЕГЭ-2027: банк задач по прототипам ФИПИ, решения, подсказки и бесконечные аналоги.</p></a>
-    <a href="#trainer"><div class="k">ПРОБНИКИ 3:55</div><h3>Как на настоящем экзамене</h3><p>20 заданий, таймер на 3 часа 55 минут, автопроверка первой части и самопроверка второй по критериям ФИПИ.</p></a>
-    <a href="#trainer" data-ai-only="photo"><div class="k">ПРОВЕРКА ФОТО</div><h3>ИИ проверяет вторую часть</h3><p>Сфоткал решение 14–20 — получил балл по критериям ФИПИ, список ошибок и что дописать до полного балла.</p></a>
+    <a href="#trainer"><div class="k">ТРЕНАЖЁР ПО НОМЕРАМ</div><h3>Выбрал номер — решаешь его тип</h3><p>Все 19 номеров ЕГЭ: банк задач по прототипам ФИПИ, решения, подсказки и бесконечные аналоги.</p></a>
+    <a href="#trainer"><div class="k">ПРОБНИКИ 3:55</div><h3>Как на настоящем экзамене</h3><p>19 заданий, таймер на 3 часа 55 минут, автопроверка первой части и самопроверка второй по критериям ФИПИ.</p></a>
+    <a href="#trainer" data-ai-only="photo"><div class="k">ПРОВЕРКА ФОТО</div><h3>ИИ проверяет вторую часть</h3><p>Сфоткал решение 13–19 — получил балл по критериям ФИПИ, список ошибок и что дописать до полного балла.</p></a>
     <a href="#formulas"><div class="k">ФОРМУЛЫ И КАРТОЧКИ</div><h3>Всё, что знать наизусть</h3><p>Справочник с поиском и карточки «знаю / повторить».</p></a>
   </div>
 </div></section>
 
 <section id="ege"><div class="wrap">
-  <div class="eyebrow">ЕГЭ-2027</div>
+  <div class="eyebrow">ЕГЭ по профилю</div>
   <h2 style="margin-top:8px">Какой балл тебе нужен?</h2>
-  <p class="sub">По проекту ФИПИ в 2027 году заданий станет 20. Выбери цель, и мы подсветим номера, которые нужно решать стабильно.</p>
-  <div class="examfacts"><span>часть 1: <b>1–13</b>, краткий ответ</span><span>часть 2: <b>14–20</b>, развёрнутое решение</span><span>максимум <b>33</b> первичных</span><span><b>3 ч 55 мин</b></span></div>
+  <p class="sub">В экзамене 19 заданий. Выбери цель, и мы подсветим номера, которые нужно решать стабильно.</p>
+  <div class="examfacts"><span>часть 1: <b>1–12</b>, краткий ответ</span><span>часть 2: <b>13–19</b>, развёрнутое решение</span><span>максимум <b>32</b> первичных</span><span><b>3 ч 55 мин</b></span></div>
   <div class="goals" role="group" aria-label="Целевой балл">
     <button data-g="40">40+</button><button data-g="70" aria-pressed="true">70+</button><button data-g="80">80+</button><button data-g="90">90+</button>
   </div>
@@ -524,7 +524,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section id="trainer" class="band"><div class="wrap">
   <div class="thead">
     <div>
-      <div class="eyebrow">Тренажёр ЕГЭ-2027</div>
+      <div class="eyebrow">Тренажёр ЕГЭ</div>
       <h2 style="margin-top:8px">Решай по номерам или пиши пробник</h2>
     </div>
     <div class="modes" id="ttabs" role="group" aria-label="Режим тренажёра">
@@ -726,7 +726,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <h2 style="margin-top:8px">Что уже работает</h2>
     <ul class="st">
       <li><span class="pill done">ГОТОВО</span>3D-конструктор сечений: 4 фигуры</li>
-      <li><span class="pill done">ГОТОВО</span>Тренажёр по всем 20 номерам ЕГЭ-2027</li><li><span class="pill done">ГОТОВО</span>Пробники с таймером 3:55 и самопроверкой</li>
+      <li><span class="pill done">ГОТОВО</span>Тренажёр по всем 19 номерам ЕГЭ</li><li><span class="pill done">ГОТОВО</span>Пробники с таймером 3:55 и самопроверкой</li>
       <li data-ai-only="mentor"><span class="pill done">ГОТОВО</span>ИИ-ментор с наводящими вопросами</li>
       <li><span class="pill done">ГОТОВО</span>Вход через VK ID и подписка PRO</li>
       <li><span class="pill done">ГОТОВО</span>Работа над ошибками и прогноз балла</li><li><span class="pill done">ГОТОВО</span>Конструктор своего варианта и перевод в тестовые баллы</li>
@@ -738,8 +738,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="eyebrow">Вопросы</div>
     <h2 style="margin-top:8px">Частые вопросы</h2>
     <details><summary>Нужна регистрация?</summary><p>Решать можно без входа, прогресс тогда хранится в браузере. Вход через VK ID сохраняет прогресс в аккаунте и открывает ИИ-ментора.</p></details>
-    <details><summary>Откуда задачи?</summary><p>Банк составлен по прототипам открытого банка заданий ФИПИ и по проекту демоверсии ЕГЭ-2027: те же формулировки и типы, нумерация 2027 года. Аналоги генерируются по этим прототипам: тот же тип задачи, новые числа.</p></details>
-    <details><summary>Как устроен пробник?</summary><p>20 заданий и таймер на 3 часа 55 минут, как на экзамене. Часть 1 проверяется сразу после завершения. Решения части 2 пишешь на листке, а потом сверяешь с эталоном и ставишь себе баллы по критериям ФИПИ.</p></details>
+    <details><summary>Откуда задачи?</summary><p>Банк составлен по прототипам открытого банка заданий ФИПИ : те же формулировки, типы и нумерация, что на экзамене. Аналоги генерируются по этим прототипам: тот же тип задачи, новые числа.</p></details>
+    <details><summary>Как устроен пробник?</summary><p>19 заданий и таймер на 3 часа 55 минут, как на экзамене. Часть 1 проверяется сразу после завершения. Решения части 2 пишешь на листке, а потом сверяешь с эталоном и ставишь себе баллы по критериям ФИПИ.</p></details>
     <details data-ai-only="mentor"><summary>ИИ-ментор просто даст ответ?</summary><p>Нет. Он устроен как репетитор: задаёт вопросы и даёт подсказки по шагам. Ответ ты находишь сам, поэтому он и запоминается.</p></details>
     <details><summary>Что даёт подписка?</summary><p>Бесплатно доступен весь функционал, но с ограничениями: первые задачи каждого номера, один пробник, 3 аналога и 15 проверок в день. PRO открывает весь банк, все пробники, работу над ошибками, прогноз балла<span data-ai-only="mentor"> и 100 сообщений ментору в день</span>. Оплата на 30 или 90 дней, без автопродления.</p></details>
     <details><summary>Работает с телефона?</summary><p>Да, сайт сделан в первую очередь под телефон. Сечения крутятся пальцем.</p></details>
@@ -930,13 +930,13 @@ const SEC=(function(){
  svg.addEventListener('pointerup',()=>drag=false);svg.addEventListener('pointercancel',()=>drag=false);set(60)})();
 
 /* =================== ЦЕЛЬ =================== */
-(function(){const PTS={14:2,15:3,16:2,17:2,18:3,19:4,20:4};
- const G2={40:{on:[1,2,3,4,7,8,9,11],t:'Для 40+ хватит уверенной базы первой части: планиметрия, векторы, стереометрия, вероятность, уравнения, вычисления, производная и текстовые задачи. Главное — не терять баллы на арифметике.'},
- 70:{on:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,16],t:'Для 70+ нужна вся первая часть без ошибок и задания 14 и 16 из второй. Это реально за учебный год регулярных занятий.'},
- 80:{on:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17],t:'Для 80+ добавляются стереометрия 15 (тут помогут 3D-сечения) и новое задание 17 на оптимизацию (наибольшее значение в прикладной задаче через производную). Важно аккуратное оформление.'},
- 90:{on:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],t:'Для 90+ нужна почти вся вторая часть, включая планиметрию 18 и параметр 19. Задача 20 на теорию чисел — запас прочности.'}};
- const m=$('goalmap');for(let n=1;n<=20;n++){const d=document.createElement('div');d.innerHTML=n+(PTS[n]?`<small>${PTS[n]}</small>`:'');d.title=n>13?`Часть 2, до ${PTS[n]} баллов`:'Часть 1, 1 балл';if(n>13)d.classList.add('p2');m.appendChild(d)}
- function show(g){[...m.children].forEach((d,i)=>d.classList.toggle('on',G2[g].on.includes(i+1)));$('goaltext').textContent=G2[g].t+' Шкала перевода баллов на 2027 год ещё не опубликована, ориентир примерный.';document.querySelectorAll('.goals button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g==g))}
+(function(){const PTS={13:2,14:3,15:2,16:2,17:3,18:4,19:4};
+ const G2={40:{on:[1,2,3,4,6,7,8,10],t:'Для 40+ хватит уверенной базы первой части: планиметрия, векторы, стереометрия, вероятность, уравнения, вычисления, производная и текстовые задачи. Главное — не терять баллы на арифметике.'},
+ 70:{on:[1,2,3,4,5,6,7,8,9,10,11,12,13,15],t:'Для 70+ нужна вся первая часть без ошибок и задания 13 и 15 из второй. Это реально за учебный год регулярных занятий.'},
+ 80:{on:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],t:'Для 80+ добавляются стереометрия 14 (тут помогут 3D-сечения) и экономическая задача 16. Важно аккуратное оформление.'},
+ 90:{on:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],t:'Для 90+ нужна почти вся вторая часть, включая планиметрию 17 и параметр 18. Задача 19 на теорию чисел — запас прочности.'}};
+ const m=$('goalmap');for(let n=1;n<=19;n++){const d=document.createElement('div');d.innerHTML=n+(PTS[n]?`<small>${PTS[n]}</small>`:'');d.title=n>12?`Часть 2, до ${PTS[n]} баллов`:'Часть 1, 1 балл';if(n>12)d.classList.add('p2');m.appendChild(d)}
+ function show(g){[...m.children].forEach((d,i)=>d.classList.toggle('on',G2[g].on.includes(i+1)));$('goaltext').textContent=G2[g].t+' Перевод в тестовые баллы по шкале прошлых лет.';document.querySelectorAll('.goals button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g==g))}
  document.querySelectorAll('.goals button').forEach(b=>b.onclick=()=>show(b.dataset.g));show(70)})();
 
 %%TRAINER%%
@@ -1048,7 +1048,7 @@ async function loadProgress(){try{const r=await api('/api/progress');if(!r.ok)re
 /* =================== ИИ-МЕНТОР =================== */
 const MENTOR=(function(){
  let hist=[],ctxText='',sending=false;
- const QUICK=['Как решать задание 6 про матожидание?','Объясни, как строить сечения куба','Что нужно для 70+ в 2027?','Проверь мою идею решения'];
+ const QUICK=['Как решать задание 12 на наибольшее значение?','Объясни, как строить сечения куба','Что нужно для 70+?','Проверь мою идею решения'];
  const DEMO=[['me',T`В кубе $ABCDA_1B_1C_1D_1$ построй сечение через середины $AB$, $BC$ и точку $D_1$. Не понимаю, с чего начать`],
   ['ai','Давай по шагам. Две точки, середины AB и BC, лежат в одной грани. Что можно сразу провести через них?'],
   ['me','Отрезок между ними?'],

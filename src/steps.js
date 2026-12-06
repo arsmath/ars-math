@@ -1,4 +1,4 @@
-/* =================== ВТОРАЯ ЧАСТЬ ПО ШАГАМ (14 и 16) — без ИИ =================== */
+/* =================== ВТОРАЯ ЧАСТЬ ПО ШАГАМ (13 и 15) — без ИИ =================== */
 /* Задача генерируется с новыми числами, решение разбито на шаги-развилки. Видно, на каком шаге ошибка, и как оформить ответ. */
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
 function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -27,7 +27,7 @@ function genStep14(){
  const alts=[...new Set([shifted.map(piT).join(';\\ '),[...new Set(wrongS)].sort((a,b)=>a-b).map(piT).join(';\\ ')||piT(S),roots.concat([S]).filter((v,i,a)=>a.indexOf(v)===i).sort((a,b)=>a-b).map(piT).join(';\\ ')])].filter(x=>x!==rootsT).slice(0,2);
  const q=`а) Решите уравнение $${eq}$.<br>б) Укажите корни этого уравнения, принадлежащие отрезку $${seg}$.`;
  const ff='\\'+f+' x',oo='\\'+o+'^2 x';
- return{n:14,q,steps:[
+ return{n:13,q,steps:[
   {q:'С чего начать?',opts:[`Заменить $${oo}$ на $1-${'\\'+f}^2 x$ — получится уравнение с одной функцией`,`Поделить обе части на $${ff}$`,'Возвести обе части в квадрат'],why:`Основное тождество $\\sin^2x+\\cos^2x=1$ даёт уравнение только с $${ff}$. Делить на $${ff}$ нельзя — можно потерять корни, где $${ff}=0$.`},
   {q:`Сделай замену $t=${ff}$. Какое уравнение получилось?`,opts:[`$2t^2${lin(b,'t')}${sgn(c)}=0$`,`$2t^2${lin(-b,'t')}${sgn(c)}=0$`,`$2t^2${lin(b,'t')}${sgn(-c)}=0$`],why:`$2(1-t^2)${lin(-b,'t')}${sgnz(-(c+2))}=0 \\iff 2t^2${lin(b,'t')}${sgn(c)}=0$.`},
   {q:'Найди корни квадратного уравнения.',opts:[`$t=${halfT(r1)},\\ t=${r2}$`,`$t=${halfT(-r1)},\\ t=${-r2}$`,`$t=${halfT(r1)},\\ t=${-r2}$`],why:`Дискриминант $D=${b*b-8*c}=${Math.sqrt(b*b-8*c)}^2$, корни $t=\\frac{${-b}\\pm${Math.sqrt(b*b-8*c)}}{4}$.`},
@@ -47,7 +47,7 @@ function genStep16(){
  const iv=(l,lb,rr,rb)=>`${lb}${l};\\ ${rr}${rb}`;
  const ans=iv(qq,'(',s,']');
  const quad=`x^2${lin(-(p+qq),'x')}${sgnz(p*qq-N)}\\le0`;
- return{n:16,q:`Решите неравенство $${L}$.`,steps:[
+ return{n:15,q:`Решите неравенство $${L}$.`,steps:[
   {q:'Какая область допустимых значений?',opts:[`$x>${qq}$`,`$x>${p}$`,`$${p}<x<${qq}$`],why:`Под логарифмом только положительные числа: $${xm(p)}>0$ и $${xm(qq)}>0$, то есть $x>${qq}$.`},
   {q:'Сумма логарифмов — логарифм произведения. Какое неравенство получится?',opts:[`$(${xm(p)})(${xm(qq)})\\le ${N}$`,`$(${xm(p)})(${xm(qq)})\\ge ${N}$`,`$(${xm(p)})+(${xm(qq)})\\le ${N}$`],why:inv?`$${rhs}=\\log_{${B}}${N}$. Основание $${B}<1$ — функция убывает, знак неравенства меняется: $\\ge$ превращается в $\\le$.`:`$${rhs}=\\log_{${a}}${N}$. Основание $${a}>1$ — функция возрастает, знак сохраняется.`},
   {q:`Раскрой скобки: $${quad}$. Корни?`,opts:[`$x=${r},\\ x=${s}$`,`$x=${-r},\\ x=${-s}$`,`$x=${p},\\ x=${qq}$`,`$x=${r+1},\\ x=${s+1}$`],k:3,why:`По теореме Виета: сумма $${p+qq}$, произведение $${p*qq-N}$.`},
@@ -56,7 +56,7 @@ function genStep16(){
   answer:`<b>Ответ:</b> $${ans}$.`,
   tpl:[`ОДЗ: $x>${qq}$.`,`На ОДЗ неравенство равносильно $(${xm(p)})(${xm(qq)})\\le${N}$ ${inv?`(основание $${B}<1$, знак меняется)`:''}, т.е. $${quad}$, откуда $${r}\\le x\\le${s}$.`,`С учётом ОДЗ: $${qq}<x\\le${s}$.`]}}
 
-function stepTrainer(n,box){const P=n===14?genStep14():genStep16();let i=0,errs=0,failAt=null;
+function stepTrainer(n,box){const P=n===13?genStep14():genStep16();let i=0,errs=0,failAt=null;
  box.innerHTML=`<article class="task p2 stepper"><div class="no">${n}</div><div class="topic">Задание ${n} · ${TOP[n]} · <span class="new">по шагам</span></div><div class="q">${P.q}</div><div class="stlist"></div><div class="stend" hidden></div></article>`;
  const list=box.querySelector('.stlist'),end=box.querySelector('.stend');tex(box);
  function step(){const S=P.steps[i];const el=document.createElement('div');el.className='sstep';

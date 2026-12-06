@@ -11,10 +11,10 @@ function countToday(n){const d=dayStr();let c=store.get('ars-today',null);if(!c|
 function todayCnt(n){const c=store.get('ars-today',null);return c&&c.d===dayStr()?(c.n[n]||0):0}
 
 /* =================== ПЛАН ДО ЭКЗАМЕНА =================== */
-const PLAN_ON={40:[1,2,3,4,7,8,9,11],70:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,16],80:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17],90:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]};
+const PLAN_ON={40:[1,2,3,4,6,7,8,10],70:[1,2,3,4,5,6,7,8,9,10,11,12,13,15],80:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],90:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]};
 function planCalc(p){const days=Math.max(0,Math.ceil((new Date(p.date+'T09:00:00')-new Date())/864e5));
  const on=PLAN_ON[p.goal]||PLAN_ON[70];const acc=n=>{const s=stats[n];return s&&s.all>=3?s.ok/s.all:null};
- const need=on.filter(n=>n<=13).map(n=>{const a=acc(n);return{n,a,w:a===null?.7:1-a}}).sort((x,y)=>y.w-x.w);
+ const need=on.filter(n=>n<=12).map(n=>{const a=acc(n);return{n,a,w:a===null?.7:1-a}}).sort((x,y)=>y.w-x.w);
  const ready=Math.round(need.reduce((s,x)=>s+(x.a||0),0)/need.length*100);
  const per=days>180?6:days>60?9:12;
  // слабые темы первыми; каждый день набор немного меняется, чтобы повторять всё
@@ -22,7 +22,7 @@ function planCalc(p){const days=Math.max(0,Math.ceil((new Date(p.date+'T09:00:00
  const top=pool.slice(0,Math.min(pool.length,6));const sh=parseInt(dayStr().replace(/-/g,''),10)%Math.max(1,top.length);
  const pick=[];for(let i=0;i<k;i++)pick.push(top[(sh+i)%top.length]);
  const wsum=pick.reduce((s,x)=>s+x.w+.2,0);const items=pick.map(x=>({n:x.n,cnt:Math.max(2,Math.round(per*(x.w+.2)/wsum))}));
- const p2=on.filter(n=>n>13);let p2n=null;if(p2.length){const sc=n=>{const q=p2s[n];return q&&q.max?q.sum/q.max:0};p2n=p2.slice().sort((x,y)=>sc(x)-sc(y))[sh%Math.min(2,p2.length)]}
+ const p2=on.filter(n=>n>12);let p2n=null;if(p2.length){const sc=n=>{const q=p2s[n];return q&&q.max?q.sum/q.max:0};p2n=p2.slice().sort((x,y)=>sc(x)-sc(y))[sh%Math.min(2,p2.length)]}
  return{days,ready,items,p2n,need}}
 function renderPlan(){const box=$('plan');if(!box)return;const p=store.get('ars-plan',null);
  if(!p){box.innerHTML=`<div class="plancard intro"><div><div class="eyebrow">План подготовки</div><b>Скажи цель и дату — посчитаю, что решать каждый день</b><p class="muted">План строится по твоим слабым номерам и пересчитывается сам, когда ты решаешь задачи.</p></div><button class="btn sm red" type="button" id="planGo">Составить план</button></div>`;$('planGo').onclick=()=>planForm();return}
@@ -48,7 +48,7 @@ function planForm(){const p=store.get('ars-plan',null)||{goal:70,date:'2027-06-0
 /* =================== ДУЭЛЬ ПО ССЫЛКЕ =================== */
 /* Ссылка #duel=зерно.счёт.секунды.имя — у друга те же 5 задач, сервер не нужен */
 let DUEL=null;
-function duelTasks(seed){return seeded(seed,()=>{const all=[1,2,3,4,5,6,7,8,9,10,11,12,13];const nums=[];while(nums.length<5){const n=all.splice(Math.floor(Math.random()*all.length),1)[0];nums.push(n)}nums.sort((a,b)=>a-b);
+function duelTasks(seed){return seeded(seed,()=>{const all=[1,2,3,4,5,6,7,8,9,10,11,12];const nums=[];while(nums.length<5){const n=all.splice(Math.floor(Math.random()*all.length),1)[0];nums.push(n)}nums.sort((a,b)=>a-b);
  return nums.map((n,i)=>{const g=G[n]();return{id:'du'+seed+'_'+i,n,gen:1,type:g.type,q:g.q,a:g.a,sol:g.s,svg:g.svg}})})}
 const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 function duelFromHash(){const m=/^#duel=(\d+)\.(\d)\.(\d+)\.?(.*)$/.exec(location.hash);if(!m)return null;let name='Друг';try{name=decodeURIComponent(m[4]).slice(0,30)||'Друг'}catch(e){}return{seed:+m[1]>>>0,score:+m[2],time:+m[3],name}}

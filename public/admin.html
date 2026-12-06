@@ -141,7 +141,7 @@ window.MathJax={tex:{inlineMath:[['$','$']]},svg:{fontCache:'local'},options:{en
      <div class="card"><h2>Рассылка push-уведомлений</h2>
       <form id="bf">
        <label>Заголовок<input id="btitle" maxlength="80" placeholder="Вышел Пробник №7 🔥" required></label>
-       <label>Текст<input id="bbody" maxlength="200" placeholder="20 заданий в формате ЕГЭ-2027 — проверь себя за 3:55"></label>
+       <label>Текст<input id="bbody" maxlength="200" placeholder="19 заданий в формате ЕГЭ — проверь себя за 3:55"></label>
        <label>Куда ведёт <span class="hint">Страница сайта: / , /#trainer , /#price</span><input id="burl" value="/#trainer"></label>
        <div class="filters"><button class="btn red" type="submit" id="bgo">Отправить всем</button><span class="hint" id="bcount"></span></div>
        <div id="bmsg"></div>
@@ -190,18 +190,18 @@ window.MathJax={tex:{inlineMath:[['$','$']]},svg:{fontCache:'local'},options:{en
 <script>
 (function(){
 const $=id=>document.getElementById(id);
-const MAXP={14:2,15:3,16:2,17:2,18:3,19:4,20:4};
+const MAXP={13:2,14:3,15:2,16:2,17:3,18:4,19:4};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const nl=s=>esc(s).replace(/\r?\n/g,'<br>');
 async function api(url,method='GET',body){const r=await fetch(url,{method,headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,credentials:'same-origin'});let d={};try{d=await r.json()}catch(e){}return{ok:r.ok,status:r.status,d}}
 function tex(el){if(window.MathJax&&MathJax.typesetPromise){(MathJax.startup&&MathJax.startup.promise||Promise.resolve()).then(()=>{MathJax.typesetClear&&MathJax.typesetClear([el]);return MathJax.typesetPromise([el])}).catch(()=>{})}}
 let TASKS=[],editId=null,imgData=null,keepImg=false;
-for(let n=1;n<=20;n++){$('n').insertAdjacentHTML('beforeend',`<option value="${n}">${n}</option>`);$('fn').insertAdjacentHTML('beforeend',`<option value="${n}">${n}</option>`)}
-function part(){const n=+$('n').value;$('p1').hidden=n>13;$('p2').hidden=n<=13;if(n>13&&!$('max').value)$('max').value=MAXP[n]}
+for(let n=1;n<=19;n++){$('n').insertAdjacentHTML('beforeend',`<option value="${n}">${n}</option>`);$('fn').insertAdjacentHTML('beforeend',`<option value="${n}">${n}</option>`)}
+function part(){const n=+$('n').value;$('p1').hidden=n>12;$('p2').hidden=n<=12;if(n>12&&!$('max').value)$('max').value=MAXP[n]}
 $('n').onchange=()=>{$('max').value='';part();prev()};
 let pt;function prev(){clearTimeout(pt);pt=setTimeout(()=>{const n=+$('n').value;const img=imgData||(keepImg&&editId?`/img/u${editId}`:'');
  $('prev').innerHTML=`<div class="t">Задание ${n}${$('src').value?' · '+esc($('src').value):''}</div><div>${nl($('q').value)||'<span style="color:var(--muted)">Условие появится здесь</span>'}</div>${img?`<img src="${img}" alt="">`:''}
- <div class="s"><b>Ответ:</b> ${n<=13?esc($('a').value):nl($('ans').value)}<br><b>Решение.</b> ${nl($('sol').value)}</div>`;tex($('prev'))},300)}
+ <div class="s"><b>Ответ:</b> ${n<=12?esc($('a').value):nl($('ans').value)}<br><b>Решение.</b> ${nl($('sol').value)}</div>`;tex($('prev'))},300)}
 ['q','a','ans','sol','src'].forEach(id=>$(id).addEventListener('input',prev));
 $('img').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>2.2e6){msg('fmsg','Картинка больше 2 МБ','err');return}
  imgData=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f)});$('imgPrev').src=imgData;$('imgPrev').hidden=false;$('imgDel').hidden=false;keepImg=false;prev()};
@@ -242,7 +242,7 @@ async function loadPromos(){const r=await api('/admin/api/promos');if(r.status==
  $('plist').innerHTML=list.length?list.map(p=>`<tr><td><span class="code">${esc(p.code)}</span>${p.note?`<div class="hint">${esc(p.note)}</div>`:''}</td><td>${p.kind==='days'?p.value+' дн. PRO':'−'+p.value+'%'}</td><td class="n">${p.used}${p.max_uses?' / '+p.max_uses:''}</td><td>${p.expires?new Date(p.expires).toLocaleDateString('ru-RU'):'бессрочно'}</td><td><button class="btn ghost sm" data-del="${esc(p.code)}" type="button">Удалить</button></td></tr>`).join(''):'<tr><td colspan="5" class="hint">Промокодов пока нет.</td></tr>';
  $('plist').querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Точно?';b.classList.add('red');return}await api('/admin/api/promos/'+encodeURIComponent(b.dataset.del),'DELETE');loadPromos()})}
 /* ---- группы: домашние задания ---- */
-const HTOP={1:'Планиметрия',2:'Векторы',3:'Стереометрия',4:'Вероятность',5:'Сложная вероятность',6:'Случайные величины',7:'Уравнения',8:'Вычисления',9:'Производная',10:'Моделирование',11:'Текстовые',12:'Графики',13:'Финансы'};
+const HTOP={1:'Планиметрия',2:'Векторы',3:'Стереометрия',4:'Вероятность',5:'Сложная вероятность',6:'Уравнения',7:'Вычисления',8:'Производная',9:'Прикладные',10:'Текстовые',11:'Графики',12:'Наиб. и наим.'};
 $('hnums').innerHTML=Object.entries(HTOP).map(([n,t])=>`<label class="hn"><input type="checkbox" value="${n}"><b>${n}</b><span>${t}</span></label>`).join('');
 const hwLink=(c,extra='')=>location.origin+'/?hw='+c+extra;
 $('hf').onsubmit=async e=>{e.preventDefault();const nums=[...$('hnums').querySelectorAll('input:checked')].map(x=>+x.value);
