@@ -79,12 +79,22 @@ TG_BOT = os.environ.get('TG_BOT') or (open(_bf, encoding='utf-8').read() if os.p
 TG_BOT = re.sub(r'[^A-Za-z0-9_]', '', TG_BOT)
 _cf = os.path.join(D, 'tg-channel.txt')
 TG_CH = re.sub(r'[^A-Za-z0-9_]', '', os.environ.get('TG_CHANNEL') or (open(_cf, encoding='utf-8').read() if os.path.exists(_cf) else ''))
+# адрес проверки подписки (Cloudflare Worker, см. cloudflare/worker.js): TG_CHECK=https://… или tg-check.txt
+_kf = os.path.join(D, 'tg-check.txt')
+TG_CHECK = (os.environ.get('TG_CHECK') or (open(_kf, encoding='utf-8').read() if os.path.exists(_kf) else '')).strip()
+if not re.match(r'^https://[A-Za-z0-9.-]+(/[A-Za-z0-9._/-]*)?$', TG_CHECK): TG_CHECK = ''
+# об авторе — для рекламного блока (author.json)
+_af = os.path.join(D, 'author.json')
+AUTHOR = json.load(open(_af, encoding='utf-8')) if os.path.exists(_af) else {}
+_ph = AUTHOR.get('photo') or ''  # фото: файл рядом с author.json (копируется в docs/) или https-ссылка
+if _ph and not _ph.startswith('http'): AUTHOR['photo'] = os.path.basename(_ph) if os.path.exists(os.path.join(D, _ph)) else ''
 DOCS = os.path.join(D, 'docs')
 head = re.sub(r'<link rel="(manifest|apple-touch-icon|apple-touch-startup-image)"[^>]*>\n', '', HEAD)
-head = head.replace('<meta name="viewport"', '<script src="https://telegram.org/js/telegram-web-app.js"></script>\n<script>window.ARS_TG={bot:%s,channel:%s};</script>\n<meta name="viewport"' % (json.dumps(TG_BOT), json.dumps(TG_CH)))
+head = head.replace('<meta name="viewport"', '<script src="https://telegram.org/js/telegram-web-app.js"></script>\n<script>window.ARS_TG=%s;</script>\n<meta name="viewport"' % json.dumps({'bot': TG_BOT, 'channel': TG_CH, 'check': TG_CHECK, 'author': AUTHOR}, ensure_ascii=False).replace('</', '<\\/'))
 if os.path.isdir(DOCS): shutil.rmtree(DOCS)
 os.makedirs(DOCS)
 shutil.copytree(os.path.join(D, 'public', 'vendor'), os.path.join(DOCS, 'vendor'))
 open(os.path.join(DOCS, '.nojekyll'), 'w').close()
+if _ph and not _ph.startswith('http') and os.path.exists(os.path.join(D, _ph)): shutil.copy(os.path.join(D, _ph), os.path.join(DOCS, os.path.basename(_ph)))
 open(os.path.join(DOCS, 'index.html'), 'w', encoding='utf-8').write(full(page.replace('%%BANK%%', embed).replace(MJ_CDN, 'vendor/mathjax/tex-svg.js'), head))
 print('собрано: public/index.html, preview.html и docs/ (Telegram Mini App, бот: %s)' % (('@' + TG_BOT) if TG_BOT else 'не указан'))

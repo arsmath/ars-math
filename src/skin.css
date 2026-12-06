@@ -463,3 +463,30 @@ html:not(.has-ads) .ads-only{display:none}
 .authad button{flex:none}
 @media(max-width:520px){.authad{flex-wrap:wrap}.authad button{width:100%}.gbal{flex:1 1 100%;flex-direction:row;gap:8px}.gbal small{margin-left:auto}}
 .gsync{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:var(--blue-soft);font-size:14px}
+
+/* ---- карточка автора ---- */
+.acard{margin-top:16px;padding:18px;border-radius:20px;background:linear-gradient(135deg,rgba(124,92,255,.14),rgba(0,194,255,.1));border:1px solid rgba(124,92,255,.35);text-align:left}
+.ac-top{display:flex;gap:14px;align-items:center}
+.ac-ava{flex:none;width:46px;height:46px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,#7c5cff,#00c2ff);color:#fff;font:900 20px var(--f-body)}
+.ac-ava.big{width:64px;height:64px;font-size:28px;box-shadow:0 8px 22px rgba(124,92,255,.35)}
+.ac-ava img{width:100%;height:100%;object-fit:cover}
+.ac-tx{flex:1;min-width:0;display:flex;flex-direction:column}.ac-tx b{font-size:18px}.ac-tx span{color:var(--muted);font-size:13px}
+.acard.sm{display:flex;align-items:center;gap:12px;margin:0 auto 18px;padding:14px}
+.acard.sm .ac-tx b{font-size:15px}.acard.sm button{flex:none}
+.ac-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin:14px 0 4px}
+.ac-res div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column}
+.ac-res b{font:900 24px var(--f-body);background:linear-gradient(90deg,#7c5cff,#00c2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ac-res span{font-size:12px;color:var(--muted);line-height:1.3}
+.ac-about{margin:12px 0 6px;font-size:15px}
+.ac-off{list-style:none;padding:0;margin:8px 0 14px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.ac-off li{padding-left:24px;position:relative}.ac-off li::before{content:'✓';position:absolute;left:2px;color:#1fae6b;font-weight:900}
+.ac-cta{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:520px){.acard.sm{flex-wrap:wrap}.acard.sm button,.ac-cta .btn{width:100%}}
+.apop{max-width:440px;text-align:center}.apop .acard{margin-top:12px}.apop-k{font:900 22px var(--f-body)}
+/* обязательная подписка */
+html.gated,html.gated body{overflow:hidden}
+.subgate{position:fixed;inset:0;z-index:200;background:var(--paper);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
+.sg-box{max-width:420px;width:100%;text-align:center;display:flex;flex-direction:column;gap:10px}
+.sg-box h3{margin:0;font-size:22px}.sg-ic{font-size:54px}
+.sg-msg{min-height:1em;color:#e0485a;font-size:14px;margin:0}
+.sg-box .acard{margin-top:14px}
