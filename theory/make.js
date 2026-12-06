@@ -14,7 +14,7 @@ const page = (n, title, body) => `<!doctype html><html lang="ru"><head><meta cha
 <script>
 // шапка и подвал на каждой странице
 document.querySelectorAll('.page').forEach((p,i,all)=>{
- p.insertAdjacentHTML('afterbegin','<div class="top"><span class="brand"><i>Σ</i>Arsinus</span><span>ЕГЭ · профиль · задание ${n}</span></div>');
+ p.insertAdjacentHTML('afterbegin','<div class="top"><img class="brand" src="../arsinus-logo.png" alt="Arsinus"><span>ЕГЭ · профиль · задание ${n}</span></div>');
  p.insertAdjacentHTML('beforeend','<div class="foot"><span><b>${title}</b> · конспект к заданию ${n}</span><span>Тренажёр и другие конспекты: Arsinus в Telegram · '+(i+1)+' / '+all.length+'</span></div>')});
 </script></body></html>`;
 
