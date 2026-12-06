@@ -709,7 +709,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </div></section>
 
-<section class="band"><div class="wrap twocol">
+<section class="band" id="about"><div class="wrap twocol">
   <div>
     <div class="eyebrow">Статус продукта</div>
     <h2 style="margin-top:8px">Что уже работает</h2>
@@ -1079,7 +1079,7 @@ const PWA=(function(){
  const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
  let deferred=null;const btn=$('installBtn');
  const show=()=>{btn.hidden=standalone()||!(deferred||(ios&&location.protocol==='https:'))};
- if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('/sw.js').catch(()=>{});
+ if(!window.ARS_TG&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('/sw.js').catch(()=>{});
  addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;show()});
  addEventListener('appinstalled',()=>{deferred=null;show();toast('Arsinus установлен — ищи иконку на экране телефона');celebrate()});
  btn.onclick=async()=>{if(deferred){deferred.prompt();const r=await deferred.userChoice.catch(()=>null);deferred=null;show();if(r&&r.outcome==='accepted')toast('Устанавливаю…')}else if(ios){$('iosInstall').hidden=false;$('iosOk').focus()}};
@@ -1089,7 +1089,7 @@ const PWA=(function(){
  show();if(standalone())document.documentElement.classList.add('pwa');
  /* плашка «Установи приложение»: после первой решённой задачи или 25 секунд на сайте, не чаще раза в 2 недели */
  const banner=$('ibanner'),HIDE='ars-install-hide';
- const canBanner=()=>!standalone()&&!(window.ArsinusApp)&&(deferred||ios)&&(store.get(HIDE,0)||0)<Date.now();
+ const canBanner=()=>!window.ARS_TG&&!standalone()&&!(window.ArsinusApp)&&(deferred||ios)&&(store.get(HIDE,0)||0)<Date.now();
  function showBanner(){if(!banner.hidden||!canBanner())return;
   $('ibGo').textContent=deferred?'Установить':'Как установить';banner.hidden=false;document.documentElement.classList.add('has-ib')}
  function hideBanner(days){banner.hidden=true;document.documentElement.classList.remove('has-ib');store.set(HIDE,Date.now()+days*864e5)}

@@ -7,6 +7,7 @@ const HINT={1:T`Сумма углов треугольника $180^\circ$; в �
  14:T`Сведи к простейшим уравнениям (замена, формулы двойного угла), отбор делай по окружности или двойным неравенством.`,15:T`Введи координаты или построй линейный угол. Расстояние до плоскости — через объём или перпендикуляр.`,16:T`Сначала ОДЗ, потом замена и метод интервалов. Следи за граничными точками.`,17:T`Запиши величину как функцию одной переменной, найди область определения, производную и её нули. Обоснуй максимум сменой знака производной с «+» на «−».`,18:T`Ищи подобные треугольники и пары равных углов. Для вычислений: теорема косинусов, формула Герона, площади.`,19:T`Нарисуй графики: где параметр — подвижная прямая или окружность. Считай точки пересечения.`,20:T`Смотри на чётность и остатки, ищи пример для «да» и инвариант для «нет».`};
 const EXAM_MS=(3*60+55)*60*1000;
 let BANK=null,BY={},DEMO_PRO=false;
+const HOME=location.origin+location.pathname.replace(/[^/]*$/,'');
 let stats=store.get('ars-stats',{})||{},p2s=store.get('ars-p2',{})||{},errs=store.get('ars-errs',[])||[],exams=store.get('ars-exams',{})||{};
 function save(){store.set('ars-stats',stats);store.set('ars-p2',p2s);store.set('ars-errs',errs);store.set('ars-exams',exams);sync()}
 const isPro=()=>!!((typeof ME!=='undefined'&&ME&&ME.premium)||DEMO_PRO);
@@ -55,6 +56,7 @@ function checkCard(d,t){const inp=d.querySelector('input');const v=parse(inp.val
  const sol=d.querySelector('.sol');sol.hidden=false;sol.innerHTML=(ok?'':mistakeHint(v,t))+'<b>Решение.</b> '+t.sol;tex(sol);countToday(t.n);if(!ok&&!t.srs)srsAdd(t);
  const st=stats[t.n]||(stats[t.n]={ok:0,all:0});st.all++;if(ok)st.ok++;
  if(!t.gen){errs=errs.filter(x=>x!==t.id);if(!ok)errs.push(t.id)}
+ if(window.ARS_HAPTIC)ARS_HAPTIC(ok);
  if(ok){streak++;if(streak%5===0){celebrate();toast(`${streak} верных подряд! 🔥`)}}else streak=0;save();renderNumPicker();renderProgress();renderPlan();updStat();dispatchEvent(new Event('ars-engaged'));return ok}
 
 function revealP2(d,t,record){if(d.dataset.done)return;d.dataset.done=1;const mx=t.max||MAXP[t.n];const sol=d.querySelector('.sol');sol.hidden=false;
@@ -110,7 +112,7 @@ function renderExamTab(){if(!BANK)return;const box=$('tab-exam');
  box.innerHTML=`<p class="sub" style="margin-top:0">Пробники — 20 заданий в формате ЕГЭ-2027 с таймером на 3 часа 55 минут. Или собери свой вариант из нужных номеров. Часть 1 проверяется автоматически, часть 2 — по критериям ФИПИ сам или через ИИ по фото. Можно закрыть страницу: таймер и ответы сохранятся.</p>
  <div class="vgrid">${BANK.variants.map(v=>{const s=examState(v.id),r=exams[v.id],lk=!v.free&&!pro;
   let st='Не начат',act='Начать';if(s&&!s.done){st=`Идёт · осталось ${hms(s.start+EXAM_MS-Date.now())}`;act='Продолжить'}else if(r){st=`Результат: <b>${r.score} из 33</b> · ≈${toTest(r.score)} тестовых`;act='Решить заново'}
-  return`<div class="vcard${lk?' lk':''}"><div class="vt"><b>${v.title}</b>${v.free?'<span class="pill done">бесплатно</span>':'<span class="pill pro">PRO</span>'}</div><div class="vm">20 заданий · 3:55 · максимум 33 балла</div><div class="vs">${st}</div>
+  return`<div class="vcard${lk?' lk':''}"><div class="vt"><b>${v.title}</b>${v.free?'<span class="pill done">бесплатно</span>':isPro()?'':'<span class="pill pro">PRO</span>'}</div><div class="vm">20 заданий · 3:55 · максимум 33 балла</div><div class="vs">${st}</div>
   <div class="ctas">${lk?'<button class="btn sm red" data-pro>Открыть в PRO</button>':`<button class="btn sm${s&&!s.done?' red':''}" data-start="${v.id}">${act}</button>${r?`<button class="btn sm ghost" data-res="${v.id}">Разбор</button>`:''}`}</div></div>`}).join('')}</div>
  <div class="cons">
   <div class="cons-h"><div><div class="eyebrow">Конструктор</div><h3>Собери свой вариант</h3></div>${pro?'':'<span class="pill pro">до 6 задач бесплатно · в PRO без ограничений</span>'}</div>
@@ -183,7 +185,7 @@ function showResults(id){const v=getVariant(id);const st=examState(id)||{ans:{},
  function tot(){const s2=examState(id)||{p2:{}};const p2=Object.values(s2.p2||{}).reduce((a,b)=>a+b,0);if($('exP2'))$('exP2').textContent=p2;$('exTotal').textContent=(s2.p1||0)+p2;if($('exTest'))$('exTest').textContent=toTest((s2.p1||0)+p2);
   if(exams[id]){const byN={};Object.entries(s2.p2||{}).forEach(([i,p])=>{const t=tasks[+i];if(t)byN[t.n]=p});exams[id].p2=p2;exams[id].score=(s2.p1||0)+p2;exams[id].p2map=byN;save();renderProgress()}}
  tot();
- if(full){const sb=shareBtn('📸 Поделиться',()=>{const sc=+$('exTotal').textContent||0,ts=toTest(sc);return{kicker:v.title+' · пробник ЕГЭ',emoji:ts>=80?'🏆':ts>=60?'💪':'📝',big:ts+' баллов',sub:`${sc} первичных из 33 в пробнике с таймером 3:55`,text:`Написал пробник ЕГЭ по профилю на ${ts} баллов. Проверь себя:`,url:location.origin+'/?utm_source=exam#trainer'}});box.querySelector('.tfoot').appendChild(sb)}
+ if(full){const sb=shareBtn('📸 Поделиться',()=>{const sc=+$('exTotal').textContent||0,ts=toTest(sc);return{kicker:v.title+' · пробник ЕГЭ',emoji:ts>=80?'🏆':ts>=60?'💪':'📝',big:ts+' баллов',sub:`${sc} первичных из 33 в пробнике с таймером 3:55`,text:`Написал пробник ЕГЭ по профилю на ${ts} баллов. Проверь себя:`,url:HOME+'?utm_source=exam#trainer'}});box.querySelector('.tfoot').appendChild(sb)}
  $('exBack').onclick=()=>{renderExamTab()};
  if($('exP1'))$('exP1').onclick=()=>{const w=$('resP1');if(w.childElementCount){w.innerHTML='';return}tasks.forEach((t,i)=>{if(t.n>13)return;const c=taskCard(t,{exam:true});const inp=c.querySelector('input');inp.value=st.ans[i]||'';const pv=parse(inp.value);const ok=pv!==null&&Math.abs(pv-t.a)<1e-6;
   c.classList.add(ok?'ok':'bad');inp.disabled=true;c.querySelector('.verdict').textContent=ok?'верно!':'ответ: '+fmt(t.a);const so=c.querySelector('.sol');so.hidden=false;so.innerHTML='<b>Решение.</b> '+t.sol;tex(so);w.appendChild(c)})};
@@ -210,13 +212,14 @@ function renderProgress(){const box=$('tab-prog');if(!box)return;
     <div class="elist${pro?'':' blur'}">${errList||''}</div>${pro||!errs.length?'':'<button class="btn sm red" type="button" data-topro>Разобрать ошибки</button>'}</div>
    <div class="pcard"><h3>История пробников</h3>${hist||'<p class="muted">Ещё не было. Попробуй бесплатный Пробник №1.</p>'}</div>
    ${ME?`<div class="pcard"><h3>Аккаунт</h3><p class="muted">Ты вошёл как <b>${esc(ME.name||'Ученик')}</b>. Удаление аккаунта сотрёт прогресс, статистику и подписки на уведомления. Отменить это нельзя.</p><button class="btn sm ghost" type="button" id="delAcc">Удалить аккаунт</button></div>`:''}
-   <div class="pcard"><h3>Готовиться вместе веселее</h3><p class="muted">Позови друга по личной ссылке: ему — ${(CONF.ref||{}).friendDays||7} дней PRO, тебе — ${(CONF.ref||{}).rewardDays||30} дней после его первой оплаты.</p><button class="btn sm red" type="button" data-toref>Пригласить друга</button></div>
+   <div class="pcard"><h3>Готовиться вместе веселее</h3>${ONLINE?`<p class="muted">Позови друга по личной ссылке: ему — ${(CONF.ref||{}).friendDays||7} дней PRO, тебе — ${(CONF.ref||{}).rewardDays||30} дней после его первой оплаты.</p><button class="btn sm red" type="button" data-toref>Пригласить друга</button>`:'<p class="muted">Вызови друга на дуэль: 5 одинаковых задач, побеждает тот, кто решит больше и быстрее.</p><button class="btn sm red" type="button" data-toduel>Вызвать на дуэль</button>'}</div>
   </div></div><div class="pgrid2"><div id="achBox"></div><div id="schoolBox"></div></div>`;
  renderAch();renderSchools();
  box.querySelectorAll('[data-topro]').forEach(b=>b.onclick=toPrice);
  if($('delAcc'))$('delAcc').onclick=async e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Точно удалить? Нажми ещё раз';b.classList.add('red');setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Удалить аккаунт';b.classList.remove('red')}},5000);return}
   b.disabled=true;const r=await api('/api/account',{method:'DELETE'}).catch(()=>null);
   if(r&&r.ok){['ars-stats','ars-p2','ars-errs','ars-exams','ars-known','ars-daily','ars-push','ars-run-best','ars-ach','ars-quiz','ars-blitz-best','ars-dmax','ars-plan','ars-plan-days','ars-duel-wins','ars-mist','ars-today','ars-srs','ars-srs-done'].forEach(k=>store.set(k,null));stats={};p2s={};errs=[];exams={};ME=null;renderAcct();MENTOR.refresh();await loadBank();toast('Аккаунт удалён')}else{b.disabled=false;toast('Не получилось удалить аккаунт. Попробуй ещё раз.')}};
+ box.querySelectorAll('[data-toduel]').forEach(b=>b.onclick=()=>{setTab('duel');$('trainer').scrollIntoView({behavior:reduce?'auto':'smooth'})});
  box.querySelectorAll('[data-toref]').forEach(b=>b.onclick=()=>$('refBox').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}));
  if(pro)box.querySelectorAll('.erow').forEach(b=>b.onclick=()=>{const t=BANK.tasks.find(x=>x.id===b.dataset.id);setTab('num');openNum(t.n,t.idx);$('numHead').scrollIntoView({behavior:reduce?'auto':'smooth'})})}
 
@@ -284,7 +287,7 @@ function renderDaily(){const box=$('daily');if(!box||!BANK)return;const st=store
  box.innerHTML=`<div class="daily${done?' done':''}"><div class="dl"><span class="dic">${done?'✅':'🎯'}</span><div><div class="eyebrow">Задача дня · задание ${t.n}</div><b>${done?'Решена! Новая — завтра':tried?'Сегодня не получилось — разбери решение':'Одна задача для всех. Решишь — серия растёт'}</b></div></div>
   <div class="dr"><div class="dstreak" title="Дней подряд"><b>${streakD}</b><span>${streakD%10===1&&streakD%100!==11?'день':[2,3,4].includes(streakD%10)&&![12,13,14].includes(streakD%100)?'дня':'дней'} подряд</span></div>${st.best?`<div class="dstreak"><b>${st.best}</b><span>рекорд</span></div>`:''}<button class="btn sm red" type="button" id="dailyGo">${done||tried?'Открыть':'Решить'}</button></div></div><div class="dpush" id="dpush"></div><div id="dailyTask"></div>`;
  renderPushRow();
- if(done&&streakD>=2){const sb=shareBtn('📸',{kicker:'Задача дня · серия',emoji:'🔥',big:streakD+' '+plural(streakD,'день','дня','дней'),sub:'Каждый день решаю задачу ЕГЭ по профильной математике. Присоединяйся!',cta:'Начни свою серию',text:`${streakD} ${plural(streakD,'день','дня','дней')} подряд решаю задачу дня ЕГЭ 🔥`,url:location.origin+'/?utm_source=streak#trainer'});sb.className='btn sm ghost';sb.title='Поделиться серией';box.querySelector('.dr').insertBefore(sb,$('dailyGo'))}
+ if(done&&streakD>=2){const sb=shareBtn('📸',{kicker:'Задача дня · серия',emoji:'🔥',big:streakD+' '+plural(streakD,'день','дня','дней'),sub:'Каждый день решаю задачу ЕГЭ по профильной математике. Присоединяйся!',cta:'Начни свою серию',text:`${streakD} ${plural(streakD,'день','дня','дней')} подряд решаю задачу дня ЕГЭ 🔥`,url:HOME+'?utm_source=streak#trainer'});sb.className='btn sm ghost';sb.title='Поделиться серией';box.querySelector('.dr').insertBefore(sb,$('dailyGo'))}
  $('dailyGo').onclick=()=>{const w=$('dailyTask');if(w.childElementCount){w.innerHTML='';return}
   const c=taskCard(t,{onCheck:ok=>{const s2=store.get('ars-daily',{})||{};if(s2.last===today||s2.tried===today)return;
    if(ok){s2.streak=(s2.last===dayStr(y)?(s2.streak||0):0)+1;s2.last=today;s2.best=Math.max(s2.best||0,s2.streak);store.set('ars-daily',s2);PUSH.sync();celebrate();toast(`Задача дня решена! Серия: ${s2.streak} 🔥`)}
@@ -301,7 +304,7 @@ function renderRun(){const box=$('tab-run');if(!box)return;const best=store.get(
  if(RUN.lives<=0){const rec=RUN.score>best;if(rec){store.set('ars-run-best',RUN.score);celebrate()}
   box.innerHTML=`<div class="runlobby"><div class="big-emoji">${rec?'🏆':RUN.score>=5?'💪':'🙂'}</div><h3>${rec?'Новый рекорд!':'Забег окончен'}</h3><p class="muted">Решено подряд: <b>${RUN.score}</b>. Рекорд: <b>${Math.max(best,RUN.score)}</b>. Ошибки из забега попали в статистику по номерам — подтяни слабые темы.</p>
    <div class="ctas" style="justify-content:center" id="runActs"><button class="btn red" type="button" id="runAgain">Ещё раз</button><button class="btn ghost" type="button" id="runOut">Выйти</button></div></div>`;
-  const sc=RUN.score;$('runActs').appendChild(shareBtn('📸 Поделиться',{kicker:'Марафон ЕГЭ',emoji:rec?'🏆':'🔥',big:String(sc),sub:`${sc} ${plural(sc,'задача','задачи','задач')} ЕГЭ подряд без трёх ошибок. Сможешь больше?`,text:`Решил ${sc} задач ЕГЭ подряд в марафоне Arsinus. Сможешь больше?`,url:location.origin+'/?utm_source=run#trainer'}));
+  const sc=RUN.score;$('runActs').appendChild(shareBtn('📸 Поделиться',{kicker:'Марафон ЕГЭ',emoji:rec?'🏆':'🔥',big:String(sc),sub:`${sc} ${plural(sc,'задача','задачи','задач')} ЕГЭ подряд без трёх ошибок. Сможешь больше?`,text:`Решил ${sc} задач ЕГЭ подряд в марафоне Arsinus. Сможешь больше?`,url:HOME+'?utm_source=run#trainer'}));
   $('runAgain').onclick=()=>{RUN={score:0,lives:3};runNext()};$('runOut').onclick=()=>{RUN=null;renderRun()};return}}
 function runNext(){const box=$('tab-run');const n=1+Math.floor(Math.random()*13);const g=G[n]();const t={id:'r'+Date.now(),n,gen:1,type:g.type,q:g.q,a:g.a,sol:g.s,svg:g.svg};
  box.innerHTML=`<div class="runbar"><div><span class="eyebrow">Счёт</span><b id="runScore">${RUN.score}</b></div><div class="hearts" id="runHearts" aria-label="Жизни: ${RUN.lives}">${'❤️'.repeat(RUN.lives)}${'🖤'.repeat(3-RUN.lives)}</div><div><span class="eyebrow">Рекорд</span><b>${store.get('ars-run-best',0)}</b></div><button class="btn sm ghost" type="button" id="runStop">Сдаться</button></div><div class="tasks" id="runTask"></div>`;

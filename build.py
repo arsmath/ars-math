@@ -7,7 +7,7 @@ subprocess.run([sys.executable, os.path.join(D, 'bank', 'build_bank.py')], check
 page = open(os.path.join(D, 'src', 'page.html'), encoding='utf-8').read()
 gens = open(os.path.join(D, 'src', 'gens.js'), encoding='utf-8').read()
 gens += '\n' + open(os.path.join(D, 'src', 'gens2.js'), encoding='utf-8').read()
-trainer = '\n'.join(open(os.path.join(D, 'src', f), encoding='utf-8').read() for f in ('trainer.js', 'hints.js', 'extras.js', 'srs.js', 'steps.js', 'labs.js', 'viral.js'))
+trainer = '\n'.join(open(os.path.join(D, 'src', f), encoding='utf-8').read() for f in ('trainer.js', 'hints.js', 'extras.js', 'srs.js', 'steps.js', 'labs.js', 'viral.js', 'tg.js'))
 bank = json.load(open(os.path.join(D, 'bank', 'bank.json'), encoding='utf-8'))
 skin = open(os.path.join(D, 'src', 'skin.css'), encoding='utf-8').read()
 page = page.replace('%%GENS%%', gens).replace('%%TRAINER%%', trainer).replace('%%SKIN%%', skin)
@@ -54,9 +54,9 @@ HEAD = '''<!doctype html>
 <meta property="og:url" content="https://arsmath.ru/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236d4dff'/%3E%3Ctext x='32' y='46' font-family='Arial' font-weight='900' font-size='40' text-anchor='middle' fill='white'%3E%E2%88%91%3C/text%3E%3C/svg%3E">
 '''
-def full(body):
+def full(body, head=None):
     i = body.index('<header>')
-    return HEAD + body[:i] + '</head>\n<body>\n' + body[i:] + '\n</body>\n</html>\n'
+    return (head or HEAD) + body[:i] + '</head>\n<body>\n' + body[i:] + '\n</body>\n</html>\n'
 # на сервере MathJax отдаётся со своего домена (не зависит от CDN и работает офлайн в приложении)
 MJ_CDN = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js'
 assert MJ_CDN in page
@@ -69,4 +69,20 @@ import hashlib
 ver = hashlib.sha1(open(os.path.join(D, 'public', 'index.html'), 'rb').read()).hexdigest()[:10]
 sw = open(os.path.join(D, 'src', 'sw.js'), encoding='utf-8').read().replace('%%VERSION%%', ver)
 open(os.path.join(D, 'public', 'sw.js'), 'w', encoding='utf-8').write(sw)
-print('собрано: public/index.html и preview.html')
+
+# ---- docs/: статическая версия для GitHub Pages и Telegram Mini App ----
+# всё бесплатно, без сервера: банк встроен, вход/оплата/пуши скрыты (src/tg.js)
+# имя бота (без @) — чтобы ссылки на дуэли открывали мини-приложение: TG_BOT=arsinus_bot python3 build.py
+import re, shutil
+_bf = os.path.join(D, 'tg-bot.txt')
+TG_BOT = os.environ.get('TG_BOT') or (open(_bf, encoding='utf-8').read() if os.path.exists(_bf) else '')
+TG_BOT = re.sub(r'[^A-Za-z0-9_]', '', TG_BOT)
+DOCS = os.path.join(D, 'docs')
+head = re.sub(r'<link rel="(manifest|apple-touch-icon|apple-touch-startup-image)"[^>]*>\n', '', HEAD)
+head = head.replace('<meta name="viewport"', '<script src="https://telegram.org/js/telegram-web-app.js"></script>\n<script>window.ARS_TG={bot:%s};</script>\n<meta name="viewport"' % json.dumps(TG_BOT))
+if os.path.isdir(DOCS): shutil.rmtree(DOCS)
+os.makedirs(DOCS)
+shutil.copytree(os.path.join(D, 'public', 'vendor'), os.path.join(DOCS, 'vendor'))
+open(os.path.join(DOCS, '.nojekyll'), 'w').close()
+open(os.path.join(DOCS, 'index.html'), 'w', encoding='utf-8').write(full(page.replace('%%BANK%%', embed).replace(MJ_CDN, 'vendor/mathjax/tex-svg.js'), head))
+print('собрано: public/index.html, preview.html и docs/ (Telegram Mini App, бот: %s)' % (('@' + TG_BOT) if TG_BOT else 'не указан'))

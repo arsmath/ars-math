@@ -75,7 +75,7 @@ function duelPlay(seed){const box=$('tab-duel');const tasks=duelTasks(seed);DUEL
   DUEL={...DUEL,play:false,res:{score:ok.filter(Boolean).length,time,ans,ok}};duelResult();$('trainer').scrollIntoView({behavior:reduce?'auto':'smooth'})}}
 function duelResult(){const box=$('tab-duel');const r=DUEL.res,ch=DUEL.challenge,name=store.get('ars-name','')||'Я';
  let verdict='',emo='⚔️';if(ch){const win=r.score>ch.score||(r.score===ch.score&&r.time<ch.time),draw=r.score===ch.score&&r.time===ch.time;emo=draw?'🤝':win?'🏆':'💪';verdict=draw?'Ничья!':win?`Ты победил ${esc(ch.name)}!`:`Победа за ${esc(ch.name)}. Реванш?`;if(win){celebrate();if(!DUEL.counted){DUEL.counted=1;store.set('ars-duel-wins',(store.get('ars-duel-wins',0)||0)+1);checkAch()}}}
- const link=location.origin+location.pathname+'#duel='+DUEL.seed+'.'+r.score+'.'+r.time+'.'+encodeURIComponent(name);
+ const link0=HOME+'#duel='+DUEL.seed+'.'+r.score+'.'+r.time+'.'+encodeURIComponent(name),link=shareUrl(link0);
  box.innerHTML=`<div class="runlobby"><div class="big-emoji">${emo}</div><h3>${verdict||`${r.score} из 5 за ${mmss(r.time)}`}</h3>
   ${ch?`<div class="duelvs"><div class="${r.score>ch.score||(r.score===ch.score&&r.time<ch.time)?'w':''}"><span>${esc(name)}</span><b>${r.score}/5</b><em>${mmss(r.time)}</em></div><i>vs</i><div class="${ch.score>r.score||(r.score===ch.score&&ch.time<r.time)?'w':''}"><span>${esc(ch.name)}</span><b>${ch.score}/5</b><em>${mmss(ch.time)}</em></div></div>`:'<p class="muted">Теперь отправь ссылку другу: у него будут те же задачи, а твой результат он увидит до старта.</p>'}
   <div class="ctas" style="justify-content:center"><button class="btn red" type="button" id="duelShare">${ch?'Отправить результат':'Вызвать друга'}</button><button class="btn ghost" type="button" id="duelAgain">Новая дуэль</button></div></div>
@@ -83,9 +83,10 @@ function duelResult(){const box=$('tab-duel');const r=DUEL.res,ch=DUEL.challenge
  DUEL.tasks.forEach((t,i)=>{const c=taskCard(t,{exam:true});const inp=c.querySelector('input');inp.value=r.ans[i];inp.disabled=true;c.classList.add(r.ok[i]?'ok':'bad');c.dataset.done=1;
   c.querySelector('.verdict').textContent=r.ok[i]?'верно!':'ответ: '+fmt(t.a);const so=c.querySelector('.sol');so.hidden=false;const v=parse(r.ans[i]);so.innerHTML=(!r.ok[i]&&v!==null?mistakeHint(v,t):'')+'<b>Решение.</b> '+t.sol;tex(so);$('duelReview').appendChild(c)});
  $('duelShare').onclick=async()=>{const text=`${name}: ${r.score} из 5 за ${mmss(r.time)} в дуэли Arsinus по ЕГЭ. Сможешь лучше? ⚔️`;
+  if(tgShare(text,link0))return;
   if(navigator.share){try{await navigator.share({title:'Дуэль Arsinus',text,url:link});return}catch(e){if(e&&e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(text+' '+link);toast('Ссылка скопирована — отправь её другу')}catch(e){prompt('Скопируй ссылку и отправь другу',link)}};
- const won=ch&&(r.score>ch.score||(r.score===ch.score&&r.time<ch.time));$('duelShare').parentNode.appendChild(shareBtn('📸 Карточка',{kicker:'Дуэль по ЕГЭ',emoji:won?'🏆':'⚔️',big:ch?`${r.score}:${ch.score}`:`${r.score} из 5`,sub:ch?(won?`Победил ${ch.name} в дуэли по профильной математике`:`Дуэль с ${ch.name}: ${r.score} против ${ch.score}. Реванш!`):`5 задач ЕГЭ за ${mmss(r.time)}. Вызови меня на дуэль`,cta:'Прими вызов',text:`Дуэль по ЕГЭ: ${r.score} из 5 за ${mmss(r.time)}. Сможешь лучше?`,url:link}));
+ const won=ch&&(r.score>ch.score||(r.score===ch.score&&r.time<ch.time));$('duelShare').parentNode.appendChild(shareBtn('📸 Карточка',{kicker:'Дуэль по ЕГЭ',emoji:won?'🏆':'⚔️',big:ch?`${r.score}:${ch.score}`:`${r.score} из 5`,sub:ch?(won?`Победил ${ch.name} в дуэли по профильной математике`:`Дуэль с ${ch.name}: ${r.score} против ${ch.score}. Реванш!`):`5 задач ЕГЭ за ${mmss(r.time)}. Вызови меня на дуэль`,cta:'Прими вызов',text:`Дуэль по ЕГЭ: ${r.score} из 5 за ${mmss(r.time)}. Сможешь лучше?`,url:link0}));
  $('duelAgain').onclick=()=>{DUEL=null;history.replaceState(null,'',location.pathname+location.search);renderDuel()}}
 
 /* =================== ДОМАШНЕЕ ЗАДАНИЕ ОТ ПРЕПОДАВАТЕЛЯ =================== */

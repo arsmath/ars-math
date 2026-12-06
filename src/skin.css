@@ -409,3 +409,9 @@ html:not(.has-ads) .ads-only{display:none}
 .labp svg .s3t{font:700 13px var(--f-body);fill:var(--ink)}.labp svg .s3t.x{fill:var(--bad)}
 .stsol{display:grid;gap:6px;line-height:1.55}
 .tglink{margin-left:auto;white-space:nowrap}
+
+/* ---- статическая версия / Telegram Mini App: без входа, оплаты, пушей и серверных разделов ---- */
+.static #acct,.static #installBtn,.static #price,.static #about,.static nav a[href="#price"],.static .tabbar a[href="#price"],
+.static #dpush,.static .tglink,.static #schoolBox,.static #ibanner,.static .adslot,.static footer .legal,.static #sellerLine,.static .soonlist{display:none!important}
+.tgapp header{padding-top:0}
+.static .pgrid2{grid-template-columns:1fr}

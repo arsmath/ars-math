@@ -892,6 +892,12 @@ html:not(.has-ads) .ads-only{display:none}
 .stsol{display:grid;gap:6px;line-height:1.55}
 .tglink{margin-left:auto;white-space:nowrap}
 
+/* ---- статическая версия / Telegram Mini App: без входа, оплаты, пушей и серверных разделов ---- */
+.static #acct,.static #installBtn,.static #price,.static #about,.static nav a[href="#price"],.static .tabbar a[href="#price"],
+.static #dpush,.static .tglink,.static #schoolBox,.static #ibanner,.static .adslot,.static footer .legal,.static #sellerLine,.static .soonlist{display:none!important}
+.tgapp header{padding-top:0}
+.static .pgrid2{grid-template-columns:1fr}
+
 </style>
 
 </head>
@@ -1161,7 +1167,7 @@ html:not(.has-ads) .ads-only{display:none}
   </div>
 </div></section>
 
-<section class="band"><div class="wrap twocol">
+<section class="band" id="about"><div class="wrap twocol">
   <div>
     <div class="eyebrow">Статус продукта</div>
     <h2 style="margin-top:8px">Что уже работает</h2>
@@ -1693,6 +1699,7 @@ const HINT={1:T`Сумма углов треугольника $180^\circ$; в �
  14:T`Сведи к простейшим уравнениям (замена, формулы двойного угла), отбор делай по окружности или двойным неравенством.`,15:T`Введи координаты или построй линейный угол. Расстояние до плоскости — через объём или перпендикуляр.`,16:T`Сначала ОДЗ, потом замена и метод интервалов. Следи за граничными точками.`,17:T`Запиши величину как функцию одной переменной, найди область определения, производную и её нули. Обоснуй максимум сменой знака производной с «+» на «−».`,18:T`Ищи подобные треугольники и пары равных углов. Для вычислений: теорема косинусов, формула Герона, площади.`,19:T`Нарисуй графики: где параметр — подвижная прямая или окружность. Считай точки пересечения.`,20:T`Смотри на чётность и остатки, ищи пример для «да» и инвариант для «нет».`};
 const EXAM_MS=(3*60+55)*60*1000;
 let BANK=null,BY={},DEMO_PRO=false;
+const HOME=location.origin+location.pathname.replace(/[^/]*$/,'');
 let stats=store.get('ars-stats',{})||{},p2s=store.get('ars-p2',{})||{},errs=store.get('ars-errs',[])||[],exams=store.get('ars-exams',{})||{};
 function save(){store.set('ars-stats',stats);store.set('ars-p2',p2s);store.set('ars-errs',errs);store.set('ars-exams',exams);sync()}
 const isPro=()=>!!((typeof ME!=='undefined'&&ME&&ME.premium)||DEMO_PRO);
@@ -1741,6 +1748,7 @@ function checkCard(d,t){const inp=d.querySelector('input');const v=parse(inp.val
  const sol=d.querySelector('.sol');sol.hidden=false;sol.innerHTML=(ok?'':mistakeHint(v,t))+'<b>Решение.</b> '+t.sol;tex(sol);countToday(t.n);if(!ok&&!t.srs)srsAdd(t);
  const st=stats[t.n]||(stats[t.n]={ok:0,all:0});st.all++;if(ok)st.ok++;
  if(!t.gen){errs=errs.filter(x=>x!==t.id);if(!ok)errs.push(t.id)}
+ if(window.ARS_HAPTIC)ARS_HAPTIC(ok);
  if(ok){streak++;if(streak%5===0){celebrate();toast(`${streak} верных подряд! 🔥`)}}else streak=0;save();renderNumPicker();renderProgress();renderPlan();updStat();dispatchEvent(new Event('ars-engaged'));return ok}
 
 function revealP2(d,t,record){if(d.dataset.done)return;d.dataset.done=1;const mx=t.max||MAXP[t.n];const sol=d.querySelector('.sol');sol.hidden=false;
@@ -1796,7 +1804,7 @@ function renderExamTab(){if(!BANK)return;const box=$('tab-exam');
  box.innerHTML=`<p class="sub" style="margin-top:0">Пробники — 20 заданий в формате ЕГЭ-2027 с таймером на 3 часа 55 минут. Или собери свой вариант из нужных номеров. Часть 1 проверяется автоматически, часть 2 — по критериям ФИПИ сам или через ИИ по фото. Можно закрыть страницу: таймер и ответы сохранятся.</p>
  <div class="vgrid">${BANK.variants.map(v=>{const s=examState(v.id),r=exams[v.id],lk=!v.free&&!pro;
   let st='Не начат',act='Начать';if(s&&!s.done){st=`Идёт · осталось ${hms(s.start+EXAM_MS-Date.now())}`;act='Продолжить'}else if(r){st=`Результат: <b>${r.score} из 33</b> · ≈${toTest(r.score)} тестовых`;act='Решить заново'}
-  return`<div class="vcard${lk?' lk':''}"><div class="vt"><b>${v.title}</b>${v.free?'<span class="pill done">бесплатно</span>':'<span class="pill pro">PRO</span>'}</div><div class="vm">20 заданий · 3:55 · максимум 33 балла</div><div class="vs">${st}</div>
+  return`<div class="vcard${lk?' lk':''}"><div class="vt"><b>${v.title}</b>${v.free?'<span class="pill done">бесплатно</span>':isPro()?'':'<span class="pill pro">PRO</span>'}</div><div class="vm">20 заданий · 3:55 · максимум 33 балла</div><div class="vs">${st}</div>
   <div class="ctas">${lk?'<button class="btn sm red" data-pro>Открыть в PRO</button>':`<button class="btn sm${s&&!s.done?' red':''}" data-start="${v.id}">${act}</button>${r?`<button class="btn sm ghost" data-res="${v.id}">Разбор</button>`:''}`}</div></div>`}).join('')}</div>
  <div class="cons">
   <div class="cons-h"><div><div class="eyebrow">Конструктор</div><h3>Собери свой вариант</h3></div>${pro?'':'<span class="pill pro">до 6 задач бесплатно · в PRO без ограничений</span>'}</div>
@@ -1869,7 +1877,7 @@ function showResults(id){const v=getVariant(id);const st=examState(id)||{ans:{},
  function tot(){const s2=examState(id)||{p2:{}};const p2=Object.values(s2.p2||{}).reduce((a,b)=>a+b,0);if($('exP2'))$('exP2').textContent=p2;$('exTotal').textContent=(s2.p1||0)+p2;if($('exTest'))$('exTest').textContent=toTest((s2.p1||0)+p2);
   if(exams[id]){const byN={};Object.entries(s2.p2||{}).forEach(([i,p])=>{const t=tasks[+i];if(t)byN[t.n]=p});exams[id].p2=p2;exams[id].score=(s2.p1||0)+p2;exams[id].p2map=byN;save();renderProgress()}}
  tot();
- if(full){const sb=shareBtn('📸 Поделиться',()=>{const sc=+$('exTotal').textContent||0,ts=toTest(sc);return{kicker:v.title+' · пробник ЕГЭ',emoji:ts>=80?'🏆':ts>=60?'💪':'📝',big:ts+' баллов',sub:`${sc} первичных из 33 в пробнике с таймером 3:55`,text:`Написал пробник ЕГЭ по профилю на ${ts} баллов. Проверь себя:`,url:location.origin+'/?utm_source=exam#trainer'}});box.querySelector('.tfoot').appendChild(sb)}
+ if(full){const sb=shareBtn('📸 Поделиться',()=>{const sc=+$('exTotal').textContent||0,ts=toTest(sc);return{kicker:v.title+' · пробник ЕГЭ',emoji:ts>=80?'🏆':ts>=60?'💪':'📝',big:ts+' баллов',sub:`${sc} первичных из 33 в пробнике с таймером 3:55`,text:`Написал пробник ЕГЭ по профилю на ${ts} баллов. Проверь себя:`,url:HOME+'?utm_source=exam#trainer'}});box.querySelector('.tfoot').appendChild(sb)}
  $('exBack').onclick=()=>{renderExamTab()};
  if($('exP1'))$('exP1').onclick=()=>{const w=$('resP1');if(w.childElementCount){w.innerHTML='';return}tasks.forEach((t,i)=>{if(t.n>13)return;const c=taskCard(t,{exam:true});const inp=c.querySelector('input');inp.value=st.ans[i]||'';const pv=parse(inp.value);const ok=pv!==null&&Math.abs(pv-t.a)<1e-6;
   c.classList.add(ok?'ok':'bad');inp.disabled=true;c.querySelector('.verdict').textContent=ok?'верно!':'ответ: '+fmt(t.a);const so=c.querySelector('.sol');so.hidden=false;so.innerHTML='<b>Решение.</b> '+t.sol;tex(so);w.appendChild(c)})};
@@ -1896,13 +1904,14 @@ function renderProgress(){const box=$('tab-prog');if(!box)return;
     <div class="elist${pro?'':' blur'}">${errList||''}</div>${pro||!errs.length?'':'<button class="btn sm red" type="button" data-topro>Разобрать ошибки</button>'}</div>
    <div class="pcard"><h3>История пробников</h3>${hist||'<p class="muted">Ещё не было. Попробуй бесплатный Пробник №1.</p>'}</div>
    ${ME?`<div class="pcard"><h3>Аккаунт</h3><p class="muted">Ты вошёл как <b>${esc(ME.name||'Ученик')}</b>. Удаление аккаунта сотрёт прогресс, статистику и подписки на уведомления. Отменить это нельзя.</p><button class="btn sm ghost" type="button" id="delAcc">Удалить аккаунт</button></div>`:''}
-   <div class="pcard"><h3>Готовиться вместе веселее</h3><p class="muted">Позови друга по личной ссылке: ему — ${(CONF.ref||{}).friendDays||7} дней PRO, тебе — ${(CONF.ref||{}).rewardDays||30} дней после его первой оплаты.</p><button class="btn sm red" type="button" data-toref>Пригласить друга</button></div>
+   <div class="pcard"><h3>Готовиться вместе веселее</h3>${ONLINE?`<p class="muted">Позови друга по личной ссылке: ему — ${(CONF.ref||{}).friendDays||7} дней PRO, тебе — ${(CONF.ref||{}).rewardDays||30} дней после его первой оплаты.</p><button class="btn sm red" type="button" data-toref>Пригласить друга</button>`:'<p class="muted">Вызови друга на дуэль: 5 одинаковых задач, побеждает тот, кто решит больше и быстрее.</p><button class="btn sm red" type="button" data-toduel>Вызвать на дуэль</button>'}</div>
   </div></div><div class="pgrid2"><div id="achBox"></div><div id="schoolBox"></div></div>`;
  renderAch();renderSchools();
  box.querySelectorAll('[data-topro]').forEach(b=>b.onclick=toPrice);
  if($('delAcc'))$('delAcc').onclick=async e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Точно удалить? Нажми ещё раз';b.classList.add('red');setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Удалить аккаунт';b.classList.remove('red')}},5000);return}
   b.disabled=true;const r=await api('/api/account',{method:'DELETE'}).catch(()=>null);
   if(r&&r.ok){['ars-stats','ars-p2','ars-errs','ars-exams','ars-known','ars-daily','ars-push','ars-run-best','ars-ach','ars-quiz','ars-blitz-best','ars-dmax','ars-plan','ars-plan-days','ars-duel-wins','ars-mist','ars-today','ars-srs','ars-srs-done'].forEach(k=>store.set(k,null));stats={};p2s={};errs=[];exams={};ME=null;renderAcct();MENTOR.refresh();await loadBank();toast('Аккаунт удалён')}else{b.disabled=false;toast('Не получилось удалить аккаунт. Попробуй ещё раз.')}};
+ box.querySelectorAll('[data-toduel]').forEach(b=>b.onclick=()=>{setTab('duel');$('trainer').scrollIntoView({behavior:reduce?'auto':'smooth'})});
  box.querySelectorAll('[data-toref]').forEach(b=>b.onclick=()=>$('refBox').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}));
  if(pro)box.querySelectorAll('.erow').forEach(b=>b.onclick=()=>{const t=BANK.tasks.find(x=>x.id===b.dataset.id);setTab('num');openNum(t.n,t.idx);$('numHead').scrollIntoView({behavior:reduce?'auto':'smooth'})})}
 
@@ -1970,7 +1979,7 @@ function renderDaily(){const box=$('daily');if(!box||!BANK)return;const st=store
  box.innerHTML=`<div class="daily${done?' done':''}"><div class="dl"><span class="dic">${done?'✅':'🎯'}</span><div><div class="eyebrow">Задача дня · задание ${t.n}</div><b>${done?'Решена! Новая — завтра':tried?'Сегодня не получилось — разбери решение':'Одна задача для всех. Решишь — серия растёт'}</b></div></div>
   <div class="dr"><div class="dstreak" title="Дней подряд"><b>${streakD}</b><span>${streakD%10===1&&streakD%100!==11?'день':[2,3,4].includes(streakD%10)&&![12,13,14].includes(streakD%100)?'дня':'дней'} подряд</span></div>${st.best?`<div class="dstreak"><b>${st.best}</b><span>рекорд</span></div>`:''}<button class="btn sm red" type="button" id="dailyGo">${done||tried?'Открыть':'Решить'}</button></div></div><div class="dpush" id="dpush"></div><div id="dailyTask"></div>`;
  renderPushRow();
- if(done&&streakD>=2){const sb=shareBtn('📸',{kicker:'Задача дня · серия',emoji:'🔥',big:streakD+' '+plural(streakD,'день','дня','дней'),sub:'Каждый день решаю задачу ЕГЭ по профильной математике. Присоединяйся!',cta:'Начни свою серию',text:`${streakD} ${plural(streakD,'день','дня','дней')} подряд решаю задачу дня ЕГЭ 🔥`,url:location.origin+'/?utm_source=streak#trainer'});sb.className='btn sm ghost';sb.title='Поделиться серией';box.querySelector('.dr').insertBefore(sb,$('dailyGo'))}
+ if(done&&streakD>=2){const sb=shareBtn('📸',{kicker:'Задача дня · серия',emoji:'🔥',big:streakD+' '+plural(streakD,'день','дня','дней'),sub:'Каждый день решаю задачу ЕГЭ по профильной математике. Присоединяйся!',cta:'Начни свою серию',text:`${streakD} ${plural(streakD,'день','дня','дней')} подряд решаю задачу дня ЕГЭ 🔥`,url:HOME+'?utm_source=streak#trainer'});sb.className='btn sm ghost';sb.title='Поделиться серией';box.querySelector('.dr').insertBefore(sb,$('dailyGo'))}
  $('dailyGo').onclick=()=>{const w=$('dailyTask');if(w.childElementCount){w.innerHTML='';return}
   const c=taskCard(t,{onCheck:ok=>{const s2=store.get('ars-daily',{})||{};if(s2.last===today||s2.tried===today)return;
    if(ok){s2.streak=(s2.last===dayStr(y)?(s2.streak||0):0)+1;s2.last=today;s2.best=Math.max(s2.best||0,s2.streak);store.set('ars-daily',s2);PUSH.sync();celebrate();toast(`Задача дня решена! Серия: ${s2.streak} 🔥`)}
@@ -1987,7 +1996,7 @@ function renderRun(){const box=$('tab-run');if(!box)return;const best=store.get(
  if(RUN.lives<=0){const rec=RUN.score>best;if(rec){store.set('ars-run-best',RUN.score);celebrate()}
   box.innerHTML=`<div class="runlobby"><div class="big-emoji">${rec?'🏆':RUN.score>=5?'💪':'🙂'}</div><h3>${rec?'Новый рекорд!':'Забег окончен'}</h3><p class="muted">Решено подряд: <b>${RUN.score}</b>. Рекорд: <b>${Math.max(best,RUN.score)}</b>. Ошибки из забега попали в статистику по номерам — подтяни слабые темы.</p>
    <div class="ctas" style="justify-content:center" id="runActs"><button class="btn red" type="button" id="runAgain">Ещё раз</button><button class="btn ghost" type="button" id="runOut">Выйти</button></div></div>`;
-  const sc=RUN.score;$('runActs').appendChild(shareBtn('📸 Поделиться',{kicker:'Марафон ЕГЭ',emoji:rec?'🏆':'🔥',big:String(sc),sub:`${sc} ${plural(sc,'задача','задачи','задач')} ЕГЭ подряд без трёх ошибок. Сможешь больше?`,text:`Решил ${sc} задач ЕГЭ подряд в марафоне Arsinus. Сможешь больше?`,url:location.origin+'/?utm_source=run#trainer'}));
+  const sc=RUN.score;$('runActs').appendChild(shareBtn('📸 Поделиться',{kicker:'Марафон ЕГЭ',emoji:rec?'🏆':'🔥',big:String(sc),sub:`${sc} ${plural(sc,'задача','задачи','задач')} ЕГЭ подряд без трёх ошибок. Сможешь больше?`,text:`Решил ${sc} задач ЕГЭ подряд в марафоне Arsinus. Сможешь больше?`,url:HOME+'?utm_source=run#trainer'}));
   $('runAgain').onclick=()=>{RUN={score:0,lives:3};runNext()};$('runOut').onclick=()=>{RUN=null;renderRun()};return}}
 function runNext(){const box=$('tab-run');const n=1+Math.floor(Math.random()*13);const g=G[n]();const t={id:'r'+Date.now(),n,gen:1,type:g.type,q:g.q,a:g.a,sol:g.s,svg:g.svg};
  box.innerHTML=`<div class="runbar"><div><span class="eyebrow">Счёт</span><b id="runScore">${RUN.score}</b></div><div class="hearts" id="runHearts" aria-label="Жизни: ${RUN.lives}">${'❤️'.repeat(RUN.lives)}${'🖤'.repeat(3-RUN.lives)}</div><div><span class="eyebrow">Рекорд</span><b>${store.get('ars-run-best',0)}</b></div><button class="btn sm ghost" type="button" id="runStop">Сдаться</button></div><div class="tasks" id="runTask"></div>`;
@@ -2127,7 +2136,7 @@ function duelPlay(seed){const box=$('tab-duel');const tasks=duelTasks(seed);DUEL
   DUEL={...DUEL,play:false,res:{score:ok.filter(Boolean).length,time,ans,ok}};duelResult();$('trainer').scrollIntoView({behavior:reduce?'auto':'smooth'})}}
 function duelResult(){const box=$('tab-duel');const r=DUEL.res,ch=DUEL.challenge,name=store.get('ars-name','')||'Я';
  let verdict='',emo='⚔️';if(ch){const win=r.score>ch.score||(r.score===ch.score&&r.time<ch.time),draw=r.score===ch.score&&r.time===ch.time;emo=draw?'🤝':win?'🏆':'💪';verdict=draw?'Ничья!':win?`Ты победил ${esc(ch.name)}!`:`Победа за ${esc(ch.name)}. Реванш?`;if(win){celebrate();if(!DUEL.counted){DUEL.counted=1;store.set('ars-duel-wins',(store.get('ars-duel-wins',0)||0)+1);checkAch()}}}
- const link=location.origin+location.pathname+'#duel='+DUEL.seed+'.'+r.score+'.'+r.time+'.'+encodeURIComponent(name);
+ const link0=HOME+'#duel='+DUEL.seed+'.'+r.score+'.'+r.time+'.'+encodeURIComponent(name),link=shareUrl(link0);
  box.innerHTML=`<div class="runlobby"><div class="big-emoji">${emo}</div><h3>${verdict||`${r.score} из 5 за ${mmss(r.time)}`}</h3>
   ${ch?`<div class="duelvs"><div class="${r.score>ch.score||(r.score===ch.score&&r.time<ch.time)?'w':''}"><span>${esc(name)}</span><b>${r.score}/5</b><em>${mmss(r.time)}</em></div><i>vs</i><div class="${ch.score>r.score||(r.score===ch.score&&ch.time<r.time)?'w':''}"><span>${esc(ch.name)}</span><b>${ch.score}/5</b><em>${mmss(ch.time)}</em></div></div>`:'<p class="muted">Теперь отправь ссылку другу: у него будут те же задачи, а твой результат он увидит до старта.</p>'}
   <div class="ctas" style="justify-content:center"><button class="btn red" type="button" id="duelShare">${ch?'Отправить результат':'Вызвать друга'}</button><button class="btn ghost" type="button" id="duelAgain">Новая дуэль</button></div></div>
@@ -2135,9 +2144,10 @@ function duelResult(){const box=$('tab-duel');const r=DUEL.res,ch=DUEL.challenge
  DUEL.tasks.forEach((t,i)=>{const c=taskCard(t,{exam:true});const inp=c.querySelector('input');inp.value=r.ans[i];inp.disabled=true;c.classList.add(r.ok[i]?'ok':'bad');c.dataset.done=1;
   c.querySelector('.verdict').textContent=r.ok[i]?'верно!':'ответ: '+fmt(t.a);const so=c.querySelector('.sol');so.hidden=false;const v=parse(r.ans[i]);so.innerHTML=(!r.ok[i]&&v!==null?mistakeHint(v,t):'')+'<b>Решение.</b> '+t.sol;tex(so);$('duelReview').appendChild(c)});
  $('duelShare').onclick=async()=>{const text=`${name}: ${r.score} из 5 за ${mmss(r.time)} в дуэли Arsinus по ЕГЭ. Сможешь лучше? ⚔️`;
+  if(tgShare(text,link0))return;
   if(navigator.share){try{await navigator.share({title:'Дуэль Arsinus',text,url:link});return}catch(e){if(e&&e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(text+' '+link);toast('Ссылка скопирована — отправь её другу')}catch(e){prompt('Скопируй ссылку и отправь другу',link)}};
- const won=ch&&(r.score>ch.score||(r.score===ch.score&&r.time<ch.time));$('duelShare').parentNode.appendChild(shareBtn('📸 Карточка',{kicker:'Дуэль по ЕГЭ',emoji:won?'🏆':'⚔️',big:ch?`${r.score}:${ch.score}`:`${r.score} из 5`,sub:ch?(won?`Победил ${ch.name} в дуэли по профильной математике`:`Дуэль с ${ch.name}: ${r.score} против ${ch.score}. Реванш!`):`5 задач ЕГЭ за ${mmss(r.time)}. Вызови меня на дуэль`,cta:'Прими вызов',text:`Дуэль по ЕГЭ: ${r.score} из 5 за ${mmss(r.time)}. Сможешь лучше?`,url:link}));
+ const won=ch&&(r.score>ch.score||(r.score===ch.score&&r.time<ch.time));$('duelShare').parentNode.appendChild(shareBtn('📸 Карточка',{kicker:'Дуэль по ЕГЭ',emoji:won?'🏆':'⚔️',big:ch?`${r.score}:${ch.score}`:`${r.score} из 5`,sub:ch?(won?`Победил ${ch.name} в дуэли по профильной математике`:`Дуэль с ${ch.name}: ${r.score} против ${ch.score}. Реванш!`):`5 задач ЕГЭ за ${mmss(r.time)}. Вызови меня на дуэль`,cta:'Прими вызов',text:`Дуэль по ЕГЭ: ${r.score} из 5 за ${mmss(r.time)}. Сможешь лучше?`,url:link0}));
  $('duelAgain').onclick=()=>{DUEL=null;history.replaceState(null,'',location.pathname+location.search);renderDuel()}}
 
 /* =================== ДОМАШНЕЕ ЗАДАНИЕ ОТ ПРЕПОДАВАТЕЛЯ =================== */
@@ -2511,16 +2521,16 @@ async function makeCard(o){const W=1080,H=1920,c=document.createElement('canvas'
  x.fillStyle='#e8ebf7';x.font=`600 54px ${CARD_FONT}`;wrapText(x,o.sub||'',900).slice(0,5).forEach((l,i)=>x.fillText(l,W/2,1200+i*72));
  x.fillStyle='rgba(255,255,255,.07)';rrect(x,80,1560,W-160,250,36);x.fill();x.strokeStyle='rgba(255,255,255,.14)';x.lineWidth=2;x.stroke();
  x.fillStyle='#fff';x.font=`800 54px ${CARD_FONT}`;x.fillText(o.cta||'А ты сможешь лучше?',W/2,1665);
- x.fillStyle='#a2aac6';x.font=`600 40px ${CARD_FONT}`;x.fillText('arsmath.ru · тренажёр ЕГЭ по профилю',W/2,1740);
+ x.fillStyle='#a2aac6';x.font=`600 40px ${CARD_FONT}`;x.fillText(CARD_SITE,W/2,1740);
  return c}
 async function shareCard(o){const c=await makeCard(o);const blob=await new Promise(r=>c.toBlob(r,'image/png'));
- const url=o.url||location.origin+'/?utm_source=share';const text=(o.text||'')+' '+url;
+ const url=shareUrl(o.url||HOME+'?utm_source=share');const text=(o.text||'')+' '+url;
  const file=new File([blob],'arsinus.png',{type:'image/png'});
  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text});return}catch(e){if(e&&e.name==='AbortError')return}}
  const u=URL.createObjectURL(blob);const m=document.createElement('div');m.className='shm';m.setAttribute('role','dialog');m.setAttribute('aria-label','Карточка для сторис');
- m.innerHTML=`<div class="shbox"><img src="${u}" alt="Карточка с результатом"><div class="ctas"><a class="btn red" href="${u}" download="arsinus.png">Скачать картинку</a><button class="btn ghost" type="button" data-copy>Скопировать текст со ссылкой</button><button class="btn ghost" type="button" data-x>Закрыть</button></div><p class="muted">Выложи в сторис ВК, ТикТок или Телеграм — пусть друзья тоже попробуют.</p></div>`;
+ m.innerHTML=`<div class="shbox"><img src="${u}" alt="Карточка с результатом"><div class="ctas"><a class="btn red" href="${u}" download="arsinus.png">Скачать картинку</a>${TGW?'<button class="btn" type="button" data-tg>Отправить ссылку в чат</button>':''}<button class="btn ghost" type="button" data-copy>Скопировать текст со ссылкой</button><button class="btn ghost" type="button" data-x>Закрыть</button></div><p class="muted">${TGW?'Чтобы сохранить картинку, зажми её пальцем. ':''}Выложи в сторис ВК, ТикТок или Телеграм — пусть друзья тоже попробуют.</p></div>`;
  document.body.appendChild(m);const close=()=>{m.remove();URL.revokeObjectURL(u)};
- m.querySelector('[data-x]').onclick=close;m.onclick=e=>{if(e.target===m)close()};
+ m.querySelector('[data-x]').onclick=close;if(TGW)m.querySelector('[data-tg]').onclick=()=>tgShare(o.text||'Arsinus — тренажёр ЕГЭ по профилю',o.url||HOME);m.onclick=e=>{if(e.target===m)close()};
  m.querySelector('[data-copy]').onclick=async e=>{try{await navigator.clipboard.writeText(text);e.target.textContent='Скопировано'}catch(err){prompt('Скопируй',text)}}}
 function shareBtn(label,o){const b=document.createElement('button');b.type='button';b.className='btn ghost';b.textContent=label||'📸 Поделиться';b.onclick=async()=>{b.disabled=true;try{await shareCard(typeof o==='function'?o():o)}finally{b.disabled=false}};return b}
 
@@ -2555,7 +2565,7 @@ function quizResult(){const box=$('tab-quiz');const weak=[...new Set(QZ.tasks.fi
   ${weak.length?`<div class="eyebrow">Подтянуть</div><div class="chips qzweak">${weak.map(n=>`<button type="button" class="chip" data-n="${n}">№${n} · ${TOP[n]}</button>`).join('')}</div>`:''}
   <div class="ctas" style="justify-content:center" id="qzActs"><button class="btn ghost" type="button" id="qzPlan">Составить план</button><button class="btn ghost" type="button" id="qzAgain">Пройти ещё раз</button></div>
   <button class="linkbtn" type="button" id="qzRev">Показать решения</button></div><div class="tasks" id="qzReview"></div>`;
- $('qzActs').prepend(shareBtn('📸 Поделиться баллом',()=>({kicker:'Мой прогноз на ЕГЭ',emoji:'🎯',big:'≈'+QZ.test,sub:`${QZ.k} из 10 задач за ${mmss(QZ.time)}. Узнай свой балл за 5 минут`,cta:'А какой балл у тебя?',text:`Мой прогноз на ЕГЭ по профилю — ≈${QZ.test} баллов. Проверь свой за 5 минут:`,url:location.origin+'/?quiz=1&utm_source=quiz'})));
+ $('qzActs').prepend(shareBtn('📸 Поделиться баллом',()=>({kicker:'Мой прогноз на ЕГЭ',emoji:'🎯',big:'≈'+QZ.test,sub:`${QZ.k} из 10 задач за ${mmss(QZ.time)}. Узнай свой балл за 5 минут`,cta:'А какой балл у тебя?',text:`Мой прогноз на ЕГЭ по профилю — ≈${QZ.test} баллов. Проверь свой за 5 минут:`,url:HOME+'?quiz=1&utm_source=quiz'})));
  $('qzActs').firstChild.className='btn red';
  box.querySelectorAll('.qzweak [data-n]').forEach(b=>b.onclick=()=>{setTab('num');openNum(+b.dataset.n,0);$('numHead').scrollIntoView({behavior:reduce?'auto':'smooth'})});
  $('qzPlan').onclick=()=>{setTab('num');planForm();$('plan').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})};
@@ -2580,7 +2590,7 @@ function blitzNext(){if(!BZ)return;const box=$('tab-run');let g,n;for(let k=0;k<
 function blitzEnd(){if(!BZ)return;clearInterval(blitzStart.t);const r=BZ;BZ=null;const best=store.get('ars-blitz-best',0),rec=r.score>best;if(rec){store.set('ars-blitz-best',r.score);celebrate()}checkAch();
  const box=$('tab-run');box.innerHTML=`<div class="runlobby"><div class="big-emoji">${rec?'⚡':'⏱'}</div><h3>${rec?'Новый рекорд блица!':'Время вышло'}</h3><div class="qzbig">${r.score}</div><p class="muted">верных за 2 минуты · рекорд ${Math.max(best,r.score)}</p>
   <div class="ctas" style="justify-content:center" id="bzActs"><button class="btn ghost" type="button" id="bzAgain">Ещё раз</button><button class="btn ghost" type="button" id="bzOut">Выйти</button></div></div>`;
- const sb=shareBtn('📸 Поделиться',{kicker:'Блиц ЕГЭ · 2 минуты',emoji:'⚡',big:String(r.score),sub:`${r.score} ${plural(r.score,'верный ответ','верных ответа','верных ответов')} за 2 минуты. Побьёшь?`,text:`Решил ${r.score} задач ЕГЭ за 2 минуты в блице Arsinus. Побьёшь?`,url:location.origin+'/?utm_source=blitz#trainer'});sb.className='btn red';$('bzActs').prepend(sb);
+ const sb=shareBtn('📸 Поделиться',{kicker:'Блиц ЕГЭ · 2 минуты',emoji:'⚡',big:String(r.score),sub:`${r.score} ${plural(r.score,'верный ответ','верных ответа','верных ответов')} за 2 минуты. Побьёшь?`,text:`Решил ${r.score} задач ЕГЭ за 2 минуты в блице Arsinus. Побьёшь?`,url:HOME+'?utm_source=blitz#trainer'});sb.className='btn red';$('bzActs').prepend(sb);
  $('bzAgain').onclick=blitzStart;$('bzOut').onclick=()=>{RUN=null;renderRun()}}
 
 /* =================== АЧИВКИ =================== */
@@ -2611,7 +2621,7 @@ function checkAch(silent){const un=store.get('ars-ach',{})||{};const fresh=[];
  if(fresh.length){store.set('ars-ach',un);if(!silent){toast('🏅 Новая ачивка: '+fresh.join(', '));celebrate(70)}if(!$('tab-prog').hidden)renderAch()}}
 function renderAch(){const box=$('achBox');if(!box)return;const un=store.get('ars-ach',{})||{};const n=ACH.filter(a=>un[a[0]]).length;
  box.innerHTML=`<div class="pcard"><h3>Ачивки · ${n} из ${ACH.length}</h3><p class="muted">Нажми на открытую — получишь карточку для сторис.</p><div class="achs">${ACH.map(([id,e,name,desc])=>`<button type="button" class="ach${un[id]?' on':''}" data-a="${id}" ${un[id]?'':'disabled'} title="${desc}"><span>${e}</span><b>${name}</b><small>${desc}</small></button>`).join('')}</div></div>`;
- box.querySelectorAll('.ach.on').forEach(b=>b.onclick=()=>{const a=ACH.find(x=>x[0]===b.dataset.a);shareCard({kicker:'Ачивка в Arsinus',emoji:a[1],big:a[2],sub:a[3],text:`Новая ачивка в подготовке к ЕГЭ: «${a[2]}»`,url:location.origin+'/?utm_source=ach'})})}
+ box.querySelectorAll('.ach.on').forEach(b=>b.onclick=()=>{const a=ACH.find(x=>x[0]===b.dataset.a);shareCard({kicker:'Ачивка в Arsinus',emoji:a[1],big:a[2],sub:a[3],text:`Новая ачивка в подготовке к ЕГЭ: «${a[2]}»`,url:HOME+'?utm_source=ach'})})}
 addEventListener('ars-engaged',()=>checkAch());
 
 /* =================== БИТВА ШКОЛ =================== */
@@ -2628,7 +2638,7 @@ async function renderSchools(){const box=$('schoolBox');if(!box)return;
  if($('schLogin'))$('schLogin').onclick=()=>location.href='/auth/vk';
  if($('schF'))$('schF').onsubmit=async e=>{e.preventDefault();const r2=await api('/api/school',{method:'PUT',body:{city:$('schCity').value,school:$('schName').value}}).catch(()=>null);
   if(r2&&r2.ok){ME.school=r2.data.school;toast(r2.data.school?'Ты играешь за свою школу! Позови одноклассников':'Школа убрана');checkAch();renderSchools()}else toast((r2&&r2.data&&r2.data.error)||'Не получилось сохранить')};
- if(d.mine)$('schActs').appendChild(shareBtn('📸 Позвать одноклассников',{kicker:'Битва школ · ЕГЭ',emoji:'🏫',big:d.mine.place+' место',sub:`${d.mine.name}: ${d.mine.points} очков. Помоги своей школе подняться в рейтинге`,cta:'Играй за свою школу',text:`Наша школа на ${d.mine.place} месте в битве школ по ЕГЭ. Заходи и помогай:`,url:location.origin+'/?utm_source=school#trainer'}))}
+ if(d.mine)$('schActs').appendChild(shareBtn('📸 Позвать одноклассников',{kicker:'Битва школ · ЕГЭ',emoji:'🏫',big:d.mine.place+' место',sub:`${d.mine.name}: ${d.mine.points} очков. Помоги своей школе подняться в рейтинге`,cta:'Играй за свою школу',text:`Наша школа на ${d.mine.place} месте в битве школ по ЕГЭ. Заходи и помогай:`,url:HOME+'?utm_source=school#trainer'}))}
 
 /* =================== РЕКЛАМА (РСЯ) И СОГЛАСИЕ НА COOKIE =================== */
 /* Реклама показывается только бесплатным пользователям и только после согласия на cookie. В PRO рекламы нет. */
@@ -2643,6 +2653,56 @@ function adsInit(){const ads=ONLINE&&CONF.ads&&CONF.ads.rsy;if(!ads||!ads.length
 function consentBanner(){if($('consent'))return;const b=document.createElement('div');b.id='consent';b.className='consent';b.setAttribute('role','dialog');b.setAttribute('aria-label','Cookie');
  b.innerHTML=`<p>Мы используем cookie: обязательные — для входа, и рекламные — чтобы показывать рекламу Яндекса бесплатным пользователям. <a href="/privacy">Подробнее</a></p><div class="ctas"><button class="btn sm red" type="button" data-c="all">Принять</button><button class="btn sm ghost" type="button" data-c="min">Только обязательные</button></div>`;
  document.body.appendChild(b);b.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{store.set('ars-consent',x.dataset.c);b.remove();adsInit()})}
+
+/* =================== TELEGRAM MINI APP · СТАТИЧЕСКАЯ ВЕРСИЯ =================== */
+/* Сборка docs/ (python3 build.py) кладёт в страницу window.ARS_TG={bot:'имя_бота'}.
+   Тогда сайт работает без сервера: всё бесплатно, без входа, оплаты и пушей,
+   а внутри Телеграма подстраивается под его тему, кнопку «Назад» и делится ссылками через бота.
+   На обычном сайте (arsmath.ru) ARS_TG нет и этот блок ничего не меняет. */
+const TGM=window.ARS_TG||null;
+const TGW=TGM&&window.Telegram&&Telegram.WebApp&&Telegram.WebApp.platform&&Telegram.WebApp.platform!=='unknown'?Telegram.WebApp:null;
+const CARD_SITE=TGM&&TGM.bot?'@'+TGM.bot+' · тренажёр ЕГЭ в Telegram':'arsmath.ru · тренажёр ЕГЭ по профилю';
+const b64u=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const unb64u=s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))));
+/* ссылка сайта → ссылка, которая открывает мини-приложение в Телеграме с тем же местом (дуэль, тест) */
+function shareUrl(url){if(!TGM||!TGM.bot)return url;
+ let p='go';try{const u=new URL(url,location.href);const m=/^#duel=(.+)$/.exec(u.hash);
+  if(m)p='d'+b64u(decodeURIComponent(m[1]));else if(u.searchParams.has('quiz'))p='quiz';else if(/#trainer/.test(u.hash))p='trainer'}catch(e){}
+ return'https://t.me/'+TGM.bot+'?startapp='+p}
+/* отправить ссылку в чат Телеграма; false — если мы не в Телеграме */
+function tgShare(text,url){if(!TGW)return false;
+ TGW.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(shareUrl(url))+'&text='+encodeURIComponent(text));return true}
+if(TGM){const html=document.documentElement;html.classList.add('static');DEMO_PRO=true; // в этой версии всё открыто
+ {const f=document.querySelector('footer .wrap>span');if(f)f.firstChild.textContent='© 2026 Arsinus · тренажёр ЕГЭ по профильной математике'}
+ // параметр запуска из ссылки t.me/бот?startapp=… превращаем в обычный адрес сайта до старта тренажёра
+ let sp=new URLSearchParams(location.search).get('tgWebAppStartParam');
+ try{if(!sp&&TGW&&TGW.initDataUnsafe)sp=TGW.initDataUnsafe.start_param}catch(e){}
+ if(sp){let h='';if(sp[0]==='d'&&sp.length>1){try{h='#duel='+unb64u(sp.slice(1)).replace(/^(\d+\.\d\.\d+\.?)(.*)$/,(a,b,c)=>b+encodeURIComponent(c))}catch(e){}}
+  else if(sp==='quiz')h='#quiz';else if(sp==='trainer')h='#trainer';
+  if(h)history.replaceState(null,'',location.pathname+h)}
+ if(TGW){html.classList.add('tgapp');
+  try{TGW.ready();TGW.expand()}catch(e){}
+  // свайп вниз не закрывает приложение — иначе нельзя крутить 3D-сечения пальцем
+  try{if(TGW.isVersionAtLeast('7.7'))TGW.disableVerticalSwipes()}catch(e){}
+  const hex=c=>{const m=/rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c);return m?'#'+[m[1],m[2],m[3]].map(x=>(+x).toString(16).padStart(2,'0')).join(''):null};
+  const paint=()=>{const bg=hex(getComputedStyle(document.body).backgroundColor);if(!bg)return;
+   try{if(TGW.isVersionAtLeast('6.1')){TGW.setHeaderColor(bg);TGW.setBackgroundColor(bg)}if(TGW.isVersionAtLeast('7.10'))TGW.setBottomBarColor(bg)}catch(e){}};
+  // тема как в Телеграме, пока ученик сам не выбрал её кнопкой
+  const theme=()=>{if(!store.get('ars-theme',null))html.dataset.theme=TGW.colorScheme==='dark'?'dark':'light';requestAnimationFrame(paint)};
+  theme();TGW.onEvent('themeChanged',()=>{theme();if(typeof SEC!=='undefined')SEC.draw()});
+  $('theme').addEventListener('click',()=>requestAnimationFrame(paint));
+  // «Назад»: закрыть открытое окно, иначе вернуться наверх
+  const BB=TGW.BackButton;const open=()=>document.querySelector('.shm,.modal:not([hidden])');
+  const upd=()=>{try{(open()||scrollY>500)?BB.show():BB.hide()}catch(e){}};
+  BB.onClick(()=>{const m=open();if(m){if(m.classList.contains('shm'))m.remove();else m.hidden=true}else scrollTo({top:0,behavior:reduce?'auto':'smooth'});setTimeout(upd,350)});
+  addEventListener('scroll',()=>{clearTimeout(upd.t);upd.t=setTimeout(upd,120)},{passive:true});
+  new MutationObserver(upd).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
+  // внешние ссылки — через Телеграм, а не внутри мини-приложения
+  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="http"]');if(!a||a.hasAttribute('download'))return;
+   const u=a.href;if(new URL(u).origin===location.origin)return;e.preventDefault();
+   if(/^https:\/\/t\.me\//.test(u))TGW.openTelegramLink(u);else TGW.openLink(u)},true);
+  // лёгкая вибрация на верный/неверный ответ
+  window.ARS_HAPTIC=ok=>{try{TGW.HapticFeedback.notificationOccurred(ok?'success':'error')}catch(e){}}}}
 
 
 /* =================== ФОРМУЛЫ =================== */
@@ -2794,7 +2854,7 @@ const PWA=(function(){
  const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
  let deferred=null;const btn=$('installBtn');
  const show=()=>{btn.hidden=standalone()||!(deferred||(ios&&location.protocol==='https:'))};
- if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('/sw.js').catch(()=>{});
+ if(!window.ARS_TG&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('/sw.js').catch(()=>{});
  addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;show()});
  addEventListener('appinstalled',()=>{deferred=null;show();toast('Arsinus установлен — ищи иконку на экране телефона');celebrate()});
  btn.onclick=async()=>{if(deferred){deferred.prompt();const r=await deferred.userChoice.catch(()=>null);deferred=null;show();if(r&&r.outcome==='accepted')toast('Устанавливаю…')}else if(ios){$('iosInstall').hidden=false;$('iosOk').focus()}};
@@ -2804,7 +2864,7 @@ const PWA=(function(){
  show();if(standalone())document.documentElement.classList.add('pwa');
  /* плашка «Установи приложение»: после первой решённой задачи или 25 секунд на сайте, не чаще раза в 2 недели */
  const banner=$('ibanner'),HIDE='ars-install-hide';
- const canBanner=()=>!standalone()&&!(window.ArsinusApp)&&(deferred||ios)&&(store.get(HIDE,0)||0)<Date.now();
+ const canBanner=()=>!window.ARS_TG&&!standalone()&&!(window.ArsinusApp)&&(deferred||ios)&&(store.get(HIDE,0)||0)<Date.now();
  function showBanner(){if(!banner.hidden||!canBanner())return;
   $('ibGo').textContent=deferred?'Установить':'Как установить';banner.hidden=false;document.documentElement.classList.add('has-ib')}
  function hideBanner(days){banner.hidden=true;document.documentElement.classList.remove('has-ib');store.set(HIDE,Date.now()+days*864e5)}
