@@ -1005,6 +1005,11 @@ html.gated,html.gated body{overflow:hidden}
 .thcard .tht{flex:1;display:flex;flex-direction:column;min-width:0}.thcard small{color:var(--muted);font-size:.8rem}
 .thcard svg{flex:none;color:#2563eb}
 .thsoon{font-size:.85rem;margin-top:10px}
+.thbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.thbtns .thbtn{margin-top:0}
+.thcard .thn.all{font-size:.78rem}
+.thgrid.sm{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.thcard.sm{padding:10px 12px;gap:10px;border-radius:14px}.thcard.sm .thn{width:32px;height:32px;border-radius:10px;font-size:.88rem}
+.thcard.sm b{font-size:.86rem;line-height:1.2}.thcard.sm small,.thcard.sm svg{display:none}
 
 </style>
 
@@ -1816,7 +1821,7 @@ const SEC=(function(){
  function show(g){[...m.children].forEach((d,i)=>d.classList.toggle('on',G2[g].on.includes(i+1)));$('goaltext').textContent=G2[g].t+' Перевод в тестовые баллы по шкале прошлых лет.';document.querySelectorAll('.goals button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g==g))}
  document.querySelectorAll('.goals button').forEach(b=>b.onclick=()=>show(b.dataset.g));show(70)})();
 
-window.ARS_THEORY=[{"n": 4, "title": "Теория вероятностей", "file": "ege-04-veroyatnost.pdf", "pages": 4, "kb": 608}];
+window.ARS_THEORY=[{"n": 4, "title": "Теория вероятностей", "file": "ege-04-veroyatnost.pdf", "pages": 4, "kb": 608}, {"n": 0, "title": "Все формулы в одном файле", "file": "spravka-vse.pdf", "pages": 7, "kb": 1718, "kind": "spravka"}, {"n": 1, "title": "Планиметрия", "file": "spravka-01.pdf", "pages": 3, "kb": 1560, "kind": "spravka"}, {"n": 2, "title": "Векторы", "file": "spravka-02.pdf", "pages": 1, "kb": 295, "kind": "spravka"}, {"n": 3, "title": "Стереометрия", "file": "spravka-03.pdf", "pages": 4, "kb": 1599, "kind": "spravka"}, {"n": 4, "title": "Теория вероятностей", "file": "spravka-04-05.pdf", "pages": 1, "kb": 366, "kind": "spravka"}, {"n": 5, "title": "Теория вероятностей", "file": "spravka-04-05.pdf", "pages": 1, "kb": 366, "kind": "spravka"}, {"n": 6, "title": "Уравнения", "file": "spravka-06.pdf", "pages": 1, "kb": 304, "kind": "spravka"}, {"n": 7, "title": "Вычисления", "file": "spravka-07.pdf", "pages": 2, "kb": 657, "kind": "spravka"}, {"n": 8, "title": "Производная", "file": "spravka-08.pdf", "pages": 1, "kb": 495, "kind": "spravka"}, {"n": 9, "title": "Прикладные задачи", "file": "spravka-09.pdf", "pages": 1, "kb": 369, "kind": "spravka"}, {"n": 10, "title": "Текстовые задачи", "file": "spravka-10.pdf", "pages": 1, "kb": 348, "kind": "spravka"}, {"n": 11, "title": "Графики функций", "file": "spravka-11.pdf", "pages": 4, "kb": 1912, "kind": "spravka"}, {"n": 12, "title": "Исследование функции", "file": "spravka-12.pdf", "pages": 1, "kb": 301, "kind": "spravka"}, {"n": 13, "title": "Уравнения", "file": "spravka-13.pdf", "pages": 2, "kb": 650, "kind": "spravka"}, {"n": 14, "title": "Стереометрия", "file": "spravka-14.pdf", "pages": 1, "kb": 842, "kind": "spravka"}, {"n": 15, "title": "Неравенства", "file": "spravka-15.pdf", "pages": 1, "kb": 370, "kind": "spravka"}, {"n": 16, "title": "Экономическая задача", "file": "spravka-16.pdf", "pages": 1, "kb": 315, "kind": "spravka"}, {"n": 17, "title": "Планиметрия", "file": "spravka-17.pdf", "pages": 5, "kb": 2505, "kind": "spravka"}, {"n": 19, "title": "Теория чисел", "file": "spravka-19.pdf", "pages": 5, "kb": 486, "kind": "spravka"}];
 /* =================== БАНК, ТРЕНАЖЁР, ПРОБНИКИ, ПРОГРЕСС =================== */
 /* ЕГЭ по профильной математике: 19 заданий. Часть 1 — 1–12 (краткий ответ), часть 2 — 13–19.
    Часть текстов писалась под проект 2027 года (20 номеров): to19 (src/hints.js) переводит такие словари в нумерацию ЕГЭ. */
@@ -2867,24 +2872,28 @@ const CLOUD=(function(){const CS=TGW&&TGW.isVersionAtLeast&&TGW.isVersionAtLeast
  pull();if(sessionStorage.getItem('ars-synced')){sessionStorage.removeItem('ars-synced');setTimeout(()=>toast('☁️ Прогресс загружен из Telegram'),1200)}
  return{push}})();
 
-/* =================== КОНСПЕКТЫ PDF =================== */
-/* Список собирает theory/make.js (public/theory/index.json), build.py кладёт его в window.ARS_THEORY.
-   Кнопка «Теория, PDF» появляется у номера, только если для него есть конспект. */
-function theoryOf(n){return(window.ARS_THEORY||[]).find(t=>t.n===n)||null}
+/* =================== КОНСПЕКТЫ И СПРАВОЧНИКИ PDF =================== */
+/* Списки собирают theory/make.js (конспекты, index.json) и theory/restyle.py (справочные, spravka.json),
+   build.py кладёт оба в window.ARS_THEORY. Кнопки у номера появляются, только если для него есть файл. */
+const TH_L=()=>window.ARS_THEORY||[];
+const theoryOf=(n,kind)=>TH_L().find(t=>t.n===n&&(t.kind||'konspekt')===kind)||null;
 const TH_ICO='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>';
-function theoryBtn(n){return theoryOf(n)?`<button class="btn ghost sm thbtn" type="button" data-theory="${n}">${TH_ICO}Теория, PDF</button>`:''}
-function theoryGet(n){const t=theoryOf(n);if(!t)return;const url=new URL('theory/'+t.file,location.href).href;
+function theoryBtn(n){const k=theoryOf(n,'konspekt'),s=theoryOf(n,'spravka');if(!k&&!s)return'';
+ return`<div class="thbtns">${k?`<button class="btn ghost sm thbtn" type="button" data-theory="${esc(k.file)}">${TH_ICO}Конспект</button>`:''}${s?`<button class="btn ghost sm thbtn" type="button" data-theory="${esc(s.file)}">${TH_ICO}Справочник</button>`:''}</div>`}
+function theoryGet(file){if(!/^[a-z0-9-]+\.pdf$/.test(file))return;const url=new URL('theory/'+file,location.href).href;
  if(TGW){ // в Телеграме: родное окно «Сохранить файл» (Telegram 8.0+), иначе открываем PDF в браузере
-  let done=false;try{if(TGW.isVersionAtLeast('8.0')&&TGW.downloadFile){TGW.downloadFile({url,file_name:t.file});done=true}}catch(e){}
+  let done=false;try{if(TGW.isVersionAtLeast('8.0')&&TGW.downloadFile){TGW.downloadFile({url,file_name:file});done=true}}catch(e){}
   if(!done)TGW.openLink(url);return}
- const a=document.createElement('a');a.href=url;a.download=t.file;document.body.appendChild(a);a.click();a.remove();toast('Конспект скачивается')}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-theory]');if(b){e.preventDefault();theoryGet(+b.dataset.theory)}});
-// раздел «Конспекты по заданиям» над формулами
-(function(){const box=$('theoryList'),L=(window.ARS_THEORY||[]).slice().sort((a,b)=>a.n-b.n);if(!box)return;if(!L.length){box.hidden=true;return}
+ const a=document.createElement('a');a.href=url;a.download=file;document.body.appendChild(a);a.click();a.remove();toast('Файл скачивается')}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-theory]');if(b){e.preventDefault();theoryGet(b.dataset.theory)}});
+// раздел над формулами: конспекты и справочные материалы
+(function(){const box=$('theoryList');if(!box)return;
  const pg=k=>k+' '+(k%10===1&&k%100!==11?'страница':k%10>=2&&k%10<=4&&(k%100<10||k%100>=20)?'страницы':'страниц');
- box.innerHTML=`<div class="thhead"><h3>Конспекты по заданиям</h3><span class="muted">Теория, разборы и задачи для самопроверки. Можно распечатать.</span></div>
- <div class="thgrid">${L.map(t=>`<button type="button" class="thcard" data-theory="${t.n}"><span class="thn">${t.n}</span><span class="tht"><b>${esc(t.title)}</b><small>${pg(t.pages)} · PDF</small></span>${TH_ICO}</button>`).join('')}</div>
- ${L.length<20?'<p class="muted thsoon">Конспекты к остальным номерам скоро появятся.</p>':''}`})();
+ const group=kind=>{const seen={},L=[];TH_L().filter(t=>(t.kind||'konspekt')===kind).sort((a,b)=>(a.n||99)-(b.n||99)).forEach(t=>{if(seen[t.file])seen[t.file].ns.push(t.n);else L.push(seen[t.file]=Object.assign({ns:[t.n]},t))});return L};
+ const card=(t,sm)=>`<button type="button" class="thcard${sm?' sm':''}" data-theory="${esc(t.file)}"><span class="thn${t.n?'':' all'}">${t.n?t.ns.join('·'):'Все'}</span><span class="tht"><b>${esc(t.title)}</b><small>${pg(t.pages)} · PDF</small></span>${TH_ICO}</button>`;
+ const K=group('konspekt'),S=group('spravka');if(!K.length&&!S.length){box.hidden=true;return}
+ box.innerHTML=(K.length?`<div class="thhead"><h3>Конспекты</h3><span class="muted">Теория, разборы и задачи для самопроверки. Можно распечатать.</span></div><div class="thgrid">${K.map(card).join('')}</div>`:'')
+  +(S.length?`<div class="thhead"${K.length?' style="margin-top:22px"':''}><h3>Справочные материалы</h3><span class="muted">Все формулы и чертежи к номеру. Удобно держать под рукой.</span></div><div class="thgrid sm">${S.map(t=>card(t,1)).join('')}</div>`:'')})();
 
 /* =================== ИГРА: СИГМЫ Σ, УРОВНИ, КВЕСТЫ, МАГАЗИН, ДРУЗЬЯ =================== */
 /* Работает в статической версии (Telegram Mini App / GitHub Pages, window.ARS_TG).

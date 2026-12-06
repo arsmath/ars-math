@@ -542,3 +542,8 @@ html.gated,html.gated body{overflow:hidden}
 .thcard .tht{flex:1;display:flex;flex-direction:column;min-width:0}.thcard small{color:var(--muted);font-size:.8rem}
 .thcard svg{flex:none;color:#2563eb}
 .thsoon{font-size:.85rem;margin-top:10px}
+.thbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.thbtns .thbtn{margin-top:0}
+.thcard .thn.all{font-size:.78rem}
+.thgrid.sm{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.thcard.sm{padding:10px 12px;gap:10px;border-radius:14px}.thcard.sm .thn{width:32px;height:32px;border-radius:10px;font-size:.88rem}
+.thcard.sm b{font-size:.86rem;line-height:1.2}.thcard.sm small,.thcard.sm svg{display:none}

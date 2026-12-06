@@ -11,6 +11,8 @@ trainer = '\n'.join(open(os.path.join(D, 'src', f), encoding='utf-8').read() for
 # конспекты PDF (собираются отдельно: node theory/make.js)
 _tf = os.path.join(D, 'public', 'theory', 'index.json')
 THEORY = json.load(open(_tf, encoding='utf-8')) if os.path.exists(_tf) else []
+_sf = os.path.join(D, 'public', 'theory', 'spravka.json')  # справочные материалы: python3 theory/restyle.py
+THEORY += json.load(open(_sf, encoding='utf-8')) if os.path.exists(_sf) else []
 trainer = 'window.ARS_THEORY=' + json.dumps(THEORY, ensure_ascii=False) + ';\n' + trainer
 bank = json.load(open(os.path.join(D, 'bank', 'bank.json'), encoding='utf-8'))
 skin = open(os.path.join(D, 'src', 'skin.css'), encoding='utf-8').read()
