@@ -490,3 +490,68 @@ html.gated,html.gated body{overflow:hidden}
 .sg-box h3{margin:0;font-size:22px}.sg-ic{font-size:54px}
 .sg-msg{min-height:1em;color:#e0485a;font-size:14px;margin:0}
 .sg-box .acard{margin-top:14px}
+
+/* ---- раздел «Об авторе» в стиле презентации: сетка, жёлтые маркеры, рукописные подписи ---- */
+#author{display:none}.static #author{display:block}
+.au{--au-ink:#1b1640;--au-y:#ffe14d;--au-p:#5b3ff0;--au-l:#d6ceff;position:relative}
+.au mark{background:linear-gradient(transparent 52%,var(--au-y) 52%,var(--au-y) 92%,transparent 92%);color:inherit;padding:0 .08em}
+.au-hand{font:700 26px 'Caveat',cursive;color:var(--au-p);line-height:1.1}
+.au-hand.sm{font-size:22px}
+:root[data-theme="dark"] .au-hand{color:#a896ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .au-hand{color:#a896ff}}
+.au-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:center}
+.au-txt h2{font-size:clamp(28px,6vw,44px);line-height:1.05;margin:8px 0 14px;letter-spacing:-.02em}
+.au-big{font:900 clamp(56px,13vw,96px)/0.95 var(--f-body);letter-spacing:-.04em}
+.au-bigs{font:800 26px var(--f-body);margin-top:2px}
+.au-bio{margin:14px 0 16px;font-size:16px}
+.au-cta{display:flex;flex-wrap:wrap;gap:10px}
+.au-photo{position:relative;aspect-ratio:1;border-radius:28px;overflow:hidden;background:var(--au-l)}
+.au-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.au-free{position:absolute;left:12px;bottom:12px;background:#fff;color:var(--au-ink);border:2px solid var(--au-ink);box-shadow:4px 4px 0 var(--au-ink);border-radius:14px;padding:8px 12px;font:600 13px var(--f-body);display:flex;flex-direction:column;transform:rotate(-2deg)}
+.au-free b{font:900 22px var(--f-body);line-height:1}
+.au-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 8px}
+.au-stats div{background:var(--card);border:2px solid var(--au-ink);box-shadow:4px 4px 0 var(--au-ink);border-radius:18px;padding:14px;display:flex;flex-direction:column}
+.au-stats div.y{background:var(--au-y);color:var(--au-ink)}
+.au-stats b{font:900 34px var(--f-body);line-height:1}
+.au-stats span{font-size:13px;font-weight:600;margin-top:4px;opacity:.85}
+:root[data-theme="dark"] .au-stats div:not(.y),:root[data-theme="dark"] .au-st,:root[data-theme="dark"] .au-card,:root[data-theme="dark"] .au-fm{border-color:#8f84d6;box-shadow:4px 4px 0 #8f84d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .au-stats div:not(.y),:root:not([data-theme="light"]) .au-st,:root:not([data-theme="light"]) .au-card,:root:not([data-theme="light"]) .au-fm{border-color:#8f84d6;box-shadow:4px 4px 0 #8f84d6}}
+.au-h{font-size:clamp(22px,4.5vw,30px);margin:30px 0 12px}
+.au-stories{display:grid;grid-auto-flow:column;grid-auto-columns:min(82%,320px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 6px 14px 2px;margin:0 -2px}
+.au-st{scroll-snap-align:start;background:var(--card);border:2px solid var(--au-ink);box-shadow:4px 4px 0 var(--au-ink);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.au-ft{display:flex;align-items:baseline;gap:8px}
+.au-ft s{font:900 30px var(--f-body);color:#9a93b8;text-decoration-color:#e0485a;text-decoration-thickness:3px}
+.au-ft i{font-style:normal;color:var(--au-p);font-size:24px}
+.au-ft b{font:900 52px var(--f-body);line-height:1;background:linear-gradient(transparent 55%,var(--au-y) 55%);padding:0 4px;color:inherit}
+.au-ft em{font:700 22px 'Caveat',cursive;color:var(--au-p)}
+.au-time{font-weight:800}
+.au-st blockquote{margin:4px 0 0;padding:10px 12px;border-left:3px solid #33c27a;background:rgba(51,194,122,.08);border-radius:0 12px 12px 0;font-size:14px}
+.au-st cite{display:block;font-style:normal;color:var(--muted);font-size:12px;margin-top:4px}
+.au-st p{margin:0;font-size:14px;color:var(--muted)}
+.au-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.au-card{background:var(--card);border:2px solid var(--au-ink);box-shadow:4px 4px 0 var(--au-ink);border-radius:20px;padding:18px}
+.au-card h3{margin:0 0 10px;font-size:22px}
+.au-card ol{margin:8px 0 0;padding:0;list-style:none;counter-reset:a;display:flex;flex-direction:column;gap:10px}
+.au-card li{counter-increment:a;padding-left:34px;position:relative;font-weight:600}
+.au-card li::before{content:counter(a) '.';position:absolute;left:0;top:-4px;font:700 26px 'Caveat',cursive;color:var(--au-p)}
+.au-gift{margin:14px 0 0;font-size:14px;font-weight:600}
+.au-start{margin-top:16px;width:100%;border:2px solid var(--au-ink);box-shadow:5px 5px 0 var(--au-ink);background:var(--au-y);color:var(--au-ink);border-radius:16px;padding:14px;font:700 17px var(--f-body);cursor:pointer;transform:rotate(-1deg)}
+.au-start b{display:block;font:900 32px var(--f-body);letter-spacing:-.02em}
+.au-start:active{transform:translate(2px,2px) rotate(-1deg);box-shadow:3px 3px 0 var(--au-ink)}
+.au-formats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.au-fm{position:relative;background:var(--card);border:2px solid var(--au-ink);box-shadow:4px 4px 0 var(--au-ink);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:2px}
+.au-fm.best{background:var(--au-y);color:var(--au-ink)}
+.au-fm b{font-size:19px}.au-fm span{font-weight:600;opacity:.8}
+.au-price{font:900 24px var(--f-body);margin:8px 0 2px}
+.au-fm small{font-size:12px;opacity:.8}
+.au-rec{position:absolute;top:-11px;right:12px;background:var(--au-p);color:#fff;font:800 11px var(--f-body);letter-spacing:.05em;padding:4px 8px;border-radius:8px}
+.au-friend{margin:18px 0 0;padding:12px 14px;border-radius:14px;background:var(--blue-soft);font-weight:600}
+@media(max-width:720px){.au-hero{grid-template-columns:1fr}.au-photo{max-width:340px;width:100%;margin:0 auto;order:-1}
+ .au-stats{grid-template-columns:1fr 1fr}.au-cols,.au-formats{grid-template-columns:1fr}.au-formats{gap:16px}}
+/* фото в круглой аватарке — крупнее лицо */
+.ac-ava img{object-position:50% 12%;transform:scale(1.9);transform-origin:52% 20%}
+.ac-tx em{font-style:normal;font-weight:800;color:var(--ink)}
+.ac-btns{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none}
+@media(max-width:520px){.ac-btns{width:100%}.ac-btns .btn{width:100%}}
+:root[data-theme="dark"] .au mark,:root[data-theme="dark"] .au-ft b{background:var(--au-y);color:var(--au-ink);border-radius:6px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .au mark,:root:not([data-theme="light"]) .au-ft b{background:var(--au-y);color:var(--au-ink);border-radius:6px}}

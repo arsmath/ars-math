@@ -1,7 +1,7 @@
 <title>Arsinus</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Caveat:wght@600;700&display=swap">
 <style>
 /* Layout: тетрадь в клетку с красными полями. Главный момент — 3D-сечение, нарисованное как в учебнике (невидимые рёбра пунктиром). Ответы — в клеточки бланка ЕГЭ. */
 :root{
@@ -560,6 +560,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div id="gameHub"></div>
 </div></section>
 
+<section id="author" class="band"><div class="wrap" id="authorBox"></div></section>
+
 <section id="mentor" data-ai-only="mentor"><div class="wrap mentor-sec">
   <div>
     <div class="eyebrow">ИИ-ментор</div>
@@ -700,9 +702,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <p class="limit" id="premState" style="margin:12px 0 0"></p>
     </div>
     <div class="plan">
-      <div class="eyebrow">Мини-группа</div>
-      <div class="sum">1 125 ₽ <small>за занятие</small></div>
-      <ul><li>До 6 человек, 2 занятия по 1,5 ч в неделю</li><li>ПН 18:00 и ПТ 19:00</li><li>Вторая часть: 14–19</li><li>PRO на время занятий в подарок</li><li>Сначала пробное занятие</li></ul>
+      <div class="eyebrow">Мини-группа с автором</div>
+      <div class="sum">1 000 ₽ <small>за час</small></div>
+      <ul><li>6–12 человек, 2 урока по 1,5 ч в неделю</li><li>Теория в записи, домашка с автопроверкой</li><li>Пробник ЕГЭ раз в месяц</li><li>Средний балл учеников — 80</li><li><b>Пробный урок бесплатно</b></li></ul>
       <a class="btn ghost" href="https://t.me/snmbound" target="_blank" rel="noopener">Записаться</a>
     </div>
   </div>
@@ -756,7 +758,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <footer><div class="wrap"><span>© 2026 Arsinus · arsmath.ru<br><span id="sellerLine"></span></span><span class="legal"><a href="/oferta">Публичная оферта</a> · <a href="/privacy">Политика конфиденциальности</a></span></div></footer>
 
 <nav class="tabbar" aria-label="Разделы">
-  <a href="#sections"><span>🧊</span>3D</a><a href="#trainer"><span>📚</span>Тренажёр</a><a href="#mentor" data-ai-only="mentor"><span>🤖</span>Ментор</a><a href="#trainer" data-ai-off="mentor" data-tab-go="exam"><span>⏱️</span>Пробники</a><a href="#formulas"><span>📐</span>Формулы</a><a href="#game" class="gtab"><span>🎁</span>Награды</a><a href="#price"><span>⭐</span>Тарифы</a>
+  <a href="#sections"><span>🧊</span>3D</a><a href="#trainer"><span>📚</span>Тренажёр</a><a href="#mentor" data-ai-only="mentor"><span>🤖</span>Ментор</a><a href="#trainer" data-ai-off="mentor" data-tab-go="exam"><span>⏱️</span>Пробники</a><a href="#formulas"><span>📐</span>Формулы</a><a href="#game" class="gtab"><span>🎁</span>Награды</a><a href="#author" class="gtab"><span>👨‍🏫</span>Автор</a><a href="#price"><span>⭐</span>Тарифы</a>
 </nav>
 <button class="fab" id="fab" type="button"><span class="bot">∑</span><span class="t">ИИ-ментор</span></button>
 <div id="toast" class="toast" role="status" hidden></div>

@@ -7,7 +7,7 @@ subprocess.run([sys.executable, os.path.join(D, 'bank', 'build_bank.py')], check
 page = open(os.path.join(D, 'src', 'page.html'), encoding='utf-8').read()
 gens = open(os.path.join(D, 'src', 'gens.js'), encoding='utf-8').read()
 gens += '\n' + open(os.path.join(D, 'src', 'gens2.js'), encoding='utf-8').read()
-trainer = '\n'.join(open(os.path.join(D, 'src', f), encoding='utf-8').read() for f in ('trainer.js', 'hints.js', 'extras.js', 'srs.js', 'steps.js', 'labs.js', 'viral.js', 'tg.js', 'game.js'))
+trainer = '\n'.join(open(os.path.join(D, 'src', f), encoding='utf-8').read() for f in ('trainer.js', 'hints.js', 'extras.js', 'srs.js', 'steps.js', 'labs.js', 'viral.js', 'tg.js', 'game.js', 'author.js'))
 bank = json.load(open(os.path.join(D, 'bank', 'bank.json'), encoding='utf-8'))
 skin = open(os.path.join(D, 'src', 'skin.css'), encoding='utf-8').read()
 page = page.replace('%%GENS%%', gens).replace('%%TRAINER%%', trainer).replace('%%SKIN%%', skin)

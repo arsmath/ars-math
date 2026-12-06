@@ -5,10 +5,10 @@
 const GAME_CFG={
  author:'snmbound',authorName:'Арсений', // перезаписываются из author.json при сборке
  channel:TGM&&TGM.channel||'',               // канал (без @) — из tg-channel.txt или TG_CHANNEL при сборке
- coupon:{cost:600,title:'Скидка 20% на первое занятие в мини-группе'},
+ coupon:{cost:600,title:'Пробный урок + подарок: все формулы ЕГЭ по стереометрии'},
  reward:{ok:2,okCap:120,daily:15,dailyStep:5,run:1,blitz:2,duel:10,duelWin:15,exam:30,quiz:20,srs:3,ach:50,chest:50,invited:50,inviter:150,thanks:50,channel:30,author:20}};
 /* об авторе: author.json → window.ARS_TG.author при сборке */
-const AUTH=Object.assign({name:'Арсений',handle:'snmbound',role:'Репетитор профильной математики, автор Arsinus',photo:'',results:[],about:'',offer:[],cta:'Записаться на пробное',message:'Привет! Увидел тебя в Arsinus. Хочу записаться на пробное занятие по профильной математике.'},TGM&&TGM.author||{});
+const AUTH=Object.assign({name:'Арсений',handle:'snmbound',role:'Репетитор профильной математики, автор Arsinus',photo:'',results:[],about:'',offer:[],bio:'',promise:'',trial:null,cta:'Записаться на пробное',message:'Привет! Увидел тебя в Arsinus. Хочу записаться на пробное занятие по профильной математике.'},TGM&&TGM.author||{});
 GAME_CFG.author=AUTH.handle;GAME_CFG.authorName=AUTH.name;
 const GLVL=['Новичок','Ученик','Решала','Знаток','Хорошист','Отличник','Мастер','Профи','Гуру','Легенда ЕГЭ'];
 const QPOOL=[ // [id, текст, цель, награда]
@@ -74,17 +74,19 @@ async function gShare(text,url){if(TGW){TGW.openTelegramLink('https://t.me/share
 function gOpen(u){if(TGW)TGW.openTelegramLink(u);else window.open(u,'_blank','noopener')}
 const authorUrl=t=>'https://t.me/'+GAME_CFG.author+(t?'?text='+encodeURIComponent(t):'');
 /* реклама автора */
-function authorAva(){return AUTH.photo?`<img src="${esc(AUTH.photo)}" alt="">`:`<span>${esc(AUTH.name[0]||'А')}</span>`}
-function authorAd(compact){const R=(AUTH.results||[]).filter(r=>r&&r.big);
- if(compact)return`<div class="acard sm"><div class="ac-ava">${authorAva()}</div><div class="ac-tx"><b>${esc(AUTH.name)} набирает учеников</b><span>${R.length?esc(R[0].big+' '+R[0].text)+' · ':''}${esc(AUTH.offer[0]||AUTH.role)}</span></div><button class="btn sm red" type="button" data-author>${esc(AUTH.cta)}</button></div>`;
- return`<div class="acard"><div class="ac-top"><div class="ac-ava big">${authorAva()}</div><div class="ac-tx"><div class="eyebrow">Автор тренажёра</div><b>${esc(AUTH.name)}</b><span>${esc(AUTH.role)}</span></div></div>
+function authorAva(){return AUTH.photo?`<img src="${esc(AUTH.photo)}" alt="" loading="lazy">`:`<span>${esc(AUTH.name[0]||'А')}</span>`}
+function authorAd(compact){const R=(AUTH.results||[]).filter(r=>r&&r.big),T=AUTH.trial||{};
+ const stats=R.slice(0,3).map(r=>`<em>${esc(r.big)}</em> ${esc(r.text)}`).join(' · ');
+ if(compact)return`<div class="acard sm"><div class="ac-ava">${authorAva()}</div><div class="ac-tx"><b>${esc(AUTH.name)}${T.title?' · '+esc(T.title.toLowerCase()):''}</b><span>${stats||esc(AUTH.role)}</span></div><div class="ac-btns"><button class="btn sm red" type="button" data-author>${esc(AUTH.cta)}</button>${$('authorBox')?'<a class="linkbtn" href="#author">Подробнее</a>':''}</div></div>`;
+ return`<div class="acard"><div class="ac-top"><div class="ac-ava big">${authorAva()}</div><div class="ac-tx"><div class="eyebrow">Автор тренажёра</div><b>${esc(AUTH.name)}</b><span>${esc(AUTH.bio||AUTH.role)}</span></div></div>
   ${R.length?`<div class="ac-res">${R.slice(0,4).map(r=>`<div><b>${esc(r.big)}</b><span>${esc(r.text||'')}</span></div>`).join('')}</div>`:''}
-  ${AUTH.about?`<p class="ac-about">${esc(AUTH.about)}</p>`:''}
-  ${AUTH.offer.length?`<ul class="ac-off">${AUTH.offer.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
-  <div class="ac-cta"><button class="btn red" type="button" data-author>${esc(AUTH.cta)}</button>${GAME_CFG.channel?'<button class="btn ghost" type="button" data-chan>Канал в Telegram</button>':''}</div></div>`}
+  ${T.title?`<p class="ac-about"><b>${esc(T.title)}:</b> ${esc((T.points||[]).join(', ').toLowerCase())}.</p>`:AUTH.about?`<p class="ac-about">${esc(AUTH.about)}</p>`:''}
+  ${!T.title&&AUTH.offer.length?`<ul class="ac-off">${AUTH.offer.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+  <div class="ac-cta"><button class="btn red" type="button" data-author>${esc(AUTH.cta)}</button>${$('authorBox')?'<a class="btn ghost" href="#author" data-more>Подробнее об авторе</a>':GAME_CFG.channel?'<button class="btn ghost" type="button" data-chan>Канал в Telegram</button>':''}</div></div>`}
 function bindAuthor(root){root.querySelectorAll('[data-author]').forEach(b=>b.onclick=()=>{gOpen(authorUrl(AUTH.message));
   if(GS&&!GS.au){GS.au=1;gSave();gAdd(GAME_CFG.reward.author,'за интерес к занятиям')}});
- root.querySelectorAll('[data-chan]').forEach(b=>b.onclick=()=>gOpen('https://t.me/'+GAME_CFG.channel))}
+ root.querySelectorAll('[data-chan]').forEach(b=>b.onclick=()=>gOpen('https://t.me/'+GAME_CFG.channel));
+ root.querySelectorAll('[data-more]').forEach(a=>a.addEventListener('click',()=>{const m=a.closest('.shm');if(m)m.remove()}))}
 /* окно об авторе: когда за день решено 12 задач, не чаще раза в 3 дня */
 function authorPopup(){const k='ars-adpop',last=store.get(k,0)||0;if(Date.now()-last<3*864e5||document.querySelector('.shm'))return;store.set(k,Date.now());
  const m=document.createElement('div');m.className='shm';m.setAttribute('role','dialog');m.setAttribute('aria-label','Об авторе');
@@ -113,7 +115,7 @@ function renderGame(){const box=$('gameHub');if(!box||!GS)return;const D=gDay(),
   ${GAME_CFG.channel?`<div class="pcard gch"><h3>📣 Канал Arsinus</h3><p class="muted">Разборы задач, лайфхаки к ЕГЭ и новые фишки тренажёра.</p>${GS.ch===2?'<b class="ok">✓ Ты подписан, +'+R.channel+' Σ получено</b>':GS.ch===1?`<button class="btn red" type="button" id="gChOk">Я подписался · +${R.channel} Σ</button>`:`<button class="btn red" type="button" id="gCh">Подписаться · +${R.channel} Σ</button>`}</div>`:''}
   <div class="pcard"><h3>Магазин</h3><p class="muted">Трать сигмы на то, что помогает готовиться.</p><div class="gshop">${shop}</div>
    <div class="gitem gcoupon"><div class="gi-e">🎓</div><div class="gi-t"><b>${cp.title}</b><span>${code?`Твой код: <code>${code}</code>. Напиши ${GAME_CFG.authorName} и назови его.`:`Купон от ${GAME_CFG.authorName}: напиши ему в Telegram с кодом.`}</span></div>${code?'<button class="btn sm red" type="button" id="gCpGo">Написать</button>':`<button class="btn sm${GS.bal>=cp.cost?' red':' ghost'}" type="button" id="gCp">${cp.cost} Σ</button>`}</div></div>
- </div>${typeof CLOUD!=='undefined'&&CLOUD?'<p class="gsync">☁️ Прогресс и сигмы сохраняются в твоём Telegram: открой бота на телефоне, планшете или компьютере, и всё будет на месте.</p>':'<p class="gsync">💡 Открывай тренажёр через Telegram-бота: тогда прогресс и сигмы сохранятся на всех твоих устройствах.</p>'}${authorAd()}`;
+ </div>${typeof CLOUD!=='undefined'&&CLOUD?'<p class="gsync">☁️ Прогресс и сигмы сохраняются в твоём Telegram: открой бота на телефоне, планшете или компьютере, и всё будет на месте.</p>':'<p class="gsync">💡 Открывай тренажёр через Telegram-бота: тогда прогресс и сигмы сохранятся на всех твоих устройствах.</p>'}${authorAd(true)}`;
  box.querySelectorAll('[data-q]').forEach(btn=>btn.onclick=()=>{const q=D.q[+btn.dataset.q];if(q.c)return;q.c=1;gSave();gAdd(QPOOL.find(x=>x[0]===q.id)[3],'задание выполнено')});
  if($('gChest'))$('gChest').onclick=()=>{D.chest=1;gSave();celebrate(160);gAdd(R.chest,'сундук открыт')};
  $('gInv').onclick=()=>{gameEv('invite');gShare('Готовлюсь к ЕГЭ по профильной математике в Arsinus: задачи, дуэли и 3D. Заходи — получишь бонус 🎁',gLink('i'+GS.id))};
@@ -124,7 +126,7 @@ function renderGame(){const box=$('gameHub');if(!box||!GS)return;const D=gDay(),
   GS.bal-=it[4];if(it[0].startsWith('skin_')){const sk=it[0].slice(5);GS.skins.push(sk);GS.skin=sk}else GS.items[it[0]]=(GS.items[it[0]]||0)+1;gSave();chipUpd();toast(`${it[1]} Куплено: ${it[2]}`);renderGame()});
  box.querySelectorAll('[data-skin]').forEach(btn=>btn.onclick=()=>{GS.skin=btn.dataset.skin;gSave();renderGame();if(GS.skin!=='def')shareCard({kicker:'Новый стиль карточек',emoji:'🎨',big:'Ур. '+lv,sub:'Так теперь выглядят мои карточки в Arsinus',text:'Мой уровень в Arsinus — '+lv,url:gLink('i'+GS.id)})});
  if($('gCp'))$('gCp').onclick=()=>{if(GS.bal<cp.cost){toast(`Не хватает ${cp.cost-GS.bal} Σ`);return}GS.bal-=cp.cost;GS.coupon='ARS-'+GS.id.toUpperCase()+'-'+gchk('c'+GS.id).toUpperCase();gSave();chipUpd();celebrate();renderGame()};
- if($('gCpGo'))$('gCpGo').onclick=()=>gOpen(authorUrl(`Привет! У меня купон из Arsinus: ${GS.coupon} — «${cp.title}». Хочу записаться.`));
+ if($('gCpGo'))$('gCpGo').onclick=()=>gOpen(authorUrl(`СТАРТ. Мой купон из Arsinus: ${GS.coupon}`));
  bindAuthor(box)}
 /* обязательная подписка на канал. Проверка — через Cloudflare Worker (cloudflare/worker.js):
    он проверяет подпись initData токеном бота и спрашивает у Telegram getChatMember.
