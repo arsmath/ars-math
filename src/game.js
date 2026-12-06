@@ -5,7 +5,6 @@
 const GAME_CFG={
  author:'snmbound',authorName:'Арсений', // перезаписываются из author.json при сборке
  channel:TGM&&TGM.channel||'',               // канал (без @) — из tg-channel.txt или TG_CHANNEL при сборке
- coupon:{cost:600,title:'Пробный урок + подарок: все формулы ЕГЭ по стереометрии'},
  reward:{ok:2,okCap:120,daily:15,dailyStep:5,run:1,blitz:2,duel:10,duelWin:15,exam:30,quiz:20,srs:3,ach:50,chest:50,invited:50,inviter:150,thanks:50,channel:30,author:20}};
 /* об авторе: author.json → window.ARS_TG.author при сборке */
 const AUTH=Object.assign({name:'Арсений',handle:'snmbound',role:'Репетитор профильной математики, автор Arsinus',photo:'',results:[],about:'',offer:[],bio:'',promise:'',trial:null,cta:'Записаться на пробное',message:'Привет! Увидел тебя в Arsinus. Хочу записаться на пробное занятие по профильной математике.'},TGM&&TGM.author||{});
@@ -74,23 +73,22 @@ async function gShare(text,url){if(TGW){TGW.openTelegramLink('https://t.me/share
 function gOpen(u){if(TGW)TGW.openTelegramLink(u);else window.open(u,'_blank','noopener')}
 const authorUrl=t=>'https://t.me/'+GAME_CFG.author+(t?'?text='+encodeURIComponent(t):'');
 /* реклама автора */
-function authorAva(){return AUTH.photo?`<img src="${esc(AUTH.photo)}" alt="" loading="lazy">`:`<span>${esc(AUTH.name[0]||'А')}</span>`}
-function authorAd(compact){const R=(AUTH.results||[]).filter(r=>r&&r.big),T=AUTH.trial||{};
- const stats=R.slice(0,3).map(r=>`<em>${esc(r.big)}</em> ${esc(r.text)}`).join(' · ');
- if(compact)return`<div class="acard sm"><div class="ac-ava">${authorAva()}</div><div class="ac-tx"><b>${esc(AUTH.name)}${T.title?' · '+esc(T.title.toLowerCase()):''}</b><span>${stats||esc(AUTH.role)}</span></div><div class="ac-btns"><button class="btn sm red" type="button" data-author>${esc(AUTH.cta)}</button>${$('authorBox')?'<a class="linkbtn" href="#author">Подробнее</a>':''}</div></div>`;
- return`<div class="acard"><div class="ac-top"><div class="ac-ava big">${authorAva()}</div><div class="ac-tx"><div class="eyebrow">Автор тренажёра</div><b>${esc(AUTH.name)}</b><span>${esc(AUTH.bio||AUTH.role)}</span></div></div>
-  ${R.length?`<div class="ac-res">${R.slice(0,4).map(r=>`<div><b>${esc(r.big)}</b><span>${esc(r.text||'')}</span></div>`).join('')}</div>`:''}
-  ${T.title?`<p class="ac-about"><b>${esc(T.title)}:</b> ${esc((T.points||[]).join(', ').toLowerCase())}.</p>`:AUTH.about?`<p class="ac-about">${esc(AUTH.about)}</p>`:''}
-  ${!T.title&&AUTH.offer.length?`<ul class="ac-off">${AUTH.offer.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
-  <div class="ac-cta"><button class="btn red" type="button" data-author>${esc(AUTH.cta)}</button>${$('authorBox')?'<a class="btn ghost" href="#author" data-more>Подробнее об авторе</a>':GAME_CFG.channel?'<button class="btn ghost" type="button" data-chan>Канал в Telegram</button>':''}</div></div>`}
+function authorAva(){return AUTH.photo?`<img src="${esc(AUTH.photo)}" alt="" loading="lazy" style="object-position:${esc(AUTH.photoFocus||'50% 30%')};transform-origin:${esc(AUTH.photoFocus||'50% 30%')}">`:`<span>${esc(AUTH.name[0]||'А')}</span>`}
+/* карточка автора: короткая (под тренажёром, в наградах, на экране подписки) и окно-приглашение */
+function authorAd(){return`<div class="acard"><div class="ac-ph">${authorAva()}</div><div class="ac-tx"><b>${esc(AUTH.name)}, автор тренажёра</b><span>${esc(AUTH.card||AUTH.role)}</span></div>
+ <div class="ac-acts"><button class="btn sm" type="button" data-author>${esc(AUTH.cta)}</button>${$('authorBox')?'<a href="#author" data-more>Подробнее</a>':''}</div></div>`}
 function bindAuthor(root){root.querySelectorAll('[data-author]').forEach(b=>b.onclick=()=>{gOpen(authorUrl(AUTH.message));
   if(GS&&!GS.au){GS.au=1;gSave();gAdd(GAME_CFG.reward.author,'за интерес к занятиям')}});
  root.querySelectorAll('[data-chan]').forEach(b=>b.onclick=()=>gOpen('https://t.me/'+GAME_CFG.channel));
  root.querySelectorAll('[data-more]').forEach(a=>a.addEventListener('click',()=>{const m=a.closest('.shm');if(m)m.remove()}))}
 /* окно об авторе: когда за день решено 12 задач, не чаще раза в 3 дня */
 function authorPopup(){const k='ars-adpop',last=store.get(k,0)||0;if(Date.now()-last<3*864e5||document.querySelector('.shm'))return;store.set(k,Date.now());
- const m=document.createElement('div');m.className='shm';m.setAttribute('role','dialog');m.setAttribute('aria-label','Об авторе');
- m.innerHTML=`<div class="shbox apop"><div class="apop-k">🔥 Ты сегодня в ударе</div><p class="muted">Хочешь так же уверенно решать вторую часть? Приходи в мини-группу.</p>${authorAd()}<button class="linkbtn" type="button" data-x>Позже</button></div>`;
+ const R=(AUTH.results||[]).filter(r=>r&&r.big).slice(0,3);
+ const m=document.createElement('div');m.className='shm';m.setAttribute('role','dialog');m.setAttribute('aria-label','Занятия с автором');
+ m.innerHTML=`<div class="apop">${AUTH.photo?`<div class="apop-ph">${authorAva()}</div>`:''}<div class="apop-b"><p class="au-eye">12 задач за сегодня</p><h3>Хороший темп. Хочешь так же решать вторую часть?</h3>
+  <p>Приходи ко мне на пробное занятие: посмотрим, где ты теряешь баллы. ${esc(AUTH.card||'')}</p>
+  ${R.length?`<dl class="au-stats sm">${R.map(r=>`<div><dt>${esc(r.big)}</dt><dd>${esc(r.text)}</dd></div>`).join('')}</dl>`:''}
+  <div class="apop-acts"><button class="au-btn" type="button" data-author>${esc(AUTH.cta)}<span aria-hidden="true">→</span></button><button class="au-link" type="button" data-x>Не сейчас</button></div></div></div>`;
  document.body.appendChild(m);bindAuthor(m);m.querySelector('[data-x]').onclick=()=>m.remove();m.onclick=e=>{if(e.target===m)m.remove()}}
 /* монетки в шапке */
 function chipUpd(plus){const c=$('coinChip');if(!c||!GS)return;c.hidden=false;c.querySelector('b').textContent=GS.bal;
@@ -103,7 +101,6 @@ function renderGame(){const box=$('gameHub');if(!box||!GS)return;const D=gDay(),
  const allDone=D.q.every(q=>q.c);
  const shop=SHOP.map(([id,e,name,desc,cost])=>{const skin=id.startsWith('skin_'),sk=id.slice(5),own=skin&&GS.skins.includes(sk),on=skin&&GS.skin===sk,cnt=!skin&&GS.items[id]||0,lock=id==='skin_gold'&&lv<5&&!own;
   return`<div class="gitem"><div class="gi-e">${e}</div><div class="gi-t"><b>${name}${cnt?` <em>×${cnt}</em>`:''}</b><span>${desc}</span></div>${own?`<button class="btn sm ${on?'':'ghost'}" type="button" data-skin="${on?'def':sk}">${on?'Снять':'Надеть'}</button>`:`<button class="btn sm${GS.bal>=cost&&!lock?' red':' ghost'}" type="button" data-buy="${id}" ${lock?'disabled':''}>${lock?'с 5 ур.':cost+' Σ'}</button>`}</div>`}).join('');
- const cp=GAME_CFG.coupon,code=GS.coupon;
  box.innerHTML=`<div class="ghead"><div class="glv"><div class="glv-n">${lv}</div><div><div class="eyebrow">Уровень ${lv}</div><b>${GLVL[Math.min(lv-1,GLVL.length-1)]}</b><div class="gbar xp"><i style="width:${pct}%"></i></div><small>${GS.xp-a} / ${b-a} опыта до ${lv+1} уровня</small></div></div>
   <div class="gbal"><span>Σ</span><b>${GS.bal}</b><small>сигм на счету</small></div></div>
  <div class="ggrid">
@@ -112,10 +109,10 @@ function renderGame(){const box=$('gameHub');if(!box||!GS)return;const D=gDay(),
   <div class="pcard"><h3>Позови друзей — получи Σ</h3><p class="muted">Друг заходит по твоей ссылке и сразу получает <b>+${R.invited} Σ</b>. Когда он решит 5 задач и нажмёт «Поблагодарить», тебе придёт <b>+${R.inviter} Σ</b>.</p>
    <div class="gref"><div><b>${GS.refs.length}</b><span>${plural(GS.refs.length,'друг','друга','друзей')} пришло</span></div><button class="btn red" type="button" id="gInv">Пригласить друга</button></div>
    ${GS.inv&&!GS.thanked?(GS.ok5?`<div class="gthx"><span>Тебя пригласил друг. Поблагодари его — вам обоим по сигмам!</span><button class="btn sm red" type="button" id="gThx">Поблагодарить · +${R.thanks} Σ</button></div>`:`<div class="gthx"><span>Тебя пригласил друг. Реши ещё ${5-(GS.okN||0)} ${plural(5-(GS.okN||0),'задачу','задачи','задач')} — и сможешь его поблагодарить (+${R.thanks} Σ тебе и +${R.inviter} Σ ему).</span></div>`):''}</div>
-  ${GAME_CFG.channel?`<div class="pcard gch"><h3>📣 Канал Arsinus</h3><p class="muted">Разборы задач, лайфхаки к ЕГЭ и новые фишки тренажёра.</p>${GS.ch===2?'<b class="ok">✓ Ты подписан, +'+R.channel+' Σ получено</b>':GS.ch===1?`<button class="btn red" type="button" id="gChOk">Я подписался · +${R.channel} Σ</button>`:`<button class="btn red" type="button" id="gCh">Подписаться · +${R.channel} Σ</button>`}</div>`:''}
+  ${GAME_CFG.channel?`<div class="pcard gch"><h3>Канал @${esc(GAME_CFG.channel)}</h3><p class="muted">${esc(AUTH.channelNote||'Разборы задач и новости тренажёра')}.</p>${GS.ch===2?'<b class="ok">✓ Ты подписан, +'+R.channel+' Σ получено</b>':GS.ch===1?`<button class="btn red" type="button" id="gChOk">Я подписался · +${R.channel} Σ</button>`:`<button class="btn red" type="button" id="gCh">Подписаться · +${R.channel} Σ</button>`}</div>`:''}
   <div class="pcard"><h3>Магазин</h3><p class="muted">Трать сигмы на то, что помогает готовиться.</p><div class="gshop">${shop}</div>
-   <div class="gitem gcoupon"><div class="gi-e">🎓</div><div class="gi-t"><b>${cp.title}</b><span>${code?`Твой код: <code>${code}</code>. Напиши ${GAME_CFG.authorName} и назови его.`:`Купон от ${GAME_CFG.authorName}: напиши ему в Telegram с кодом.`}</span></div>${code?'<button class="btn sm red" type="button" id="gCpGo">Написать</button>':`<button class="btn sm${GS.bal>=cp.cost?' red':' ghost'}" type="button" id="gCp">${cp.cost} Σ</button>`}</div></div>
- </div>${typeof CLOUD!=='undefined'&&CLOUD?'<p class="gsync">☁️ Прогресс и сигмы сохраняются в твоём Telegram: открой бота на телефоне, планшете или компьютере, и всё будет на месте.</p>':'<p class="gsync">💡 Открывай тренажёр через Telegram-бота: тогда прогресс и сигмы сохранятся на всех твоих устройствах.</p>'}${authorAd(true)}`;
+</div></div>
+ </div>${typeof CLOUD!=='undefined'&&CLOUD?'<p class="gsync">☁️ Прогресс и сигмы сохраняются в твоём Telegram: открой бота на телефоне, планшете или компьютере, и всё будет на месте.</p>':'<p class="gsync">💡 Открывай тренажёр через Telegram-бота: тогда прогресс и сигмы сохранятся на всех твоих устройствах.</p>'}${authorAd()}`;
  box.querySelectorAll('[data-q]').forEach(btn=>btn.onclick=()=>{const q=D.q[+btn.dataset.q];if(q.c)return;q.c=1;gSave();gAdd(QPOOL.find(x=>x[0]===q.id)[3],'задание выполнено')});
  if($('gChest'))$('gChest').onclick=()=>{D.chest=1;gSave();celebrate(160);gAdd(R.chest,'сундук открыт')};
  $('gInv').onclick=()=>{gameEv('invite');gShare('Готовлюсь к ЕГЭ по профильной математике в Arsinus: задачи, дуэли и 3D. Заходи — получишь бонус 🎁',gLink('i'+GS.id))};
@@ -125,8 +122,8 @@ function renderGame(){const box=$('gameHub');if(!box||!GS)return;const D=gDay(),
  box.querySelectorAll('[data-buy]').forEach(btn=>btn.onclick=()=>{const it=SHOP.find(x=>x[0]===btn.dataset.buy);if(GS.bal<it[4]){toast(`Не хватает ${it[4]-GS.bal} Σ. Решай задачи и выполняй задания!`);return}
   GS.bal-=it[4];if(it[0].startsWith('skin_')){const sk=it[0].slice(5);GS.skins.push(sk);GS.skin=sk}else GS.items[it[0]]=(GS.items[it[0]]||0)+1;gSave();chipUpd();toast(`${it[1]} Куплено: ${it[2]}`);renderGame()});
  box.querySelectorAll('[data-skin]').forEach(btn=>btn.onclick=()=>{GS.skin=btn.dataset.skin;gSave();renderGame();if(GS.skin!=='def')shareCard({kicker:'Новый стиль карточек',emoji:'🎨',big:'Ур. '+lv,sub:'Так теперь выглядят мои карточки в Arsinus',text:'Мой уровень в Arsinus — '+lv,url:gLink('i'+GS.id)})});
- if($('gCp'))$('gCp').onclick=()=>{if(GS.bal<cp.cost){toast(`Не хватает ${cp.cost-GS.bal} Σ`);return}GS.bal-=cp.cost;GS.coupon='ARS-'+GS.id.toUpperCase()+'-'+gchk('c'+GS.id).toUpperCase();gSave();chipUpd();celebrate();renderGame()};
- if($('gCpGo'))$('gCpGo').onclick=()=>gOpen(authorUrl(`СТАРТ. Мой купон из Arsinus: ${GS.coupon}`));
+
+
  bindAuthor(box)}
 /* обязательная подписка на канал. Проверка — через Cloudflare Worker (cloudflare/worker.js):
    он проверяет подпись initData токеном бота и спрашивает у Telegram getChatMember.
@@ -138,10 +135,10 @@ const SUBGATE=(function(){const url=TGM&&TGM.check,ch=GAME_CFG.channel;if(!TGW||
  function box(){let g=$('subgate');if(!g){g=document.createElement('div');g.id='subgate';g.className='subgate';g.setAttribute('role','dialog');g.setAttribute('aria-modal','true');document.body.appendChild(g);document.documentElement.classList.add('gated')}return g}
  function hide(){const g=$('subgate');if(g)g.remove();document.documentElement.classList.remove('gated')}
  function loading(){box().innerHTML='<div class="sg-box"><div class="sg-ic">⏳</div><p class="muted">Проверяю подписку…</p></div>'}
- function ask(msg){const g=box();g.innerHTML=`<div class="sg-box"><div class="sg-ic">📣</div><h3>Подпишись на канал, чтобы пользоваться тренажёром</h3>
-  <p class="muted">Это бесплатно. В канале разборы задач, лайфхаки к ЕГЭ и новые фишки Arsinus. За подписку сразу +${GAME_CFG.reward.channel} Σ.</p>
-  <button class="btn red" type="button" data-sub>Подписаться на @${esc(ch)}</button><button class="btn ghost" type="button" data-re>Я подписался — проверить</button>
-  <p class="sg-msg">${msg||''}</p>${authorAd(true)}</div>`;
+ function ask(msg){const g=box();g.innerHTML=`<div class="sg-box"><p class="au-eye">Тренажёр бесплатный</p><h3>Подпишись на канал @${esc(ch)}, и он откроется</h3>
+  <p class="muted">${esc(AUTH.channelNote||'Разборы задач и новости тренажёра')}. За подписку начислю ${GAME_CFG.reward.channel} Σ.</p>
+  <button class="au-btn" type="button" data-sub>Открыть канал<span aria-hidden="true">→</span></button><button class="btn ghost" type="button" data-re>Я подписался</button>
+  <p class="sg-msg">${msg||''}</p>${authorAd()}</div>`;
   g.querySelector('[data-sub]').onclick=()=>{TGW.openTelegramLink('https://t.me/'+ch)};
   g.querySelector('[data-re]').onclick=recheck;bindAuthor(g)}
  function ok(award){store.set(K,Date.now());hide();if(award&&GS&&GS.ch!==2){GS.ch=2;gSave();gAdd(GAME_CFG.reward.channel,'подписка на канал')}}
@@ -168,5 +165,5 @@ if(TGM){const fresh=gLoad();gFreeze();
  chipUpd();
  $('coinChip').onclick=()=>$('game').scrollIntoView({behavior:reduce?'auto':'smooth'});
  // реклама автора под тренажёром
- const tr=$('trainer');if(tr){const ad=document.createElement('div');ad.className='wrap';ad.innerHTML=authorAd(true);tr.after(ad);bindAuthor(ad)}
+ const tr=$('trainer');if(tr){const ad=document.createElement('div');ad.className='wrap';ad.innerHTML=authorAd();tr.after(ad);bindAuthor(ad)}
  renderGame()}
