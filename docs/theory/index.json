@@ -49,11 +49,27 @@
  },
  {
   "n": 4,
+  "title": "Вероятность: полная теория",
+  "file": "ege-04-veroyatnost-polnyi.pdf",
+  "pages": 5,
+  "kb": 624,
+  "kind": "full"
+ },
+ {
+  "n": 4,
   "title": "Теория вероятностей",
   "file": "ege-04-veroyatnost.pdf",
   "pages": 4,
   "kb": 624,
   "kind": "konspekt"
+ },
+ {
+  "n": 5,
+  "title": "Вероятность посложнее: полная теория",
+  "file": "ege-05-veroyatnost-polnyi.pdf",
+  "pages": 5,
+  "kb": 673,
+  "kind": "full"
  },
  {
   "n": 5,

@@ -1,0 +1,177 @@
+<!-- n: 4 -->
+<!-- title: Вероятность: полная теория -->
+<!-- kind: full -->
+<!-- file: ege-04-veroyatnost-polnyi.pdf -->
+<style>
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.5mm}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3.5mm}
+.r{border:2px solid var(--ink);border-radius:10px;padding:2.5mm 3mm;background:#fff;box-shadow:3px 3px 0 var(--ink)}
+.r h4{font-size:9.5pt;font-weight:800;text-transform:uppercase;letter-spacing:.02em;margin:0 0 1.5mm}
+.r svg.pic{display:block;width:100%;height:24mm;margin:0 0 1.5mm}
+.r p{font-size:9.5pt;line-height:1.35;margin:0}
+.r .f{font-size:10.5pt;margin-top:1mm}
+.sec{margin:5mm 0 3mm}
+svg.pic text{font-family:Manrope;font-weight:700;font-size:10px;fill:#1b1a3a}
+</style>
+
+<style>
+table.dice{border-collapse:collapse;font-size:9pt;margin:1mm auto 0}
+table.dice td{width:7mm;height:5.6mm;text-align:center;border:1px solid #cfcaf0}
+table.dice tr:first-child td,table.dice td:first-child{font-weight:800;background:#f1eeff}
+table.dice td.h{background:#ffe766;font-weight:800}
+</style>
+
+<section class="page">
+ <h1>Вероятность:<br><mark>полная теория</mark></h1>
+ <p class="lead">Задание 4 — классическая вероятность: посчитать, сколько исходов подходит, и разделить на все. Здесь все определения из моей тетради и все сюжеты, которые встречаются в банке ФИПИ.</p>
+
+ <h2 class="sec">Главные <mark>слова</mark></h2>
+ <div class="g3">
+  <div class="r"><h4>Опыт и исход</h4><p><b>Опыт</b> — то, что делаем: бросаем кубик, тянем билет. <b>Исход</b> — один возможный результат опыта.</p></div>
+  <div class="r"><h4>Событие</h4><p>То, что может случиться или нет: «выпало чётное», «достался вопрос про логарифмы».</p></div>
+  <div class="r"><h4>Границы</h4><p>\(0\le P\le1\). Невозможное событие: \(P=0\), достоверное: \(P=1\).</p></div>
+ </div>
+
+ <div class="g2" style="margin-top:3.5mm">
+  <div class="r"><h4>Определение вероятности</h4>
+   <p class="f">\(P=\dfrac{\text{благоприятные исходы}}{\text{все исходы}}\)</p>
+   <p style="margin-top:1mm">Работает, когда все исходы <b>равновозможны</b>: билеты тянут случайно, кубик честный.</p></div>
+  <div class="r"><h4>Частота</h4>
+   <p class="f">\(\text{частота}=\dfrac{\text{сколько раз случилось}}{\text{сколько всего опытов}}\)</p>
+   <p style="margin-top:1mm">Это результат уже проведённого эксперимента. При большом числе опытов частота близка к вероятности.</p></div>
+ </div>
+
+ <div class="card tape" style="margin-top:6mm">
+  <h3>Алгоритм на каждую задачу</h3>
+  <ol class="steps" style="margin-top:2mm;gap:1.5mm">
+   <li><b>1.</b><span>Что за опыт? Что считаем одним исходом (билет, спортсмен, место, пара чисел)?</span></li>
+   <li><b>2.</b><span>Сколько всего исходов?</span></li>
+   <li><b>3.</b><span>Сколько из них подходят? Если подходящих много, посчитай неподходящие и вычти.</span></li>
+   <li><b>4.</b><span>Раздели и запиши десятичной дробью. Проверь, что ответ от 0 до 1.</span></li>
+  </ol>
+ </div>
+
+ <div class="g2" style="margin-top:4mm">
+  <div class="r"><h4>Проценты → вероятность</h4><p>«15% батареек бракованные» значит \(P(\text{брак})=0{,}15\). Проценты делим на 100.</p></div>
+  <div class="r"><h4>Через «не»</h4><p>\(P(\text{не }A)=1-P(A)\). «Не достанется вопрос про Александра» = \(1-\frac{13}{50}\).</p></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Виды <mark>событий</mark></h2>
+ <div class="g3" style="margin-top:4mm">
+  <div class="r"><h4>Независимые</h4>
+   <p>Вероятность второго не зависит от того, наступило ли первое.</p>
+   <p style="margin-top:1mm"><b>Пример:</b> кофе закончился в автомате в Москве и в автомате в Чите.</p>
+   <p class="f" style="margin-top:1.5mm">\(P(A\cdot B)=P(A)\cdot P(B)\)</p>
+   <p>«И то, и другое» — умножаем.</p></div>
+  <div class="r"><h4>Несовместные</h4>
+   <p>Не могут наступить одновременно.</p>
+   <p style="margin-top:1mm"><b>Пример:</b> на кубике выпало чётное и выпало нечётное.</p>
+   <p class="f" style="margin-top:1.5mm">\(P(A+B)=P(A)+P(B)\)</p>
+   <p>«Или то, или другое» — складываем.</p></div>
+  <div class="r"><h4>Противоположные</h4>
+   <p>\(\bar A\) наступает ровно тогда, когда не наступает \(A\).</p>
+   <p style="margin-top:1mm"><b>Пример:</b> выпал орёл / выпала решка.</p>
+   <p class="f" style="margin-top:1.5mm">\(P(A)+P(\bar A)=1\)</p></div>
+ </div>
+
+ <div class="g2" style="margin-top:3.5mm">
+  <div class="r"><h4>Совместные: «или» с пересечением</h4>
+   <svg class="pic" viewBox="0 0 120 50"><circle cx="48" cy="25" r="20" fill="#cfc6ff" fill-opacity=".7" stroke="#5b3df5"/><circle cx="72" cy="25" r="20" fill="#ffe766" fill-opacity=".7" stroke="#1b1a3a"/><text x="34" y="28">A</text><text x="80" y="28">B</text></svg>
+   <p class="f">\(P(A+B)=P(A)+P(B)-P(AB)\)</p>
+   <p>Пересечение посчитали дважды, поэтому вычитаем один раз.</p></div>
+  <div class="r"><h4>Как понять, что делать</h4>
+   <p>Ищи в условии союзы.</p>
+   <p style="margin-top:1mm"><b>«и», «оба», «все», «подряд»</b> → умножение (если независимы).</p>
+   <p style="margin-top:1mm"><b>«или», «либо»</b> → сложение (если несовместны).</p>
+   <p style="margin-top:1mm"><b>«хотя бы один»</b> → \(1-P(\text{ни одного})\).</p>
+   <p style="margin-top:1mm">Подробно умножение и сложение — в задании 5.</p></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Как считать <mark>исходы</mark></h2>
+ <div class="g2" style="margin-top:4mm">
+  <div class="r"><h4>Монеты</h4>
+   <p>У \(n\) монет \(2^n\) исходов. Выписываем все:</p>
+   <p style="margin-top:1mm"><b>2 монеты:</b> ОО, ОР, РО, РР (4 исхода).</p>
+   <p style="margin-top:1mm"><b>3 монеты:</b> ООО, ООР, ОРО, РОО, ОРР, РОР, РРО, РРР (8).</p>
+   <p style="margin-top:1mm">«Ровно один орёл» в трёх бросках: 3 из 8, \(P=0{,}375\).</p></div>
+  <div class="r"><h4>Две игральные кости</h4>
+   <p>Всего \(6\cdot6=36\) исходов. Сумма в клетке, жёлтые — сумма 8:</p>
+   <table class="dice">
+    <tr><td>+</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+    <tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+    <tr><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td class="h">8</td></tr>
+    <tr><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td class="h">8</td><td>9</td></tr>
+    <tr><td>4</td><td>5</td><td>6</td><td>7</td><td class="h">8</td><td>9</td><td>10</td></tr>
+    <tr><td>5</td><td>6</td><td>7</td><td class="h">8</td><td>9</td><td>10</td><td>11</td></tr>
+    <tr><td>6</td><td>7</td><td class="h">8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
+   </table>
+   <p style="margin-top:1mm">\(P(\text{сумма }8)=\frac5{36}\approx0{,}14\).</p></div>
+ </div>
+
+ <div class="g3" style="margin-top:3.5mm">
+  <div class="r"><h4>Порядок выступлений</h4><p>Каждый участник с равной вероятностью попадает на любое место. Вероятность, что первым выступит спортсмен из Канады, равна: канадцы / все..</p></div>
+  <div class="r"><h4>Жеребьёвка пар</h4><p>Руслан играет с кем-то из остальных. Всего соперников \(n-1\), подходящих — сколько нужно. Самого Руслана не считаем.</p></div>
+  <div class="r"><h4>Рассадка</h4><p>Сажаем первого, второму остаётся \(n-1\) мест. Рядом за круглым столом — 2 места из \(n-1\).</p></div>
+  <div class="r"><h4>Дни выступлений</h4><p>Сначала найди, сколько выступлений в нужный день. Вероятность = мест в этот день / все места..</p></div>
+  <div class="r"><h4>Часы</h4><p>Стрелка остановилась случайно. Вероятность — доля круга: от 1 до 4 часов это \(\frac3{12}=0{,}25\).</p></div>
+  <div class="r"><h4>Брак и качество</h4><p>Из 1000 насосов 5 подтекают: вероятность, что не подтекает: \(\frac{995}{1000}=0{,}995\).</p></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Разборы <mark>по типам</mark></h2>
+ <div class="g2" style="margin-top:4mm;gap:5mm">
+  <div class="card"><h3>Тип 1. Билеты</h3>
+   <p>Из 20 билетов в 16 есть вопрос по логарифмам. Найдите вероятность, что он попадётся.</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(P=\frac{16}{20}=0{,}8\).</span></li></ol><span class="ans">Ответ: 0,8</span></div>
+  <div class="card"><h3>Тип 2. Не достанется</h3>
+   <p>Из 50 билетов в 13 встречается вопрос про Александра II. Найдите вероятность, что он <b>не</b> достанется.</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(P=\frac{50-13}{50}=\frac{37}{50}=0{,}74\).</span></li></ol><span class="ans">Ответ: 0,74</span></div>
+  <div class="card"><h3>Тип 3. Порядок</h3>
+   <p>25 спортсменов: 4 из Италии и 6 из Мексики, остальные из других стран. Найдите вероятность, что четвёртым выступит итальянец.</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>Номер места не важен: \(P=\frac4{25}=0{,}16\).</span></li></ol><span class="ans">Ответ: 0,16</span></div>
+  <div class="card"><h3>Тип 4. Жеребьёвка</h3>
+   <p>16 теннисистов, из них 7 из России, включая Руслана. Найдите вероятность, что Руслан сыграет с россиянином.</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>Соперников 15, россиян среди них 6.</span></li><li><b>2.</b><span>\(P=\frac6{15}=0{,}4\).</span></li></ol><span class="ans">Ответ: 0,4</span></div>
+  <div class="card"><h3>Тип 5. Монеты</h3>
+   <p>Монету бросают дважды. Найдите вероятность, что орёл выпадет ровно один раз.</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>Исходы: ОО, ОР, РО, РР. Подходят ОР, РО.</span></li><li><b>2.</b><span>\(P=\frac24=0{,}5\).</span></li></ol><span class="ans">Ответ: 0,5</span></div>
+  <div class="card"><h3>Тип 6. Кости</h3>
+   <p>Бросают две кости. Найдите вероятность, что в сумме выпадет 8. Округлите до сотых.</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>Пары: 2+6, 3+5, 4+4, 5+3, 6+2 — их 5.</span></li><li><b>2.</b><span>\(\frac5{36}=0{,}138\ldots\approx0{,}14\).</span></li></ol><span class="ans">Ответ: 0,14</span></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Частые <mark>ошибки</mark></h2>
+ <ol class="steps" style="gap:2mm">
+  <li><b>1.</b><span>В жеребьёвке считают самого игрока среди соперников. Соперников <span class="ok">\(n-1\)</span>.</span></li>
+  <li><b>2.</b><span>ОР и РО считают одним исходом. Это <span class="ok">разные исходы</span>.</span></li>
+  <li><b>3.</b><span>«Всего 4 из Норвегии и 7 из Финляндии» — забывают остальных. Все = <span class="ok">общее число</span> из условия.</span></li>
+  <li><b>4.</b><span>Пишут ответ больше 1 или в процентах. Вероятность — <span class="ok">дробь от 0 до 1</span>.</span></li>
+ </ol>
+
+ <h2 style="margin-top:5mm">Проверь <mark>себя</mark></h2>
+ <ol class="steps tasks" style="gap:2.5mm">
+  <li><b>1.</b><span>В фирме такси 40 машин: 14 жёлтых, остальные зелёные. Найдите вероятность, что приедет зелёная.</span></li>
+  <li><b>2.</b><span>Монету бросают трижды. Найдите вероятность, что все три раза выпадет решка.</span></li>
+  <li><b>3.</b><span>На конференцию приехали 5 учёных из Норвегии, 3 из России и 2 из Испании. Найдите вероятность, что последним выступит учёный из России.</span></li>
+  <li><b>4.</b><span>Бросают две кости. Найдите вероятность, что в сумме выпадет 7. Округлите до сотых.</span></li>
+  <li><b>5.</b><span>Из 400 фонариков 8 неисправны. Найдите вероятность, что выбранный фонарик исправен.</span></li>
+  <li><b>6.</b><span>26 шахматистов, среди них 6 из России, включая Ивана. Найдите вероятность, что Иван сыграет с россиянином.</span></li>
+ </ol>
+ <p style="margin-top:3mm;font-size:9pt;color:var(--muted)"><b style="color:var(--ink)">Ответы:</b> 1) 0,65 &nbsp; 2) 0,125 &nbsp; 3) 0,3 &nbsp; 4) 0,17 &nbsp; 5) 0,98 &nbsp; 6) 0,2</p>
+
+ <div class="card yel" style="margin-top:4mm;display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center">
+  <div>
+   <h3 style="font-size:14pt">Подпишись на мой Telegram-канал</h3>
+   <p>Там выходят разборы заданий ЕГЭ, новые конспекты и много полезных материалов. А если хочешь заниматься со мной, записывайся на пробное занятие.</p>
+  </div>
+  <div style="text-align:right;line-height:1.25"><p class="hand" style="color:var(--ink);font-size:15pt">канал</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/arsmath" style="color:inherit;text-decoration:none">t.me/arsmath</a></p><p class="hand" style="color:var(--ink);font-size:15pt;margin-top:1.5mm">запись на занятия</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/snmbound" style="color:inherit;text-decoration:none">t.me/snmbound</a></p></div>
+ </div>
+
+</section>

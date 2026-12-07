@@ -1,0 +1,164 @@
+<!-- n: 5 -->
+<!-- title: Вероятность посложнее: полная теория -->
+<!-- kind: full -->
+<!-- file: ege-05-veroyatnost-polnyi.pdf -->
+<style>
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.5mm}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3.5mm}
+.r{border:2px solid var(--ink);border-radius:10px;padding:2.5mm 3mm;background:#fff;box-shadow:3px 3px 0 var(--ink)}
+.r h4{font-size:9.5pt;font-weight:800;text-transform:uppercase;letter-spacing:.02em;margin:0 0 1.5mm}
+.r svg.pic{display:block;width:100%;height:24mm;margin:0 0 1.5mm}
+.r p{font-size:9.5pt;line-height:1.35;margin:0}
+.r .f{font-size:10.5pt;margin-top:1mm}
+.sec{margin:5mm 0 3mm}
+svg.pic text{font-family:Manrope;font-weight:700;font-size:10px;fill:#1b1a3a}
+</style>
+
+
+<section class="page">
+ <h1>Вероятность посложнее:<br><mark>полная теория</mark></h1>
+ <p class="lead">В задании 5 событий несколько, и их надо правильно соединить: умножить, сложить или перейти к противоположному. Определения те же, что в задании 4, здесь все приёмы и сюжеты.</p>
+
+ <h2 class="sec">Три <mark>правила</mark></h2>
+ <div class="g3">
+  <div class="r"><h4>Умножение: «и»</h4>
+   <svg class="pic" viewBox="0 0 100 40"><circle cx="20" cy="20" r="11" fill="#cfe9d4" stroke="#1b1a3a"/><text x="16" y="24">✓</text><circle cx="50" cy="20" r="11" fill="#cfe9d4" stroke="#1b1a3a"/><text x="46" y="24">✓</text><circle cx="80" cy="20" r="11" fill="#cfe9d4" stroke="#1b1a3a"/><text x="76" y="24">✓</text></svg>
+   <p>Для <b>независимых</b> событий:</p><p class="f">\(P(A\cdot B)=P(A)\cdot P(B)\)</p>
+   <p>Три попадания подряд при \(p=0{,}9\): \(0{,}9^3=0{,}729\).</p></div>
+  <div class="r"><h4>Сложение: «или»</h4>
+   <svg class="pic" viewBox="0 0 100 40"><circle cx="30" cy="20" r="14" fill="#cfc6ff" stroke="#5b3df5"/><circle cx="72" cy="20" r="14" fill="#ffe766" stroke="#1b1a3a"/></svg>
+   <p>Для <b>несовместных</b> событий:</p><p class="f">\(P(A+B)=P(A)+P(B)\)</p>
+   <p>Если могут случиться вместе: \(-P(AB)\).</p></div>
+  <div class="r"><h4>Противоположное</h4>
+   <svg class="pic" viewBox="0 0 100 40"><rect x="8" y="6" width="84" height="28" rx="4" fill="#ffe766" stroke="#1b1a3a"/><circle cx="35" cy="20" r="11" fill="#cfc6ff" stroke="#5b3df5"/><text x="31" y="24">A</text><text x="65" y="24">Ā</text></svg>
+   <p class="f">\(P(\bar A)=1-P(A)\)</p>
+   <p>Промах = \(1-\)попадание.</p></div>
+ </div>
+
+ <div class="card tape" style="margin-top:6mm">
+  <h3>«Хотя бы один» — всегда через противоположное</h3>
+  <p>Противоположное к «хотя бы одна лампа горит» — «<b>ни одна</b> не горит». Его посчитать проще:</p>
+  <p class="f" style="margin-top:2mm;font-size:12pt">\(P(\text{хотя бы один})=1-P(\text{ни одного})\)</p>
+  <p style="margin-top:2mm">Три лампы, каждая перегорает с вероятностью \(0{,}8\). Все перегорят: \(0{,}8^3=0{,}512\). Хотя бы одна не перегорит: \(1-0{,}512=0{,}488\).</p>
+ </div>
+
+ <h2 class="sec">Как решать <mark>по шагам</mark></h2>
+ <ol class="steps" style="gap:2mm">
+  <li><b>1.</b><span>Разбей событие на простые: каждое попадание, каждая партия, каждый автомат.</span></li>
+  <li><b>2.</b><span>Распиши, при каких комбинациях событие наступает. Например: ✓ ✗ ✗ ✗.</span></li>
+  <li><b>3.</b><span>Внутри одной комбинации — умножай. Разные комбинации — складывай.</span></li>
+  <li><b>4.</b><span>Если комбинаций много, посчитай противоположное событие.</span></li>
+ </ol>
+</section>
+
+<section class="page">
+ <h2>Дерево <mark>вероятностей</mark></h2>
+ <div class="row" style="margin-top:4mm;gap:5mm;align-items:center">
+  <svg class="pic" viewBox="0 0 220 120" style="width:88mm">
+   <circle cx="15" cy="60" r="5" fill="#1b1a3a"/>
+   <path d="M15 60L90 25M15 60L90 95M90 25L180 10M90 25L180 40M90 95L180 80M90 95L180 110" stroke="#1b1a3a" stroke-width="1.4"/>
+   <text x="35" y="35">0,05</text><text x="35" y="95">0,95</text>
+   <text x="93" y="28">брак</text><text x="93" y="98">годен</text>
+   <text x="120" y="12">0,98</text><text x="120" y="45">0,02</text><text x="120" y="82">0,01</text><text x="120" y="115">0,99</text>
+   <text x="184" y="13" style="fill:#5b3df5">забрак.</text><text x="184" y="43">пропуст.</text><text x="184" y="83" style="fill:#5b3df5">забрак.</text><text x="184" y="113">пропуст.</text>
+  </svg>
+  <div style="flex:1">
+   <p>Когда событие идёт в два этапа (сначала деталь бракованная или нет, потом её проверяют), рисуй дерево.</p>
+   <p style="margin-top:2mm">Вдоль ветки — <b>умножай</b>, разные ветки — <b>складывай</b>.</p>
+   <p style="margin-top:2mm">Забракуют: \(0{,}05\cdot0{,}98+0{,}95\cdot0{,}01=0{,}0585\).</p>
+  </div>
+ </div>
+
+ <div class="g2" style="margin-top:4mm">
+  <div class="r"><h4>Полная вероятность</h4>
+   <p>Если исход зависит от того, «откуда» объект (какая фабрика, какой автомат):</p>
+   <p class="f">\(P(A)=P(H_1)P(A|H_1)+P(H_2)P(A|H_2)\)</p>
+   <p>Это и есть сумма веток дерева.</p></div>
+  <div class="r"><h4>«Известно, что…»</h4>
+   <p>Условная вероятность: часть исходов уже отброшена.</p>
+   <p class="f">\(P(A\,|\,B)=\dfrac{P(A\cdot B)}{P(B)}\)</p>
+   <p>Делим не на все исходы, а только на те, где \(B\) случилось.</p></div>
+ </div>
+
+ <h2 class="sec">Ещё <mark>сюжеты</mark></h2>
+ <div class="g3">
+  <div class="r"><h4>Стрельба до промаха</h4><p>Первые 2 попадания, потом промах: \(p\cdot p\cdot(1-p)\). Порядок фиксирован, поэтому одна комбинация.</p></div>
+  <div class="r"><h4>Ровно один из трёх</h4><p>Три комбинации: ✓✗✗, ✗✓✗, ✗✗✓. Если \(p\) одинаковая: \(3p(1-p)^2\).</p></div>
+  <div class="r"><h4>Два автомата</h4><p>Кофе кончится в первом \(0{,}3\), во втором \(0{,}3\), в обоих \(0{,}12\). Хотя бы в одном: \(0{,}3+0{,}3-0{,}12=0{,}48\). Остался в обоих: \(1-0{,}48=0{,}52\).</p></div>
+  <div class="r"><h4>Цвет фигур</h4><p>Шахматист играет две партии, белыми и чёрными. Выиграть обе: \(P_{\text{бел}}\cdot P_{\text{чёрн}}\).</p></div>
+  <div class="r"><h4>Без возвращения</h4><p>Вынимаем 2 из ящика: после первого предмета в ящике на один меньше. \(\frac{3}{10}\cdot\frac{2}{9}\) для двух красных из 3 красных и 7 синих.</p></div>
+  <div class="r"><h4>Проценты → люди</h4><p>Удобно взять 1000 человек и перевести проценты в количество, потом считать как в задании 4.</p></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Разборы <mark>по типам</mark></h2>
+ <div class="g2" style="margin-top:4mm;gap:5mm">
+  <div class="card"><h3>Тип 1. Умножение</h3>
+   <p>Шахматист выигрывает белыми с вероятностью 0,5, чёрными — 0,32. Он играет две партии, меняя цвет. Найдите вероятность выиграть обе.</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(0{,}5\cdot0{,}32=0{,}16\).</span></li></ol><span class="ans">Ответ: 0,16</span></div>
+  <div class="card"><h3>Тип 2. Фиксированный порядок</h3>
+   <p>Стрелок попадает с вероятностью 0,9. Найдите вероятность, что он попадёт в первую мишень и промахнётся по трём следующим.</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>Промах \(0{,}1\). Комбинация ✓✗✗✗.</span></li><li><b>2.</b><span>\(0{,}9\cdot0{,}1^3=0{,}0009\).</span></li></ol><span class="ans">Ответ: 0,0009</span></div>
+  <div class="card"><h3>Тип 3. Хотя бы одна</h3>
+   <p>Три лампы перегорают независимо с вероятностью 0,8 каждая. Найдите вероятность, что хотя бы одна не перегорит.</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>Все перегорят: \(0{,}512\).</span></li><li><b>2.</b><span>\(1-0{,}512=0{,}488\).</span></li></ol><span class="ans">Ответ: 0,488</span></div>
+  <div class="card"><h3>Тип 4. Проценты → люди</h3>
+   <p>48% взрослых — мужчины. Пенсионеры — 12,6% населения, среди женщин пенсионерок 15%. Найдите вероятность, что случайный мужчина — пенсионер.</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>Из 1000: 480 мужчин, 520 женщин, 126 пенсионеров.</span></li><li><b>2.</b><span>Пенсионерок \(0{,}15\cdot520=78\), пенсионеров-мужчин \(48\).</span></li><li><b>3.</b><span>\(\frac{48}{480}=0{,}1\).</span></li></ol><span class="ans">Ответ: 0,1</span></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Разборы: <mark>продолжение</mark></h2>
+ <div class="g2" style="margin-top:4mm;gap:5mm">
+  <div class="card"><h3>Тип 5. Дерево</h3>
+   <p>5% деталей с браком. Контроль бракует брак с вероятностью 0,98, а годную по ошибке — 0,01. Найдите вероятность, что случайную деталь забракуют.</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(0{,}05\cdot0{,}98+0{,}95\cdot0{,}01=0{,}049+0{,}0095\).</span></li></ol><span class="ans">Ответ: 0,0585</span></div>
+  <div class="card"><h3>Тип 6. Совместные</h3>
+   <p>Кофе закончится в первом автомате с вероятностью 0,3, во втором 0,3, в обоих 0,12. Найдите вероятность, что кофе останется в обоих.</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>Хотя бы в одном кончится: \(0{,}3+0{,}3-0{,}12=0{,}48\).</span></li><li><b>2.</b><span>\(1-0{,}48=0{,}52\).</span></li></ol><span class="ans">Ответ: 0,52</span></div>
+ </div>
+
+ <div class="card tape" style="margin-top:7mm">
+  <h3>Шпаргалка: что делать с событиями</h3>
+  <table class="cheat">
+   <tr><td><b>«и», «оба», «подряд»</b></td><td>умножаем вероятности (события независимы)</td></tr>
+   <tr><td><b>«или», «либо»</b></td><td>складываем (события несовместны)</td></tr>
+   <tr><td><b>могут случиться вместе</b></td><td>\(P(A)+P(B)-P(AB)\)</td></tr>
+   <tr><td><b>«хотя бы один»</b></td><td>\(1-P(\text{ни одного})\)</td></tr>
+   <tr><td><b>два этапа</b></td><td>дерево: вдоль ветки умножаем, ветки складываем</td></tr>
+   <tr><td><b>«известно, что…»</b></td><td>делим на вероятность условия</td></tr>
+  </table>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Частые <mark>ошибки</mark></h2>
+ <ol class="steps" style="gap:2mm">
+  <li><b>1.</b><span>Складывают там, где надо умножать. «И» — <span class="ok">умножение</span>, «или» — <span class="ok">сложение</span>.</span></li>
+  <li><b>2.</b><span>Для «ровно один из трёх» берут одну комбинацию. Их <span class="ok">три</span>.</span></li>
+  <li><b>3.</b><span>Перемножают зависимые события: в «обоих автоматах» вероятность дана отдельно, <span class="bad">\(0{,}3\cdot0{,}3\)</span> не подходит.</span></li>
+  <li><b>4.</b><span>«Хотя бы один» считают перебором всех вариантов и ошибаются. Через <span class="ok">\(1-P(\text{ни одного})\)</span> короче.</span></li>
+ </ol>
+
+ <h2 style="margin-top:5mm">Проверь <mark>себя</mark></h2>
+ <ol class="steps tasks" style="gap:2.5mm">
+  <li><b>1.</b><span>Стрелок попадает с вероятностью 0,8. Найдите вероятность, что он попадёт два раза подряд.</span></li>
+  <li><b>2.</b><span>Вероятность, что батарейка исправна, 0,9. Найдите вероятность, что обе купленные батарейки неисправны.</span></li>
+  <li><b>3.</b><span>Две лампы перегорают независимо с вероятностью 0,3 каждая. Найдите вероятность, что хотя бы одна будет гореть.</span></li>
+  <li><b>4.</b><span>Монету бросают 4 раза. Найдите вероятность, что хотя бы раз выпадет орёл.</span></li>
+  <li><b>5.</b><span>Стрелок попадает с вероятностью 0,6. Найдите вероятность, что из двух выстрелов попадёт ровно один.</span></li>
+  <li><b>6.</b><span>В ящике 4 красных и 6 синих шара. Вынимают два. Найдите вероятность, что оба красные. Округлите до сотых.</span></li>
+ </ol>
+ <p style="margin-top:3mm;font-size:9pt;color:var(--muted)"><b style="color:var(--ink)">Ответы:</b> 1) 0,64 &nbsp; 2) 0,01 &nbsp; 3) 0,91 &nbsp; 4) 0,9375 &nbsp; 5) 0,48 &nbsp; 6) 0,13</p>
+
+ <div class="card yel" style="margin-top:4mm;display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center">
+  <div>
+   <h3 style="font-size:14pt">Подпишись на мой Telegram-канал</h3>
+   <p>Там выходят разборы заданий ЕГЭ, новые конспекты и много полезных материалов. А если хочешь заниматься со мной, записывайся на пробное занятие.</p>
+  </div>
+  <div style="text-align:right;line-height:1.25"><p class="hand" style="color:var(--ink);font-size:15pt">канал</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/arsmath" style="color:inherit;text-decoration:none">t.me/arsmath</a></p><p class="hand" style="color:var(--ink);font-size:15pt;margin-top:1.5mm">запись на занятия</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/snmbound" style="color:inherit;text-decoration:none">t.me/snmbound</a></p></div>
+ </div>
+
+</section>
