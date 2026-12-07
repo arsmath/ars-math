@@ -1,0 +1,130 @@
+<!-- n: 3 -->
+<!-- title: Стереометрия -->
+<!-- file: ege-03-stereometriya.pdf -->
+
+<style>table.cheat.tight td{padding:1.6mm 2mm}</style>
+
+<section class="page">
+ <h1>Стереометрия:<br><mark>задание 3</mark></h1>
+ <p class="hand" style="position:absolute;right:20mm;top:31mm;transform:rotate(-4deg);text-align:right">формулы + четыре идеи<br>= весь номер ↘</p>
+ <p class="lead">В третьем задании почти никогда не надо ничего строить. Нужно знать формулы объёмов и площадей и четыре идеи, на которых стоят все прототипы.</p>
+
+ <div class="card tape" style="margin-top:9mm"><table class="cheat tight">
+  <tr><td>Призма, цилиндр, параллелепипед</td><td>\(V=S_{\text{осн}}\cdot h\)</td><td class="muted">куб: \(a^3\)</td></tr>
+  <tr><td>Пирамида, конус</td><td>\(V=\tfrac13S_{\text{осн}}\cdot h\)</td><td class="muted">треть призмы</td></tr>
+  <tr><td>Шар</td><td>\(V=\tfrac43\pi R^3\)</td><td class="muted">\(S=4\pi R^2\)</td></tr>
+  <tr><td>Боковая поверхность цилиндра</td><td>\(2\pi Rh\)</td><td class="muted">длина окружности × высота</td></tr>
+  <tr><td>Боковая поверхность конуса</td><td>\(\pi Rl\)</td><td class="muted">\(l\) — образующая</td></tr>
+  <tr><td>Диагональ параллелепипеда</td><td>\(d^2=a^2+b^2+c^2\)</td><td class="muted">куб: \(d=a\sqrt3\)</td></tr>
+ </table></div>
+
+ <h2 style="margin-top:9mm">Идея 1. <mark>Угол между прямыми</mark></h2>
+ <div class="card">
+  <div class="row">
+   <div style="flex:1">
+    <p>Если прямые не пересекаются, сдвинь одну из них параллельно, пока они не встретятся. Потом ищи угол в знакомом треугольнике.</p>
+    <p style="margin-top:2mm" class="small">В кубе угол между \(A_1D\) и \(B_1D_1\): заменяем \(B_1D_1\) на параллельную \(BD\). Треугольник \(A_1BD\) составлен из трёх диагоналей граней, он равносторонний, значит угол \(60^\circ\).</p>
+   </div>
+   <svg viewBox="0 0 150 140" style="width:42mm" font-family="Manrope" font-weight="700" font-size="11">
+    <g fill="none" stroke="#1b1a3a" stroke-width="1.6"><path d="M10 50 H100 V130 H10 Z"/><path d="M10 50 L50 15 H140 L100 50 M140 15 V95 L100 130"/><path d="M10 130 L50 95 H140 M50 95 V15" stroke-dasharray="4 3"/></g>
+    <path d="M10 50 L50 95 L100 130 Z" fill="#ffdf3d" fill-opacity=".55" stroke="#5b3df5" stroke-width="2"/>
+    <text x="0" y="46">A₁</text><text x="104" y="140">B</text><text x="54" y="92">D</text>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Идея 2. <mark>Многогранник внутри</mark> призмы</h2>
+ <p class="muted" style="margin:-3mm 0 5mm">«Найдите объём многогранника, вершинами которого являются точки…» — это почти всегда половина, треть или «всё минус пирамида».</p>
+ <div class="grid2">
+  <div class="card">
+   <h3>Половина</h3>
+   <p class="small">Точки \(A, B, C, A_1, B_1, C_1\) параллелепипеда \(7\times6\times5\) — призма на половине основания.</p>
+   <p style="margin-top:2mm">\(V=\tfrac12\cdot7\cdot6\cdot5=105\)</p>
+  </div>
+  <div class="card">
+   <h3>Пирамида</h3>
+   <p class="small">Точки \(A, B, C, D, B_1\) параллелепипеда \(9\times3\times8\) — пирамида на всём основании.</p>
+   <p style="margin-top:2mm">\(V=\tfrac13\cdot9\cdot3\cdot8=72\)</p>
+  </div>
+ </div>
+ <div class="card" style="margin-top:6mm">
+  <h3>Всё минус лишнее</h3>
+  <p class="small">Правильная треугольная призма: \(S_{\text{осн}}=8\), ребро 6. Найдите объём многогранника \(A, C, A_1, B_1, C_1\).</p>
+  <p style="margin-top:2mm">Не хватает одной вершины \(B\), то есть отрезана пирамида \(B_1ABC\): \(V=8\cdot6-\tfrac13\cdot8\cdot6=48-16=32\).</p>
+  <p class="hand" style="position:absolute;right:7mm;top:5mm;font-size:15pt;transform:rotate(3deg)">посчитай, какой вершины нет</p>
+ </div>
+
+ <h2 style="margin-top:7mm">Идея 3. <mark>Подобие</mark>: \(k,\ k^2,\ k^3\)</h2>
+ <div class="card">
+  <p>Если все размеры фигуры выросли в \(k\) раз, то площади растут в \(k^2\) раз, а объёмы — в \(k^3\) раз.</p>
+  <div class="grid2" style="margin-top:3mm">
+   <div><p class="small"><b>Конус с водой.</b> Вода до \(\tfrac12\) высоты, её 25 мл. Весь сосуд больше в \(2^3=8\) раз: 200 мл, долить <b>175</b>.</p></div>
+   <div><p class="small"><b>Сечение конуса.</b> Высота делится на 4 и 12, \(S_{\text{осн}}=48\). \(k=\tfrac{16}{4}=4\), площадь сечения \(\tfrac{48}{16}=\) <b>3</b>.</p></div>
+  </div>
+ </div>
+
+ <h2 style="margin-top:7mm">Идея 4. <mark>Вода</mark> в цилиндре</h2>
+ <div class="card">
+  <p>Объём воды не меняется: \(\pi R_1^2h_1=\pi R_2^2h_2\). А погружённая деталь вытесняет ровно свой объём.</p>
+  <p class="small" style="margin-top:2mm">2800 см³ воды стоят на уровне 16 см, значит один сантиметр высоты — это \(\tfrac{2800}{16}=175\) см³. Деталь подняла уровень на 13 см: её объём \(175\cdot13=\) <b>2275</b>.</p>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Тела <mark>друг в друге</mark></h2>
+ <div class="card"><table class="cheat tight">
+  <tr><td>Шар в кубе</td><td>\(a=2R\)</td><td class="muted">ребро = диаметр</td></tr>
+  <tr><td>Шар в цилиндре</td><td>\(h=2R\)</td><td class="muted">\(V_{\text{цил}}=\tfrac32V_{\text{шара}}\)</td></tr>
+  <tr><td>Конус в цилиндре</td><td>\(V_{\text{кон}}=\tfrac13V_{\text{цил}}\)</td><td class="muted">общие основание и высота</td></tr>
+  <tr><td>Цилиндр в правильной призме</td><td>\(a=2R\)</td><td class="muted">сторона квадрата = диаметр</td></tr>
+ </table></div>
+
+ <div class="card" style="margin-top:7mm">
+  <h3>Разбор: правильная пирамида</h3>
+  <p class="small">В правильной четырёхугольной пирамиде боковое ребро \(SC=37\), сторона основания \(35\sqrt2\). Найдите объём.</p>
+  <ol class="steps" style="margin-top:3mm;gap:1.5mm">
+   <li><b>1.</b><span>Диагональ квадрата \(35\sqrt2\cdot\sqrt2=70\), до центра \(OC=35\).</span></li>
+   <li><b>2.</b><span>Высота из треугольника \(SOC\): \(SO=\sqrt{37^2-35^2}=\sqrt{2\cdot72}=12\).</span></li>
+   <li><b>3.</b><span>\(V=\tfrac13\cdot(35\sqrt2)^2\cdot12=\tfrac13\cdot2450\cdot12=9800\).</span></li>
+  </ol>
+  <span class="ans">Ответ: 9800</span>
+  <p class="hand" style="position:absolute;right:7mm;bottom:5mm;font-size:15pt;transform:rotate(-3deg)">разность квадратов экономит время</p>
+ </div>
+
+ <h2 style="margin-top:9mm">Где теряют <mark>балл</mark></h2>
+ <ol class="steps" style="gap:2mm">
+  <li><b>1.</b><span>Забывают \(\tfrac13\) у пирамиды и конуса.</span></li>
+  <li><b>2.</b><span>Диаметр в условии, а в формулу подставляют как радиус.</span></li>
+  <li><b>3.</b><span>Объём при подобии увеличивают в \(k\) раз, а нужно <span class="ok">в \(k^3\)</span>.</span></li>
+ </ol>
+
+ <div class="card yel" style="position:absolute;left:16mm;right:17mm;bottom:22mm;display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center">
+  <div>
+   <h3 style="font-size:14pt">Подпишись на мой Telegram-канал</h3>
+   <p>Там выходят разборы заданий ЕГЭ, новые конспекты и много полезных материалов. А если хочешь заниматься со мной, записывайся на пробное занятие.</p>
+  </div>
+  <div style="text-align:right;line-height:1.25"><p class="hand" style="color:var(--ink);font-size:15pt">канал</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/arsmath" style="color:inherit;text-decoration:none">t.me/arsmath</a></p><p class="hand" style="color:var(--ink);font-size:15pt;margin-top:1.5mm">запись на занятия</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/snmbound" style="color:inherit;text-decoration:none">t.me/snmbound</a></p></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Проверь <mark>себя</mark></h2>
+ <p class="muted" style="margin:-3mm 0 7mm">Восемь задач в формате ЕГЭ. Ответ впиши в клетки справа, а потом сверься с ответами внизу страницы.</p>
+ <ol class="steps tasks" style="gap:5mm">
+  <li><b>1.</b><span>Диагональ куба равна \(\sqrt{27}\). Найдите его объём.</span></li>
+  <li><b>2.</b><span>В прямоугольном параллелепипеде рёбра равны 2, 3 и 6. Найдите длину его диагонали.</span></li>
+  <li><b>3.</b><span>Объём правильной четырёхугольной пирамиды \(SABCD\) равен 84. Точка \(E\) — середина ребра \(SB\). Найдите объём пирамиды \(EABC\).</span></li>
+  <li><b>4.</b><span>Во сколько раз увеличится объём шара, если его радиус увеличить в 3 раза?</span></li>
+  <li><b>5.</b><span>В цилиндрическом сосуде уровень воды 20 см. Её переливают в сосуд, диаметр которого в 2 раза меньше. На какой высоте будет уровень воды? Ответ дайте в см.</span></li>
+  <li><b>6.</b><span>Объём конуса равен 40. Через середину высоты параллельно основанию проведено сечение. Найдите объём отсечённого конуса.</span></li>
+  <li><b>7.</b><span>Цилиндр описан около шара. Объём цилиндра равен 60. Найдите объём шара.</span></li>
+  <li><b>8.</b><span>Найдите объём многогранника \(A, B, C, D, A_1\) прямоугольного параллелепипеда, у которого \(AB=4\), \(AD=6\), \(AA_1=5\).</span></li>
+ </ol>
+ <p class="hand" style="margin-top:3mm;font-size:15pt">в шестой — куб коэффициента подобия ↗</p>
+
+ <div style="position:absolute;left:16mm;right:16mm;bottom:17mm;font-size:9pt;color:var(--muted)">
+  <b style="color:var(--ink)">Ответы:</b> 1) 27 &nbsp; 2) 7 &nbsp; 3) 21 &nbsp; 4) 27 &nbsp; 5) 80 &nbsp; 6) 5 &nbsp; 7) 40 &nbsp; 8) 40
+ </div>
+</section>
