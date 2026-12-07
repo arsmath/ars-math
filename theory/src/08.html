@@ -1,0 +1,119 @@
+<!-- n: 8 -->
+<!-- title: Производная и первообразная -->
+<!-- file: ege-08-proizvodnaya.pdf -->
+
+<section class="page">
+ <h1>Производная:<br><mark>читаем графики</mark></h1>
+ <p class="hand" style="position:absolute;right:20mm;top:31mm;transform:rotate(-4deg);text-align:right">сначала посмотри,<br>чей это график ↘</p>
+ <p class="lead">В восьмом задании почти всегда дан график. Главный вопрос: это график <b>функции</b> \(f(x)\) или её <b>производной</b> \(f'(x)\)? От ответа зависит, что ты на нём ищешь.</p>
+
+ <div class="card tape" style="margin-top:9mm">
+  <svg viewBox="0 0 520 150" style="width:100%" font-family="Manrope" font-weight="700" font-size="12">
+   <line x1="10" y1="60" x2="510" y2="60" stroke="#1b1a3a" stroke-width="1.4"/>
+   <path d="M20 110 C80 110 90 20 140 20 S200 100 250 100 S330 20 370 20 S450 110 500 110" fill="none" stroke="#5b3df5" stroke-width="2.6"/>
+   <text x="14" y="16" fill="#5b3df5">график f(x)</text>
+   <g fill="#1b1a3a"><circle cx="140" cy="20" r="4.5"/><circle cx="250" cy="100" r="4.5"/><circle cx="370" cy="20" r="4.5"/></g>
+   <text x="118" y="140">максимум</text><text x="226" y="140">минимум</text><text x="346" y="140">максимум</text>
+   <rect x="30" y="66" width="90" height="16" rx="4" fill="#c9f2cf"/><text x="40" y="78">f′ &gt; 0, растёт</text>
+   <rect x="158" y="66" width="84" height="16" rx="4" fill="#ffd0d0"/><text x="164" y="78">f′ &lt; 0, убывает</text>
+  </svg>
+  <p class="small" style="margin-top:2mm">В вершинах «горок» и «ям» производная равна нулю — это точки экстремума. Пока функция растёт, \(f'(x)&gt;0\); пока убывает — \(f'(x)&lt;0\).</p>
+ </div>
+
+ <h2 style="margin-top:8mm">Если дан график <mark>\(f'(x)\)</mark></h2>
+ <div class="card"><table class="cheat">
+  <tr><td>Функция возрастает</td><td>график выше оси</td><td class="muted">\(f'(x)&gt;0\)</td></tr>
+  <tr><td>Функция убывает</td><td>график ниже оси</td><td class="muted">\(f'(x)&lt;0\)</td></tr>
+  <tr><td>Точка экстремума</td><td>пересечение оси</td><td class="muted">касание оси — не экстремум</td></tr>
+  <tr><td>Максимум</td><td>знак «+» → «−»</td><td class="muted">сверху вниз</td></tr>
+  <tr><td>Касательная параллельна \(y=kx+b\)</td><td>\(f'(x)=k\)</td><td class="muted">проведи прямую \(y=k\)</td></tr>
+ </table></div>
+</section>
+
+<section class="page">
+ <h2>Геометрический <mark>смысл</mark></h2>
+ <div class="card">
+  <div class="row">
+   <div style="flex:1">
+    <p>\(f'(x_0)=k=\operatorname{tg}\alpha\) — угловой коэффициент касательной в точке \(x_0\).</p>
+    <p style="margin-top:2mm">Как найти по рисунку: выбери на касательной две точки в узлах клеток, дострой прямоугольный треугольник и посчитай <b>вертикальный катет : горизонтальный</b>.</p>
+    <p style="margin-top:2mm">Касательная идёт вверх слева направо — ответ положительный, вниз — <span class="bad">со знаком минус</span>.</p>
+   </div>
+   <svg viewBox="0 0 170 120" style="width:50mm" font-family="Manrope" font-weight="700" font-size="12">
+    <g stroke="#e3dff8"><path d="M0 10H170M0 30H170M0 50H170M0 70H170M0 90H170M0 110H170M10 0V120M30 0V120M50 0V120M70 0V120M90 0V120M110 0V120M130 0V120M150 0V120"/></g>
+    <path d="M10 110 L160 30" stroke="#1b1a3a" stroke-width="2.4"/>
+    <path d="M30 99 H130 V46" fill="#ffdf3d" fill-opacity=".45" stroke="#5b3df5" stroke-width="2"/>
+    <text x="70" y="114" fill="#5b3df5">5</text><text x="136" y="76" fill="#5b3df5">2,5</text>
+    <text x="34" y="20">k = 2,5 : 5 = 0,5</text>
+   </svg>
+  </div>
+ </div>
+
+ <h2 style="margin-top:9mm">Физический <mark>смысл</mark></h2>
+ <div class="card">
+  <p>Скорость — производная координаты: \(v(t)=x'(t)\).</p>
+  <p class="small" style="margin-top:2mm">Точка движется по закону \(x(t)=\tfrac16t^3-2t^2+6t+250\). Когда её скорость была 96 м/с?</p>
+  <p style="margin-top:2mm">\(v(t)=\tfrac12t^2-4t+6=96\), \(t^2-8t-180=0\), \(t=18\) или \(t=-10\). Время не бывает отрицательным: <b>18</b>.</p>
+ </div>
+
+ <h2 style="margin-top:9mm">Таблица <mark>производных</mark></h2>
+ <div class="card"><table class="cheat">
+  <tr><td>\(C'=0\)</td><td>\((x^n)'=nx^{n-1}\)</td><td>\((kx+b)'=k\)</td></tr>
+  <tr><td>\((\sqrt x)'=\dfrac1{2\sqrt x}\)</td><td>\((e^x)'=e^x\)</td><td>\((\ln x)'=\dfrac1x\)</td></tr>
+  <tr><td>\((\sin x)'=\cos x\)</td><td>\((\cos x)'=-\sin x\)</td><td>\((uv)'=u'v+uv'\)</td></tr>
+ </table></div>
+</section>
+
+<section class="page">
+ <h2><mark>Первообразная</mark></h2>
+ <div class="grid2">
+  <div class="card">
+   <h3>Дан график \(F(x)\)</h3>
+   <p>\(F'(x)=f(x)\). Значит, \(f(x)&gt;0\), где \(F\) растёт, и \(f(x)=0\) в вершинах \(F\).</p>
+   <p class="small muted" style="margin-top:2mm">Это то же самое, что «дан график функции — найди знак производной».</p>
+  </div>
+  <div class="card">
+   <h3>Площадь под графиком</h3>
+   <p>\(S=F(b)-F(a)\)</p>
+   <p class="small muted" style="margin-top:2mm">Если фигура — трапеция или треугольник в клетках, площадь проще посчитать геометрически.</p>
+  </div>
+ </div>
+ <div class="card" style="margin-top:6mm">
+  <p class="small">\(F(x)=\tfrac12x^3-\tfrac92x^2+14x-10\) — первообразная \(f(x)\). Найдите площадь под графиком \(f\) на отрезке \([1;\,4]\).</p>
+  <p style="margin-top:2mm">\(F(4)=32-72+56-10=6\), \(F(1)=\tfrac12-\tfrac92+14-10=0\). \(S=6-0=6\).</p>
+ </div>
+
+ <div class="card" style="margin-top:6mm">
+  <h3>Условие касания</h3>
+  <p class="small">Прямая \(y=-3x-5\) касается графика \(y=x^2+7x+c\). Найдите \(c\).</p>
+  <p style="margin-top:2mm">В точке касания совпадают и наклоны, и значения: \(2x+7=-3\Rightarrow x=-5\); \(15-5=25-35+c\Rightarrow c=20\).</p>
+ </div>
+
+ <div class="card yel" style="position:absolute;left:16mm;right:17mm;bottom:22mm;display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center">
+  <div>
+   <h3 style="font-size:14pt">Подпишись на мой Telegram-канал</h3>
+   <p>Там выходят разборы заданий ЕГЭ, новые конспекты и много полезных материалов. А если хочешь заниматься со мной, записывайся на пробное занятие.</p>
+  </div>
+  <div style="text-align:right;line-height:1.25"><p class="hand" style="color:var(--ink);font-size:15pt">канал</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/arsmath" style="color:inherit;text-decoration:none">t.me/arsmath</a></p><p class="hand" style="color:var(--ink);font-size:15pt;margin-top:1.5mm">запись на занятия</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/snmbound" style="color:inherit;text-decoration:none">t.me/snmbound</a></p></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Проверь <mark>себя</mark></h2>
+ <p class="muted" style="margin:-3mm 0 7mm">Задачи без графиков — на формулы и смысл производной. Задачи по графикам решай в тренажёре.</p>
+ <ol class="steps tasks" style="gap:5mm">
+  <li><b>1.</b><span>Точка движется по закону \(x(t)=t^2-3t+10\). Найдите её скорость (м/с) в момент \(t=5\) с.</span></li>
+  <li><b>2.</b><span>Точка движется по закону \(x(t)=\tfrac13t^3-t^2+5t\). В какой момент времени (с) её скорость была 20 м/с?</span></li>
+  <li><b>3.</b><span>Найдите угловой коэффициент касательной к графику \(f(x)=x^3-2x\) в точке \(x_0=2\).</span></li>
+  <li><b>4.</b><span>Прямая \(y=5x+1\) касается графика \(y=x^2+3x+c\). Найдите \(c\).</span></li>
+  <li><b>5.</b><span>Функция \(f'(x)=(x-2)(x+3)\). Найдите точку максимума функции \(f(x)\).</span></li>
+  <li><b>6.</b><span>Касательная к графику \(f(x)=x^2-4x\) параллельна прямой \(y=2x+7\). Найдите абсциссу точки касания.</span></li>
+  <li><b>7.</b><span>\(F(x)=x^3+x\) — первообразная \(f(x)\). Найдите площадь под графиком \(f\) на отрезке \([0;\,2]\).</span></li>
+  <li><b>8.</b><span>Найдите \(f'(1)\), если \(f(x)=4\sqrt x+x^2\).</span></li>
+ </ol>
+ <p class="hand" style="margin-top:3mm;font-size:15pt">в пятой: где f′ меняет знак с + на − ↗</p>
+
+ <div style="position:absolute;left:16mm;right:16mm;bottom:17mm;font-size:9pt;color:var(--muted)">
+  <b style="color:var(--ink)">Ответы:</b> 1) 7 &nbsp; 2) 5 &nbsp; 3) 10 &nbsp; 4) 2 &nbsp; 5) −3 &nbsp; 6) 3 &nbsp; 7) 10 &nbsp; 8) 4
+ </div>
+</section>

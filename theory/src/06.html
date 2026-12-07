@@ -1,0 +1,121 @@
+<!-- n: 6 -->
+<!-- title: Уравнения -->
+<!-- file: ege-06-uravneniya.pdf -->
+
+<section class="page">
+ <h1>Уравнения:<br><mark>семь видов</mark></h1>
+ <p class="hand" style="position:absolute;right:20mm;top:31mm;transform:rotate(-4deg);text-align:right">в каждом виде —<br>свой первый шаг ↘</p>
+ <p class="lead">В шестом задании встречаются всего семь видов уравнений. Узнал вид — знаешь первый шаг, а дальше остаётся простая арифметика.</p>
+
+ <style>table.cheat.tight td{padding:1.8mm 2mm}</style><div class="card tape" style="margin-top:7mm"><table class="cheat tight">
+  <tr><td>Линейное, со скобками в квадрате</td><td>раскрой скобки</td><td class="muted">\(x^2\) сократятся</td></tr>
+  <tr><td>Нечётная степень \((x+3)^9=512\)</td><td>\(x+3=2\)</td><td class="muted">\(512=2^9\)</td></tr>
+  <tr><td>Дробь \(\dfrac{1}{3x-1}=5\)</td><td>крест-накрест</td><td class="muted">знаменатель \(\ne0\)</td></tr>
+  <tr><td>Корень \(\sqrt{A}=B\)</td><td>в квадрат</td><td class="muted">если \(B\) с иксом — \(B\ge0\)</td></tr>
+  <tr><td>Логарифм \(\log_a A=b\)</td><td>\(A=a^b\)</td><td class="muted">по определению</td></tr>
+  <tr><td>Логарифмы с равными основаниями</td><td>\(A=B\)</td><td class="muted">приравнять аргументы</td></tr>
+  <tr><td>Показательное \(a^{f(x)}=a^{g(x)}\)</td><td>\(f(x)=g(x)\)</td><td class="muted">сначала одно основание</td></tr>
+ </table></div>
+
+ <h2 style="margin-top:7mm">Свойства <mark>логарифмов</mark></h2>
+ <div class="card"><table class="cheat tight">
+  <tr><td>\(\log_a b+\log_a c\)</td><td>\(\log_a(bc)\)</td><td class="muted">сумма → произведение</td></tr>
+  <tr><td>\(\log_a b-\log_a c\)</td><td>\(\log_a\dfrac bc\)</td><td class="muted">разность → частное</td></tr>
+  <tr><td>\(\log_a b^m\)</td><td>\(m\log_a b\)</td><td class="muted">степень выносим вперёд</td></tr>
+  <tr><td>\(\log_{a^n} b\)</td><td>\(\dfrac1n\log_a b\)</td><td class="muted">степень основания — в знаменатель</td></tr>
+  <tr><td>\(\log_a b\)</td><td>\(\dfrac{\log_c b}{\log_c a}\)</td><td class="muted">переход к новому основанию</td></tr>
+ </table></div>
+</section>
+
+<section class="page">
+ <h2>Разбираем <mark>каждый вид</mark></h2>
+ <div class="grid2">
+  <div class="card">
+   <h3>Скобки в квадрате</h3>
+   <p class="small">\((6x-13)^2=(6x-11)^2\)</p>
+   <p style="margin-top:1.5mm">\(36x^2-156x+169=36x^2-132x+121\)<br>\(48=24x,\ x=2\)</p>
+  </div>
+  <div class="card">
+   <h3>Полный квадрат</h3>
+   <p class="small">\((x+9)^2=36x\)</p>
+   <p style="margin-top:1.5mm">\(x^2-18x+81=0\)<br>\((x-9)^2=0,\ x=9\)</p>
+  </div>
+  <div class="card">
+   <h3>Логарифм = число</h3>
+   <p class="small">\(\log_2(7-x)=5\)</p>
+   <p style="margin-top:1.5mm">\(7-x=2^5=32\)<br>\(x=-25\)</p>
+  </div>
+  <div class="card">
+   <h3>Число перед логарифмом</h3>
+   <p class="small">\(\log_5(5-x)=2\log_5 3\)</p>
+   <p style="margin-top:1.5mm">\(2\log_5 3=\log_5 9\)<br>\(5-x=9,\ x=-4\)</p>
+  </div>
+  <div class="card">
+   <h3>Разные основания</h3>
+   <p class="small">\(\left(\tfrac12\right)^{x-6}=8^x\)</p>
+   <p style="margin-top:1.5mm">\(2^{-x+6}=2^{3x}\)<br>\(-x+6=3x,\ x=1{,}5\)</p>
+  </div>
+  <div class="card">
+   <h3>Логарифм в степени</h3>
+   <p class="small">\(3^{\log_9(4x+1)}=9\)</p>
+   <p style="margin-top:1.5mm">\(\log_9(4x+1)=2\)<br>\(4x+1=81,\ x=20\)</p>
+  </div>
+ </div>
+
+ <div class="card" style="margin-top:7mm">
+  <h3>Корень равен иксу: проверь знак</h3>
+  <p class="small">Решите уравнение \(\sqrt{40+3x}=x\). Если корней несколько, укажите меньший.</p>
+  <ol class="steps" style="margin-top:3mm;gap:1.5mm">
+   <li><b>1.</b><span>Корень не бывает отрицательным, поэтому \(x\ge0\).</span></li>
+   <li><b>2.</b><span>В квадрат: \(40+3x=x^2\), \(x^2-3x-40=0\), \(x=8\) или \(x=-5\).</span></li>
+   <li><b>3.</b><span>\(-5\) не подходит. Остался один корень, он и «меньший».</span></li>
+  </ol>
+  <span class="ans">Ответ: 8</span>
+  <p class="hand" style="position:absolute;right:7mm;bottom:5mm;font-size:15pt;transform:rotate(-3deg)">а не −5!</p>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Где теряют <mark>балл</mark></h2>
+ <ol class="steps" style="gap:2mm">
+  <li><b>1.</b><span>Пишут в ответ посторонний корень в уравнении \(\sqrt{A}=x\). Всегда проверяй <span class="ok">\(x\ge0\)</span>.</span></li>
+  <li><b>2.</b><span>В \(\log_{27}3^{5x+5}=2\) возводят 2 в степень 27. Правильно: <span class="ok">\(3^{5x+5}=27^2\)</span>.</span></li>
+  <li><b>3.</b><span>Ошибаются со знаком в \(7^{-6-x}=343\): \(-6-x=3\), значит <span class="ok">\(x=-9\)</span>, а <span class="bad">не 9</span>.</span></li>
+ </ol>
+
+ <h2 style="margin-top:10mm">Степени, которые <mark>надо узнавать</mark></h2>
+ <div class="card"><table class="cheat">
+  <tr><td>Двойка</td><td>32 · 64 · 128 · 256 · 512</td><td class="muted">\(2^5\ldots2^9\)</td></tr>
+  <tr><td>Тройка</td><td>27 · 81 · 243 · 729</td><td class="muted">\(3^3\ldots3^6\)</td></tr>
+  <tr><td>Пятёрка и семёрка</td><td>125 · 625 · 343</td><td class="muted">\(5^3,\ 5^4,\ 7^3\)</td></tr>
+  <tr><td>Дроби</td><td>\(\tfrac1{81}=3^{-4}\)</td><td class="muted">минус в показателе</td></tr>
+ </table></div>
+
+ <div class="card yel" style="position:absolute;left:16mm;right:17mm;bottom:22mm;display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center">
+  <div>
+   <h3 style="font-size:14pt">Подпишись на мой Telegram-канал</h3>
+   <p>Там выходят разборы заданий ЕГЭ, новые конспекты и много полезных материалов. А если хочешь заниматься со мной, записывайся на пробное занятие.</p>
+  </div>
+  <div style="text-align:right;line-height:1.25"><p class="hand" style="color:var(--ink);font-size:15pt">канал</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/arsmath" style="color:inherit;text-decoration:none">t.me/arsmath</a></p><p class="hand" style="color:var(--ink);font-size:15pt;margin-top:1.5mm">запись на занятия</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/snmbound" style="color:inherit;text-decoration:none">t.me/snmbound</a></p></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Проверь <mark>себя</mark></h2>
+ <p class="muted" style="margin:-3mm 0 7mm">Восемь задач в формате ЕГЭ. Ответ впиши в клетки справа, а потом сверься с ответами внизу страницы.</p>
+ <ol class="steps tasks" style="gap:5mm">
+  <li><b>1.</b><span>Найдите корень уравнения \((x-4)^3=-27\).</span></li>
+  <li><b>2.</b><span>Найдите корень уравнения \((2x+5)^2=(2x-3)^2\).</span></li>
+  <li><b>3.</b><span>Найдите корень уравнения \(\dfrac{4}{x-2}=8\).</span></li>
+  <li><b>4.</b><span>Найдите корень уравнения \(\sqrt{3x+7}=5\).</span></li>
+  <li><b>5.</b><span>Решите уравнение \(\sqrt{2x+15}=x\). Если корней несколько, укажите меньший.</span></li>
+  <li><b>6.</b><span>Найдите корень уравнения \(\log_3(x+4)=4\).</span></li>
+  <li><b>7.</b><span>Найдите корень уравнения \(5^{x-3}=\dfrac1{25}\).</span></li>
+  <li><b>8.</b><span>Найдите корень уравнения \(\left(\tfrac13\right)^{x+2}=27^x\).</span></li>
+ </ol>
+ <p class="hand" style="margin-top:3mm;font-size:15pt">в пятой не забудь про x ≥ 0 ↗</p>
+
+ <div style="position:absolute;left:16mm;right:16mm;bottom:17mm;font-size:9pt;color:var(--muted)">
+  <b style="color:var(--ink)">Ответы:</b> 1) 1 &nbsp; 2) −0,5 &nbsp; 3) 2,5 &nbsp; 4) 6 &nbsp; 5) 5 &nbsp; 6) 77 &nbsp; 7) 1 &nbsp; 8) −0,5
+ </div>
+</section>

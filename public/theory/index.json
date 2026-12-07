@@ -33,5 +33,26 @@
   "file": "ege-05-veroyatnost.pdf",
   "pages": 4,
   "kb": 611
+ },
+ {
+  "n": 6,
+  "title": "Уравнения",
+  "file": "ege-06-uravneniya.pdf",
+  "pages": 4,
+  "kb": 599
+ },
+ {
+  "n": 7,
+  "title": "Вычисления",
+  "file": "ege-07-vychisleniya.pdf",
+  "pages": 4,
+  "kb": 649
+ },
+ {
+  "n": 8,
+  "title": "Производная и первообразная",
+  "file": "ege-08-proizvodnaya.pdf",
+  "pages": 4,
+  "kb": 645
  }
 ]

@@ -483,7 +483,8 @@ for fn in sorted(os.listdir(CD)) if os.path.isdir(CD) else []:
     m = {}
     exec(open(os.path.join(CD, fn), encoding='utf-8').read(), m)
     n = m['N']
-    T = [t for t in T if t['n'] != n]
+    if m.get('MODE') != 'add':
+        T = [t for t in T if t['n'] != n]
     for grp, q, a, sol, *svg in m['TASKS']:
         t = {'n': n, 'grp': grp, 'q': q, 'a': a, 'sol': sol}
         if svg: t['svg'] = svg[0]

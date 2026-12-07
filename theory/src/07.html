@@ -1,0 +1,115 @@
+<!-- n: 7 -->
+<!-- title: Вычисления -->
+<!-- file: ege-07-vychisleniya.pdf -->
+
+<section class="page">
+ <h1>Вычисления:<br><mark>степени, корни, sin, log</mark></h1>
+ <p class="hand" style="position:absolute;right:18mm;top:31mm;transform:rotate(-4deg);text-align:right">считать почти<br>не придётся ↘</p>
+ <p class="lead">В седьмом задании ответ почти всегда получается «красивым»: 2, −3, 0,8. Если вышло 17,3456 — где-то ошибка. Все задачи решаются одной идеей: привести всё к одному основанию или к одному углу и сократить.</p>
+
+ <div class="grid2" style="margin-top:9mm">
+  <div class="card tape">
+   <h3>Степени</h3>
+   <p>\(a^m\cdot a^n=a^{m+n}\)<br>\(a^m:a^n=a^{m-n}\)<br>\((a^m)^n=a^{mn}\)<br>\((ab)^n=a^nb^n\)<br>\(a^{-n}=\dfrac1{a^n}\), &nbsp;\(a^{\frac mn}=\sqrt[n]{a^m}\)</p>
+  </div>
+  <div class="card tape">
+   <h3>Корни</h3>
+   <p>\(\sqrt a\cdot\sqrt b=\sqrt{ab}\)<br>\(\dfrac{\sqrt a}{\sqrt b}=\sqrt{\dfrac ab}\)<br>\(\left(\sqrt a\right)^2=a\)<br>\(a^2-b^2=(a-b)(a+b)\)</p>
+  </div>
+ </div>
+
+ <h2 style="margin-top:9mm">Приём: <mark>разложи основание</mark></h2>
+ <div class="card">
+  <p class="small">Найдите значение \(\dfrac{2^{3{,}2}\cdot6^{6{,}2}}{12^{5{,}2}}\).</p>
+  <p style="margin-top:2mm">\(12=2\cdot6\), значит \(12^{5{,}2}=2^{5{,}2}\cdot6^{5{,}2}\). Сокращаем по каждому основанию отдельно:</p>
+  <p style="margin-top:1.5mm">\(2^{3{,}2-5{,}2}\cdot6^{6{,}2-5{,}2}=2^{-2}\cdot6=\dfrac64=1{,}5\)</p>
+  <span class="ans">Ответ: 1,5</span>
+ </div>
+
+ <div class="card" style="margin-top:7mm">
+  <p class="small">Найдите значение \(\sqrt{754^2-304^2}\).</p>
+  <p style="margin-top:2mm">Не возводи в квадрат! Разность квадратов: \(\sqrt{450\cdot1058}=\sqrt{225\cdot2\cdot529\cdot2}=15\cdot23\cdot2=690\).</p>
+  <span class="ans">Ответ: 690</span>
+  <p class="hand" style="position:absolute;right:7mm;bottom:5mm;font-size:15pt;transform:rotate(-3deg)">квадраты под корнем → (a−b)(a+b)</p>
+ </div>
+</section>
+
+<section class="page">
+ <h2><mark>Тригонометрия</mark></h2>
+ <div class="grid2">
+  <div class="card">
+   <h3>Основные формулы</h3>
+   <p>\(\sin^2\alpha+\cos^2\alpha=1\)<br>\(\sin2\alpha=2\sin\alpha\cos\alpha\)<br>\(\cos2\alpha=\cos^2\alpha-\sin^2\alpha\)<br>\(\phantom{\cos2\alpha}=2\cos^2\alpha-1=1-2\sin^2\alpha\)<br>\(\operatorname{tg}\alpha\cdot\operatorname{ctg}\alpha=1\)</p>
+  </div>
+  <div class="card">
+   <h3>Формулы приведения</h3>
+   <p class="small"><b>Шаг 1.</b> Если в скобке \(90^\circ\) или \(270^\circ\), функция меняется на «ко-»: sin ↔ cos, tg ↔ ctg. Если \(180^\circ\) или \(360^\circ\) — остаётся.</p>
+   <p class="small" style="margin-top:2mm"><b>Шаг 2.</b> Знак берём по четверти у <i>исходной</i> функции.</p>
+   <p style="margin-top:2mm">\(\sin86^\circ=\sin(90^\circ-4^\circ)=\cos4^\circ\)</p>
+  </div>
+ </div>
+
+ <div class="card" style="margin-top:7mm">
+  <h3>Знак по четверти</h3>
+  <p class="small">Найдите \(\sin2\alpha\), если \(\cos\alpha=0{,}6\) и \(\pi&lt;\alpha&lt;2\pi\).</p>
+  <ol class="steps" style="margin-top:3mm;gap:1.5mm">
+   <li><b>1.</b><span>\(\sin^2\alpha=1-0{,}36=0{,}64\), \(\sin\alpha=\pm0{,}8\).</span></li>
+   <li><b>2.</b><span>При \(\pi&lt;\alpha&lt;2\pi\) синус отрицательный: \(\sin\alpha=-0{,}8\).</span></li>
+   <li><b>3.</b><span>\(\sin2\alpha=2\cdot(-0{,}8)\cdot0{,}6=-0{,}96\).</span></li>
+  </ol>
+  <span class="ans">Ответ: −0,96</span>
+ </div>
+
+ <div class="card" style="margin-top:7mm">
+  <h3>Двойной угол спрятан в знаменателе</h3>
+  <p class="small">\(\dfrac{7\sin154^\circ}{\cos77^\circ\cdot\cos13^\circ}\)</p>
+  <p style="margin-top:2mm">\(\sin154^\circ=2\sin77^\circ\cos77^\circ\), а \(\cos13^\circ=\cos(90^\circ-77^\circ)=\sin77^\circ\). Всё сокращается: \(7\cdot2=14\).</p>
+  <p class="hand" style="position:absolute;right:7mm;top:5mm;font-size:15pt;transform:rotate(3deg)">154 = 2·77 — это подсказка</p>
+ </div>
+</section>
+
+<section class="page">
+ <h2><mark>Логарифмы</mark></h2>
+ <div class="card"><table class="cheat">
+  <tr><td>\(\log_7 12{,}25+\log_7 4\)</td><td>\(\log_7 49=2\)</td><td class="muted">сумма → произведение</td></tr>
+  <tr><td>\(\log_2 240-\log_2 3{,}75\)</td><td>\(\log_2 64=6\)</td><td class="muted">разность → частное</td></tr>
+  <tr><td>\(\dfrac{\log_8 14}{\log_{64}14}\)</td><td>\(2\)</td><td class="muted">\(\log_{64}=\tfrac12\log_8\)</td></tr>
+  <tr><td>\(\log_2 7\cdot\log_7 4\)</td><td>\(2\)</td><td class="muted">\(\log_a b\cdot\log_b c=\log_a c\)</td></tr>
+  <tr><td>\(\log_{\frac1{13}}\sqrt{13}\)</td><td>\(-0{,}5\)</td><td class="muted">\(13^{-1}\) и \(13^{\frac12}\)</td></tr>
+ </table></div>
+
+ <h2 style="margin-top:9mm">Где теряют <mark>балл</mark></h2>
+ <ol class="steps" style="gap:2mm">
+  <li><b>1.</b><span>Не смотрят на четверть и берут <span class="bad">\(+0{,}8\)</span> вместо <span class="ok">\(-0{,}8\)</span>.</span></li>
+  <li><b>2.</b><span>Меняют функцию при \(180^\circ\): \(\sin(180^\circ+37^\circ)=-\sin37^\circ\), <span class="bad">не косинус</span>.</span></li>
+  <li><b>3.</b><span>Возводят большие числа в квадрат вместо разности квадратов — и ошибаются в счёте.</span></li>
+ </ol>
+
+ <div class="card yel" style="position:absolute;left:16mm;right:17mm;bottom:22mm;display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center">
+  <div>
+   <h3 style="font-size:14pt">Подпишись на мой Telegram-канал</h3>
+   <p>Там выходят разборы заданий ЕГЭ, новые конспекты и много полезных материалов. А если хочешь заниматься со мной, записывайся на пробное занятие.</p>
+  </div>
+  <div style="text-align:right;line-height:1.25"><p class="hand" style="color:var(--ink);font-size:15pt">канал</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/arsmath" style="color:inherit;text-decoration:none">t.me/arsmath</a></p><p class="hand" style="color:var(--ink);font-size:15pt;margin-top:1.5mm">запись на занятия</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/snmbound" style="color:inherit;text-decoration:none">t.me/snmbound</a></p></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Проверь <mark>себя</mark></h2>
+ <p class="muted" style="margin:-3mm 0 7mm">Восемь задач в формате ЕГЭ. Ответ впиши в клетки справа, а потом сверься с ответами внизу страницы.</p>
+ <ol class="steps tasks" style="gap:5mm">
+  <li><b>1.</b><span>Найдите значение выражения \(\dfrac{3^{4{,}5}\cdot5^{2{,}5}}{15^{2{,}5}}\).</span></li>
+  <li><b>2.</b><span>Найдите значение выражения \(\left(\sqrt{18}-\sqrt{50}\right)\cdot\sqrt2\).</span></li>
+  <li><b>3.</b><span>Найдите значение выражения \(\sqrt{65^2-56^2}\).</span></li>
+  <li><b>4.</b><span>Найдите значение выражения \(10\sin150^\circ\cdot\cos300^\circ\).</span></li>
+  <li><b>5.</b><span>Найдите \(\cos\alpha\), если \(\sin\alpha=0{,}6\) и \(\alpha\in\left(\tfrac\pi2;\,\pi\right)\).</span></li>
+  <li><b>6.</b><span>Найдите значение выражения \(\dfrac{12\sin11^\circ\cdot\cos11^\circ}{\sin22^\circ}\).</span></li>
+  <li><b>7.</b><span>Найдите значение выражения \(\log_3 54-\log_3 2\).</span></li>
+  <li><b>8.</b><span>Найдите значение выражения \(\log_5 9\cdot\log_3 25\).</span></li>
+ </ol>
+ <p class="hand" style="margin-top:3mm;font-size:15pt">в пятой — вторая четверть ↗</p>
+
+ <div style="position:absolute;left:16mm;right:16mm;bottom:17mm;font-size:9pt;color:var(--muted)">
+  <b style="color:var(--ink)">Ответы:</b> 1) 9 &nbsp; 2) −4 &nbsp; 3) 33 &nbsp; 4) 2,5 &nbsp; 5) −0,8 &nbsp; 6) 6 &nbsp; 7) 3 &nbsp; 8) 4
+ </div>
+</section>
