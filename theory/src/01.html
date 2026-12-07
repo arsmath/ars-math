@@ -1,0 +1,166 @@
+<!-- n: 1 -->
+<!-- title: Планиметрия -->
+<!-- file: ege-01-planimetriya.pdf -->
+
+<section class="page">
+ <h1>Планиметрия:<br><mark>всё для задания 1</mark></h1>
+ <p class="hand" style="position:absolute;right:18mm;top:31mm;transform:rotate(-4deg);text-align:right">ни одной лишней<br>формулы ↘</p>
+ <p class="lead">Я прорешал все прототипы из старого и нового банка ФИПИ и выписал только то, что в них понадобилось. Если знаешь эти страницы, первое задание решается за пару минут.</p>
+
+ <h2 style="margin-top:7mm">Углы и <mark>треугольники</mark></h2>
+ <div class="grid2">
+  <div class="card">
+   <h3>Сумма углов</h3>
+   <p>В треугольнике \(180^\circ\), в четырёхугольнике \(360^\circ\). Смежные углы в сумме дают \(180^\circ\), вертикальные равны.</p>
+  </div>
+  <div class="card">
+   <h3>Равнобедренный</h3>
+   <p>Углы при основании равны. Высота к основанию — это ещё медиана и биссектриса.</p>
+  </div>
+ </div>
+
+ <div class="card" style="margin-top:7mm">
+  <h3>Прямоугольный треугольник</h3>
+  <div class="row">
+   <div style="flex:1">
+    <p>\(\sin A=\dfrac{\text{противолежащий катет}}{\text{гипотенуза}}\), \(\cos A=\dfrac{\text{прилежащий}}{\text{гипотенуза}}\), \(\operatorname{tg}A=\dfrac{\text{противолежащий}}{\text{прилежащий}}\)</p>
+    <p style="margin-top:2mm">\(\sin^2A+\cos^2A=1\) — по синусу находим косинус и наоборот.</p>
+    <p style="margin-top:2mm"><b>Медиана к гипотенузе</b> равна её половине. Поэтому \(CM=AM=BM\) и рядом с медианой появляются равнобедренные треугольники.</p>
+   </div>
+   <svg viewBox="0 0 170 110" style="width:46mm" font-family="Manrope" font-weight="700" font-size="11">
+    <path d="M10 96 L160 96 L40 14 Z" fill="#fff" stroke="#1b1a3a" stroke-width="2"/>
+    <path d="M40 14 L85 96" stroke="#5b3df5" stroke-width="2"/>
+    <path d="M44 22 l7 4 l-4 7" fill="none" stroke="#1b1a3a" stroke-width="1.4"/>
+    <text x="2" y="108">A</text><text x="155" y="108">B</text><text x="34" y="10">C</text><text x="82" y="108" fill="#5b3df5">M</text>
+    <path d="M58 92 l6 8 M118 92 l6 8 M58 52 l8 4" stroke="#5b3df5" stroke-width="1.6"/>
+   </svg>
+  </div>
+ </div>
+
+ <div class="card yel" style="margin-top:7mm">
+  <h3>Площадь треугольника — три формулы</h3>
+  <p>\(S=\dfrac12 ah\) &nbsp;·&nbsp; \(S=\dfrac12 ab\sin C\) &nbsp;·&nbsp; у подобных фигур площади относятся как \(k^2\)</p>
+  <p class="small" style="margin-top:1.5mm">Средняя линия отрезает треугольник, подобный исходному с \(k=2\): его площадь в 4 раза меньше.</p>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Четырёхугольники</h2>
+ <div class="grid2">
+  <div class="card">
+   <h3>Параллелограмм</h3>
+   <p>Соседние углы в сумме \(180^\circ\). Диагональ делит его на два равных треугольника.</p>
+   <p class="small muted" style="margin-top:2mm">\(S=132\), \(G\) — середина \(CD\). \(S_{ACD}=66\), медиана \(AG\) режет его пополам: \(S_{ABGD}=132-33=99\).</p>
+  </div>
+  <div class="card">
+   <h3>Ромб</h3>
+   <p>Диагонали — биссектрисы углов и перпендикулярны друг другу.</p>
+   <p class="small muted" style="margin-top:2mm">Угол между стороной и диагональю \(54^\circ\), значит угол ромба \(108^\circ\), острый — \(72^\circ\).</p>
+  </div>
+ </div>
+
+ <div class="card" style="margin-top:7mm">
+  <h3>Трапеция</h3>
+  <div class="row">
+   <div style="flex:1">
+    <p>\(S=\dfrac{a+b}{2}\cdot h\). Средняя линия \(=\dfrac{a+b}{2}\), поэтому \(S=\text{средняя линия}\cdot h\).</p>
+    <p style="margin-top:2mm">В равнобедренной трапеции высоты отрезают от большего основания два одинаковых «хвоста».</p>
+    <p class="small muted" style="margin-top:2mm">Высота делит основание на 10 и 4: хвосты по 4, меньшее основание \(14-8=6\), средняя линия \(\dfrac{6+14}{2}=10\).</p>
+   </div>
+   <svg viewBox="0 0 170 90" style="width:46mm" font-family="Manrope" font-weight="700" font-size="11">
+    <path d="M10 76 L160 76 L120 16 L50 16 Z" fill="#fff" stroke="#1b1a3a" stroke-width="2"/>
+    <path d="M50 16 L50 76 M120 16 L120 76" stroke="#5b3df5" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <rect x="10" y="78" width="40" height="7" fill="#ffdf3d"/><rect x="120" y="78" width="40" height="7" fill="#ffdf3d"/>
+    <text x="24" y="70">4</text><text x="136" y="70">4</text><text x="80" y="12">6</text>
+   </svg>
+  </div>
+ </div>
+
+</section>
+
+<section class="page">
+ <h2>Окружность</h2>
+ <div class="grid2">
+  <div class="card">
+   <h3>Вписанный и центральный</h3>
+   <p>Центральный угол равен дуге, вписанный — <b>половине</b> дуги.</p>
+   <p class="small muted" style="margin-top:2mm">Вписанные углы, которые опираются на одну дугу, равны. Это главный приём в задачах про вписанный четырёхугольник.</p>
+  </div>
+  <div class="card">
+   <h3>Касательная</h3>
+   <p>Перпендикулярна радиусу в точке касания. Угол между хордой и касательной — половина дуги.</p>
+   <p class="small muted" style="margin-top:2mm">Ищи прямой угол \(OAC\), и задача сводится к сумме углов треугольника.</p>
+  </div>
+  <div class="card">
+   <h3>Вписанный четырёхугольник</h3>
+   <p>Сумма противоположных <b>углов</b> равна \(180^\circ\).</p>
+  </div>
+  <div class="card">
+   <h3>Описанный четырёхугольник</h3>
+   <p>Суммы противоположных <b>сторон</b> равны: \(a+c=b+d\).</p>
+  </div>
+ </div>
+ <div class="card" style="margin-top:6mm;display:grid;grid-template-columns:52mm 1fr;gap:6mm;align-items:center">
+  <div class="big" style="text-align:center;font-size:70%">\(\dfrac{a}{\sin A}=2R\)</div>
+  <p><b>Теорема синусов.</b> Нужна, когда в условии есть радиус описанной окружности. \(AB=3\sqrt2\), \(\angle C=135^\circ\): \(2R=\dfrac{3\sqrt2}{\sin135^\circ}=6\), \(R=3\).</p>
+ </div>
+ <div class="card" style="margin-top:8mm">
+  <h3>Вписанный четырёхугольник</h3>
+  <p class="small">Четырёхугольник \(ABCD\) вписан в окружность. \(\angle ABD=61^\circ\), \(\angle CAD=37^\circ\). Найдите \(\angle ABC\).</p>
+  <p style="margin-top:2mm">\(\angle CBD\) и \(\angle CAD\) опираются на одну дугу \(CD\), поэтому \(\angle CBD=37^\circ\). Тогда \(\angle ABC=61^\circ+37^\circ=98^\circ\).</p>
+  <span class="ans">Ответ: 98</span>
+  <p class="hand" style="position:absolute;right:7mm;bottom:5mm;font-size:15pt;transform:rotate(-3deg)">одна дуга — равные углы</p>
+ </div>
+
+</section>
+
+<section class="page">
+ <h2>Разбираем <mark>по шагам</mark></h2>
+
+ <div class="card">
+  <h3>Биссектриса и медиана из прямого угла</h3>
+  <p class="small">Острый угол \(B\) прямоугольного треугольника равен \(66^\circ\). Найдите угол между биссектрисой \(CD\) и медианой \(CM\), проведёнными из вершины прямого угла.</p>
+  <ol class="steps" style="margin-top:3mm;gap:1.5mm">
+   <li><b>1.</b><span>\(\angle A=90^\circ-66^\circ=24^\circ\).</span></li>
+   <li><b>2.</b><span>Медиана к гипотенузе: \(CM=AM\), значит \(\angle ACM=\angle A=24^\circ\).</span></li>
+   <li><b>3.</b><span>Биссектриса делит прямой угол пополам: \(\angle ACD=45^\circ\).</span></li>
+   <li><b>4.</b><span>\(\angle DCM=45^\circ-24^\circ=21^\circ\).</span></li>
+  </ol>
+  <span class="ans">Ответ: 21</span>
+ </div>
+
+ <h2 style="margin-top:10mm">Где теряют <mark>балл</mark></h2>
+ <ol class="steps" style="gap:2mm">
+  <li><b>1.</b><span>Путают внешний угол с внутренним: <span class="ok">внутренний = 180° − внешний</span>.</span></li>
+  <li><b>2.</b><span>Берут вписанный угол равным дуге. Он равен <span class="ok">половине дуги</span>, а <span class="bad">не всей дуге</span>.</span></li>
+  <li><b>3.</b><span>Путают вписанный и описанный четырёхугольник: у вписанного — <span class="ok">углы</span>, у описанного — <span class="ok">стороны</span>.</span></li>
+ </ol>
+
+ <div class="card yel" style="position:absolute;left:16mm;right:17mm;bottom:22mm;display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center">
+  <div>
+   <h3 style="font-size:14pt">Хочешь так же разобрать вторую часть?</h3>
+   <p>Записывайся на пробное занятие: посмотрим твой уровень и найдём, где ты теряешь баллы. А разборы и новые конспекты выходят в моём канале.</p>
+  </div>
+  <div style="text-align:right;line-height:1.25"><p class="hand" style="color:var(--ink);font-size:15pt">канал</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/arsmath" style="color:inherit;text-decoration:none">t.me/arsmath</a></p><p class="hand" style="color:var(--ink);font-size:15pt;margin-top:1.5mm">запись на занятия</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/snmbound" style="color:inherit;text-decoration:none">t.me/snmbound</a></p></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Проверь <mark>себя</mark></h2>
+ <p class="muted" style="margin:-3mm 0 7mm">Восемь задач в формате ЕГЭ. Ответ впиши в клетки справа, а потом сверься с ответами внизу страницы.</p>
+ <ol class="steps tasks" style="gap:5mm">
+  <li><b>1.</b><span>В треугольнике \(ABC\) \(AC=BC\), внешний угол при вершине \(B\) равен \(128^\circ\). Найдите угол \(C\).</span></li>
+  <li><b>2.</b><span>В треугольнике \(ABC\) угол \(C\) равен \(90^\circ\), \(AB=13\), \(BC=5\). Найдите \(\cos B\). Ответ округлите до сотых.</span></li>
+  <li><b>3.</b><span>Площадь треугольника \(ABC\) равна 60, \(DE\) — средняя линия, параллельная \(AB\). Найдите площадь трапеции \(ABED\).</span></li>
+  <li><b>4.</b><span>Основания трапеции равны 7 и 13, а её площадь равна 80. Найдите высоту трапеции.</span></li>
+  <li><b>5.</b><span>Найдите вписанный угол, опирающийся на дугу, равную \(\frac{2}{9}\) окружности. Ответ дайте в градусах.</span></li>
+  <li><b>6.</b><span>Четырёхугольник \(ABCD\) вписан в окружность, \(\angle ABC=104^\circ\). Найдите угол \(ADC\).</span></li>
+  <li><b>7.</b><span>В четырёхугольник \(ABCD\) вписана окружность, \(AB=9\), \(BC=12\), \(CD=15\). Найдите \(AD\).</span></li>
+  <li><b>8.</b><span>Острые углы прямоугольного треугольника равны \(28^\circ\) и \(62^\circ\). Найдите угол между высотой и медианой, проведёнными из вершины прямого угла.</span></li>
+ </ol>
+ <p class="hand" style="margin-top:3mm;font-size:15pt">в восьмой вспомни про медиану к гипотенузе ↗</p>
+
+ <div style="position:absolute;left:16mm;right:16mm;bottom:17mm;font-size:9pt;color:var(--muted)">
+  <b style="color:var(--ink)">Ответы:</b> 1) 76 &nbsp; 2) 0,38 &nbsp; 3) 45 &nbsp; 4) 8 &nbsp; 5) 40 &nbsp; 6) 76 &nbsp; 7) 12 &nbsp; 8) 34
+ </div>
+</section>

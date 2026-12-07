@@ -1,16 +1,30 @@
 [
  {
+  "n": 1,
+  "title": "Планиметрия",
+  "file": "ege-01-planimetriya.pdf",
+  "pages": 5,
+  "kb": 643
+ },
+ {
+  "n": 2,
+  "title": "Векторы",
+  "file": "ege-02-vektory.pdf",
+  "pages": 3,
+  "kb": 538
+ },
+ {
   "n": 4,
   "title": "Теория вероятностей",
   "file": "ege-04-veroyatnost.pdf",
   "pages": 4,
-  "kb": 636
+  "kb": 626
  },
  {
   "n": 5,
   "title": "Вероятность посложнее",
   "file": "ege-05-veroyatnost.pdf",
   "pages": 4,
-  "kb": 622
+  "kb": 610
  }
 ]
