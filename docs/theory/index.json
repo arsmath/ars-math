@@ -1,58 +1,74 @@
 [
  {
   "n": 1,
+  "title": "Планиметрия: полная теория",
+  "file": "ege-01-planimetriya-polnyi.pdf",
+  "pages": 7,
+  "kb": 841,
+  "kind": "full"
+ },
+ {
+  "n": 1,
   "title": "Планиметрия",
   "file": "ege-01-planimetriya.pdf",
   "pages": 5,
-  "kb": 642
+  "kb": 642,
+  "kind": "konspekt"
  },
  {
   "n": 2,
   "title": "Векторы",
   "file": "ege-02-vektory.pdf",
   "pages": 3,
-  "kb": 538
+  "kb": 538,
+  "kind": "konspekt"
  },
  {
   "n": 3,
   "title": "Стереометрия",
   "file": "ege-03-stereometriya.pdf",
   "pages": 4,
-  "kb": 625
+  "kb": 625,
+  "kind": "konspekt"
  },
  {
   "n": 4,
   "title": "Теория вероятностей",
   "file": "ege-04-veroyatnost.pdf",
   "pages": 4,
-  "kb": 625
+  "kb": 625,
+  "kind": "konspekt"
  },
  {
   "n": 5,
   "title": "Вероятность посложнее",
   "file": "ege-05-veroyatnost.pdf",
   "pages": 4,
-  "kb": 611
+  "kb": 611,
+  "kind": "konspekt"
  },
  {
   "n": 6,
   "title": "Уравнения",
   "file": "ege-06-uravneniya.pdf",
   "pages": 4,
-  "kb": 599
+  "kb": 599,
+  "kind": "konspekt"
  },
  {
   "n": 7,
   "title": "Вычисления",
   "file": "ege-07-vychisleniya.pdf",
   "pages": 4,
-  "kb": 649
+  "kb": 649,
+  "kind": "konspekt"
  },
  {
   "n": 8,
   "title": "Производная и первообразная",
   "file": "ege-08-proizvodnaya.pdf",
   "pages": 4,
-  "kb": 645
+  "kb": 645,
+  "kind": "konspekt"
  }
 ]

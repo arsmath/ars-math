@@ -1,0 +1,268 @@
+<!-- n: 1 -->
+<!-- title: Планиметрия: полная теория -->
+<!-- kind: full -->
+<!-- file: ege-01-planimetriya-polnyi.pdf -->
+<style>
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3.5mm}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:3.5mm}
+.r{border:2px solid var(--ink);border-radius:10px;padding:2.5mm 3mm;background:#fff;box-shadow:3px 3px 0 var(--ink)}
+.r h4{font-size:9.5pt;font-weight:800;text-transform:uppercase;letter-spacing:.02em;margin:0 0 1.5mm}
+.r svg.pic{display:block;width:100%;height:24mm;margin:0 0 1.5mm}
+.r p{font-size:9.5pt;line-height:1.35;margin:0}
+.r .f{font-size:10.5pt;margin-top:1mm}
+.sec{margin:5mm 0 3mm}
+svg text{font-family:Manrope;font-weight:700;font-size:10px;fill:#1b1a3a}
+</style>
+
+<section class="page">
+ <h1>Планиметрия:<br><mark>полная теория</mark></h1>
+ <p class="lead">Здесь вся теория к заданию 1 из моих тетрадей: каждое правило с картинкой. Короткий конспект — шпаргалка перед экзаменом, а эта версия, чтобы разобраться с нуля.</p>
+
+ <h2 class="sec">Углы и <mark>параллельные прямые</mark></h2>
+ <div class="g3">
+  <div class="r"><h4>Накрест лежащие</h4>
+   <svg class="pic" viewBox="0 0 100 50"><path d="M5 12H95M5 40H95M20 46L80 6" stroke="#1b1a3a" stroke-width="1.6" fill="none"/><path d="M68 12a6 6 0 0 0 -5 3" stroke="#5b3df5" stroke-width="2" fill="none"/><path d="M33 40a6 6 0 0 0 4 -3" stroke="#5b3df5" stroke-width="2" fill="none"/></svg>
+   <p>Если прямые параллельны, накрест лежащие углы <b>равны</b>. И наоборот: равны углы, значит прямые параллельны.</p></div>
+  <div class="r"><h4>Соответственные</h4>
+   <svg class="pic" viewBox="0 0 100 50"><path d="M5 12H95M5 40H95M20 46L80 6" stroke="#1b1a3a" stroke-width="1.6" fill="none"/><path d="M78 12a6 6 0 0 0 -4 -4" stroke="#5b3df5" stroke-width="2" fill="none"/><path d="M38 40a6 6 0 0 0 -4 -4" stroke="#5b3df5" stroke-width="2" fill="none"/></svg>
+   <p>При параллельных прямых соответственные углы <b>равны</b>.</p></div>
+  <div class="r"><h4>Односторонние</h4>
+   <svg class="pic" viewBox="0 0 100 50"><path d="M5 12H95M5 40H95M20 46L80 6" stroke="#1b1a3a" stroke-width="1.6" fill="none"/><path d="M60 12a6 6 0 0 0 5 4" stroke="#5b3df5" stroke-width="2" fill="none"/><path d="M33 40a6 6 0 0 1 4 -3" stroke="#5b3df5" stroke-width="2" fill="none"/></svg>
+   <p>При параллельных прямых односторонние углы в сумме дают <b>\(180^\circ\)</b>.</p></div>
+  <div class="r"><h4>Смежные и вертикальные</h4>
+   <svg class="pic" viewBox="0 0 100 50"><path d="M5 40H95M25 5L75 45" stroke="#1b1a3a" stroke-width="1.6" fill="none"/></svg>
+   <p>Смежные: \(\alpha+\beta=180^\circ\). Вертикальные углы равны.</p></div>
+  <div class="r"><h4>Сумма углов</h4>
+   <p class="f">треугольник: \(180^\circ\)<br>четырёхугольник: \(360^\circ\)<br>\(n\)-угольник: \(180^\circ(n-2)\)</p>
+   <p style="margin-top:1mm">У пятиугольника \(540^\circ\), у шестиугольника \(720^\circ\).</p></div>
+  <div class="r"><h4>Внешний угол</h4>
+   <svg class="pic" viewBox="0 0 100 50"><path d="M8 42H95M8 42L45 8L72 42" stroke="#1b1a3a" stroke-width="1.6" fill="none"/><path d="M80 42a8 8 0 0 0 -4 -6" stroke="#5b3df5" stroke-width="2" fill="none"/></svg>
+   <p>Внешний угол = \(180^\circ-\)внутренний = сумма двух других углов треугольника.</p></div>
+ </div>
+
+ <h2 class="sec">Треугольник: <mark>равенство и подобие</mark></h2>
+ <div class="g2">
+  <div class="r"><h4>Признаки равенства</h4>
+   <p>1) по двум сторонам и углу между ними;<br>2) по стороне и двум прилежащим к ней углам;<br>3) по трём сторонам.</p></div>
+  <div class="r"><h4>Подобие</h4>
+   <p>Подобны по двум углам (или по пропорциональным сторонам). Стороны отличаются в \(k\) раз, периметры в \(k\) раз, <b>площади в \(k^2\) раз</b>:</p>
+   <p class="f">\(\dfrac{S_{\text{большого}}}{S_{\text{маленького}}}=k^2\)</p></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Треугольник: <mark>площадь и теоремы</mark></h2>
+ <div class="g2" style="margin-top:4mm">
+  <div class="r"><h4>Через высоту</h4>
+   <svg class="pic" viewBox="0 0 120 50"><path d="M10 45H110L40 5Z" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M40 5V45" stroke="#5b3df5" stroke-width="1.6" stroke-dasharray="3 2"/><text x="60" y="44" dy="-2">a</text><text x="43" y="28">h</text></svg>
+   <p class="f">\(S=\frac12 a\cdot h_a\)</p></div>
+  <div class="r"><h4>Через синус угла</h4>
+   <svg class="pic" viewBox="0 0 120 50"><path d="M10 45H110L50 5Z" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M48 13a8 8 0 0 0 7 -2" stroke="#5b3df5" stroke-width="2" fill="none"/><text x="22" y="25">a</text><text x="84" y="25">c</text><text x="48" y="22">α</text></svg>
+   <p class="f">\(S=\frac12 a\cdot c\cdot\sin\alpha\)</p><p>Угол обязательно <b>между</b> этими сторонами.</p></div>
+  <div class="r"><h4>Через вписанную окружность</h4>
+   <svg class="pic" viewBox="0 0 120 50"><path d="M10 47H110L45 3Z" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><circle cx="52" cy="31" r="15" fill="none" stroke="#5b3df5" stroke-width="1.6"/><path d="M52 31V47" stroke="#5b3df5" stroke-width="1.3"/><text x="55" y="42">r</text></svg>
+   <p class="f">\(S=p\cdot r\)</p><p>\(p\) — полупериметр, \(r\) — радиус вписанной.</p></div>
+  <div class="r"><h4>Через описанную окружность</h4>
+   <svg class="pic" viewBox="0 0 120 50"><circle cx="60" cy="25" r="22" fill="none" stroke="#5b3df5" stroke-width="1.6"/><path d="M41 36H79L60 3Z" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M60 25L82 25" stroke="#5b3df5" stroke-width="1.3"/><text x="68" y="22">R</text></svg>
+   <p class="f">\(S=\dfrac{abc}{4R}\)</p></div>
+ </div>
+
+ <div class="g2" style="margin-top:3.5mm">
+  <div class="r"><h4>Теорема синусов</h4>
+   <p class="f">\(\dfrac{a}{\sin\alpha}=\dfrac{b}{\sin\beta}=\dfrac{c}{\sin\gamma}=2R\)</p>
+   <p style="margin-top:1mm">Сторона делить на синус <b>противолежащего</b> угла. Главное применение: найти радиус описанной окружности.</p></div>
+  <div class="r"><h4>Теорема косинусов</h4>
+   <p class="f">\(c^2=a^2+b^2-2ab\cos\gamma\)</p>
+   <p style="margin-top:1mm">Две стороны и угол между ними → третья сторона. При \(\gamma=90^\circ\) это теорема Пифагора.</p></div>
+  <div class="r"><h4>Средняя линия</h4>
+   <svg class="pic" viewBox="0 0 120 46"><path d="M10 42H110L50 4Z" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M30 23H80" stroke="#5b3df5" stroke-width="2"/><text x="20" y="22">M</text><text x="83" y="22">N</text></svg>
+   <p>Соединяет середины двух сторон, <b>параллельна</b> третьей и равна её <b>половине</b>. Отсекает треугольник с площадью \(\frac14\) исходной.</p></div>
+  <div class="r"><h4>Биссектриса, медиана, высота</h4>
+   <p><b>Медиана</b> идёт в середину стороны и делит площадь пополам. Медианы пересекаются и делятся в отношении \(2:1\) от вершины.</p>
+   <p style="margin-top:1mm"><b>Биссектриса</b> делит угол пополам; биссектрисы пересекаются в центре вписанной окружности.</p>
+   <p style="margin-top:1mm"><b>Высота</b> перпендикулярна стороне.</p></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Особые <mark>треугольники</mark></h2>
+ <h3 class="sec">Прямоугольный</h3>
+ <div class="g3">
+  <div class="r"><h4>Пифагор и площадь</h4>
+   <svg class="pic" viewBox="0 0 100 50"><path d="M15 45H90L15 5Z" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M15 39h6v6" fill="none" stroke="#1b1a3a"/><text x="5" y="28">a</text><text x="50" y="44" dy="-2">b</text><text x="55" y="22">c</text></svg>
+   <p class="f">\(c^2=a^2+b^2\), \(S=\frac{ab}2\)</p></div>
+  <div class="r"><h4>Синус, косинус, тангенс</h4>
+   <p>\(\sin A=\frac{\text{противолеж.}}{\text{гипотенуза}}\), \(\cos A=\frac{\text{прилеж.}}{\text{гипотенуза}}\)</p>
+   <p style="margin-top:1mm">\(\operatorname{tg}A=\frac{\text{противолеж.}}{\text{прилеж.}}\), \(\operatorname{ctg}A=\frac1{\operatorname{tg}A}\)</p>
+   <p style="margin-top:1mm">\(\sin A=\cos B\), \(\operatorname{tg}A=\operatorname{ctg}B\)</p></div>
+  <div class="r"><h4>Основное тождество</h4>
+   <p class="f">\(\sin^2A+\cos^2A=1\)</p>
+   <p style="margin-top:1mm">Знаешь синус, найдёшь косинус. \(\operatorname{tg}A=\frac{\sin A}{\cos A}\).</p></div>
+  <div class="r"><h4>Катет против 30°</h4>
+   <svg class="pic" viewBox="0 0 100 50"><path d="M15 45H90L15 5Z" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M15 5V45" stroke="#5b3df5" stroke-width="2.5"/><text x="70" y="40">30°</text></svg>
+   <p>Равен <b>половине гипотенузы</b>.</p></div>
+  <div class="r"><h4>Медиана к гипотенузе</h4>
+   <svg class="pic" viewBox="0 0 100 50"><path d="M15 45H90L15 5Z" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M15 45L52 25" stroke="#5b3df5" stroke-width="2"/></svg>
+   <p>Равна <b>половине гипотенузы</b>: \(CM=AM=BM\).</p></div>
+  <div class="r"><h4>Окружности</h4>
+   <p>Описанная: центр — середина гипотенузы, \(R=\frac c2\).</p>
+   <p style="margin-top:1mm">Вписанная: \(r=\frac{a+b-c}2\).</p>
+   <p style="margin-top:1mm">Высота к гипотенузе: \(h=\frac{ab}c\).</p></div>
+ </div>
+
+ <h3 class="sec">Равнобедренный</h3>
+ <div class="g2">
+  <div class="r"><svg class="pic" viewBox="0 0 120 46" style="height:20mm"><path d="M15 42H105L60 4Z" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M60 4V42" stroke="#5b3df5" stroke-width="1.6"/></svg>
+   <p>Углы при основании <b>равны</b>. Биссектриса, медиана и высота, проведённые к основанию, <b>совпадают</b>.</p></div>
+  <div class="r"><h4>Как пользоваться</h4>
+   <p>Высота к основанию делит треугольник на два равных прямоугольных. Половина основания — катет, боковая сторона — гипотенуза.</p></div>
+ </div>
+
+ <h3 class="sec">Равносторонний</h3>
+ <div class="g3">
+  <div class="r"><h4>Высота</h4><p class="f">\(h=\dfrac{\sqrt3\,a}{2}\)</p><p>Все углы по \(60^\circ\).</p></div>
+  <div class="r"><h4>Вписанная</h4><p class="f">\(r=\dfrac{\sqrt3\,a}{6}=\dfrac13h\)</p></div>
+  <div class="r"><h4>Описанная</h4><p class="f">\(R=\dfrac{\sqrt3\,a}{3}=\dfrac23h\)</p><p>Площадь \(S=\frac{\sqrt3\,a^2}4\).</p></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2><mark>Четырёхугольники</mark></h2>
+ <div class="g3" style="margin-top:4mm">
+  <div class="r"><h4>Прямоугольник</h4>
+   <svg class="pic" viewBox="0 0 100 46"><rect x="12" y="6" width="76" height="36" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M12 42L88 6" stroke="#5b3df5" stroke-width="1.3" stroke-dasharray="3 2"/></svg>
+   <p class="f">\(S=ab\)</p><p>Диагонали равны и делятся пополам.</p></div>
+  <div class="r"><h4>Квадрат</h4>
+   <svg class="pic" viewBox="0 0 100 46"><rect x="30" y="4" width="40" height="40" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M30 44L70 4" stroke="#5b3df5" stroke-width="1.3" stroke-dasharray="3 2"/></svg>
+   <p class="f">\(S=a^2=\dfrac{d^2}{2}\), \(d=a\sqrt2\)</p></div>
+  <div class="r"><h4>Ромб</h4>
+   <svg class="pic" viewBox="0 0 100 46"><path d="M50 3L80 23L50 43L20 23Z" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M50 3V43M20 23H80" stroke="#5b3df5" stroke-width="1.3"/></svg>
+   <p class="f">\(S=\dfrac{d_1d_2}{2}=a^2\sin\alpha=p\cdot r\)</p><p>Диагонали перпендикулярны и делят углы пополам.</p></div>
+ </div>
+
+ <div class="g2" style="margin-top:3.5mm">
+  <div class="r"><h4>Параллелограмм</h4>
+   <svg class="pic" viewBox="0 0 120 46"><path d="M10 42H85L110 6H35Z" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M35 6V42" stroke="#5b3df5" stroke-width="1.6" stroke-dasharray="3 2"/><text x="38" y="28">h</text><text x="60" y="44" dy="-2">a</text></svg>
+   <p class="f">\(S=a\cdot h_a=a\cdot b\cdot\sin\alpha\)</p>
+   <p style="margin-top:1mm">Противоположные стороны и углы равны. Сумма углов, прилежащих к одной стороне, \(180^\circ\). Диагонали делятся точкой пересечения пополам. Биссектриса угла отсекает равнобедренный треугольник.</p></div>
+  <div class="r"><h4>Трапеция</h4>
+   <svg class="pic" viewBox="0 0 120 46"><path d="M8 42H112L85 6H35Z" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M21 24H99" stroke="#5b3df5" stroke-width="2"/><path d="M35 6V42" stroke="#1b1a3a" stroke-width="1.2" stroke-dasharray="3 2"/></svg>
+   <p class="f">\(S=\dfrac{a+b}{2}\cdot h\), средняя линия \(m=\dfrac{a+b}2\)</p>
+   <p style="margin-top:1mm">Углы при боковой стороне в сумме \(180^\circ\). В <b>равнобедренной</b> углы при основании равны, а высота из вершины отсекает от большего основания отрезок \(\frac{a-b}2\).</p></div>
+ </div>
+
+ <div class="card tape" style="margin-top:6mm">
+  <h3>Площадь на клетчатой бумаге</h3>
+  <p>Если фигура «неудобная», достраивай её до прямоугольника по линиям сетки и вычитай лишние прямоугольные треугольники. Ещё вариант — формула Пика: \(S=\text{В}+\frac{\text{Г}}2-1\), где В — узлы внутри, Г — узлы на границе.</p>
+ </div>
+</section>
+
+<section class="page">
+ <h2><mark>Окружность</mark></h2>
+ <div class="g3" style="margin-top:4mm">
+  <div class="r"><h4>Центральный угол</h4>
+   <svg class="pic" viewBox="0 0 100 50"><circle cx="50" cy="25" r="22" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M30 34L50 25L70 34" stroke="#5b3df5" stroke-width="1.8" fill="none"/></svg>
+   <p>Равен дуге, на которую опирается.</p></div>
+  <div class="r"><h4>Вписанный угол</h4>
+   <svg class="pic" viewBox="0 0 100 50"><circle cx="50" cy="25" r="22" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M30 34L50 3L70 34" stroke="#5b3df5" stroke-width="1.8" fill="none"/></svg>
+   <p>Равен <b>половине</b> дуги. Вписанный вдвое меньше центрального на ту же дугу.</p></div>
+  <div class="r"><h4>Опирается на диаметр</h4>
+   <svg class="pic" viewBox="0 0 100 50"><circle cx="50" cy="25" r="22" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M28 25L64 8L72 25Z" stroke="#5b3df5" stroke-width="1.8" fill="none"/></svg>
+   <p>Вписанный угол на диаметр — <b>прямой</b>. Вписанные углы на одну дугу равны.</p></div>
+  <div class="r"><h4>Касательная</h4>
+   <svg class="pic" viewBox="0 0 100 50"><circle cx="45" cy="22" r="17" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M5 39H95M45 22V39" stroke="#5b3df5" stroke-width="1.6"/></svg>
+   <p>Перпендикулярна радиусу в точке касания.</p></div>
+  <div class="r"><h4>Отрезки касательных</h4>
+   <svg class="pic" viewBox="0 0 100 50"><circle cx="35" cy="25" r="17" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M41 9L92 25L41 41M35 25H92" stroke="#5b3df5" stroke-width="1.5" fill="none"/></svg>
+   <p>Из одной точки <b>равны</b> и образуют равные углы с прямой через центр.</p></div>
+  <div class="r"><h4>Касательная и хорда</h4>
+   <svg class="pic" viewBox="0 0 100 50"><circle cx="50" cy="22" r="19" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M5 41H95M50 41L66 12" stroke="#5b3df5" stroke-width="1.6"/></svg>
+   <p>Угол между ними равен <b>половине дуги</b> внутри угла.</p></div>
+ </div>
+
+ <div class="g2" style="margin-top:3.5mm">
+  <div class="r"><h4>Вписанный четырёхугольник</h4>
+   <svg class="pic" viewBox="0 0 120 46"><circle cx="60" cy="23" r="20" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M42 14L72 5L78 30L50 41Z" fill="none" stroke="#5b3df5" stroke-width="1.6"/></svg>
+   <p>Суммы <b>противоположных углов</b> равны \(180^\circ\): \(\angle A+\angle C=\angle B+\angle D=180^\circ\).</p></div>
+  <div class="r"><h4>Описанный четырёхугольник</h4>
+   <svg class="pic" viewBox="0 0 120 46"><circle cx="60" cy="24" r="15" fill="none" stroke="#5b3df5" stroke-width="1.6"/><path d="M35 9H85L82 39H38Z" fill="none" stroke="#1b1a3a" stroke-width="1.6"/></svg>
+   <p>Суммы <b>противоположных сторон</b> равны: \(a+c=b+d\).</p></div>
+  <div class="r"><h4>Длина и площадь</h4>
+   <p class="f">\(C=2\pi R\), \(S=\pi R^2\)</p>
+   <p style="margin-top:1mm">Дуга в \(\alpha^\circ\): \(l=\frac{\alpha}{360}\cdot2\pi R\). Сектор: \(S=\frac{\alpha}{360}\cdot\pi R^2\).</p></div>
+  <div class="r"><h4>Правильный шестиугольник</h4>
+   <svg class="pic" viewBox="0 0 120 46" style="height:18mm"><path d="M45 4H75L90 23L75 42H45L30 23Z" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M60 23L90 23" stroke="#5b3df5" stroke-width="1.6"/></svg>
+   <p>Описанная: \(R=a\). Вписанная: \(r=\frac{\sqrt3\,a}{2}\). Угол \(120^\circ\).</p></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Разборы <mark>по типам</mark></h2>
+ <div class="g2" style="margin-top:4mm;gap:5mm">
+  <div class="card"><h3>Тип 1. Углы в треугольнике</h3>
+   <p>В треугольнике \(ABC\) \(AC=BC\), \(\angle C=52^\circ\). Найдите внешний угол при \(B\).</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm">
+    <li><b>1.</b><span>Равнобедренный: \(\angle A=\angle B=\frac{180-52}2=64^\circ\).</span></li>
+    <li><b>2.</b><span>Внешний: \(180-64=116^\circ\).</span></li>
+   </ol><span class="ans">Ответ: 116</span></div>
+  <div class="card"><h3>Тип 2. Тригонометрия</h3>
+   <p>В \(\triangle ABC\) \(\angle C=90^\circ\), \(AB=10\), \(\sin A=0{,}6\). Найдите \(AC\).</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm">
+    <li><b>1.</b><span>\(BC=AB\sin A=6\).</span></li>
+    <li><b>2.</b><span>\(AC=\sqrt{100-36}=8\).</span></li>
+   </ol><span class="ans">Ответ: 8</span></div>
+  <div class="card"><h3>Тип 3. Площадь</h3>
+   <p>Стороны параллелограмма 8 и 5, угол между ними \(30^\circ\). Найдите площадь.</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm">
+    <li><b>1.</b><span>\(S=8\cdot5\cdot\sin30^\circ=40\cdot\frac12=20\).</span></li>
+   </ol><span class="ans">Ответ: 20</span></div>
+  <div class="card"><h3>Тип 4. Вписанный угол</h3>
+   <p>Хорда \(AB\) стягивает дугу \(110^\circ\). Найдите вписанный угол \(ACB\), если \(C\) на большей дуге.</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm">
+    <li><b>1.</b><span>Угол опирается на дугу \(110^\circ\), берём половину: \(55^\circ\).</span></li>
+   </ol><span class="ans">Ответ: 55</span></div>
+  <div class="card"><h3>Тип 5. Радиус описанной</h3>
+   <p>В \(\triangle ABC\) \(AB=12\), \(\angle C=30^\circ\). Найдите \(R\).</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm">
+    <li><b>1.</b><span>Теорема синусов: \(2R=\frac{12}{\sin30^\circ}=24\).</span></li>
+    <li><b>2.</b><span>\(R=12\).</span></li>
+   </ol><span class="ans">Ответ: 12</span></div>
+  <div class="card"><h3>Тип 6. Трапеция</h3>
+   <p>Равнобедренная трапеция, основания 14 и 6, боковая 5. Найдите площадь.</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm">
+    <li><b>1.</b><span>Проекция боковой: \(\frac{14-6}2=4\).</span></li>
+    <li><b>2.</b><span>\(h=\sqrt{25-16}=3\), \(S=\frac{14+6}2\cdot3=30\).</span></li>
+   </ol><span class="ans">Ответ: 30</span></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Частые <mark>ошибки</mark></h2>
+ <ol class="steps" style="gap:2mm">
+  <li><b>1.</b><span>Внешний угол путают с внутренним: <span class="ok">внутренний = 180° − внешний</span>.</span></li>
+  <li><b>2.</b><span>Вписанный угол берут равным дуге. Он равен <span class="ok">половине дуги</span>.</span></li>
+  <li><b>3.</b><span>Вписанный и описанный четырёхугольник: у вписанного — <span class="ok">углы</span>, у описанного — <span class="ok">стороны</span>.</span></li>
+  <li><b>4.</b><span>В формуле \(\frac12ab\sin\alpha\) берут угол <span class="bad">не между</span> сторонами \(a\) и \(b\).</span></li>
+  <li><b>5.</b><span>Площади подобных отличаются в <span class="ok">\(k^2\)</span> раз, а <span class="bad">не в \(k\)</span>.</span></li>
+  <li><b>6.</b><span>Средняя линия трапеции — полусумма оснований, а не их разность.</span></li>
+ </ol>
+
+ <h2 style="margin-top:7mm">Проверь <mark>себя</mark></h2>
+ <ol class="steps tasks" style="gap:4mm">
+  <li><b>1.</b><span>Один из углов параллелограмма равен \(47^\circ\). Найдите больший угол.</span></li>
+  <li><b>2.</b><span>Найдите сумму углов семиугольника. Ответ в градусах.</span></li>
+  <li><b>3.</b><span>Катеты прямоугольного треугольника 9 и 12. Найдите радиус описанной окружности.</span></li>
+  <li><b>4.</b><span>Сторона равностороннего треугольника \(6\sqrt3\). Найдите его высоту.</span></li>
+  <li><b>5.</b><span>Диагонали ромба 10 и 24. Найдите сторону ромба.</span></li>
+  <li><b>6.</b><span>В описанном четырёхугольнике три стороны по порядку 7, 9, 12. Найдите четвёртую.</span></li>
+ </ol>
+ <p style="margin-top:3mm;font-size:9pt;color:var(--muted)"><b style="color:var(--ink)">Ответы:</b> 1) 133 &nbsp; 2) 900 &nbsp; 3) 7,5 &nbsp; 4) 9 &nbsp; 5) 13 &nbsp; 6) 10</p>
+
+ <div class="card yel" style="position:absolute;left:16mm;right:17mm;bottom:22mm;display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center">
+  <div>
+   <h3 style="font-size:14pt">Подпишись на мой Telegram-канал</h3>
+   <p>Там выходят разборы заданий ЕГЭ, новые конспекты и много полезных материалов. А если хочешь заниматься со мной, записывайся на пробное занятие.</p>
+  </div>
+  <div style="text-align:right;line-height:1.25"><p class="hand" style="color:var(--ink);font-size:15pt">канал</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/arsmath" style="color:inherit;text-decoration:none">t.me/arsmath</a></p><p class="hand" style="color:var(--ink);font-size:15pt;margin-top:1.5mm">запись на занятия</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/snmbound" style="color:inherit;text-decoration:none">t.me/snmbound</a></p></div>
+ </div>
+</section>
