@@ -1,0 +1,182 @@
+<!-- n: 2 -->
+<!-- title: Векторы: полная теория -->
+<!-- kind: full -->
+<!-- file: ege-02-vektory-polnyi.pdf -->
+<style>
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3.5mm}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:3.5mm}
+.r{border:2px solid var(--ink);border-radius:10px;padding:2.5mm 3mm;background:#fff;box-shadow:3px 3px 0 var(--ink)}
+.r h4{font-size:9.5pt;font-weight:800;text-transform:uppercase;letter-spacing:.02em;margin:0 0 1.5mm}
+.r svg.pic{display:block;width:100%;height:24mm;margin:0 0 1.5mm}
+.r p{font-size:9.5pt;line-height:1.35;margin:0}
+.r .f{font-size:10.5pt;margin-top:1mm}
+.sec{margin:5mm 0 3mm}
+svg text{font-family:Manrope;font-weight:700;font-size:10px;fill:#1b1a3a}
+</style>
+
+
+<section class="page">
+ <h1>Векторы:<br><mark>полная теория</mark></h1>
+ <p class="lead">Векторы появились в ЕГЭ в 2024 году, на экзамене дают задачи только из банка ФИПИ. Всё, что в них нужно, помещается на этих страницах.</p>
+
+ <h2 class="sec">Что такое <mark>вектор</mark></h2>
+ <div class="g2">
+  <div class="r"><h4>Определение</h4>
+   <svg class="pic" viewBox="0 0 120 50"><path d="M5 40H115M30 48V3" stroke="#bbb" stroke-width="1"/><path d="M45 32L75 8" stroke="#5b3df5" stroke-width="2.2"/><path d="M75 8l-9 2 5 5z" fill="#5b3df5"/><text x="52" y="16">a</text><circle cx="45" cy="32" r="2" fill="#1b1a3a"/></svg>
+   <p><b>Вектор</b> — направленный отрезок: у него есть начало и конец. \(\vec a\) — сам вектор, \(|\vec a|\) — его длина.</p></div>
+  <div class="r"><h4>Равные векторы</h4>
+   <svg class="pic" viewBox="0 0 120 50"><path d="M15 40L45 15M65 40L95 15" stroke="#5b3df5" stroke-width="2.2"/><path d="M45 15l-9 2 5 5zM95 15l-9 2 5 5z" fill="#5b3df5"/></svg>
+   <p>Векторы равны, если у них одинаковые длина и направление. Вектор можно переносить параллельно, он от этого не меняется.</p></div>
+ </div>
+
+ <h2 class="sec">Координаты <mark>вектора</mark></h2>
+ <div class="g2">
+  <div class="r"><h4>Устно, по клеткам</h4>
+   <svg class="pic" viewBox="0 0 120 50"><path d="M20 5V45M40 5V45M60 5V45M80 5V45M10 15H90M10 25H90M10 35H90" stroke="#ddd"/><path d="M40 35L60 15" stroke="#5b3df5" stroke-width="2.2"/><path d="M60 15l-9 2 5 5z" fill="#5b3df5"/><path d="M40 37H60M62 35V15" stroke="#1b1a3a" stroke-dasharray="2 2"/><text x="94" y="20">(2; 2)</text></svg>
+   <p>Считаем, на сколько клеток сдвинулись <b>вправо</b> (это \(x\)) и <b>вверх</b> (это \(y\)). Влево и вниз — с минусом.</p></div>
+  <div class="r"><h4>По формуле</h4>
+   <p>Если \(A(x_1;y_1)\), \(B(x_2;y_2)\), то</p>
+   <p class="f">\(\overrightarrow{AB}(x_2-x_1;\;y_2-y_1)\)</p>
+   <p style="margin-top:1mm">«Конец минус начало». Пример: \(A(1;1)\), \(B(2;3)\) → \(\overrightarrow{AB}(1;2)\).</p></div>
+ </div>
+
+ <h2 class="sec">Длина <mark>вектора</mark></h2>
+ <div class="g2">
+  <div class="r"><h4>По рисунку</h4>
+   <svg class="pic" viewBox="0 0 120 50"><path d="M40 44L60 6" stroke="#5b3df5" stroke-width="2.2"/><path d="M60 6l-8 4 5 4z" fill="#5b3df5"/><path d="M40 44H60V6" stroke="#1b1a3a" fill="none" stroke-dasharray="3 2"/><text x="47" y="50">1</text><text x="64" y="28">2</text></svg>
+   <p>Вектор — гипотенуза, сдвиги по клеткам — катеты. \(|\vec a|=\sqrt{1^2+2^2}=\sqrt5\).</p></div>
+  <div class="r"><h4>По формуле</h4>
+   <p class="f">\(\vec a(x;y)\;\Rightarrow\;|\vec a|=\sqrt{x^2+y^2}\)</p>
+   <p style="margin-top:1mm">Длина отрезка между точками: \(AB=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}\).</p></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Действия <mark>с векторами</mark></h2>
+ <div class="g2" style="margin-top:4mm">
+  <div class="r"><h4>Сложение: правило треугольника</h4>
+   <svg class="pic" viewBox="0 0 120 50"><path d="M15 44L45 10" stroke="#1b1a3a" stroke-width="2"/><path d="M45 10L100 30" stroke="#1b1a3a" stroke-width="2"/><path d="M15 44L100 30" stroke="#5b3df5" stroke-width="2.4"/><path d="M100 30l-9 -3 1 7z" fill="#5b3df5"/><text x="20" y="22">a</text><text x="74" y="15">b</text><text x="52" y="48">a+b</text></svg>
+   <p>Конец \(\vec a\) совмещаем с началом \(\vec b\). Сумма идёт из начала первого в конец второго.</p></div>
+  <div class="r"><h4>Сложение: правило параллелограмма</h4>
+   <svg class="pic" viewBox="0 0 120 50"><path d="M15 44L40 8M15 44L85 40M40 8L110 4M85 40L110 4" stroke="#1b1a3a" stroke-width="1.6" fill="none" stroke-dasharray="0"/><path d="M15 44L110 4" stroke="#5b3df5" stroke-width="2.4"/></svg>
+   <p>Откладываем оба вектора из одной точки. Сумма — диагональ параллелограмма из этой точки.</p></div>
+  <div class="r"><h4>Сложение по формуле</h4>
+   <p class="f">\(\vec a+\vec b=(x_1+x_2;\;y_1+y_2)\)</p>
+   <p style="margin-top:1mm">\(\vec a(1;2)+\vec b(2;-1)=(3;1)\).</p></div>
+  <div class="r"><h4>Вычитание</h4>
+   <p class="f">\(\vec a-\vec b=(x_1-x_2;\;y_1-y_2)\)</p>
+   <p style="margin-top:1mm">На рисунке \(\vec a-\vec b\) идёт из конца \(\vec b\) в конец \(\vec a\) (оба отложены из одной точки).</p></div>
+  <div class="r"><h4>Умножение на число</h4>
+   <p class="f">\(k\vec a=(kx;\;ky)\)</p>
+   <p style="margin-top:1mm">\(2\vec a(2;3)=(4;6)\). При \(k&lt;0\) вектор разворачивается. Длина умножается на \(|k|\).</p></div>
+  <div class="r"><h4>Противоположный вектор</h4>
+   <p>\(-\vec a\) той же длины, но смотрит в обратную сторону: \(-\vec a=(-x;-y)\). \(\overrightarrow{BA}=-\overrightarrow{AB}\).</p></div>
+ </div>
+
+ <div class="card tape" style="margin-top:6mm">
+  <h3>Как считать длину «\(\vec a-20\vec b\)»</h3>
+  <p>Сначала находим координаты всего выражения, потом длину. Пример: \(\vec a(41;0)\), \(\vec b(1;-1)\).</p>
+  <ol class="steps" style="margin-top:2mm;gap:1.5mm">
+   <li><b>1.</b><span>\(20\vec b=(20;-20)\), \(\vec a-20\vec b=(41-20;\;0+20)=(21;20)\).</span></li>
+   <li><b>2.</b><span>\(|\vec a-20\vec b|=\sqrt{21^2+20^2}=\sqrt{841}=29\).</span></li>
+  </ol><span class="ans">Ответ: 29</span>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Скалярное <mark>произведение</mark></h2>
+ <div class="g2" style="margin-top:4mm">
+  <div class="r"><h4>Через длины и угол</h4>
+   <svg class="pic" viewBox="0 0 120 50"><path d="M20 42H105M20 42L70 8" stroke="#5b3df5" stroke-width="2.2"/><path d="M36 42a16 16 0 0 0 -3 -9" stroke="#1b1a3a" fill="none" stroke-width="1.6"/><text x="38" y="38">φ</text></svg>
+   <p class="f">\(\vec a\cdot\vec b=|\vec a|\cdot|\vec b|\cdot\cos\varphi\)</p>
+   <p>\(\varphi\) — угол между векторами, отложенными из одной точки.</p></div>
+  <div class="r"><h4>Через координаты</h4>
+   <p class="f">\(\vec a\cdot\vec b=x_1x_2+y_1y_2\)</p>
+   <p style="margin-top:1mm">\(\vec a(1;2)\), \(\vec b(2;-1)\): \(1\cdot2+2\cdot(-1)=0\).</p>
+   <p style="margin-top:1mm">Ответ — <b>число</b>, а не вектор.</p></div>
+  <div class="r"><h4>Угол между векторами</h4>
+   <p class="f">\(\cos\varphi=\dfrac{x_1x_2+y_1y_2}{|\vec a|\cdot|\vec b|}\)</p>
+   <p>Это та же формула, просто выразили косинус.</p></div>
+  <div class="r"><h4>Знак скалярного</h4>
+   <p>\(&gt;0\) — угол острый, \(=0\) — <b>векторы перпендикулярны</b>, \(&lt;0\) — угол тупой.</p>
+   <p style="margin-top:1mm">\(\vec a\cdot\vec a=|\vec a|^2\).</p></div>
+ </div>
+
+ <h2 class="sec">Полезные <mark>мелочи</mark></h2>
+ <div class="g3">
+  <div class="r"><h4>Коллинеарные</h4><p>Лежат на параллельных прямых. Координаты пропорциональны: \(\frac{x_1}{x_2}=\frac{y_1}{y_2}\).</p></div>
+  <div class="r"><h4>Середина отрезка</h4><p class="f">\(M\left(\frac{x_1+x_2}2;\frac{y_1+y_2}2\right)\)</p></div>
+  <div class="r"><h4>Частые углы</h4><p>\(\cos0^\circ=1\), \(\cos60^\circ=\frac12\), \(\cos90^\circ=0\), \(\cos120^\circ=-\frac12\), \(\cos180^\circ=-1\).</p></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Разборы <mark>по типам</mark></h2>
+ <div class="g2" style="margin-top:4mm;gap:5mm">
+  <div class="card"><h3>Тип 1. Вектор по точкам</h3>
+   <p>\(A(1;-2)\), \(B(4;2)\). Найдите длину \(\overrightarrow{AB}\).</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm">
+    <li><b>1.</b><span>\(\overrightarrow{AB}(4-1;\;2+2)=(3;4)\).</span></li>
+    <li><b>2.</b><span>\(|\overrightarrow{AB}|=\sqrt{9+16}=5\).</span></li>
+   </ol><span class="ans">Ответ: 5</span></div>
+  <div class="card"><h3>Тип 2. Скалярное по координатам</h3>
+   <p>\(\vec a(3;-2)\), \(\vec b(4;5)\). Найдите \(\vec a\cdot\vec b\).</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm">
+    <li><b>1.</b><span>\(3\cdot4+(-2)\cdot5=12-10=2\).</span></li>
+   </ol><span class="ans">Ответ: 2</span></div>
+  <div class="card"><h3>Тип 3. Скалярное через угол</h3>
+   <p>\(|\vec a|=2\), \(|\vec b|=5\), угол \(60^\circ\). Найдите \(\vec a\cdot\vec b\).</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm">
+    <li><b>1.</b><span>\(2\cdot5\cdot\cos60^\circ=10\cdot\frac12=5\).</span></li>
+   </ol><span class="ans">Ответ: 5</span></div>
+  <div class="card"><h3>Тип 4. Косинус угла</h3>
+   <p>\(\vec a(3;4)\), \(\vec b(4;3)\). Найдите косинус угла между ними.</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm">
+    <li><b>1.</b><span>\(\vec a\cdot\vec b=12+12=24\), \(|\vec a|=|\vec b|=5\).</span></li>
+    <li><b>2.</b><span>\(\cos\varphi=\frac{24}{25}=0{,}96\).</span></li>
+   </ol><span class="ans">Ответ: 0,96</span></div>
+  <div class="card"><h3>Тип 5. Длина комбинации</h3>
+   <p>\(\vec a(1;2)\), \(\vec b(0;-2)\). Найдите \(|3\vec a+\vec b|\).</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm">
+    <li><b>1.</b><span>\(3\vec a+\vec b=(3+0;\;6-2)=(3;4)\).</span></li>
+    <li><b>2.</b><span>\(\sqrt{9+16}=5\).</span></li>
+   </ol><span class="ans">Ответ: 5</span></div>
+  <div class="card"><h3>Тип 6. Перпендикулярность</h3>
+   <p>При каком \(k\) векторы \(\vec a(2;k)\) и \(\vec b(3;-6)\) перпендикулярны?</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm">
+    <li><b>1.</b><span>\(\vec a\cdot\vec b=6-6k=0\).</span></li>
+    <li><b>2.</b><span>\(k=1\).</span></li>
+   </ol><span class="ans">Ответ: 1</span></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Частые <mark>ошибки</mark></h2>
+ <ol class="steps" style="gap:2mm">
+  <li><b>1.</b><span>Координаты вектора считают «начало минус конец». Правильно: <span class="ok">конец минус начало</span>.</span></li>
+  <li><b>2.</b><span>Длину суммы считают как сумму длин: <span class="bad">\(|\vec a+\vec b|\ne|\vec a|+|\vec b|\)</span>. Сначала координаты суммы, потом длина.</span></li>
+  <li><b>3.</b><span>Теряют минус при умножении: \(-20\cdot(-1)=\) <span class="ok">\(+20\)</span>.</span></li>
+  <li><b>4.</b><span>В скалярном произведении пишут вектор. Ответ — <span class="ok">одно число</span>.</span></li>
+  <li><b>5.</b><span>Угол между векторами берут не из одной точки. Сначала перенеси векторы так, чтобы начала совпали.</span></li>
+ </ol>
+
+ <h2 style="margin-top:7mm">Проверь <mark>себя</mark></h2>
+ <ol class="steps tasks" style="gap:4mm">
+  <li><b>1.</b><span>Найдите длину вектора \(\vec a(-6;8)\).</span></li>
+  <li><b>2.</b><span>\(A(-2;3)\), \(B(4;-5)\). Найдите длину вектора \(\overrightarrow{AB}\).</span></li>
+  <li><b>3.</b><span>При каком \(k\) векторы \(\vec a(2;-3)\) и \(\vec b(6;k)\) перпендикулярны?</span></li>
+  <li><b>4.</b><span>\(\vec a(7;-2)\), \(\vec b(-1;-6)\). Найдите длину вектора \(\vec a+\vec b\).</span></li>
+  <li><b>5.</b><span>\(|\vec a|=3\), \(|\vec b|=4\), угол между ними \(60^\circ\). Найдите \(\vec a\cdot\vec b\).</span></li>
+  <li><b>6.</b><span>Найдите угол между векторами \(\vec a(2;2)\) и \(\vec b(3;0)\). Ответ в градусах.</span></li>
+ </ol>
+ <p style="margin-top:3mm;font-size:9pt;color:var(--muted)"><b style="color:var(--ink)">Ответы:</b> 1) 10 &nbsp; 2) 10 &nbsp; 3) 4 &nbsp; 4) 10 &nbsp; 5) 6 &nbsp; 6) 45</p>
+
+ <div class="card yel" style="position:absolute;left:16mm;right:17mm;bottom:22mm;display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center">
+  <div>
+   <h3 style="font-size:14pt">Подпишись на мой Telegram-канал</h3>
+   <p>Там выходят разборы заданий ЕГЭ, новые конспекты и много полезных материалов. А если хочешь заниматься со мной, записывайся на пробное занятие.</p>
+  </div>
+  <div style="text-align:right;line-height:1.25"><p class="hand" style="color:var(--ink);font-size:15pt">канал</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/arsmath" style="color:inherit;text-decoration:none">t.me/arsmath</a></p><p class="hand" style="color:var(--ink);font-size:15pt;margin-top:1.5mm">запись на занятия</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/snmbound" style="color:inherit;text-decoration:none">t.me/snmbound</a></p></div>
+ </div>
+
+</section>
