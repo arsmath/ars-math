@@ -1,0 +1,169 @@
+<!-- n: 8 -->
+<!-- title: Производная и первообразная -->
+<!-- kind: full -->
+<!-- file: ege-08-proizvodnaya-polnyi.pdf -->
+<style>
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.5mm}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3.5mm}
+.r{border:2px solid var(--ink);border-radius:10px;padding:2.5mm 3mm;background:#fff;box-shadow:3px 3px 0 var(--ink)}
+.r h4{font-size:9.5pt;font-weight:800;text-transform:uppercase;letter-spacing:.02em;margin:0 0 1.5mm}
+.r svg.pic{display:block;width:100%;height:24mm;margin:0 0 1.5mm}
+.r p{font-size:9.5pt;line-height:1.35;margin:0}
+.r .f{font-size:10.5pt;margin-top:1mm}
+.sec{margin:5mm 0 3mm}
+svg.pic text{font-family:Manrope;font-weight:700;font-size:10px;fill:#1b1a3a}
+</style>
+
+
+<section class="page">
+ <h1>Производная:<br><mark>полная теория</mark></h1>
+ <p class="lead">Задание 8 решается устно, если понимать связь графика функции и графика её производной. Здесь вся теория из моей тетради: смыслы производной, таблица, первообразная и все типы задач с картинками.</p>
+
+ <h2 class="sec">График \(f(x)\) и график \(f'(x)\)</h2>
+ <div class="g2">
+  <div class="r"><h4>График обычной функции</h4>
+   <svg class="pic" viewBox="0 0 160 80" style="height:34mm"><path d="M4 40H156" stroke="#1b1a3a"/><path d="M8 40C20 10 30 4 40 4S60 20 80 40S100 76 120 76S140 60 152 40" fill="none" stroke="#5b3df5" stroke-width="2.2"/><circle cx="40" cy="4" r="3" fill="#1b1a3a"/><circle cx="120" cy="76" r="3" fill="#1b1a3a"/><text x="44" y="12">max, f′=0</text><text x="70" y="72">min, f′=0</text><text x="8" y="24" style="fill:#1a7f37">растёт</text><text x="70" y="24" style="fill:#c0392b">убывает</text><text x="128" y="56" style="fill:#1a7f37">растёт</text></svg>
+   <p>Функция <b>растёт</b> — производная положительна. <b>Убывает</b> — отрицательна. В точках max и min производная равна 0.</p></div>
+  <div class="r"><h4>График производной</h4>
+   <svg class="pic" viewBox="0 0 160 80" style="height:34mm"><path d="M4 40H156" stroke="#1b1a3a"/><path d="M8 70C30 70 30 10 60 10S90 70 110 70S140 30 152 20" fill="none" stroke="#5b3df5" stroke-width="2.2"/><circle cx="31" cy="40" r="3" fill="#1b1a3a"/><circle cx="89" cy="40" r="3" fill="#1b1a3a"/><circle cx="137" cy="40" r="3" fill="#1b1a3a"/><text x="20" y="54">min</text><text x="82" y="34">max</text><text x="130" y="54">min</text><text x="45" y="34" style="fill:#1a7f37">f растёт</text><text x="92" y="64" style="fill:#c0392b">f убывает</text></svg>
+   <p>Выше оси — \(f\) <b>растёт</b>, ниже оси — <b>убывает</b>. Точки пересечения с осью — экстремумы \(f\).</p></div>
+ </div>
+
+ <div class="g3" style="margin-top:3.5mm">
+  <div class="r"><h4>Точка максимума</h4><p>Производная меняет знак с <b>+</b> на <b>−</b>. На графике \(f\) — вершина горки.</p></div>
+  <div class="r"><h4>Точка минимума</h4><p>Производная меняет знак с <b>−</b> на <b>+</b>. На графике \(f\) — дно ямы.</p></div>
+  <div class="r"><h4>Касание оси</h4><p>Если \(f'\) касается оси и не меняет знак, экстремума в этой точке <b>нет</b>.</p></div>
+ </div>
+
+ <div class="card tape" style="margin-top:6mm">
+  <h3>Главное: смотри, какой график дан</h3>
+  <p>Дан \(f(x)\) — смотри, где он <b>растёт и убывает</b>. Дан \(f'(x)\) — смотри, где он <b>выше и ниже оси</b>. Половина ошибок в задании 8 — перепутали, какой график на рисунке.</p>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Геометрический <mark>смысл</mark></h2>
+ <div class="row" style="margin-top:4mm;gap:5mm;align-items:center">
+  <svg class="pic" viewBox="0 0 160 100" style="width:70mm">
+   <path d="M10 10V95M5 90H155" stroke="#1b1a3a"/>
+   <path d="M15 85C40 80 60 50 80 45S120 20 150 10" fill="none" stroke="#5b3df5" stroke-width="2"/>
+   <path d="M20 85L150 25" stroke="#1b1a3a" stroke-width="1.6"/>
+   <circle cx="80" cy="57" r="0" />
+   <path d="M50 71H110V43" fill="none" stroke="#c0392b" stroke-dasharray="3 2"/>
+   <text x="76" y="80">Δx</text><text x="113" y="60">Δy</text>
+   <path d="M40 90a14 14 0 0 0 -2 -6" stroke="#1b1a3a" fill="none"/><text x="44" y="86">α</text>
+  </svg>
+  <div style="flex:1">
+   <p class="f" style="font-size:13pt">\(f'(x_0)=k=\operatorname{tg}\alpha\)</p>
+   <p style="margin-top:2mm">Производная в точке касания равна угловому коэффициенту касательной и тангенсу угла наклона.</p>
+   <p style="margin-top:2mm"><b>По клеткам:</b> возьми на касательной две точки в узлах сетки. \(k=\frac{\Delta y}{\Delta x}\). Касательная идёт вверх — \(k&gt;0\), вниз — \(k&lt;0\).</p>
+  </div>
+ </div>
+
+ <div class="g3" style="margin-top:4mm">
+  <div class="r"><h4>Касательная ∥ оси x</h4><p>\(k=0\), значит \(f'(x_0)=0\). Это вершины и впадины графика.</p></div>
+  <div class="r"><h4>Касательная ∥ прямой</h4><p>Касательная параллельна \(y=kx+b\) → \(f'(x_0)=k\).</p></div>
+  <div class="r"><h4>Тупой угол</h4><p>\(\operatorname{tg}\alpha=-\operatorname{tg}\beta\), где \(\beta=180^\circ-\alpha\). Знак производной минус.</p></div>
+ </div>
+
+ <h2 class="sec">Две <mark>прямые</mark></h2>
+ <p class="muted" style="margin:-1mm 0 2mm">\(y_1=k_1x+b_1\), \(y_2=k_2x+b_2\)</p>
+ <div class="g3">
+  <div class="r"><h4>Совпадают</h4><p>\(k_1=k_2\) и \(b_1=b_2\)</p></div>
+  <div class="r"><h4>Параллельны</h4><p>\(k_1=k_2\), \(b_1\ne b_2\). Пример: \(y=2x+7\) и \(y=2x-5\).</p></div>
+  <div class="r"><h4>Пересекаются</h4><p>\(k_1\ne k_2\). Пример: \(y=2x+7\) и \(y=3x+7\).</p></div>
+ </div>
+
+ <div class="r" style="margin-top:3.5mm"><h4>Условие касания графика и прямой \(y=kx+b\)</h4>
+  <p class="f">\(\begin{cases}f'(x_0)=k\\ f(x_0)=kx_0+b\end{cases}\)</p>
+  <p>Наклоны равны, и точка лежит на обоих графиках. Из первого уравнения находим \(x_0\), из второго — неизвестный параметр.</p></div>
+</section>
+
+<section class="page">
+ <h2>Физический смысл и <mark>таблица</mark></h2>
+ <div class="g2" style="margin-top:4mm">
+  <div class="r"><h4>Физический смысл</h4>
+   <p class="f">\(S'(t)=v(t)\), \(v'(t)=a(t)\)</p>
+   <p>Производная пути — скорость, производная скорости — ускорение.</p>
+   <p style="margin-top:1mm">\(x(t)=t^2-4t+3\): \(v=2t-4\), при \(t=5\) \(v=6\).</p></div>
+  <div class="r"><h4>Правила</h4>
+   <p>\((U+V)'=U'+V'\), \((CU)'=CU'\)<br>\((UV)'=U'V+UV'\)<br>\(\left(\frac UV\right)'=\frac{U'V-UV'}{V^2}\)<br>\((U(V))'=U'(V)\cdot V'\)</p></div>
+ </div>
+ <table class="cheat tight" style="margin-top:4mm">
+  <tr><td>\(C'=0\)</td><td>\(x'=1\)</td><td>\((Cx)'=C\)</td><td>\((x^n)'=nx^{n-1}\)</td></tr>
+  <tr><td>\((\sqrt x)'=\dfrac1{2\sqrt x}\)</td><td>\(\left(\dfrac1x\right)'=-\dfrac1{x^2}\)</td><td>\((\sin x)'=\cos x\)</td><td>\((\cos x)'=-\sin x\)</td></tr>
+  <tr><td>\((\operatorname{tg}x)'=\dfrac1{\cos^2x}\)</td><td>\((\operatorname{ctg}x)'=-\dfrac1{\sin^2x}\)</td><td>\((e^x)'=e^x\)</td><td>\((a^x)'=a^x\ln a\)</td></tr>
+  <tr><td>\((\ln x)'=\dfrac1x\)</td><td colspan="3">\((\log_ax)'=\dfrac1{x\ln a}\)</td></tr>
+ </table>
+
+ <h2 class="sec"><mark>Первообразная</mark></h2>
+ <div class="g2">
+  <div class="r"><h4>Определение</h4>
+   <p class="f">\(F'(x)=f(x)\)</p>
+   <p>Первообразная — функция, производная которой равна \(f\). \(F=\frac{x^3}3\), \(f=x^2\), \(f'=2x\).</p></div>
+  <div class="r"><h4>Дан график \(F(x)\)</h4>
+   <p>\(F\) для \(f\) — то же, что \(f\) для \(f'\). Где \(F\) растёт — \(f&gt;0\), где убывает — \(f&lt;0\). Нули \(f\) — вершины и впадины \(F\).</p></div>
+ </div>
+ <div class="row" style="margin-top:3.5mm;gap:5mm;align-items:center">
+  <svg class="pic" viewBox="0 0 140 80" style="width:56mm"><path d="M10 72H135M20 78V5" stroke="#1b1a3a"/><path d="M40 72V30C60 10 80 50 110 18V72Z" fill="#cfc6ff"/><path d="M25 45C40 25 60 12 70 30S95 30 125 10" fill="none" stroke="#5b3df5" stroke-width="2"/><text x="37" y="80">a</text><text x="108" y="80">b</text></svg>
+  <div style="flex:1">
+   <p><b>Формула Ньютона–Лейбница.</b> Площадь под графиком \(f\) от \(a\) до \(b\):</p>
+   <p class="f" style="font-size:13pt">\(S=F(b)-F(a)\)</p>
+   <p>Если дан график \(F\), просто считываем два значения и вычитаем.</p>
+  </div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Разборы <mark>по типам</mark></h2>
+ <div class="g2" style="margin-top:4mm;gap:5mm">
+  <div class="card"><h3>Тип 1. Дан \(f(x)\), знак \(f'\)</h3>
+   <p>На графике \(f\) отмечены 7 точек. В скольких из них \(f'&gt;0\)?</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(f'&gt;0\) там, где график идёт вверх.</span></li><li><b>2.</b><span>Считаем точки на возрастающих участках. Вершины не считаем: там \(f'=0\).</span></li></ol></div>
+  <div class="card"><h3>Тип 2. Дан \(f'(x)\), экстремумы</h3>
+   <p>Дан график \(f'\). Найдите точку максимума \(f\).</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>Ищем, где график \(f'\) пересекает ось сверху вниз (с + на −).</span></li><li><b>2.</b><span>Абсцисса этой точки — ответ.</span></li></ol></div>
+  <div class="card"><h3>Тип 3. Касательная по клеткам</h3>
+   <p>Касательная проходит через \((-2;1)\) и \((2;7)\). Найдите \(f'(x_0)\).</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(\Delta y=6\), \(\Delta x=4\).</span></li><li><b>2.</b><span>\(k=\frac64=1{,}5\).</span></li></ol><span class="ans">Ответ: 1,5</span></div>
+  <div class="card"><h3>Тип 4. Физический смысл</h3>
+   <p>\(x(t)=\frac13t^3-2t^2+5t\). Найдите скорость при \(t=4\).</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(v=t^2-4t+5\).</span></li><li><b>2.</b><span>\(16-16+5=5\).</span></li></ol><span class="ans">Ответ: 5</span></div>
+  <div class="card"><h3>Тип 5. Касательная ∥ прямой</h3>
+   <p>Прямая \(y=3x+1\) параллельна касательной к \(f(x)=x^2-5x+2\). Найдите абсциссу точки касания.</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(f'=2x-5=3\).</span></li><li><b>2.</b><span>\(x_0=4\).</span></li></ol><span class="ans">Ответ: 4</span></div>
+  <div class="card"><h3>Тип 6. Площадь через \(F\)</h3>
+   <p>\(F(x)=x^3-3x^2+5\) — первообразная \(f\). Найдите площадь под графиком \(f\) на \([3;4]\).</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(F(4)=64-48+5=21\), \(F(3)=27-27+5=5\).</span></li><li><b>2.</b><span>\(S=21-5=16\).</span></li></ol><span class="ans">Ответ: 16</span></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Частые <mark>ошибки</mark></h2>
+ <ol class="steps" style="gap:2mm">
+  <li><b>1.</b><span>Путают графики: на рисунке \(f'\), а ищут, где «растёт». Для \(f'\) смотри <span class="ok">знак (выше/ниже оси)</span>.</span></li>
+  <li><b>2.</b><span>В ответ пишут значение функции, а спрашивают <span class="ok">точку</span> (абсциссу).</span></li>
+  <li><b>3.</b><span>Касательная идёт вниз, а \(k\) записывают с плюсом. <span class="ok">Вниз — минус</span>.</span></li>
+  <li><b>4.</b><span>Считают \(\Delta x\) и \(\Delta y\) по точкам, которые не в узлах сетки.</span></li>
+ </ol>
+
+ <h2 style="margin-top:5mm">Проверь <mark>себя</mark></h2>
+ <ol class="steps tasks" style="gap:2.5mm">
+  <li><b>1.</b><span>\(f'(x)\) меняет знак с − на + в точке \(x=3\). Это максимум или минимум? Запишите 1 для максимума, 2 для минимума.</span></li>
+  <li><b>2.</b><span>Касательная проходит через точки \((0;4)\) и \((2;-2)\). Найдите \(f'(x_0)\).</span></li>
+  <li><b>3.</b><span>\(x(t)=t^2-6t+10\). В какой момент скорость равна 4?</span></li>
+  <li><b>4.</b><span>Касательная к \(f(x)=x^2+4x\) параллельна оси абсцисс. Найдите абсциссу точки касания.</span></li>
+  <li><b>5.</b><span>Найдите \(f'(1)\), если \(f(x)=3x^4-2x\).</span></li>
+  <li><b>6.</b><span>\(F(x)=x^2+x\) — первообразная \(f\). Найдите \(F(3)-F(1)\).</span></li>
+ </ol>
+ <p style="margin-top:3mm;font-size:9pt;color:var(--muted)"><b style="color:var(--ink)">Ответы:</b> 1) 2 &nbsp; 2) −3 &nbsp; 3) 5 &nbsp; 4) −2 &nbsp; 5) 10 &nbsp; 6) 10</p>
+
+ <div class="card yel" style="margin-top:6mm;display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center">
+  <div>
+   <h3 style="font-size:14pt">Подпишись на мой Telegram-канал</h3>
+   <p>Там выходят разборы заданий ЕГЭ, новые конспекты и много полезных материалов. А если хочешь заниматься со мной, записывайся на пробное занятие.</p>
+  </div>
+  <div style="text-align:right;line-height:1.25"><p class="hand" style="color:var(--ink);font-size:15pt">канал</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/arsmath" style="color:inherit;text-decoration:none">t.me/arsmath</a></p><p class="hand" style="color:var(--ink);font-size:15pt;margin-top:1.5mm">запись на занятия</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/snmbound" style="color:inherit;text-decoration:none">t.me/snmbound</a></p></div>
+ </div>
+
+</section>

@@ -1,10 +1,10 @@
 [
  {
   "n": 1,
-  "title": "Планиметрия: полная теория",
+  "title": "Планиметрия",
   "file": "ege-01-planimetriya-polnyi.pdf",
   "pages": 7,
-  "kb": 842,
+  "kb": 838,
   "kind": "full"
  },
  {
@@ -17,10 +17,10 @@
  },
  {
   "n": 2,
-  "title": "Векторы: полная теория",
+  "title": "Векторы",
   "file": "ege-02-vektory-polnyi.pdf",
   "pages": 5,
-  "kb": 696,
+  "kb": 690,
   "kind": "full"
  },
  {
@@ -33,10 +33,10 @@
  },
  {
   "n": 3,
-  "title": "Стереометрия: полная теория",
+  "title": "Стереометрия",
   "file": "ege-03-stereometriya-polnyi.pdf",
   "pages": 5,
-  "kb": 672,
+  "kb": 668,
   "kind": "full"
  },
  {
@@ -49,10 +49,10 @@
  },
  {
   "n": 4,
-  "title": "Вероятность: полная теория",
+  "title": "Вероятность",
   "file": "ege-04-veroyatnost-polnyi.pdf",
   "pages": 5,
-  "kb": 624,
+  "kb": 620,
   "kind": "full"
  },
  {
@@ -65,10 +65,10 @@
  },
  {
   "n": 5,
-  "title": "Вероятность посложнее: полная теория",
+  "title": "Вероятность посложнее",
   "file": "ege-05-veroyatnost-polnyi.pdf",
   "pages": 5,
-  "kb": 673,
+  "kb": 672,
   "kind": "full"
  },
  {
@@ -81,10 +81,10 @@
  },
  {
   "n": 6,
-  "title": "Уравнения: полная теория",
+  "title": "Уравнения",
   "file": "ege-06-uravneniya-polnyi.pdf",
   "pages": 5,
-  "kb": 715,
+  "kb": 710,
   "kind": "full"
  },
  {
@@ -97,10 +97,10 @@
  },
  {
   "n": 7,
-  "title": "Вычисления: полная теория",
+  "title": "Вычисления",
   "file": "ege-07-vychisleniya-polnyi.pdf",
   "pages": 5,
-  "kb": 759,
+  "kb": 754,
   "kind": "full"
  },
  {
@@ -110,6 +110,14 @@
   "pages": 4,
   "kb": 649,
   "kind": "konspekt"
+ },
+ {
+  "n": 8,
+  "title": "Производная и первообразная",
+  "file": "ege-08-proizvodnaya-polnyi.pdf",
+  "pages": 5,
+  "kb": 719,
+  "kind": "full"
  },
  {
   "n": 8,
