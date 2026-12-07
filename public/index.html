@@ -1884,7 +1884,7 @@ function lockedCard(n){const d=document.createElement('article');d.className='ta
  d.querySelector('button').onclick=toPrice;return d}
 
 function taskCard(t,o={}){const n=t.n,p2=n>12;const d=document.createElement('article');d.className='task'+(p2?' p2':'');
- d.innerHTML=`<div class="no">${n}</div><div class="topic">Задание ${n} · ${TOP[n]}${NEW[n]?' · <span class="new">новое в 2027</span>':''}${t.gen?` · <span class="new">аналог${t.type?': '+t.type.toLowerCase():''}</span>`:''}${p2?` · до ${t.max||MAXP[n]} баллов`:''}${t.src?` · <span class="src">${esc(t.src)}</span>`:''}</div>
+ d.innerHTML=`<div class="no">${n}</div><div class="topic">Задание ${n} · ${t.grp?esc(t.grp):TOP[n]}${NEW[n]?' · <span class="new">новое в 2027</span>':''}${t.gen?` · <span class="new">аналог${t.type?': '+t.type.toLowerCase():''}</span>`:''}${p2?` · до ${t.max||MAXP[n]} баллов`:''}${t.src?` · <span class="src">${esc(t.src)}</span>`:''}</div>
  <div class="q">${t.q}</div>${t.svg||''}
  ${p2?`<div class="answer"><span class="note">Решение пишешь на листке, как на экзамене.</span></div>`:`<div class="answer"><label for="a_${t.id}">Ответ:</label><input class="ans" id="a_${t.id}" inputmode="decimal" autocomplete="off" maxlength="10"><span class="verdict" aria-live="polite"></span></div>`}
  <div class="tools"></div><div class="sol" hidden></div>`;

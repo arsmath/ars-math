@@ -475,6 +475,18 @@ p1(12, r'Найдите точку минимума функции $y=(x-5)^2e^{
    r'$y^\prime=e^x\left(2(x-5)+(x-5)^2\right)=e^x(x-5)(x-3)$. Производная меняет знак с «−» на «+» при $x=5$: это точка минимума.')
 p1(12, r'Найдите наименьшее значение функции $y=x+\dfrac{36}{x}$ на отрезке $[1;\,9]$.', 12,
    r'$y^\prime=1-\dfrac{36}{x^2}=0$, $x=6$. $y(1)=37$, $y(6)=12$, $y(9)=13$. Наименьшее: $12$.')
+# ---------- задачи из курса Арсения: bank/course/nNN.py ----------
+# Если номер есть в курсе, его задачи заменяют написанные выше: там все прототипы и авторские решения.
+CD = os.path.join(HERE, 'course')
+for fn in sorted(os.listdir(CD)) if os.path.isdir(CD) else []:
+    if not re.fullmatch(r'n\d\d\.py', fn): continue
+    m = {}
+    exec(open(os.path.join(CD, fn), encoding='utf-8').read(), m)
+    n = m['N']
+    T = [t for t in T if t['n'] != n]
+    for grp, q, a, sol in m['TASKS']:
+        T.append({'n': n, 'grp': grp, 'q': q, 'a': a, 'sol': sol})
+T.sort(key=lambda t: t['n'])   # стабильно: внутри номера порядок сохраняется
 # номера и id заново, по порядку
 _cnt = {}
 for t in T:
@@ -490,7 +502,7 @@ variants = []
 NV = min(len(by[n]) for n in range(1, 20))
 for k in range(NV):
     variants.append({'id': f'v{k+1}', 'title': f'Пробник №{k+1}', 'free': k == 0,
-                     'tasks': [by[n][k] for n in range(1, 20)]})
+                     'tasks': [by[n][k * len(by[n]) // NV] for n in range(1, 20)]})   # берём из разных прототипов
 
 # проверки
 for t in T:
