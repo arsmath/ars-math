@@ -1,0 +1,101 @@
+<!-- n: 9 -->
+<!-- title: Прикладные задачи -->
+<!-- file: ege-09-prikladnye.pdf -->
+
+<section class="page">
+ <h1>Прикладные задачи:<br><mark>подставь и реши</mark></h1>
+ <p class="hand" style="position:absolute;right:20mm;top:31mm;transform:rotate(-4deg);text-align:right">физику знать<br>не нужно ↘</p>
+ <p class="lead">Говорят, в девятом задании теории нет: подставил числа — и всё. Но подставлять приходится в уравнения и неравенства, которые ещё надо решить.</p>
+
+ <h2 style="margin-top:5mm">Алгоритм <mark>на любую задачу</mark></h2>
+ <ol class="steps" style="gap:1.6mm">
+  <li><b>1.</b><span>Выпиши формулу и подставь все известные числа. Неизвестной останется одна буква.</span></li>
+  <li><b>2.</b><span>Посмотри на слова: «равно» → уравнение, «не менее», «не больше», «превышает» → неравенство.</span></li>
+  <li><b>3.</b><span>Реши и выбери ответ по смыслу: время положительно, «наибольшее» — конец промежутка.</span></li>
+ </ol>
+
+ <style>table.cheat.tight td{padding:1.1mm 2mm}</style>
+ <h2 style="margin-top:3.5mm">Шесть <mark>видов формул</mark></h2>
+ <div class="card tape" style="margin-top:4mm"><table class="cheat tight" style="table-layout:fixed">
+  <tr><td>Квадратная \(h=2+13t-5t^2\)</td><td>дискриминант или Виета</td></tr>
+  <tr><td>Дробь \(U=\dfrac{\varepsilon R}{R+r}\)</td><td>крест-накрест, знаменатель \(&gt;0\)</td></tr>
+  <tr><td>Корень \(l=\sqrt{2Rh}\)</td><td>обе части в квадрат</td></tr>
+  <tr><td>Степень \(m=m_0\cdot2^{-t/T}\)</td><td>одно основание, приравнять показатели</td></tr>
+  <tr><td>Логарифм \(A=\alpha vT\log_2\frac{p_2}{p_1}\)</td><td>найти логарифм, потом по определению</td></tr>
+  <tr><td>Синус, косинус \(t=\frac{2v_0\sin\alpha}g\)</td><td>найти \(\sin\alpha\), угол по таблице</td></tr>
+ </table></div>
+</section>
+
+<section class="page">
+ <h2>Квадратные <mark>уравнения</mark></h2>
+ <div class="grid2">
+  <div class="card"><h3>Дискриминант</h3><p>\(ax^2+bx+c=0\)<br>\(D=b^2-4ac\), \(x=\dfrac{-b\pm\sqrt D}{2a}\)</p></div>
+  <div class="card"><h3>Теорема Виета</h3><p>\(x_1+x_2=-\dfrac ba\), \(x_1x_2=\dfrac ca\)</p><p class="small muted" style="margin-top:1mm">Сначала раздели на \(a\), чтобы было \(t^2+\ldots\)</p></div>
+ </div>
+
+ <h2 style="margin-top:7mm">Метод <mark>интервалов</mark></h2>
+ <div class="card">
+  <ol class="steps" style="gap:1.5mm">
+   <li><b>1.</b><span>Перенеси всё в одну сторону, приведи к общему знаменателю.</span></li>
+   <li><b>2.</b><span>Найди нули числителя и знаменателя, отметь на прямой. Нули знаменателя — всегда выколотые, нули числителя закрашены, если неравенство нестрогое.</span></li>
+   <li><b>3.</b><span>Расставь знаки: подставь число из крайнего правого промежутка, дальше знаки чередуются (кроме корней чётной кратности).</span></li>
+   <li><b>4.</b><span>Выбери промежутки с нужным знаком.</span></li>
+  </ol>
+  <svg viewBox="0 0 300 50" style="width:100%;margin-top:3mm" font-family="Manrope" font-weight="700" font-size="11">
+   <path d="M10 30H290" stroke="#1b1a3a" stroke-width="2"/><path d="M285 25l7 5-7 5" fill="none" stroke="#1b1a3a" stroke-width="2"/>
+   <path d="M90 30H210" stroke="#5b3df5" stroke-width="5" opacity=".5"/>
+   <circle cx="90" cy="30" r="5" fill="#1b1a3a"/><circle cx="210" cy="30" r="5" fill="#1b1a3a"/>
+   <text x="84" y="48">0,6</text><text x="206" y="48">2</text>
+   <text x="45" y="20">+</text><text x="146" y="20">−</text><text x="250" y="20">+</text>
+  </svg>
+  <p class="small muted">\(5t^2-13t+6\le0\): корни \(0{,}6\) и \(2\), нужен промежуток со знаком «−».</p>
+ </div>
+
+ <h2 style="margin-top:7mm">Разбираем <mark>типичные</mark></h2>
+ <div class="grid2">
+  <div class="card"><h3>Мяч выше 8 м</h3><p class="small">\(h=2+13t-5t^2\ge8\)</p><p style="margin-top:1mm">\(5t^2-13t+6\le0\), \(t\in[0{,}6;2]\)<br>\(2-0{,}6=1{,}4\) с</p></div>
+  <div class="card"><h3>Прибор перегреется</h3><p class="small">\(1300+98t-\frac{14}3t^2\le1720\)</p><p style="margin-top:1mm">\(t^2-21t+90\ge0\), корни 6 и 15<br>Отключить при \(t=6\)</p></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Ещё <mark>четыре сюжета</mark></h2>
+ <div class="grid2">
+  <div class="card"><h3>Дробь</h3><p class="small">\(\frac{115R}{R+0{,}6}\ge100\)</p><p style="margin-top:1mm">\(\frac{15R-60}{R+0{,}6}\ge0\), при \(R&gt;0\): \(R\ge4\)</p></div>
+  <div class="card"><h3>Степень</h3><p class="small">\(3=96\cdot2^{-t/3}\)</p><p style="margin-top:1mm">\(2^{-t/3}=\frac1{32}=2^{-5}\), \(t=15\)</p></div>
+  <div class="card"><h3>Логарифм</h3><p class="small">\(15960=13{,}3\cdot2\cdot300\log_2\frac{p_2}{1{,}75}\)</p><p style="margin-top:1mm">\(\log_2\frac{p_2}{1{,}75}=2\), \(p_2=7\)</p></div>
+  <div class="card"><h3>Синус</h3><p class="small">\(\frac{2\cdot21\sin\alpha}{10}\ge2{,}1\)</p><p style="margin-top:1mm">\(\sin\alpha\ge\frac12\), \(\alpha=30^\circ\)</p></div>
+ </div>
+
+ <h2 style="margin-top:7mm">Где теряют <mark>балл</mark></h2>
+ <ol class="steps" style="gap:2mm">
+  <li><b>1.</b><span>Не отбрасывают лишний корень: время <span class="ok">не бывает отрицательным</span>, а автомобиль после остановки не едет.</span></li>
+  <li><b>2.</b><span>Путают единицы: просят в метрах, а посчитали в километрах.</span></li>
+  <li><b>3.</b><span>«Сколько секунд мяч выше 8 м» — это <span class="ok">длина промежутка</span>, а не его конец.</span></li>
+  <li><b>4.</b><span>Делят неравенство на отрицательное число и <span class="bad">не меняют знак</span>.</span></li>
+ </ol>
+
+ <div class="card yel" style="position:absolute;left:16mm;right:17mm;bottom:22mm;display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center">
+  <div>
+   <h3 style="font-size:14pt">Подпишись на мой Telegram-канал</h3>
+   <p>Там выходят разборы заданий ЕГЭ, новые конспекты и много полезных материалов. А если хочешь заниматься со мной, записывайся на пробное занятие.</p>
+  </div>
+  <div style="text-align:right;line-height:1.25"><p class="hand" style="color:var(--ink);font-size:15pt">канал</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/arsmath" style="color:inherit;text-decoration:none">t.me/arsmath</a></p><p class="hand" style="color:var(--ink);font-size:15pt;margin-top:1.5mm">запись на занятия</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/snmbound" style="color:inherit;text-decoration:none">t.me/snmbound</a></p></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Проверь <mark>себя</mark></h2>
+ <p class="muted" style="margin:-3mm 0 7mm">Шесть задач в формате ЕГЭ. Ответ впиши в клетки справа, а потом сверься с ответами внизу страницы.</p>
+ <ol class="steps tasks" style="gap:5mm">
+  <li><b>1.</b><span>Высота над землёй подброшенного вверх мяча меняется по закону \(h(t)=1+11t-5t^2\). Сколько секунд мяч будет находиться на высоте не менее 3 метров?</span></li>
+  <li><b>2.</b><span>Сила тока \(I=\frac UR\), напряжение 220 В. Предохранитель плавится при токе больше 4 А. Какое наименьшее сопротивление (в Ом) может быть у прибора?</span></li>
+  <li><b>3.</b><span>Масса изотопа меняется по закону \(m=m_0\cdot2^{-t/T}\), \(m_0=80\) мг, \(T=5\) мин. Через сколько минут масса станет 5 мг?</span></li>
+  <li><b>4.</b><span>Расстояние до горизонта \(l=\sqrt{2Rh}\), \(R=6400\) км. На какой высоте (в км) находится наблюдатель, если он видит горизонт на расстоянии 32 км?</span></li>
+  <li><b>5.</b><span>КПД \(\eta=\frac{T_1-T_2}{T_1}\cdot100\%\). При какой температуре \(T_1\) (в К) КПД будет 20%, если \(T_2=300\) К?</span></li>
+  <li><b>6.</b><span>Выручка \(r=p(100-10p)\) (тыс. руб.). Найдите наибольшую цену \(p\), при которой выручка составит 210 тыс. руб.</span></li>
+ </ol>
+ <div style="position:absolute;left:16mm;right:16mm;bottom:17mm;font-size:9pt;color:var(--muted)">
+  <b style="color:var(--ink)">Ответы:</b> 1) 1,8 &nbsp; 2) 55 &nbsp; 3) 20 &nbsp; 4) 0,08 &nbsp; 5) 375 &nbsp; 6) 7
+ </div>
+</section>

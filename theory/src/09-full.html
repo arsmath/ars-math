@@ -1,0 +1,173 @@
+<!-- n: 9 -->
+<!-- title: Прикладные задачи -->
+<!-- kind: full -->
+<!-- file: ege-09-prikladnye-polnyi.pdf -->
+<style>
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.5mm}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3.5mm}
+.r{border:2px solid var(--ink);border-radius:10px;padding:2.5mm 3mm;background:#fff;box-shadow:3px 3px 0 var(--ink)}
+.r h4{font-size:9.5pt;font-weight:800;text-transform:uppercase;letter-spacing:.02em;margin:0 0 1.5mm}
+.r svg.pic{display:block;width:100%;height:24mm;margin:0 0 1.5mm}
+.r p{font-size:9.5pt;line-height:1.35;margin:0}
+.r .f{font-size:10.5pt;margin-top:1mm}
+.sec{margin:5mm 0 3mm}
+svg.pic text{font-family:Manrope;font-weight:700;font-size:10px;fill:#1b1a3a}
+</style>
+
+
+<section class="page">
+ <h1>Прикладные задачи:<br><mark>полная теория</mark></h1>
+ <p class="lead">В задании 9 дана формула из физики или экономики. Её не надо понимать — надо подставить числа и решить получившееся уравнение или неравенство. Здесь вся теория для этого и разбор каждого вида формул из банка.</p>
+
+ <h2 class="sec">Как читать <mark>условие</mark></h2>
+ <div class="g3">
+  <div class="r"><h4>«равно», «достиг»</h4><p>Это уравнение. Подставили — решили.</p></div>
+  <div class="r"><h4>«не менее», «не ниже»</h4><p>Знак \(\ge\). «Не больше», «не превышает» — \(\le\).</p></div>
+  <div class="r"><h4>«наибольшее», «наименьшее»</h4><p>Ответ — конец промежутка, который получился в неравенстве.</p></div>
+ </div>
+
+ <div class="card tape" style="margin-top:6mm">
+  <h3>Алгоритм</h3>
+  <ol class="steps" style="margin-top:2mm;gap:1.5mm">
+   <li><b>1.</b><span>Выпиши формулу, подставь все числа. Неизвестной останется одна буква.</span></li>
+   <li><b>2.</b><span>Упрости: раздели на общий множитель, перенеси всё в одну часть.</span></li>
+   <li><b>3.</b><span>Реши уравнение или неравенство (ниже — как решать каждый вид).</span></li>
+   <li><b>4.</b><span>Выбери ответ по смыслу: время, длина, масса, сопротивление положительны.</span></li>
+  </ol>
+ </div>
+
+ <h2 class="sec">Квадратные <mark>уравнения</mark></h2>
+ <div class="g2">
+  <div class="r"><h4>Дискриминант</h4>
+   <p>\(ax^2+bx+c=0\)</p>
+   <p class="f">\(D=b^2-4ac,\quad x=\dfrac{-b\pm\sqrt D}{2a}\)</p></div>
+  <div class="r"><h4>Теорема Виета</h4>
+   <p class="f">\(x_1+x_2=-\dfrac ba,\quad x_1x_2=\dfrac ca\)</p>
+   <p>Удобнее при \(a=1\): сначала раздели уравнение на \(a\).</p></div>
+ </div>
+ <div class="r" style="margin-top:3.5mm"><h4>Формулы сокращённого умножения</h4>
+  <p>\(a^2-b^2=(a-b)(a+b)\), \((a\pm b)^2=a^2\pm2ab+b^2\). Пример: \(t^2-96t+2304=(t-48)^2\).</p></div>
+</section>
+
+<section class="page">
+ <h2>Метод <mark>интервалов</mark></h2>
+ <div class="g2" style="margin-top:4mm">
+  <div class="r"><h4>Простой метод</h4>
+   <ol class="steps" style="gap:1mm;font-size:9.5pt">
+    <li><b>1.</b><span>Нанеси на прямую нули множителей числителя и знаменателя. Нули знаменателя выколоты; нули числителя закрашены при нестрогом знаке.</span></li>
+    <li><b>2.</b><span>Расставь интервалы.</span></li>
+    <li><b>3.</b><span>Подставь число из каждого интервала и посмотри знак.</span></li>
+    <li><b>4.</b><span>Заштрихуй нужное.</span></li>
+   </ol></div>
+  <div class="r"><h4>Продвинутый метод</h4>
+   <ol class="steps" style="gap:1mm;font-size:9.5pt">
+    <li><b>1.</b><span>То же: нули на прямой.</span></li>
+    <li><b>2.</b><span>Знак на крайнем правом интервале — по старшим коэффициентам.</span></li>
+    <li><b>3.</b><span>Двигаясь влево, меняй знак в каждом нуле нечётной кратности. В нуле чётной кратности (скобка в квадрате) знак <b>не меняется</b>.</span></li>
+    <li><b>4.</b><span>Заштрихуй нужное.</span></li>
+   </ol></div>
+ </div>
+
+ <div class="r" style="margin-top:3.5mm"><h4>Пример: \(\dfrac{(1-x)(x+2)^2}{3-x}\le0\)</h4>
+  <svg class="pic" viewBox="0 0 300 54"><path d="M10 34H290" stroke="#1b1a3a" stroke-width="2"/><path d="M285 29l7 5-7 5" fill="none" stroke="#1b1a3a" stroke-width="2"/>
+   <path d="M150 34H230" stroke="#5b3df5" stroke-width="6" opacity=".45"/>
+   <circle cx="70" cy="34" r="5" fill="#5b3df5"/><circle cx="150" cy="34" r="5" fill="#1b1a3a"/><circle cx="230" cy="34" r="5" fill="#fff" stroke="#1b1a3a" stroke-width="2"/>
+   <text x="62" y="52">−2</text><text x="147" y="52">1</text><text x="227" y="52">3</text>
+   <text x="35" y="22">+</text><text x="108" y="22">+</text><text x="188" y="22">−</text><text x="258" y="22">+</text></svg>
+  <p>\(x=3\) — ноль знаменателя, выколот. \(x=-2\) — корень чётной кратности: знак не меняется, но точка подходит (там дробь равна 0). Ответ: \(x\in\{-2\}\cup[1;3)\).</p></div>
+
+ <div class="g3" style="margin-top:3.5mm">
+  <div class="r"><h4>Что значит «+» справа от 3</h4><p>При \(x&gt;3\) дробь положительна.</p></div>
+  <div class="r"><h4>Выколотая точка</h4><p>В ней знаменатель 0, делить нельзя.</p></div>
+  <div class="r"><h4>Закрашенная точка</h4><p>В ней дробь равна 0, при \(\le\) она подходит.</p></div>
+ </div>
+
+ <div class="card tape" style="margin-top:6mm">
+  <h3>Делишь на отрицательное — меняй знак</h3>
+  <p>\(-10p^2+190p-700\ge0\). Делим на \(-10\): \(p^2-19p+70\le0\). Знак неравенства развернулся.</p>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Виды <mark>формул</mark></h2>
+ <div class="g2" style="margin-top:4mm">
+  <div class="r"><h4>Дробно-рациональные</h4>
+   <p>\(U=\dfrac{\varepsilon R}{R+r}\), \(f=f_0\cdot\dfrac{c+u}{c-v}\)</p>
+   <p style="margin-top:1mm">Уравнение — крест-накрест. Неравенство — переносим всё влево, к общему знаменателю, метод интервалов. Знаменатель по смыслу положителен — тогда на него просто умножаем.</p></div>
+  <div class="r"><h4>Иррациональные</h4>
+   <p>\(l=\sqrt{2Rh}\), \(v=\sqrt{2la}\)</p>
+   <p style="margin-top:1mm">Возводим обе части в квадрат: \(96^2=2\cdot6400\cdot h\).</p></div>
+  <div class="r"><h4>Показательные</h4>
+   <p>\(m=m_0\cdot2^{-t/T}\), \(pV^k=\text{const}\)</p>
+   <p style="margin-top:1mm">Делим на коэффициент и приводим к одному основанию: \(2^{-t/3}=\frac1{32}=2^{-5}\). Дробная степень: возводим в обратную.</p></div>
+  <div class="r"><h4>Логарифмические</h4>
+   <p>\(A=\alpha vT\log_2\frac{p_2}{p_1}\)</p>
+   <p style="margin-top:1mm">Сначала находим сам логарифм: \(\log_2\frac{p_2}{1{,}75}=2\). Потом по определению: \(\frac{p_2}{1{,}75}=2^2\).</p></div>
+  <div class="r"><h4>Тригонометрические</h4>
+   <p>\(t=\frac{2v_0\sin\alpha}{g}\), \(Q=mv^2\sin^2\alpha\)</p>
+   <p style="margin-top:1mm">Находим \(\sin\alpha\) или \(\cos\alpha\), угол — по таблице. Угол острый: \(\sin\alpha=\frac12\Rightarrow\alpha=30^\circ\).</p></div>
+  <div class="r"><h4>Разное</h4>
+   <p>Рейтинги, КПД, линзы, выручка. Чаще всего это просто вычисление или линейное уравнение. Считай аккуратно и сокращай до умножения.</p></div>
+ </div>
+
+ <h2 class="sec">Значения <mark>синуса и косинуса</mark></h2>
+ <table class="cheat tight">
+  <tr><td><b>угол</b></td><td>\(30^\circ\)</td><td>\(45^\circ\)</td><td>\(60^\circ\)</td><td>\(90^\circ\)</td><td>\(120^\circ\)</td><td>\(150^\circ\)</td></tr>
+  <tr><td>\(\sin\)</td><td>\(\frac12\)</td><td>\(\frac{\sqrt2}2\)</td><td>\(\frac{\sqrt3}2\)</td><td>1</td><td>\(\frac{\sqrt3}2\)</td><td>\(\frac12\)</td></tr>
+  <tr><td>\(\cos\)</td><td>\(\frac{\sqrt3}2\)</td><td>\(\frac{\sqrt2}2\)</td><td>\(\frac12\)</td><td>0</td><td>\(-\frac12\)</td><td>\(-\frac{\sqrt3}2\)</td></tr>
+ </table>
+</section>
+
+<section class="page">
+ <h2>Разборы <mark>по типам</mark></h2>
+ <div class="g2" style="margin-top:4mm;gap:5mm">
+  <div class="card"><h3>Тип 1. Квадратное</h3>
+   <p>\(S=v_0t-\frac{at^2}2\), \(v_0=24\), \(a=3\). За какое время автомобиль проедет 90 м?</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(90=24t-1{,}5t^2\), \(t^2-16t+60=0\), \(t=6\) или \(10\).</span></li><li><b>2.</b><span>Остановка при \(t=\frac{24}3=8\), значит \(t=6\).</span></li></ol><span class="ans">Ответ: 6</span></div>
+  <div class="card"><h3>Тип 2. Квадратное неравенство</h3>
+   <p>\(T=1300+98t-\frac{14}3t^2\), прибор ломается выше 1720 К. Через какое наибольшее время отключить?</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(t^2-21t+90\ge0\), корни 6 и 15.</span></li><li><b>2.</b><span>1720 К достигается впервые при \(t=6\).</span></li></ol><span class="ans">Ответ: 6</span></div>
+  <div class="card"><h3>Тип 3. Дробь</h3>
+   <p>\(R_{\text{общ}}=\frac{60R_2}{60+R_2}\ge10\). Найдите наименьшее \(R_2\).</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(\frac{50R_2-600}{60+R_2}\ge0\).</span></li><li><b>2.</b><span>\(R_2\ge12\).</span></li></ol><span class="ans">Ответ: 12</span></div>
+  <div class="card"><h3>Тип 4. Корень</h3>
+   <p>\(l=\sqrt{\frac{Rh}{500}}\), \(R=6400\), \(l=64\). Найдите \(h\) (м).</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(4096=\frac{6400h}{500}\).</span></li><li><b>2.</b><span>\(h=\frac{4096\cdot500}{6400}=320\).</span></li></ol><span class="ans">Ответ: 320</span></div>
+  <div class="card"><h3>Тип 5. Логарифм</h3>
+   <p>\(t=\alpha RC\log_2\frac{U_0}U\), \(\alpha RC=38{,}4\), \(U_0=34\), \(t\ge76{,}8\). Наибольшее \(U\)?</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(\log_2\frac{34}U\ge2\), \(\frac{34}U\ge4\).</span></li><li><b>2.</b><span>\(U\le8{,}5\).</span></li></ol><span class="ans">Ответ: 8,5</span></div>
+  <div class="card"><h3>Тип 6. Тригонометрия</h3>
+   <p>\(Q=mv^2\sin^2\alpha\), \(m=2\), \(v=8\), \(Q=32\). Найдите \(2\alpha\).</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(\sin^2\alpha=\frac{32}{128}=\frac14\), \(\sin\alpha=\frac12\).</span></li><li><b>2.</b><span>\(\alpha=30^\circ\), \(2\alpha=60^\circ\).</span></li></ol><span class="ans">Ответ: 60</span></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Частые <mark>ошибки</mark></h2>
+ <ol class="steps" style="gap:2mm">
+  <li><b>1.</b><span>Оставляют отрицательный или лишний корень. Проверь <span class="ok">смысл</span>: время положительно, после остановки машина не едет.</span></li>
+  <li><b>2.</b><span>Делят неравенство на отрицательное и <span class="bad">не меняют знак</span>.</span></li>
+  <li><b>3.</b><span>Просят ответ в метрах, а считали в километрах. Читай последнюю строчку условия.</span></li>
+  <li><b>4.</b><span>«Сколько секунд выше 8 м» — нужна <span class="ok">длина промежутка</span>.</span></li>
+ </ol>
+
+ <h2 style="margin-top:5mm">Проверь <mark>себя</mark></h2>
+ <ol class="steps tasks" style="gap:2.5mm">
+  <li><b>1.</b><span>\(U=\frac{\varepsilon R}{R+r}\), \(\varepsilon=120\) В, \(r=2\) Ом. При каком \(R\) напряжение будет 100 В?</span></li>
+  <li><b>2.</b><span>\(v=\sqrt{2la}\), \(l=0{,}5\) км, \(v=100\) км/ч. Найдите \(a\).</span></li>
+  <li><b>3.</b><span>\(m=m_0\cdot2^{-t/T}\), \(m_0=64\), \(T=4\), \(m=4\). Найдите \(t\).</span></li>
+  <li><b>4.</b><span>\(A=\alpha vT\log_2\frac{p_2}{p_1}\), \(\alpha vT=5000\), \(p_1=2\), \(A=15000\). Найдите \(p_2\).</span></li>
+  <li><b>5.</b><span>\(t=\frac{2v_0\sin\alpha}g\), \(v_0=10\), \(g=10\), \(t\ge\sqrt3\). Наименьший угол \(\alpha\) (в градусах)?</span></li>
+  <li><b>6.</b><span>\(\frac1{d_1}+\frac1{d_2}=\frac1{f}\), \(f=30\), \(d_2=60\). Найдите \(d_1\).</span></li>
+ </ol>
+ <p style="margin-top:3mm;font-size:9pt;color:var(--muted)"><b style="color:var(--ink)">Ответы:</b> 1) 10 &nbsp; 2) 10000 &nbsp; 3) 16 &nbsp; 4) 16 &nbsp; 5) 60 &nbsp; 6) 60</p>
+
+ <div class="card yel" style="margin-top:6mm;display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center">
+  <div>
+   <h3 style="font-size:14pt">Подпишись на мой Telegram-канал</h3>
+   <p>Там выходят разборы заданий ЕГЭ, новые конспекты и много полезных материалов. А если хочешь заниматься со мной, записывайся на пробное занятие.</p>
+  </div>
+  <div style="text-align:right;line-height:1.25"><p class="hand" style="color:var(--ink);font-size:15pt">канал</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/arsmath" style="color:inherit;text-decoration:none">t.me/arsmath</a></p><p class="hand" style="color:var(--ink);font-size:15pt;margin-top:1.5mm">запись на занятия</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/snmbound" style="color:inherit;text-decoration:none">t.me/snmbound</a></p></div>
+ </div>
+
+</section>

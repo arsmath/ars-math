@@ -126,5 +126,21 @@
   "pages": 4,
   "kb": 645,
   "kind": "konspekt"
+ },
+ {
+  "n": 9,
+  "title": "Прикладные задачи",
+  "file": "ege-09-prikladnye-polnyi.pdf",
+  "pages": 5,
+  "kb": 719,
+  "kind": "full"
+ },
+ {
+  "n": 9,
+  "title": "Прикладные задачи",
+  "file": "ege-09-prikladnye.pdf",
+  "pages": 4,
+  "kb": 564,
+  "kind": "konspekt"
  }
 ]
