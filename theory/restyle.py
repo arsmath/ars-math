@@ -73,6 +73,10 @@ def build(name):
                     if 'myriad' not in s['font'].lower().replace(' ', '') or not s['text'].strip():
                         continue
                     r = fitz.Rect(s['bbox'])
+                    if 'видеокурс' in s['text']:      # старые ссылки на видеокурс (курс больше не продаётся) → «Пример»
+                        p.add_redact_annot(r)
+                        heads.append((pno, r, 'Пример'))
+                        continue
                     if s['size'] > 18:
                         title = (pno, r)
                     elif s['size'] >= 12:
@@ -129,7 +133,7 @@ def build(name):
             if hp != pno:
                 continue
             R = tr(r)
-            size = 10.5
+            size = 9 if text == 'Пример' else 10.5
             wdt = fx.text_length(text, fontsize=size)
             room = W - 2 * X0 - 8
             if wdt > room:
