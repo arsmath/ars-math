@@ -142,5 +142,21 @@
   "pages": 4,
   "kb": 564,
   "kind": "konspekt"
+ },
+ {
+  "n": 10,
+  "title": "Текстовые задачи",
+  "file": "ege-10-tekstovye-polnyi.pdf",
+  "pages": 5,
+  "kb": 638,
+  "kind": "full"
+ },
+ {
+  "n": 10,
+  "title": "Текстовые задачи",
+  "file": "ege-10-tekstovye.pdf",
+  "pages": 4,
+  "kb": 531,
+  "kind": "konspekt"
  }
 ]

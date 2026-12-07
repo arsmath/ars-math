@@ -1,0 +1,165 @@
+<!-- n: 10 -->
+<!-- title: Текстовые задачи -->
+<!-- kind: full -->
+<!-- file: ege-10-tekstovye-polnyi.pdf -->
+<style>
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.5mm}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3.5mm}
+.r{border:2px solid var(--ink);border-radius:10px;padding:2.5mm 3mm;background:#fff;box-shadow:3px 3px 0 var(--ink)}
+.r h4{font-size:9.5pt;font-weight:800;text-transform:uppercase;letter-spacing:.02em;margin:0 0 1.5mm}
+.r svg.pic{display:block;width:100%;height:24mm;margin:0 0 1.5mm}
+.r p{font-size:9.5pt;line-height:1.35;margin:0}
+.r .f{font-size:10.5pt;margin-top:1mm}
+.sec{margin:5mm 0 3mm}
+svg.pic text{font-family:Manrope;font-weight:700;font-size:10px;fill:#1b1a3a}
+</style>
+
+
+<section class="page">
+ <h1>Текстовые задачи:<br><mark>полная теория</mark></h1>
+ <p class="lead">В задании 10 главное — правильно прочитать условие и составить уравнение. Здесь все типы из банка: движение по прямой, по воде, по кругу, смеси, проценты, производительность и совместная работа. К каждому — схема и пример из моего курса.</p>
+
+ <h2 class="sec">Основные <mark>формулы</mark></h2>
+ <div class="g3">
+  <div class="r"><h4>Уравнение пути</h4><p class="f">\(S=v\cdot t\)</p><p>Путь = скорость · время. Отсюда \(t=\frac Sv\), \(v=\frac St\).</p></div>
+  <div class="r"><h4>Средняя скорость</h4><p class="f">\(v_{\text{ср}}=\dfrac{S_{\text{сумм}}}{t_{\text{сумм}}}\)</p><p>Весь путь на всё время.</p></div>
+  <div class="r"><h4>Работа</h4><p class="f">\(A=P\cdot t\)</p><p>Объём работы = производительность · время.</p></div>
+ </div>
+
+ <h2 class="sec">Как <mark>рисовать</mark></h2>
+ <div class="row" style="gap:5mm;align-items:center">
+  <svg class="pic" viewBox="0 0 200 90" style="width:80mm">
+   <path d="M10 45H190" stroke="#1b1a3a" stroke-width="1.6"/><circle cx="10" cy="45" r="3" fill="#1b1a3a"/><circle cx="190" cy="45" r="3" fill="#1b1a3a"/>
+   <path d="M12 42C60 0 140 0 188 42" fill="none" stroke="#5b3df5" stroke-width="2"/><path d="M182 36l7 6-9 1" fill="none" stroke="#5b3df5" stroke-width="2"/>
+   <path d="M12 48C60 90 140 90 188 48" fill="none" stroke="#1b1a3a" stroke-width="2"/><path d="M182 54l7-6-9-1" fill="none" stroke="#1b1a3a" stroke-width="2"/>
+   <text x="2" y="62">A</text><text x="186" y="62">B</text>
+   <text x="72" y="36">v=x, t=140/x</text><text x="62" y="60">v=x−4, t=140/(x−4)</text>
+  </svg>
+  <div style="flex:1">
+   <p>Над каждой стрелкой пишем три величины: \(v\), \(t\), \(S\). Одну обозначаем \(x\), вторую знаем из условия, третью выражаем.</p>
+   <p style="margin-top:2mm">Уравнение получается из того, что ещё не использовали: обычно разница во времени.</p>
+  </div>
+ </div>
+
+ <div class="card tape" style="margin-top:6mm">
+  <h3>Главное уравнение</h3>
+  <p class="f" style="font-size:13pt">\(t_{\text{медленного}}-t_{\text{быстрого}}=\text{разница во времени}\)</p>
+  <p style="margin-top:2mm">Если один приехал на 4 часа раньше, то время медленного больше на 4. Стоянку тоже считаем: «затратил столько же времени, но стоял 1 час» значит, что в движении он был на 1 час меньше.</p>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Квадратные уравнения и <mark>большие числа</mark></h2>
+ <div class="g2" style="margin-top:4mm">
+  <div class="r"><h4>Дискриминант</h4><p class="f">\(D=b^2-4ac,\ x=\dfrac{-b\pm\sqrt D}{2a}\)</p></div>
+  <div class="r"><h4>Теорема Виета</h4><p class="f">\(x_1+x_2=-\dfrac ba,\ x_1x_2=\dfrac ca\)</p><p>\(x^2-4x-140=0\): числа \(14\) и \(-10\).</p></div>
+ </div>
+ <div class="r" style="margin-top:3.5mm"><h4>Как извлечь корень из большого числа</h4>
+  <p>\(x^2+54x-3240=0\), \(D=15876\).</p>
+  <p style="margin-top:1mm">1) \(100^2=10000\), \(200^2=40000\) — корень между 100 и 200, ближе к 100. 2) \(120^2=14400\), \(130^2=16900\) — между 120 и 130, ближе к 130. 3) Число кончается на 6, значит корень кончается на 4 или 6: кандидаты 124 и 126. 4) Проверяем: \(126^2=15876\).</p></div>
+
+ <h2 class="sec">Движение по <mark>прямой</mark></h2>
+ <div class="g3">
+  <div class="r"><h4>Навстречу</h4><p>Скорость сближения \(v_1+v_2\). Встретились — вместе прошли весь путь.</p></div>
+  <div class="r"><h4>Вдогонку</h4><p>Скорость сближения \(v_1-v_2\). Догнал — прошли одинаковый путь.</p></div>
+  <div class="r"><h4>Половины пути</h4><p>Обозначь половину пути \(y\) — он сократится.</p></div>
+ </div>
+
+ <h2 class="sec">Движение по <mark>воде</mark></h2>
+ <div class="g3">
+  <div class="r"><h4>По течению</h4><p class="f">\(v+u\)</p></div>
+  <div class="r"><h4>Против течения</h4><p class="f">\(v-u\)</p></div>
+  <div class="r"><h4>Плот</h4><p>Своей скорости нет, плывёт со скоростью течения \(u\).</p></div>
+ </div>
+ <p class="muted" style="margin-top:2mm">\(v\) — скорость в неподвижной воде (собственная), \(u\) — скорость течения. Озеро — течения нет.</p>
+
+ <h2 class="sec">Движение по <mark>окружности</mark></h2>
+ <div class="r"><p>Двое стартуют в одном направлении — быстрый догоняет медленного со скоростью \(v_1-v_2\). Из диаметрально противоположных точек догонять надо полкруга, из одной точки до первого обгона — целый круг.</p></div>
+</section>
+
+<section class="page">
+ <h2>Смеси, сплавы и <mark>проценты</mark></h2>
+ <div class="r" style="margin-top:4mm"><h4>Схема для смесей</h4>
+  <p class="f" style="font-size:12pt">\(\text{доля}_1\cdot m_1+\text{доля}_2\cdot m_2=\text{доля}\cdot(m_1+m_2)\)</p>
+  <p>Слева — сколько чистого вещества в каждом растворе, справа — в смеси. Проценты переводим в доли: 12% → 0,12. Вода — раствор с долей 0, чистое вещество — с долей 1.</p></div>
+ <div class="g2" style="margin-top:3.5mm">
+  <div class="r"><h4>Две неизвестные концентрации</h4><p>Два условия — два уравнения. «Смешать равные массы»: \(x\cdot m+y\cdot m=c\cdot2m\), то есть \(x+y=2c\).</p></div>
+  <div class="r"><h4>Сушка</h4><p>Вода испаряется, сухое вещество остаётся. Сухого в винограде 18%, в изюме 81%: \(0{,}18x=0{,}81\cdot42\).</p></div>
+ </div>
+
+ <h2 class="sec"><mark>Проценты</mark></h2>
+ <div class="g3">
+  <div class="r"><h4>Увеличить на \(p\%\)</h4><p class="f">\(\times\left(1+\frac p{100}\right)\)</p></div>
+  <div class="r"><h4>Уменьшить на \(p\%\)</h4><p class="f">\(\times\left(1-\frac p{100}\right)\)</p></div>
+  <div class="r"><h4>Доли целого</h4><p>Доход семьи = 100%. Удвоить зарплату мужа — значит добавить его долю.</p></div>
+ </div>
+
+ <h2 class="sec">Производительность и <mark>совместная работа</mark></h2>
+ <div class="g2">
+  <div class="r"><h4>Таблица</h4>
+   <table class="cheat tight">
+    <tr><td></td><td>\(P\)</td><td>\(t\)</td><td>\(A\)</td></tr>
+    <tr><td>I</td><td>\(x+4\)</td><td>\(\frac{140}{x+4}\)</td><td>140</td></tr>
+    <tr><td>II</td><td>\(x\)</td><td>\(\frac{140}{x}\)</td><td>140</td></tr>
+   </table>
+   <p style="margin-top:1mm">Как в движении: \(t_{\text{медл}}-t_{\text{быстр}}=4\).</p></div>
+  <div class="r"><h4>Работают вместе</h4>
+   <p>Всю работу берём за 1. Производительность — \(\frac1t\).</p>
+   <p class="f">\(\dfrac1{t_1}+\dfrac1{t_2}=\dfrac1{t_{\text{вместе}}}\)</p>
+   <p>Насосы попарно: сложи все три уравнения — получишь удвоенную общую производительность.</p></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Разборы <mark>по типам</mark></h2>
+ <div class="g2" style="margin-top:4mm;gap:5mm">
+  <div class="card"><h3>Тип 1. Разница во времени</h3>
+   <p>140 км, первый на 4 км/ч быстрее и приехал на 4 ч раньше. Скорость первого?</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(\frac{140}{x-4}-\frac{140}x=4\).</span></li><li><b>2.</b><span>\(x^2-4x-140=0\), \(x=14\).</span></li></ol><span class="ans">Ответ: 14</span></div>
+  <div class="card"><h3>Тип 2. По воде со стоянкой</h3>
+   <p>775 км по течению, стоянка 5 ч, вернулся через 61 ч, скорость 28. Течение?</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>В пути 56 ч: \(\frac{775}{28+u}+\frac{775}{28-u}=56\).</span></li><li><b>2.</b><span>\(784-u^2=775\), \(u=3\).</span></li></ol><span class="ans">Ответ: 3</span></div>
+  <div class="card"><h3>Тип 3. Средняя скорость</h3>
+   <p>120 км со скоростью 60, 200 км — 100, 160 км — 120.</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>Время \(2+2+\frac43=\frac{16}3\) ч.</span></li><li><b>2.</b><span>\(\frac{480}{16/3}=90\).</span></li></ol><span class="ans">Ответ: 90</span></div>
+  <div class="card"><h3>Тип 4. Сплавы</h3>
+   <p>5% и 13% меди, второй на 9 кг тяжелее, вместе 11%. Масса третьего?</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(0{,}05m+0{,}13(m+9)=\)<br>\(=0{,}11(2m+9)\).</span></li><li><b>2.</b><span>\(m=4{,}5\), \(2m+9=18\).</span></li></ol><span class="ans">Ответ: 18</span></div>
+  <div class="card"><h3>Тип 5. Совместная работа</h3>
+   <p>Насосы: 1 ч, 1 ч 30 мин, 1 ч 48 мин. Вместе (мин)?</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(\frac1{60}+\frac1{90}+\frac1{108}=\frac{20}{540}\).</span></li><li><b>2.</b><span>\(=\frac1{27}\), вместе 27 мин.</span></li></ol><span class="ans">Ответ: 27</span></div>
+  <div class="card"><h3>Тип 6. Поезда</h3>
+   <p>Навстречу 70 и 50 км/ч, пассажирский 800 м, прошли мимо за 33 с. Длина скорого?</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(120\) км/ч \(=\frac{100}3\) м/с, за 33 с — 1100 м.</span></li><li><b>2.</b><span>\(1100-800=300\).</span></li></ol><span class="ans">Ответ: 300</span></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Частые <mark>ошибки</mark></h2>
+ <ol class="steps" style="gap:2mm">
+  <li><b>1.</b><span>Средняя скорость — <span class="ok">весь путь / всё время</span>, а <span class="bad">не полусумма скоростей</span>.</span></li>
+  <li><b>2.</b><span>Минуты не перевели в часы: \(1\) ч \(55\) мин \(=\frac{115}{60}\) ч.</span></li>
+  <li><b>3.</b><span>Перепутали, у кого время больше: больше у <span class="ok">медленного</span>.</span></li>
+  <li><b>4.</b><span>В ответ записали не то: спрашивают скорость второго, а нашли первого.</span></li>
+ </ol>
+
+ <h2 style="margin-top:5mm">Проверь <mark>себя</mark></h2>
+ <ol class="steps tasks" style="gap:2.5mm">
+  <li><b>1.</b><span>Из A в B (120 км) выехали два автомобиля. Первый на 10 км/ч быстрее и приехал на 1 ч раньше. Найдите скорость первого.</span></li>
+  <li><b>2.</b><span>Катер прошёл 48 км по течению и столько же против, затратив 10 ч. Течение 2 км/ч. Найдите собственную скорость.</span></li>
+  <li><b>3.</b><span>Смешали 3 л 40% раствора и 2 л воды. Концентрация (в %)?</span></li>
+  <li><b>4.</b><span>Цену повысили на 10%, затем ещё на 10%. На сколько процентов выросла цена?</span></li>
+  <li><b>5.</b><span>Двое делают работу за 6 ч, первый один — за 10 ч. За сколько часов сделает её второй?</span></li>
+  <li><b>6.</b><span>Первые 3 ч ехал 60 км/ч, следующие 120 км — со скоростью 40 км/ч. Средняя скорость?</span></li>
+ </ol>
+ <p style="margin-top:3mm;font-size:9pt;color:var(--muted)"><b style="color:var(--ink)">Ответы:</b> 1) 40 &nbsp; 2) 10 &nbsp; 3) 24 &nbsp; 4) 21 &nbsp; 5) 15 &nbsp; 6) 50</p>
+
+ <div class="card yel" style="margin-top:6mm;display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center">
+  <div>
+   <h3 style="font-size:14pt">Подпишись на мой Telegram-канал</h3>
+   <p>Там выходят разборы заданий ЕГЭ, новые конспекты и много полезных материалов. А если хочешь заниматься со мной, записывайся на пробное занятие.</p>
+  </div>
+  <div style="text-align:right;line-height:1.25"><p class="hand" style="color:var(--ink);font-size:15pt">канал</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/arsmath" style="color:inherit;text-decoration:none">t.me/arsmath</a></p><p class="hand" style="color:var(--ink);font-size:15pt;margin-top:1.5mm">запись на занятия</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/snmbound" style="color:inherit;text-decoration:none">t.me/snmbound</a></p></div>
+ </div>
+
+</section>
