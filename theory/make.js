@@ -7,7 +7,7 @@ const D = __dirname, OUT = path.join(D, '..', 'public', 'theory'), TMP = path.jo
 const MJ = path.join(D, '..', 'public', 'vendor', 'mathjax', 'tex-svg.js');
 
 const meta = (src, k) => (new RegExp('<!--\\s*' + k + ':\\s*(.*?)\\s*-->').exec(src) || [])[1] || '';
-const page = (n, title, body) => `<!doctype html><html lang="ru"><head><meta charset="utf-8">
+const page = (n, title, body, kind) => `<!doctype html><html lang="ru"><head><meta charset="utf-8">
 <link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../style.css">
 <script>window.MathJax={tex:{inlineMath:[['\\\\(','\\\\)']]},svg:{fontCache:'local'},startup:{typeset:true}}</script>
 <script src="${'file://' + MJ}"></script></head><body>${body}
@@ -15,20 +15,20 @@ const page = (n, title, body) => `<!doctype html><html lang="ru"><head><meta cha
 // шапка и подвал на каждой странице
 document.querySelectorAll('.page').forEach((p,i,all)=>{
  p.insertAdjacentHTML('afterbegin','<div class="top"><img class="brand" src="../arsinus-logo.png" alt="Arsinus"><span>ЕГЭ · профиль · задание ${n}</span></div>');
- p.insertAdjacentHTML('beforeend','<div class="foot"><span><b>${title}</b> · конспект к заданию ${n}</span><span>Тренажёр и другие конспекты: Arsinus в Telegram · '+(i+1)+' / '+all.length+'</span></div>')});
+ p.insertAdjacentHTML('beforeend','<div class="foot"><span><b>${title}</b> · ${kind === 'full' ? 'полная теория' : 'конспект'} к заданию ${n}</span><span>Тренажёр и другие конспекты: Arsinus в Telegram · '+(i+1)+' / '+all.length+'</span></div>')});
 </script></body></html>`;
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync(TMP, { recursive: true });
-  const files = fs.readdirSync(path.join(D, 'src')).filter(f => /^\d+\.html$/.test(f)).sort();
+  const files = fs.readdirSync(path.join(D, 'src')).filter(f => /^\d+(-full)?\.html$/.test(f)).sort();
   const browser = await chromium.launch();
   const index = [];
   for (const f of files) {
     const src = fs.readFileSync(path.join(D, 'src', f), 'utf8');
-    const n = +meta(src, 'n'), title = meta(src, 'title'), file = meta(src, 'file');
+    const n = +meta(src, 'n'), title = meta(src, 'title'), file = meta(src, 'file'), kind = meta(src, 'kind') || 'konspekt';
     if (!n || !title || !/^[a-z0-9-]+\.pdf$/.test(file)) throw new Error(f + ': нужны комментарии n, title и file (латиница, .pdf)');
     const tmp = path.join(TMP, f);
-    fs.writeFileSync(tmp, page(n, title, src));
+    fs.writeFileSync(tmp, page(n, title, src, kind));
     const p = await browser.newPage();
     const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.goto('file://' + tmp);
@@ -42,7 +42,7 @@ document.querySelectorAll('.page').forEach((p,i,all)=>{
     await p.pdf({ path: path.join(OUT, file), format: 'A4', printBackground: true, preferCSSPageSize: true });
     await p.close();
     const kb = Math.round(fs.statSync(path.join(OUT, file)).size / 1024);
-    index.push({ n, title, file, pages, kb });
+    index.push({ n, title, file, pages, kb, kind });
     console.log(`  задание ${n}: ${file} (${pages} стр., ${kb} КБ)`);
   }
   await browser.close();
