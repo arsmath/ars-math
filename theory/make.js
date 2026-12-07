@@ -9,7 +9,7 @@ const MJ = path.join(D, '..', 'public', 'vendor', 'mathjax', 'tex-svg.js');
 const meta = (src, k) => (new RegExp('<!--\\s*' + k + ':\\s*(.*?)\\s*-->').exec(src) || [])[1] || '';
 const page = (n, title, body, kind) => `<!doctype html><html lang="ru"><head><meta charset="utf-8">
 <link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../style.css">
-<script>window.MathJax={tex:{inlineMath:[['\\\\(','\\\\)']]},svg:{fontCache:'local'},startup:{typeset:true}}</script>
+<script>window.MathJax={tex:{inlineMath:[['\\\\(','\\\\)']]},svg:{fontCache:'local',mtextInheritFont:true},startup:{typeset:true}}</script>
 <script src="${'file://' + MJ}"></script></head><body>${body}
 <script>
 // шапка и подвал на каждой странице

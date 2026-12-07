@@ -1,0 +1,184 @@
+<!-- n: 3 -->
+<!-- title: Стереометрия: полная теория -->
+<!-- kind: full -->
+<!-- file: ege-03-stereometriya-polnyi.pdf -->
+<style>
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3.5mm}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:3.5mm}
+.r{border:2px solid var(--ink);border-radius:10px;padding:2.5mm 3mm;background:#fff;box-shadow:3px 3px 0 var(--ink)}
+.r h4{font-size:9.5pt;font-weight:800;text-transform:uppercase;letter-spacing:.02em;margin:0 0 1.5mm}
+.r svg.pic{display:block;width:100%;height:24mm;margin:0 0 1.5mm}
+.r p{font-size:9.5pt;line-height:1.35;margin:0}
+.r .f{font-size:10.5pt;margin-top:1mm}
+.sec{margin:5mm 0 3mm}
+svg.pic text{font-family:Manrope;font-weight:700;font-size:10px;fill:#1b1a3a}
+</style>
+
+
+<section class="page">
+ <h1>Стереометрия:<br><mark>полная теория</mark></h1>
+ <p class="lead">В задании 3 нужны формулы объёмов и площадей поверхностей, подобие и немного планиметрии. Здесь всё это с картинками, а в конце разборы всех типов.</p>
+
+ <h2 class="sec">Куб и <mark>параллелепипед</mark></h2>
+ <div class="g3">
+  <div class="r"><h4>Куб</h4>
+   <svg class="pic" viewBox="0 0 100 56"><path d="M25 18H65V53H25ZM25 18L40 5H80L65 18M80 5V40L65 53" fill="none" stroke="#1b1a3a" stroke-width="1.5"/><path d="M25 53L40 40H80M40 40V5" stroke="#1b1a3a" stroke-dasharray="2 2" fill="none"/><path d="M25 53L80 5" stroke="#5b3df5" stroke-width="1.6"/><text x="42" y="55" dy="0">a</text></svg>
+   <p class="f">\(V=a^3\), \(S=6a^2\)</p><p>Диагональ куба \(d=a\sqrt3\), диагональ грани \(a\sqrt2\).</p></div>
+  <div class="r"><h4>Прямоугольный параллелепипед</h4>
+   <svg class="pic" viewBox="0 0 100 56"><path d="M15 22H70V53H15ZM15 22L32 8H87L70 22M87 8V39L70 53" fill="none" stroke="#1b1a3a" stroke-width="1.5"/><text x="5" y="40">h</text><text x="40" y="55">a</text><text x="80" y="50">b</text></svg>
+   <p class="f">\(V=abh\)</p><p>\(S=2ab+2ah+2bh\)<br>Диагональ: \(d^2=a^2+b^2+h^2\).</p></div>
+  <div class="r"><h4>Призма</h4>
+   <svg class="pic" viewBox="0 0 100 56"><path d="M20 20L40 10L75 12L85 22L60 28ZM20 20V50L60 56M60 28V56L85 50V22" fill="none" stroke="#1b1a3a" stroke-width="1.5"/><path d="M40 10V40L20 50M40 40L75 42L85 50M75 12V42" fill="none" stroke="#1b1a3a" stroke-dasharray="2 2"/></svg>
+   <p class="f">\(V=S_{\text{осн}}\cdot h\)</p><p>\(S=2S_{\text{осн}}+S_{\text{бок}}\). У прямой призмы \(S_{\text{бок}}=P_{\text{осн}}\cdot h\).</p></div>
+ </div>
+
+ <h2 class="sec">Тела <mark>вращения</mark></h2>
+ <div class="g3">
+  <div class="r"><h4>Цилиндр</h4>
+   <svg class="pic" viewBox="0 0 100 56"><ellipse cx="50" cy="10" rx="28" ry="6" fill="none" stroke="#1b1a3a" stroke-width="1.5"/><path d="M22 10V46M78 10V46M22 46A28 6 0 0 0 78 46" fill="none" stroke="#1b1a3a" stroke-width="1.5"/><path d="M22 46A28 6 0 0 1 78 46" fill="none" stroke="#1b1a3a" stroke-dasharray="2 2"/><path d="M50 46H78" stroke="#5b3df5" stroke-width="1.5"/><text x="60" y="44">R</text><text x="82" y="30">h</text></svg>
+   <p class="f">\(V=\pi R^2h\)</p><p>\(S_{\text{бок}}=2\pi Rh\)<br>\(S=2\pi R^2+2\pi Rh\)</p></div>
+  <div class="r"><h4>Конус</h4>
+   <svg class="pic" viewBox="0 0 100 56"><path d="M22 46L50 4L78 46M22 46A28 6 0 0 0 78 46" fill="none" stroke="#1b1a3a" stroke-width="1.5"/><path d="M22 46A28 6 0 0 1 78 46M50 4V46" fill="none" stroke="#1b1a3a" stroke-dasharray="2 2"/><path d="M50 46H78" stroke="#5b3df5" stroke-width="1.5"/><text x="66" y="22">l</text><text x="42" y="30">h</text></svg>
+   <p class="f">\(V=\frac13\pi R^2h\)</p><p>\(S_{\text{бок}}=\pi Rl\), \(S=\pi R^2+\pi Rl\)<br>Образующая: \(l^2=R^2+h^2\).</p></div>
+  <div class="r"><h4>Шар</h4>
+   <svg class="pic" viewBox="0 0 100 56"><circle cx="50" cy="28" r="25" fill="none" stroke="#1b1a3a" stroke-width="1.5"/><ellipse cx="50" cy="28" rx="25" ry="6" fill="none" stroke="#1b1a3a" stroke-dasharray="2 2"/><path d="M50 28H75" stroke="#5b3df5" stroke-width="1.5"/><text x="60" y="25">R</text></svg>
+   <p class="f">\(V=\frac43\pi R^3\)</p><p>\(S_{\text{сферы}}=4\pi R^2\)</p></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Пирамида и <mark>подобие</mark></h2>
+ <div class="g2" style="margin-top:4mm">
+  <div class="r"><h4>Пирамида</h4>
+   <svg class="pic" viewBox="0 0 120 56"><path d="M20 44L55 54L100 40L62 4ZM20 44L62 4M55 54L62 4" fill="none" stroke="#1b1a3a" stroke-width="1.5"/><path d="M20 44L60 32L100 40M62 4V40" fill="none" stroke="#1b1a3a" stroke-dasharray="2 2"/><text x="65" y="28">h</text></svg>
+   <p class="f">\(V=\frac13S_{\text{осн}}\cdot h\)</p><p>\(S=S_{\text{осн}}+S_{\text{бок}}\). Боковая поверхность — сумма площадей треугольных граней.</p></div>
+  <div class="r"><h4>Пирамида и призма, конус и цилиндр</h4>
+   <svg class="pic" viewBox="0 0 120 56"><ellipse cx="60" cy="10" rx="28" ry="6" fill="none" stroke="#1b1a3a" stroke-width="1.5"/><path d="M32 10V48M88 10V48M32 48A28 6 0 0 0 88 48" fill="none" stroke="#1b1a3a" stroke-width="1.5"/><path d="M32 48L60 10L88 48" fill="none" stroke="#5b3df5" stroke-width="1.6"/></svg>
+   <p>При одинаковых основании и высоте объём конуса (пирамиды) в <b>3 раза меньше</b>, чем объём цилиндра (призмы).</p></div>
+ </div>
+
+ <div class="g2" style="margin-top:3.5mm">
+  <div class="r"><h4>Подобие: площади</h4>
+   <p>Если все размеры увеличили в \(k\) раз, площадь поверхности растёт в \(k^2\) раз:</p>
+   <p class="f">\(\dfrac{S_{\text{большой}}}{S_{\text{маленькой}}}=k^2\)</p></div>
+  <div class="r"><h4>Подобие: объёмы</h4>
+   <p>Объём растёт в \(k^3\) раз:</p>
+   <p class="f">\(\dfrac{V_{\text{большой}}}{V_{\text{маленькой}}}=k^3\)</p>
+   <p>Ребро куба увеличили в 2 раза → объём в 8 раз.</p></div>
+ </div>
+
+ <div class="card tape" style="margin-top:6mm">
+  <h3>Жидкость в конусе</h3>
+  <div class="row">
+   <div style="flex:1">
+    <p>Жидкость в конической воронке (вершиной вниз) — это маленький конус, подобный большому. Налили до половины высоты: \(k=\frac12\), значит жидкости \(\left(\frac12\right)^3=\frac18\) объёма сосуда.</p>
+    <p style="margin-top:2mm">Если конус стоит вершиной <b>вверх</b>, пустая часть — маленький конус, а жидкость — всё остальное: \(1-\frac18=\frac78\).</p>
+   </div>
+   <svg class="pic" viewBox="0 0 80 70" style="width:32mm"><path d="M8 6L40 64L72 6" fill="none" stroke="#1b1a3a" stroke-width="2"/><ellipse cx="40" cy="6" rx="32" ry="5" fill="none" stroke="#1b1a3a" stroke-width="2"/><path d="M24 35L40 64L56 35Z" fill="#b9acff"/><ellipse cx="40" cy="35" rx="16" ry="3" fill="#8d7bff"/></svg>
+  </div>
+ </div>
+
+ <h2 class="sec">Ещё <mark>идеи</mark></h2>
+ <div class="g3">
+  <div class="r"><h4>Перелили жидкость</h4><p>Объём не меняется: \(S_1h_1=S_2h_2\). Сторона основания больше в 2 раза → площадь в 4 раза → уровень в 4 раза ниже.</p></div>
+  <div class="r"><h4>Деталь в воде</h4><p>Объём детали равен объёму вытесненной воды: \(V=S_{\text{осн}}\cdot\Delta h\).</p></div>
+  <div class="r"><h4>Сложный многогранник</h4><p>Достраиваем до прямоугольного параллелепипеда и вычитаем вырезанные куски. Или режем на простые бруски.</p></div>
+  <div class="r"><h4>Шар в цилиндре</h4><p>Высота цилиндра \(2R\). \(V_{\text{шара}}=\frac23V_{\text{цил}}\).</p></div>
+  <div class="r"><h4>Куб в шаре</h4><p>Диаметр шара равен диагонали куба: \(2R=a\sqrt3\).</p></div>
+  <div class="r"><h4>Шар в кубе</h4><p>Диаметр шара равен ребру куба: \(2R=a\).</p></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Планиметрия <mark>для стереометрии</mark></h2>
+ <p class="muted" style="margin:-3mm 0 4mm">Основания призм и пирамид — плоские фигуры. Эти формулы нужны чаще всего.</p>
+ <div class="g3">
+  <div class="r"><h4>Прямоугольный треугольник</h4><p>\(c^2=a^2+b^2\), \(S=\frac{ab}2\). Катет против \(30^\circ\) — половина гипотенузы. Описанная: \(R=\frac c2\).</p></div>
+  <div class="r"><h4>Треугольник</h4><p>\(S=\frac12a\cdot h_a\). Средняя линия параллельна основанию и равна его половине.</p></div>
+  <div class="r"><h4>Равнобедренный</h4><p>Биссектриса, медиана и высота к основанию совпадают.</p></div>
+  <div class="r"><h4>Равносторонний</h4><p>\(S=\frac{\sqrt3\,a^2}4\), \(h=\frac{\sqrt3\,a}2\)<br>\(R=\frac{\sqrt3}3a=\frac23h\), \(r=\frac{\sqrt3}6a=\frac13h\)</p></div>
+  <div class="r"><h4>Параллелограмм и ромб</h4><p>\(S=ac\sin\alpha\). Ромб: \(S=\frac{d_1d_2}2\).</p></div>
+  <div class="r"><h4>Круг</h4><p>\(S=\pi R^2\), \(C=2\pi R\).</p></div>
+ </div>
+
+ <div class="g2" style="margin-top:3.5mm">
+  <div class="r"><h4>Правильный шестиугольник</h4>
+   <svg class="pic" viewBox="0 0 120 56"><path d="M42 4H78L96 28L78 52H42L24 28Z" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M24 28H96M42 4L78 52" stroke="#5b3df5" stroke-width="1.4"/><path d="M42 4L42 52" stroke="#1b1a3a" stroke-dasharray="2 2"/><text x="60" y="24">2a</text><text x="30" y="44">a√3</text></svg>
+   <p class="f">\(S=\dfrac{3\sqrt3\,a^2}{2}\)</p><p>Большая диагональ \(2a\), малая \(a\sqrt3\). \(R=a\), \(r=\frac{\sqrt3}2a\).</p></div>
+  <div class="r"><h4>Части шестиугольника</h4>
+   <svg class="pic" viewBox="0 0 120 56"><path d="M42 4H78L96 28L78 52H42L24 28Z" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M42 4L24 28L42 52Z M78 4L96 28L78 52Z" fill="#cfc6ff" stroke="#5b3df5"/></svg>
+   <p>Треугольник, отсечённый малой диагональю: \(\frac16\) площади. Прямоугольник между двумя малыми диагоналями: \(\frac23\) площади, \(S=\sqrt3a^2\).</p></div>
+ </div>
+
+ <div class="r" style="margin-top:3.5mm"><h4>Формулы сокращённого умножения</h4>
+  <p>\(a^2-b^2=(a-b)(a+b)\), &nbsp; \((a\pm b)^2=a^2\pm2ab+b^2\), &nbsp; \(a^3\pm b^3=(a\pm b)(a^2\mp ab+b^2)\), &nbsp; \((a\pm b)^3=a^3\pm3a^2b+3ab^2\pm b^3\)</p></div>
+</section>
+
+<section class="page">
+ <h2>Разборы <mark>по типам</mark></h2>
+ <div class="g2" style="margin-top:4mm;gap:5mm">
+  <div class="card"><h3>Тип 1. Многогранник</h3>
+   <p>Брусок \(3\times2\times3\) с вырезанным бруском \(1\times1\times3\). Найдите объём.</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm">
+    <li><b>1.</b><span>\(V=3\cdot2\cdot3-1\cdot1\cdot3=18-3=15\).</span></li>
+   </ol><span class="ans">Ответ: 15</span></div>
+  <div class="card"><h3>Тип 2. Подобие</h3>
+   <p>Ребро куба увеличили в 3 раза. Во сколько раз выросла площадь поверхности?</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm">
+    <li><b>1.</b><span>Площадь растёт в \(k^2=9\) раз.</span></li>
+   </ol><span class="ans">Ответ: 9</span></div>
+  <div class="card"><h3>Тип 3. Жидкость в конусе</h3>
+   <p>В конический сосуд (вершиной вниз) налили 20 мл до половины высоты. Сколько мл долить, чтобы заполнить его?</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm">
+    <li><b>1.</b><span>Весь объём больше в \(2^3=8\) раз: \(160\) мл.</span></li>
+    <li><b>2.</b><span>Долить \(160-20=140\).</span></li>
+   </ol><span class="ans">Ответ: 140</span></div>
+  <div class="card"><h3>Тип 4. Перелили</h3>
+   <p>Вода в цилиндре стоит на уровне 16 см. Её перелили в цилиндр с радиусом в 2 раза больше. Какой будет уровень?</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm">
+    <li><b>1.</b><span>Площадь дна больше в \(4\) раза.</span></li>
+    <li><b>2.</b><span>Уровень в 4 раза ниже: \(16:4=4\).</span></li>
+   </ol><span class="ans">Ответ: 4</span></div>
+  <div class="card"><h3>Тип 5. Конус и цилиндр</h3>
+   <p>Объём цилиндра 54. Найдите объём конуса с тем же основанием и высотой.</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm">
+    <li><b>1.</b><span>\(V_{\text{кон}}=\frac13V_{\text{цил}}=18\).</span></li>
+   </ol><span class="ans">Ответ: 18</span></div>
+  <div class="card"><h3>Тип 6. Пирамида</h3>
+   <p>Основание пирамиды — прямоугольник \(3\times4\), высота 5. Найдите объём.</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm">
+    <li><b>1.</b><span>\(V=\frac13\cdot12\cdot5=20\).</span></li>
+   </ol><span class="ans">Ответ: 20</span></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Частые <mark>ошибки</mark></h2>
+ <ol class="steps" style="gap:2mm">
+  <li><b>1.</b><span>Забывают \(\frac13\) в объёме конуса и пирамиды.</span></li>
+  <li><b>2.</b><span>При подобии площади меняются в <span class="ok">\(k^2\)</span>, объёмы в <span class="ok">\(k^3\)</span> раз, а <span class="bad">не в \(k\)</span>.</span></li>
+  <li><b>3.</b><span>В ответе оставляют \(\pi\). Если в условии «найдите \(\frac{V}{\pi}\)» или «\(S\cdot\frac1\pi\)», делят на \(\pi\).</span></li>
+  <li><b>4.</b><span>Путают радиус и диаметр. Читай, что дано.</span></li>
+  <li><b>5.</b><span>В задаче «сколько долить» пишут весь объём вместо разницы.</span></li>
+ </ol>
+
+ <h2 style="margin-top:7mm">Проверь <mark>себя</mark></h2>
+ <ol class="steps tasks" style="gap:4mm">
+  <li><b>1.</b><span>Найдите объём куба, диагональ грани которого равна \(3\sqrt2\).</span></li>
+  <li><b>2.</b><span>Измерения параллелепипеда 2, 3, 6. Найдите длину его диагонали.</span></li>
+  <li><b>3.</b><span>Радиус шара увеличили в 2 раза. Во сколько раз увеличился объём?</span></li>
+  <li><b>4.</b><span>Радиус основания конуса 3, высота 4. Найдите площадь боковой поверхности, делённую на \(\pi\).</span></li>
+  <li><b>5.</b><span>Объём цилиндра 60. Найдите объём конуса, вписанного в него.</span></li>
+  <li><b>6.</b><span>Основание прямой призмы — прямоугольный треугольник с катетами 6 и 8, высота призмы 10. Найдите объём.</span></li>
+ </ol>
+ <p style="margin-top:3mm;font-size:9pt;color:var(--muted)"><b style="color:var(--ink)">Ответы:</b> 1) 27 &nbsp; 2) 7 &nbsp; 3) 8 &nbsp; 4) 15 &nbsp; 5) 20 &nbsp; 6) 240</p>
+
+ <div class="card yel" style="position:absolute;left:16mm;right:17mm;bottom:22mm;display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center">
+  <div>
+   <h3 style="font-size:14pt">Подпишись на мой Telegram-канал</h3>
+   <p>Там выходят разборы заданий ЕГЭ, новые конспекты и много полезных материалов. А если хочешь заниматься со мной, записывайся на пробное занятие.</p>
+  </div>
+  <div style="text-align:right;line-height:1.25"><p class="hand" style="color:var(--ink);font-size:15pt">канал</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/arsmath" style="color:inherit;text-decoration:none">t.me/arsmath</a></p><p class="hand" style="color:var(--ink);font-size:15pt;margin-top:1.5mm">запись на занятия</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/snmbound" style="color:inherit;text-decoration:none">t.me/snmbound</a></p></div>
+ </div>
+
+</section>

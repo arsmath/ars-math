@@ -4,7 +4,7 @@
   "title": "Планиметрия: полная теория",
   "file": "ege-01-planimetriya-polnyi.pdf",
   "pages": 7,
-  "kb": 841,
+  "kb": 842,
   "kind": "full"
  },
  {
@@ -12,8 +12,16 @@
   "title": "Планиметрия",
   "file": "ege-01-planimetriya.pdf",
   "pages": 5,
-  "kb": 642,
+  "kb": 646,
   "kind": "konspekt"
+ },
+ {
+  "n": 2,
+  "title": "Векторы: полная теория",
+  "file": "ege-02-vektory-polnyi.pdf",
+  "pages": 5,
+  "kb": 696,
+  "kind": "full"
  },
  {
   "n": 2,
@@ -25,10 +33,18 @@
  },
  {
   "n": 3,
+  "title": "Стереометрия: полная теория",
+  "file": "ege-03-stereometriya-polnyi.pdf",
+  "pages": 5,
+  "kb": 672,
+  "kind": "full"
+ },
+ {
+  "n": 3,
   "title": "Стереометрия",
   "file": "ege-03-stereometriya.pdf",
   "pages": 4,
-  "kb": 625,
+  "kb": 627,
   "kind": "konspekt"
  },
  {
@@ -36,7 +52,7 @@
   "title": "Теория вероятностей",
   "file": "ege-04-veroyatnost.pdf",
   "pages": 4,
-  "kb": 625,
+  "kb": 624,
   "kind": "konspekt"
  },
  {
