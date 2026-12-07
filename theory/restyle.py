@@ -160,13 +160,13 @@ def build(name):
         # подвал
         fy = H - 13
         left = 'Arsinus · справочные материалы ' + label
-        right = f'Занятия с Арсением от 750 ₽ за час · t.me/snmbound · {pno + 1} / {total}'
+        right = f'Занятия с Арсением · t.me/snmbound · {pno + 1} / {total}'
         fs = fitz.Font(fontfile=F_SB)
         pg.insert_text((X0 + 14 * s, fy), left, fontname='msb', fontsize=7, color=MUTED)
         rw = fs.text_length(right, fontsize=7)
         rx = W - X0 - 14 * s - rw
         pg.insert_text((rx, fy), right, fontname='msb', fontsize=7, color=MUTED)
-        lx = rx + fs.text_length('Занятия с Арсением от 750 ₽ за час · ', fontsize=7)
+        lx = rx + fs.text_length('Занятия с Арсением · ', fontsize=7)
         pg.insert_link({'kind': fitz.LINK_URI, 'uri': 'https://t.me/snmbound',
                         'from': fitz.Rect(lx, fy - 7, lx + fs.text_length('t.me/snmbound', fontsize=7), fy + 2)})
     title_txt = 'Справочные материалы ' + label
