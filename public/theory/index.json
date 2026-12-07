@@ -81,11 +81,27 @@
  },
  {
   "n": 6,
+  "title": "Уравнения: полная теория",
+  "file": "ege-06-uravneniya-polnyi.pdf",
+  "pages": 5,
+  "kb": 715,
+  "kind": "full"
+ },
+ {
+  "n": 6,
   "title": "Уравнения",
   "file": "ege-06-uravneniya.pdf",
   "pages": 4,
   "kb": 599,
   "kind": "konspekt"
+ },
+ {
+  "n": 7,
+  "title": "Вычисления: полная теория",
+  "file": "ege-07-vychisleniya-polnyi.pdf",
+  "pages": 5,
+  "kb": 759,
+  "kind": "full"
  },
  {
   "n": 7,

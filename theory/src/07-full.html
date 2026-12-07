@@ -1,0 +1,173 @@
+<!-- n: 7 -->
+<!-- title: Вычисления: полная теория -->
+<!-- kind: full -->
+<!-- file: ege-07-vychisleniya-polnyi.pdf -->
+<style>
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.5mm}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3.5mm}
+.r{border:2px solid var(--ink);border-radius:10px;padding:2.5mm 3mm;background:#fff;box-shadow:3px 3px 0 var(--ink)}
+.r h4{font-size:9.5pt;font-weight:800;text-transform:uppercase;letter-spacing:.02em;margin:0 0 1.5mm}
+.r svg.pic{display:block;width:100%;height:24mm;margin:0 0 1.5mm}
+.r p{font-size:9.5pt;line-height:1.35;margin:0}
+.r .f{font-size:10.5pt;margin-top:1mm}
+.sec{margin:5mm 0 3mm}
+svg.pic text{font-family:Manrope;font-weight:700;font-size:10px;fill:#1b1a3a}
+</style>
+
+
+<section class="page">
+ <h1>Вычисления:<br><mark>полная теория</mark></h1>
+ <p class="lead">Задание 7 — найти значение выражения. Чаще всего выпадает тригонометрия, иногда степени, корни или логарифмы. Здесь все формулы, которые для этого нужны.</p>
+
+ <h2 class="sec"><mark>Степени</mark></h2>
+ <table class="cheat tight">
+  <tr><td>\(a^n\cdot a^m=a^{n+m}\)</td><td>\(a^n:a^m=a^{n-m}\)</td><td>\((a^n)^m=a^{nm}\)</td><td>\(a^n\cdot b^n=(ab)^n\)</td></tr>
+  <tr><td>\(\dfrac{a^n}{b^n}=\left(\dfrac ab\right)^n\)</td><td>\(a^0=1\)</td><td>\(a^{-n}=\dfrac1{a^n}\)</td><td>\(\left(\dfrac ab\right)^{-n}=\left(\dfrac ba\right)^n\)</td></tr>
+ </table>
+
+ <h2 class="sec"><mark>Корни</mark></h2>
+ <table class="cheat tight">
+  <tr><td>\(\sqrt a\cdot\sqrt b=\sqrt{ab}\)</td><td>\(\dfrac{\sqrt a}{\sqrt b}=\sqrt{\dfrac ab}\)</td><td>\((\sqrt a)^2=a\)</td></tr>
+  <tr><td>\(\sqrt{a^2}=|a|\)</td><td>\(\sqrt[n]{a^m}=a^{\frac mn}\)</td><td>\(\sqrt[n]{a}\cdot\sqrt[n]{b}=\sqrt[n]{ab}\)</td></tr>
+ </table>
+
+ <div class="g2" style="margin-top:4mm">
+  <div class="r"><h4>Приём: разложи основание</h4>
+   <p>\(\dfrac{6^{5}}{2^{3}\cdot3^{4}}=\dfrac{2^5\cdot3^5}{2^3\cdot3^4}=2^2\cdot3=12\).</p>
+   <p style="margin-top:1mm">Числа раскладываем на простые множители, потом сокращаем одинаковые основания.</p></div>
+  <div class="r"><h4>Корни через степени</h4>
+   <p>\(\sqrt[3]{2}\cdot\sqrt[6]{2}=2^{\frac13+\frac16}=2^{\frac12}=\sqrt2\).</p>
+   <p style="margin-top:1mm">Если корни разной степени, переводи всё в дробные показатели.</p></div>
+  <div class="r"><h4>\(\sqrt{a^2}=|a|\)</h4>
+   <p>\(\sqrt{(a-7)^2}\) при \(a=3\) равно \(|3-7|=4\), а не \(-4\).</p></div>
+  <div class="r"><h4>Формулы сокращённого умножения</h4>
+   <p>\(a^2-b^2=(a-b)(a+b)\), \((a\pm b)^2=a^2\pm2ab+b^2\).</p>
+   <p style="margin-top:1mm">\((\sqrt{11}-3)(\sqrt{11}+3)=11-9=2\).</p></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Тригонометрия: <mark>формулы</mark></h2>
+ <div class="g2" style="margin-top:4mm">
+  <div class="r"><h4>Основные тождества</h4>
+   <p>\(\sin^2\alpha+\cos^2\alpha=1\)<br>\(1+\operatorname{tg}^2\alpha=\dfrac1{\cos^2\alpha}\), \(1+\operatorname{ctg}^2\alpha=\dfrac1{\sin^2\alpha}\)<br>\(\operatorname{tg}\alpha\cdot\operatorname{ctg}\alpha=1\), \(\operatorname{tg}\alpha=\dfrac{\sin\alpha}{\cos\alpha}\)</p></div>
+  <div class="r"><h4>Двойной угол</h4>
+   <p>\(\sin2\alpha=2\sin\alpha\cos\alpha\)<br>\(\cos2\alpha=\cos^2\alpha-\sin^2\alpha\)<br>\(\cos2\alpha=2\cos^2\alpha-1=1-2\sin^2\alpha\)</p></div>
+ </div>
+
+ <div class="row" style="margin-top:4mm;gap:5mm;align-items:center">
+  <svg class="pic" viewBox="0 0 120 120" style="width:52mm">
+   <path d="M5 60H115M60 5V115" stroke="#1b1a3a" stroke-width="1.2"/>
+   <circle cx="60" cy="60" r="44" fill="none" stroke="#5b3df5" stroke-width="2"/>
+   <text x="80" y="38" style="font-size:12px">I</text><text x="30" y="38" style="font-size:12px">II</text><text x="28" y="88" style="font-size:12px">III</text><text x="78" y="88" style="font-size:12px">IV</text>
+   <text x="106" y="56">0</text><text x="63" y="12">π/2</text><text x="2" y="56">π</text><text x="63" y="114">3π/2</text>
+  </svg>
+  <table class="cheat tight" style="flex:1">
+   <tr><td><b>четверть</b></td><td><b>I</b></td><td><b>II</b></td><td><b>III</b></td><td><b>IV</b></td></tr>
+   <tr><td>\(\sin\)</td><td>+</td><td>+</td><td>−</td><td>−</td></tr>
+   <tr><td>\(\cos\)</td><td>+</td><td>−</td><td>−</td><td>+</td></tr>
+   <tr><td>\(\operatorname{tg},\operatorname{ctg}\)</td><td>+</td><td>−</td><td>+</td><td>−</td></tr>
+  </table>
+ </div>
+
+ <h2 class="sec">Значения <mark>углов</mark></h2>
+ <table class="cheat tight">
+  <tr><td><b>угол</b></td><td>\(0^\circ\)</td><td>\(30^\circ\)</td><td>\(45^\circ\)</td><td>\(60^\circ\)</td><td>\(90^\circ\)</td></tr>
+  <tr><td>\(\sin\)</td><td>0</td><td>\(\frac12\)</td><td>\(\frac{\sqrt2}2\)</td><td>\(\frac{\sqrt3}2\)</td><td>1</td></tr>
+  <tr><td>\(\cos\)</td><td>1</td><td>\(\frac{\sqrt3}2\)</td><td>\(\frac{\sqrt2}2\)</td><td>\(\frac12\)</td><td>0</td></tr>
+  <tr><td>\(\operatorname{tg}\)</td><td>0</td><td>\(\frac{\sqrt3}3\)</td><td>1</td><td>\(\sqrt3\)</td><td>—</td></tr>
+ </table>
+
+ <div class="g2" style="margin-top:4mm">
+  <div class="r"><h4>Тупые углы</h4><p>Если \(\alpha+\beta=180^\circ\):<br>\(\sin\alpha=\sin\beta\), \(\cos\alpha=-\cos\beta\), \(\operatorname{tg}\alpha=-\operatorname{tg}\beta\).<br>\(\sin150^\circ=\sin30^\circ=0{,}5\).</p></div>
+  <div class="r"><h4>Чётность</h4><p>\(\sin(-x)=-\sin x\), \(\cos(-x)=\cos x\)<br>\(\operatorname{tg}(-x)=-\operatorname{tg}x\), \(\operatorname{ctg}(-x)=-\operatorname{ctg}x\)</p></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Формулы <mark>приведения</mark></h2>
+ <div class="g2" style="margin-top:4mm">
+  <div class="r"><h4>Шаг 1. Меняется ли функция</h4>
+   <p>В скобке нечётное количество \(\frac\pi2\) (это \(\frac\pi2\), \(\frac{3\pi}2\)) — функция меняется на кофункцию: \(\sin\leftrightarrow\cos\), \(\operatorname{tg}\leftrightarrow\operatorname{ctg}\).</p>
+   <p style="margin-top:1mm">В скобке сколько-то \(\pi\) (это \(\pi\), \(2\pi\)) — функция остаётся.</p></div>
+  <div class="r"><h4>Шаг 2. Знак</h4>
+   <p>Считаем угол \(\alpha\) острым и смотрим, в какую четверть попал угол из скобки. Знак берём у <b>исходной</b> функции в этой четверти.</p>
+   <p style="margin-top:1mm">\(\sin\left(\frac{3\pi}2+\alpha\right)\): IV четверть, синус там минус, функция меняется: \(-\cos\alpha\).</p></div>
+ </div>
+ <table class="cheat tight" style="margin-top:4mm">
+  <tr><td>\(\sin\left(\frac\pi2-\alpha\right)=\cos\alpha\)</td><td>\(\cos\left(\frac\pi2-\alpha\right)=\sin\alpha\)</td><td>\(\operatorname{tg}(\pi+\alpha)=\operatorname{tg}\alpha\)</td></tr>
+  <tr><td>\(\sin(\pi-\alpha)=\sin\alpha\)</td><td>\(\cos(\pi-\alpha)=-\cos\alpha\)</td><td>\(\cos(2\pi-\alpha)=\cos\alpha\)</td></tr>
+  <tr><td>\(\sin\left(\frac{3\pi}2+\alpha\right)=-\cos\alpha\)</td><td>\(\cos\left(\frac{3\pi}2-\alpha\right)=-\sin\alpha\)</td><td>\(\operatorname{tg}\left(\frac\pi2+\alpha\right)=-\operatorname{ctg}\alpha\)</td></tr>
+ </table>
+
+ <div class="card tape" style="margin-top:6mm">
+  <h3>Найти \(\cos\alpha\) по \(\sin\alpha\)</h3>
+  <p>\(\sin\alpha=0{,}8\), \(\alpha\in\left(\frac\pi2;\pi\right)\). Тогда \(\cos^2\alpha=1-0{,}64=0{,}36\), \(\cos\alpha=\pm0{,}6\). Во II четверти косинус отрицательный: \(\cos\alpha=-0{,}6\).</p>
+  <p style="margin-top:2mm">Знак всегда определяем по четверти из условия.</p>
+ </div>
+
+ <h2 class="sec"><mark>Логарифмы</mark></h2>
+ <div class="g3">
+  <div class="r"><h4>Определение</h4><p class="f">\(\log_ab=c\iff a^c=b\)</p></div>
+  <div class="r"><h4>Тождество</h4><p class="f">\(a^{\log_ab}=b\)</p></div>
+  <div class="r"><h4>ОДЗ</h4><p>\(b&gt;0\), \(a&gt;0\), \(a\ne1\)</p></div>
+ </div>
+ <table class="cheat tight" style="margin-top:3mm">
+  <tr><td>\(\log_ab+\log_ac=\log_a(bc)\)</td><td>\(\log_ab-\log_ac=\log_a\frac bc\)</td><td>\(\log_ab^m=m\log_ab\)</td></tr>
+  <tr><td>\(\log_{a^n}b=\frac1n\log_ab\)</td><td>\(\log_ab=\dfrac1{\log_ba}\)</td><td>\(\log_ab=\dfrac{\log_cb}{\log_ca}\)</td></tr>
+ </table>
+</section>
+
+<section class="page">
+ <h2>Разборы <mark>по типам</mark></h2>
+ <div class="g2" style="margin-top:4mm;gap:5mm">
+  <div class="card"><h3>Тип 1. Степени</h3>
+   <p>\(\dfrac{2^{3{,}5}\cdot3^{5{,}5}}{6^{4{,}5}}\)</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(6^{4{,}5}=2^{4{,}5}\cdot3^{4{,}5}\).</span></li><li><b>2.</b><span>\(2^{-1}\cdot3^{1}=1{,}5\).</span></li></ol><span class="ans">Ответ: 1,5</span></div>
+  <div class="card"><h3>Тип 2. Корни</h3>
+   <p>\(\sqrt{65^2-56^2}\)</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(\sqrt{(65-56)(65+56)}\)<br>\(=\sqrt{9\cdot121}\).</span></li><li><b>2.</b><span>\(3\cdot11=33\).</span></li></ol><span class="ans">Ответ: 33</span></div>
+  <div class="card"><h3>Тип 3. Косинус по синусу</h3>
+   <p>\(\sin\alpha=-0{,}6\), \(\alpha\in\left(\pi;\frac{3\pi}2\right)\). Найдите \(5\cos\alpha\).</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(\cos^2\alpha=0{,}64\); в III четверти \(\cos\alpha=-0{,}8\).</span></li><li><b>2.</b><span>\(5\cdot(-0{,}8)=-4\).</span></li></ol><span class="ans">Ответ: −4</span></div>
+  <div class="card"><h3>Тип 4. Двойной угол</h3>
+   <p>\(\dfrac{12\sin11^\circ\cos11^\circ}{\sin22^\circ}\)</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(12\sin11^\circ\cos11^\circ=6\sin22^\circ\).</span></li><li><b>2.</b><span>Сокращаем: \(6\).</span></li></ol><span class="ans">Ответ: 6</span></div>
+  <div class="card"><h3>Тип 5. Приведение</h3>
+   <p>\(\dfrac{14\sin19^\circ}{\cos71^\circ}\)</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(\cos71^\circ=\cos(90^\circ-19^\circ)\)<br>\(=\sin19^\circ\).</span></li><li><b>2.</b><span>Синусы сокращаются, остаётся \(14\).</span></li></ol><span class="ans">Ответ: 14</span></div>
+  <div class="card"><h3>Тип 6. Логарифмы</h3>
+   <p>\(\log_3 8{,}1+\log_3 10\)</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(\log_3(8{,}1\cdot10)=\log_381\).</span></li><li><b>2.</b><span>\(3^4=81\), ответ \(4\).</span></li></ol><span class="ans">Ответ: 4</span></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Частые <mark>ошибки</mark></h2>
+ <ol class="steps" style="gap:2mm">
+  <li><b>1.</b><span>Знак косинуса берут «плюс» по привычке. Знак — <span class="ok">по четверти</span>.</span></li>
+  <li><b>2.</b><span>\(\sqrt{a^2}\) пишут как \(a\). Правильно <span class="ok">\(|a|\)</span>.</span></li>
+  <li><b>3.</b><span>В формулах приведения меняют функцию при \(\pi\). Меняют только при <span class="ok">\(\frac\pi2\) и \(\frac{3\pi}2\)</span>.</span></li>
+  <li><b>4.</b><span>\(\log_a(b+c)\) раскладывают в сумму. Так <span class="bad">нельзя</span>: сумма логарифмов — это логарифм произведения.</span></li>
+ </ol>
+
+ <h2 style="margin-top:5mm">Проверь <mark>себя</mark></h2>
+ <ol class="steps tasks" style="gap:2.5mm">
+  <li><b>1.</b><span>Найдите значение \(\dfrac{3^{7}\cdot3^{-2}}{3^{3}}\).</span></li>
+  <li><b>2.</b><span>Найдите значение \((\sqrt{13}-\sqrt7)(\sqrt{13}+\sqrt7)\).</span></li>
+  <li><b>3.</b><span>\(\cos\alpha=0{,}6\), \(\alpha\in\left(\frac{3\pi}2;2\pi\right)\). Найдите \(10\sin\alpha\).</span></li>
+  <li><b>4.</b><span>Найдите \(\dfrac{8\cos 47^\circ}{\sin43^\circ}\).</span></li>
+  <li><b>5.</b><span>Найдите \(\log_2 48-\log_2 3\).</span></li>
+  <li><b>6.</b><span>Найдите \(5^{\log_5 7}+\log_4 16\).</span></li>
+ </ol>
+ <p style="margin-top:3mm;font-size:9pt;color:var(--muted)"><b style="color:var(--ink)">Ответы:</b> 1) 9 &nbsp; 2) 6 &nbsp; 3) −8 &nbsp; 4) 8 &nbsp; 5) 4 &nbsp; 6) 9</p>
+
+ <div class="card yel" style="margin-top:6mm;display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center">
+  <div>
+   <h3 style="font-size:14pt">Подпишись на мой Telegram-канал</h3>
+   <p>Там выходят разборы заданий ЕГЭ, новые конспекты и много полезных материалов. А если хочешь заниматься со мной, записывайся на пробное занятие.</p>
+  </div>
+  <div style="text-align:right;line-height:1.25"><p class="hand" style="color:var(--ink);font-size:15pt">канал</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/arsmath" style="color:inherit;text-decoration:none">t.me/arsmath</a></p><p class="hand" style="color:var(--ink);font-size:15pt;margin-top:1.5mm">запись на занятия</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/snmbound" style="color:inherit;text-decoration:none">t.me/snmbound</a></p></div>
+ </div>
+
+</section>

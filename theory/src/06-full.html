@@ -1,0 +1,166 @@
+<!-- n: 6 -->
+<!-- title: Уравнения: полная теория -->
+<!-- kind: full -->
+<!-- file: ege-06-uravneniya-polnyi.pdf -->
+<style>
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.5mm}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3.5mm}
+.r{border:2px solid var(--ink);border-radius:10px;padding:2.5mm 3mm;background:#fff;box-shadow:3px 3px 0 var(--ink)}
+.r h4{font-size:9.5pt;font-weight:800;text-transform:uppercase;letter-spacing:.02em;margin:0 0 1.5mm}
+.r svg.pic{display:block;width:100%;height:24mm;margin:0 0 1.5mm}
+.r p{font-size:9.5pt;line-height:1.35;margin:0}
+.r .f{font-size:10.5pt;margin-top:1mm}
+.sec{margin:5mm 0 3mm}
+svg.pic text{font-family:Manrope;font-weight:700;font-size:10px;fill:#1b1a3a}
+</style>
+
+
+<section class="page">
+ <h1>Уравнения:<br><mark>полная теория</mark></h1>
+ <p class="lead">Задание 6 — простые уравнения: линейные, квадратные, дробные, с корнями, степенями и логарифмами. Его решают почти все, кто сдаёт профиль, поэтому балл здесь терять обидно. Ниже вся теория из моей тетради.</p>
+
+ <h2 class="sec">Квадратные <mark>уравнения</mark></h2>
+ <div class="g2">
+  <div class="r"><h4>Дискриминант</h4>
+   <p>\(ax^2+bx+c=0\)</p>
+   <p class="f">\(D=b^2-4ac,\quad x=\dfrac{-b\pm\sqrt D}{2a}\)</p>
+   <p>\(D&gt;0\) — два корня, \(D=0\) — один, \(D&lt;0\) — корней нет.</p></div>
+  <div class="r"><h4>Теорема Виета</h4>
+   <p class="f">\(x_1+x_2=-\dfrac ba,\qquad x_1\cdot x_2=\dfrac ca\)</p>
+   <p>Удобно при \(a=1\): подбираем два числа с нужными суммой и произведением.</p></div>
+  <div class="r"><h4>Неполные</h4>
+   <p>\(ax^2+bx=0\): выносим \(x\), \(x=0\) или \(x=-\frac ba\).</p>
+   <p style="margin-top:1mm">\(x^2=c\): \(x=\pm\sqrt c\).</p></div>
+  <div class="r"><h4>Если корней два</h4>
+   <p>В ответ ЕГЭ идёт одно число. Читай вопрос: «меньший из корней», «больший», «сумма корней».</p></div>
+ </div>
+
+ <h2 class="sec">Формулы <mark>сокращённого умножения</mark></h2>
+ <table class="cheat tight">
+  <tr><td>\(a^2-b^2=(a-b)(a+b)\)</td><td>\((a-b)^2=a^2-2ab+b^2\)</td><td>\((a+b)^2=a^2+2ab+b^2\)</td></tr>
+  <tr><td>\(a^3-b^3=(a-b)(a^2+ab+b^2)\)</td><td colspan="2">\(a^3+b^3=(a+b)(a^2-ab+b^2)\)</td></tr>
+ </table>
+ <p class="muted" style="margin-top:2mm">Уравнение вида \((6x-13)^2=(6x-11)^2\): раскрой скобки, квадраты \(36x^2\) сократятся, останется линейное.</p>
+
+ <h2 class="sec">Линейные и <mark>дробные</mark></h2>
+ <div class="g2">
+  <div class="r"><h4>Линейное</h4><p>\(kx=b\Rightarrow x=\frac bk\). С дробями: умножь обе части на общий знаменатель.</p><p style="margin-top:1mm">\(\frac29x=-3\frac79\Rightarrow x=-\frac{34}9\cdot\frac92=-17\).</p></div>
+  <div class="r"><h4>Дробное</h4><p>\(\frac{A}{B}=0\iff A=0\) и \(B\ne0\). Пропорция: \(\frac ab=\frac cd\Rightarrow ad=bc\). После решения проверь, что знаменатель не ноль.</p></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2><mark>Степени</mark> и показательные</h2>
+ <table class="cheat tight" style="margin-top:3mm">
+  <tr><td>\(a^n\cdot a^m=a^{n+m}\)</td><td>\(a^n:a^m=a^{n-m}\)</td><td>\((a^n)^m=a^{nm}\)</td><td>\(a^n\cdot b^n=(ab)^n\)</td></tr>
+  <tr><td>\(\dfrac{a^n}{b^n}=\left(\dfrac ab\right)^n\)</td><td>\(a^0=1\)</td><td>\(a^{-n}=\dfrac1{a^n}\)</td><td>\(\left(\dfrac ab\right)^{-n}=\left(\dfrac ba\right)^n\)</td></tr>
+  <tr><td>\(\sqrt[n]{a^m}=a^{\frac mn}\)</td><td colspan="3">\(\sqrt a=a^{\frac12}\), \(\dfrac1{\sqrt a}=a^{-\frac12}\)</td></tr>
+ </table>
+
+ <div class="g2" style="margin-top:4mm">
+  <div class="r"><h4>Показательное уравнение</h4>
+   <p>Приводим обе части к одному основанию и приравниваем показатели:</p>
+   <p class="f">\(a^{f(x)}=a^{g(x)}\Rightarrow f(x)=g(x)\)</p>
+   <p>\(2^{x-3}=\frac1{16}=2^{-4}\Rightarrow x=-1\).</p></div>
+  <div class="r"><h4>Степени, которые надо узнавать</h4>
+   <p>\(2\!:\) 4, 8, 16, 32, 64, 128, 256, 512<br>\(3\!:\) 9, 27, 81, 243, 729<br>\(5\!:\) 25, 125, 625 &nbsp; \(6\!:\) 36, 216<br>\(7\!:\) 49, 343 &nbsp; \(4^3=64\), \(8^2=64\)</p></div>
+ </div>
+
+ <div class="card tape" style="margin-top:6mm">
+  <h3>Дробь в основании</h3>
+  <p>\(\left(\frac15\right)^{x}=125\): переворачиваем, \(\frac15=5^{-1}\), значит \(5^{-x}=5^3\), \(x=-3\).</p>
+  <p style="margin-top:2mm">\(\sqrt{2}=2^{\frac12}\), \(\frac{1}{\sqrt[3]{9}}=3^{-\frac23}\). Всё, что под корнем и в знаменателе, переводи в степень.</p>
+ </div>
+
+ <h2 class="sec">Иррациональные <mark>уравнения</mark></h2>
+ <div class="g2">
+  <div class="r"><h4>Корень равен числу</h4>
+   <p class="f">\(\sqrt{f(x)}=a\Rightarrow f(x)=a^2\)</p>
+   <p>Если \(a&lt;0\), корней нет. \(\sqrt{15-2x}=3\Rightarrow15-2x=9\Rightarrow x=3\).</p></div>
+  <div class="r"><h4>Корень равен иксу</h4>
+   <p class="f">\(\sqrt{f(x)}=x\Rightarrow\begin{cases}f(x)=x^2\\x\ge0\end{cases}\)</p>
+   <p>Правая часть не может быть отрицательной. Отрицательный корень выбрасываем.</p></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2><mark>Логарифмы</mark></h2>
+ <div class="g3" style="margin-top:4mm">
+  <div class="r"><h4>Определение</h4><p class="f">\(\log_ab=c\iff a^c=b\)</p><p>Логарифм — степень, в которую надо возвести основание.</p></div>
+  <div class="r"><h4>Основное тождество</h4><p class="f">\(a^{\log_ab}=b\)</p></div>
+  <div class="r"><h4>ОДЗ</h4><p>\(\log_ab\): \(b&gt;0\), \(a&gt;0\), \(a\ne1\). Под логарифмом только положительное.</p></div>
+ </div>
+ <table class="cheat tight" style="margin-top:4mm">
+  <tr><td><b>1</b></td><td>\(\log_ab+\log_ac=\log_a(bc)\)</td><td><b>4</b></td><td>\(\log_{a^n}b=\frac1n\log_ab\)</td></tr>
+  <tr><td><b>2</b></td><td>\(\log_ab-\log_ac=\log_a\frac bc\)</td><td><b>5</b></td><td>\(\log_ab=\dfrac1{\log_ba}\)</td></tr>
+  <tr><td><b>3</b></td><td>\(\log_ab^m=m\log_ab\)</td><td><b>6</b></td><td>\(\log_ab=\dfrac{\log_cb}{\log_ca}\)</td></tr>
+ </table>
+
+ <h2 class="sec">Логарифмические <mark>уравнения</mark></h2>
+ <div class="g2">
+  <div class="r"><h4>Логарифм = число</h4><p class="f">\(\log_a f(x)=c\Rightarrow f(x)=a^c\)</p><p>\(\log_2(4-x)=7\Rightarrow4-x=128\Rightarrow x=-124\).</p></div>
+  <div class="r"><h4>Логарифм = логарифм</h4><p class="f">\(\log_af(x)=\log_ag(x)\Rightarrow f(x)=g(x)\)</p><p>Потом проверяем, что \(f(x)&gt;0\).</p></div>
+  <div class="r"><h4>Число перед логарифмом</h4><p>Заносим в степень: \(2\log_3x=\log_3x^2\). Или делим: \(2\log_3(x+1)=4\Rightarrow\log_3(x+1)=2\).</p></div>
+  <div class="r"><h4>Разные основания</h4><p>\(\log_{\frac15}(x)=-2\): \(x=\left(\frac15\right)^{-2}=25\). Основание из корня или дроби — по свойству 4.</p></div>
+ </div>
+
+ <h2 class="sec">Тригонометрические <mark>(редко)</mark></h2>
+ <div class="g2">
+  <div class="r"><h4>Решения простейших</h4><p>\(\sin x=a\): \(x=(-1)^n\arcsin a+\pi n\)<br>\(\cos x=a\): \(x=\pm\arccos a+2\pi n\)<br>\(\operatorname{tg}x=a\): \(x=\operatorname{arctg}a+\pi n\)</p></div>
+  <div class="r"><h4>Как отвечать</h4><p>Обычно просят «наименьший положительный корень». Выпиши серию, подставляй \(n=0,\pm1,\ldots\) и выбери нужный.</p></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Разборы <mark>по типам</mark></h2>
+ <div class="g2" style="margin-top:4mm;gap:5mm">
+  <div class="card"><h3>Тип 1. Скобки в квадрате</h3>
+   <p>\((6x-13)^2=(6x-11)^2\)</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>Слева \(36x^2-156x+169\),<br>справа \(36x^2-132x+121\).</span></li><li><b>2.</b><span>\(36x^2\) сокращаются: \(48=24x\), \(x=2\).</span></li></ol><span class="ans">Ответ: 2</span></div>
+  <div class="card"><h3>Тип 2. Квадратное</h3>
+   <p>\(x^2-6x+5=0\). В ответ — больший корень.</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>По Виета: \(x_1+x_2=6\), \(x_1x_2=5\).</span></li><li><b>2.</b><span>\(x=1\), \(x=5\). Больший 5.</span></li></ol><span class="ans">Ответ: 5</span></div>
+  <div class="card"><h3>Тип 3. Показательное</h3>
+   <p>\(4^{x-5}=\frac1{16}\)</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(\frac1{16}=4^{-2}\).</span></li><li><b>2.</b><span>\(x-5=-2\), \(x=3\).</span></li></ol><span class="ans">Ответ: 3</span></div>
+  <div class="card"><h3>Тип 4. Логарифм</h3>
+   <p>\(\log_5(x+4)=2\)</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(x+4=5^2=25\).</span></li><li><b>2.</b><span>\(x=21\). ОДЗ: \(25&gt;0\) — верно.</span></li></ol><span class="ans">Ответ: 21</span></div>
+  <div class="card"><h3>Тип 5. Корень</h3>
+   <p>\(\sqrt{2x+3}=x\)</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(2x+3=x^2\), \(x^2-2x-3=0\), \(x=3\) или \(x=-1\).</span></li><li><b>2.</b><span>\(x\ge0\), значит \(x=3\).</span></li></ol><span class="ans">Ответ: 3</span></div>
+  <div class="card"><h3>Тип 6. Дробное</h3>
+   <p>\(\frac{5}{x-3}=\frac{3}{x+1}\)</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>Пропорция: \(5(x+1)=3(x-3)\).</span></li><li><b>2.</b><span>\(5x+5=3x-9\), \(x=-7\). Знаменатели не ноль.</span></li></ol><span class="ans">Ответ: −7</span></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Частые <mark>ошибки</mark></h2>
+ <ol class="steps" style="gap:2mm">
+  <li><b>1.</b><span>Забывают проверить знак в \(\sqrt{f(x)}=x\): <span class="ok">\(x\ge0\)</span>.</span></li>
+  <li><b>2.</b><span>В логарифме не проверяют ОДЗ: под логарифмом <span class="ok">строго больше нуля</span>.</span></li>
+  <li><b>3.</b><span>\(a^{-n}\) считают отрицательным числом. Это <span class="ok">\(\frac1{a^n}\)</span>.</span></li>
+  <li><b>4.</b><span>Пишут оба корня. В бланк идёт <span class="ok">одно число</span> по вопросу.</span></li>
+ </ol>
+
+ <h2 style="margin-top:5mm">Проверь <mark>себя</mark></h2>
+ <ol class="steps tasks" style="gap:2.5mm">
+  <li><b>1.</b><span>Найдите корень уравнения \(3^{x-2}=81\).</span></li>
+  <li><b>2.</b><span>Найдите корень уравнения \(\log_2(x-3)=4\).</span></li>
+  <li><b>3.</b><span>Найдите корень уравнения \(\sqrt{3x+1}=7\).</span></li>
+  <li><b>4.</b><span>Решите \(x^2+x-12=0\). В ответе укажите меньший корень.</span></li>
+  <li><b>5.</b><span>Найдите корень уравнения \(\left(\frac17\right)^{x+1}=49\).</span></li>
+  <li><b>6.</b><span>Найдите корень уравнения \((x-4)^2=(x+2)^2\).</span></li>
+ </ol>
+ <p style="margin-top:3mm;font-size:9pt;color:var(--muted)"><b style="color:var(--ink)">Ответы:</b> 1) 6 &nbsp; 2) 19 &nbsp; 3) 16 &nbsp; 4) −4 &nbsp; 5) −3 &nbsp; 6) 1</p>
+
+ <div class="card yel" style="margin-top:6mm;display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center">
+  <div>
+   <h3 style="font-size:14pt">Подпишись на мой Telegram-канал</h3>
+   <p>Там выходят разборы заданий ЕГЭ, новые конспекты и много полезных материалов. А если хочешь заниматься со мной, записывайся на пробное занятие.</p>
+  </div>
+  <div style="text-align:right;line-height:1.25"><p class="hand" style="color:var(--ink);font-size:15pt">канал</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/arsmath" style="color:inherit;text-decoration:none">t.me/arsmath</a></p><p class="hand" style="color:var(--ink);font-size:15pt;margin-top:1.5mm">запись на занятия</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/snmbound" style="color:inherit;text-decoration:none">t.me/snmbound</a></p></div>
+ </div>
+
+</section>
