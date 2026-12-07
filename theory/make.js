@@ -37,7 +37,7 @@ document.querySelectorAll('.page').forEach((p,i,all)=>{
     if (errs.length) throw new Error(f + ': ' + errs.join('; '));
     // страница не должна вылезать за лист A4
     const over = await p.evaluate(() => [...document.querySelectorAll('.page')].map((s, i) => s.scrollHeight > s.clientHeight + 1 ? i + 1 : 0).filter(Boolean));
-    if (over.length) console.warn('  внимание: ' + f + ' — не помещается страница ' + over.join(', '));
+    if (over.length) console.warn('  внимание: ' + f + ' — не помещается страница ' + over.join(', ') + ' (лишних px: ' + (await p.evaluate(() => [...document.querySelectorAll('.page')].map(s => s.scrollHeight - s.clientHeight).filter(x => x > 1).join(','))) + ')');
     const pages = await p.evaluate(() => document.querySelectorAll('.page').length);
     await p.pdf({ path: path.join(OUT, file), format: 'A4', printBackground: true, preferCSSPageSize: true });
     await p.close();

@@ -1,0 +1,143 @@
+<!-- n: 5 -->
+<!-- title: Вероятность посложнее -->
+<!-- file: ege-05-veroyatnost.pdf -->
+
+<section class="page">
+ <h1>Вероятность<br><mark>посложнее</mark></h1>
+ <p class="hand" style="position:absolute;right:20mm;top:30mm;transform:rotate(-4deg);text-align:right">три правила —<br>и любая задача решается ↘</p>
+ <p class="lead">Пятое задание — та же вероятность, что и в четвёртом, только событий несколько. Чтобы их соединить, нужны три правила: умножение, сложение и противоположное событие.</p>
+
+ <div class="grid2" style="margin-top:10mm">
+  <div class="card tape">
+   <h3>Умножаем: «и»</h3>
+   <p>\(P(AB)=P(A)\cdot P(B)\)</p>
+   <p class="small" style="margin-top:2mm"><b>Независимые</b> события: одно никак не влияет на другое. Кофе кончился в автомате в Москве — автомату в Чите всё равно.</p>
+   <p class="hand" style="font-size:14pt;margin-top:2mm">«и первое, и второе» → ×</p>
+  </div>
+  <div class="card tape">
+   <h3>Складываем: «или»</h3>
+   <p>\(P(A+B)=P(A)+P(B)\)</p>
+   <p class="small" style="margin-top:2mm"><b>Несовместные</b> события: не могут случиться одновременно. На кубике не выпадет сразу чётное и нечётное.</p>
+   <p class="hand" style="font-size:14pt;margin-top:2mm">«или так, или эдак» → +</p>
+  </div>
+ </div>
+
+ <div class="card" style="margin-top:8mm;display:grid;grid-template-columns:58mm 1fr;gap:8mm;align-items:center">
+  <div class="big" style="text-align:center;font-size:62%">\(P(\overline{A})=1-P(A)\)</div>
+  <div>
+   <h3>Противоположное событие</h3>
+   <p>Если в условии <b>«хотя бы один»</b>, почти всегда проще посчитать обратное: «ни одного». А потом вычесть из единицы.</p>
+  </div>
+ </div>
+
+ <h2 style="margin-top:11mm">Как <mark>решать</mark></h2>
+ <ol class="steps">
+  <li><b>1.</b><span><b>Распиши, что может случиться.</b> Выигрыш, ничья, проигрыш; попал или промахнулся. Вероятности всех вариантов в сумме дают 1.</span></li>
+  <li><b>2.</b><span><b>Выпиши подходящие цепочки.</b> Внутри цепочки вероятности умножаем: это «и».</span></li>
+  <li><b>3.</b><span><b>Сложи цепочки.</b> Разные цепочки не случаются одновременно: это «или».</span></li>
+ </ol>
+</section>
+
+<section class="page">
+ <h2>Разбираем <mark>типичные</mark> задачи</h2>
+
+ <div class="card">
+  <h3>«Хотя бы одна»</h3>
+  <p class="small">Помещение освещается тремя лампами. Вероятность перегорания каждой лампы в течение года равна 0,8, лампы перегорают независимо. Найдите вероятность, что в течение года хотя бы одна лампа <b>не</b> перегорит.</p>
+  <p style="margin-top:2mm">Обратное событие — перегорят все три: \(0{,}8\cdot0{,}8\cdot0{,}8=0{,}512\).</p>
+  <p>\(P=1-0{,}512=0{,}488\)</p>
+  <span class="ans">Ответ: 0,488</span>
+  <p class="hand" style="position:absolute;right:7mm;bottom:5mm;font-size:15pt;transform:rotate(-3deg)">«хотя бы» → считай обратное</p>
+ </div>
+
+ <div class="card" style="margin-top:5mm">
+  <h3>Перебираем варианты</h3>
+  <p class="small">Чтобы выйти в следующий круг, команде нужно набрать хотя бы 4 очка в двух играх. Победа — 3 очка, ничья — 1, поражение — 0. Вероятности победы и поражения в каждой игре равны 0,3.</p>
+  <div class="row" style="margin-top:2mm">
+   <div style="flex:1">
+    <p>Ничья: \(1-0{,}3-0{,}3=0{,}4\). Подходят цепочки В В (6 очков), В Н и Н В (по 4 очка):</p>
+    <p style="margin-top:1mm">\(0{,}3\cdot0{,}3+0{,}3\cdot0{,}4+0{,}4\cdot0{,}3=0{,}33\)</p>
+    <span class="ans">Ответ: 0,33</span>
+   </div>
+   <table class="cheat" style="width:58mm"><tr><td>В В</td><td>0,09</td></tr><tr><td>В Н</td><td>0,12</td></tr><tr><td>Н В</td><td>0,12</td></tr></table>
+  </div>
+ </div>
+
+ <div class="card" style="margin-top:5mm">
+  <h3>Дерево: брак и контроль</h3>
+  <p class="small">Батарейка неисправна с вероятностью 0,01. Контроль бракует неисправную с вероятностью 0,96, а исправную по ошибке — с вероятностью 0,06. Найдите вероятность, что случайная батарейка будет забракована.</p>
+  <svg viewBox="0 0 520 112" style="width:92%;margin:2mm 4% 0" font-family="Manrope" font-weight="700" font-size="12">
+   <g stroke="#1b1a3a" stroke-width="2" fill="none"><path d="M260 18 L130 62"/><path d="M260 18 L390 62"/><path d="M130 79 L100 96"/><path d="M390 79 L420 96"/></g>
+   <text x="260" y="13" text-anchor="middle">батарейка</text>
+   <text x="178" y="36" fill="#5b3df5">0,99</text><text x="318" y="36" fill="#5b3df5">0,01</text>
+   <text x="130" y="74" text-anchor="middle">исправна</text><text x="390" y="74" text-anchor="middle">неисправна</text>
+   <text x="108" y="88" fill="#5b3df5" text-anchor="end">0,06</text><text x="412" y="88" fill="#5b3df5">0,96</text>
+   <rect x="20" y="96" width="120" height="16" rx="4" fill="#ffdf3d"/><text x="80" y="108" text-anchor="middle">забраковали</text>
+   <rect x="380" y="96" width="120" height="16" rx="4" fill="#ffdf3d"/><text x="440" y="108" text-anchor="middle">забраковали</text>
+  </svg>
+  <p style="margin-top:2mm">Идём по веткам до жёлтых листьев и складываем: \(0{,}99\cdot0{,}06+0{,}01\cdot0{,}96=0{,}0594+0{,}0096=0{,}069\)</p>
+  <span class="ans">Ответ: 0,069</span>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Ещё три <mark>сюжета</mark></h2>
+
+ <div class="card">
+  <h3>Проценты → люди</h3>
+  <p class="small">В городе 48% взрослых — мужчины. Пенсионеры — 12,6% взрослых, а среди женщин доля пенсионеров 15%. Выбран случайный мужчина. Найдите вероятность, что он пенсионер.</p>
+  <p style="margin-top:2mm">Пусть взрослых 1000: мужчин 480, женщин 520. Пенсионеров 126, из них женщин \(0{,}15\cdot520=78\), значит мужчин \(126-78=48\).</p>
+  <p>\(P=\dfrac{48}{480}=0{,}1\)</p>
+  <p class="hand" style="position:absolute;right:7mm;top:5mm;font-size:15pt;transform:rotate(3deg)">возьми 1000 человек</p>
+ </div>
+
+ <div class="grid2" style="margin-top:7mm">
+  <div class="card">
+   <h3>Известно, что…</h3>
+   <p class="small">Кость бросили дважды, шестёрка не выпала ни разу. Найдите вероятность, что сумма равна 8.</p>
+   <p style="margin-top:2mm">Условие урезает исходы: \(5\cdot5=25\). Сумма 8: (3;5), (4;4), (5;3).</p>
+   <p>\(P=\dfrac{3}{25}=0{,}12\)</p>
+  </div>
+  <div class="card">
+   <h3>Два предмета из ящика</h3>
+   <p class="small">В коробке 11 синих, 6 красных и 8 зелёных фломастеров. Берут два. Найдите вероятность, что они синий и красный.</p>
+   <p style="margin-top:2mm">\(\dfrac{11}{25}\cdot\dfrac{6}{24}+\dfrac{6}{25}\cdot\dfrac{11}{24}=0{,}22\)</p>
+   <p class="small muted">Порядок бывает разный: две цепочки.</p>
+  </div>
+ </div>
+
+ <h2 style="margin-top:10mm">Где теряют <mark>балл</mark></h2>
+ <ol class="steps">
+  <li><b>1.</b><span>Перемножают, где надо складывать. Проверь: «и» — умножение, <span class="ok">«или» — сложение</span>.</span></li>
+  <li><b>2.</b><span>Забывают ничью или второй порядок: <span class="bad">только синий-красный</span> вместо <span class="ok">двух цепочек</span>.</span></li>
+  <li><b>3.</b><span>Считают «хотя бы один» перебором и теряют вариант. Быстрее и надёжнее <span class="ok">1 − «ни одного»</span>.</span></li>
+ </ol>
+
+ <div class="card yel" style="position:absolute;left:16mm;right:17mm;bottom:22mm;display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center">
+  <div>
+   <h3 style="font-size:14pt">Хочешь так же разобрать вторую часть?</h3>
+   <p>Приходи на пробное занятие: посмотрим твой уровень и найдём, где ты теряешь баллы. Занятия от 750 ₽ за час.</p>
+  </div>
+  <div style="text-align:right"><p class="hand" style="color:var(--ink);font-size:16pt">пиши в Telegram</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/snmbound" style="color:inherit;text-decoration:none">t.me/snmbound</a></p></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Проверь <mark>себя</mark></h2>
+ <p class="muted" style="margin:-3mm 0 7mm">Восемь задач в формате ЕГЭ. Ответ впиши в клетки справа, а потом сверься с ответами внизу страницы.</p>
+ <ol class="steps tasks" style="gap:5mm">
+  <li><b>1.</b><span>Стрелок попадает в мишень с вероятностью 0,8. Он стреляет три раза. Найдите вероятность, что все три выстрела попадут в цель.</span></li>
+  <li><b>2.</b><span>Батарейка оказывается бракованной с вероятностью 0,05. Покупатель берёт две батарейки. Найдите вероятность, что обе исправны.</span></li>
+  <li><b>3.</b><span>В магазине два продавца, каждый занят с вероятностью 0,4 независимо от другого. Найдите вероятность, что хотя бы один продавец свободен.</span></li>
+  <li><b>4.</b><span>Кость бросили дважды, в сумме выпало 4 очка. Найдите вероятность, что при первом броске выпало 1 очко. Ответ округлите до сотых.</span></li>
+  <li><b>5.</b><span>На фабрике 3% изделий бракованные. Контроль бракует бракованное изделие с вероятностью 0,9, а исправное — по ошибке с вероятностью 0,02. Найдите вероятность, что случайное изделие забракуют.</span></li>
+  <li><b>6.</b><span>В ящике 4 красных и 6 синих шаров. Наугад достают два. Найдите вероятность, что оба красные. Ответ округлите до сотых.</span></li>
+  <li><b>7.</b><span>Команда выигрывает с вероятностью 0,4, играет вничью с вероятностью 0,2. Победа — 3 очка, ничья — 1. Найдите вероятность набрать хотя бы 4 очка в двух играх.</span></li>
+  <li><b>8.</b><span>Стрелок попадает с вероятностью 0,6 и стреляет, пока не попадёт. Какое наименьшее число патронов нужно, чтобы он поразил цель с вероятностью не меньше 0,9?</span></li>
+ </ol>
+ <p class="hand" style="margin-top:3mm;font-size:15pt">в третьей и восьмой — через обратное событие ↗</p>
+
+ <div style="position:absolute;left:16mm;right:16mm;bottom:17mm;font-size:9pt;color:var(--muted)">
+  <b style="color:var(--ink)">Ответы:</b> 1) 0,512 &nbsp; 2) 0,9025 &nbsp; 3) 0,84 &nbsp; 4) 0,33 &nbsp; 5) 0,0464 &nbsp; 6) 0,13 &nbsp; 7) 0,32 &nbsp; 8) 3
+ </div>
+</section>

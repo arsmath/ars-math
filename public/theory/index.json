@@ -4,6 +4,13 @@
   "title": "Теория вероятностей",
   "file": "ege-04-veroyatnost.pdf",
   "pages": 4,
-  "kb": 608
+  "kb": 636
+ },
+ {
+  "n": 5,
+  "title": "Вероятность посложнее",
+  "file": "ege-05-veroyatnost.pdf",
+  "pages": 4,
+  "kb": 622
  }
 ]

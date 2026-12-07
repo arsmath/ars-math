@@ -41,53 +41,69 @@
 </section>
 
 <section class="page">
- <h2>Разбираем <mark>типичные</mark> задачи</h2>
+ <h2>Разбираем <mark>все типы</mark> задач</h2>
 
- <div class="card">
-  <h3>Жеребьёвка</h3>
-  <p>В конкурсе 40 участников: 12 из Казани, 10 из Самары, остальные из Москвы. Порядок выступления определяют жребием. Найдите вероятность, что десятым выступит участник из Москвы.</p>
-  <p style="margin-top:2mm">Все 40 человек с равными шансами могут оказаться на десятом месте, поэтому \(n=40\). Москвичей \(m=40-12-10=18\).</p>
-  <p style="margin-top:1mm">\(P=\dfrac{18}{40}=0{,}45\)</p>
-  <span class="ans">Ответ: 0,45</span>
-  <p class="hand" style="position:absolute;right:7mm;bottom:5mm;font-size:15pt;transform:rotate(-3deg)">«десятым» ни на что не влияет</p>
+ <div class="grid2">
+  <div class="card">
+   <h3>Жеребьёвка</h3>
+   <p class="small">На конференцию приехали 2 учёных из Дании, 7 из Польши и 3 из Венгрии. Порядок докладов определяется жребием. Найдите вероятность, что четвёртым окажется доклад учёного из Венгрии.</p>
+   <p style="margin-top:2mm">\(n=2+7+3=12,\ m=3\)</p>
+   <p>\(P=\dfrac{3}{12}=0{,}25\)</p>
+   <p class="hand" style="font-size:14pt;margin-top:1mm">«четвёртым» ни на что не влияет</p>
+  </div>
+  <div class="card">
+   <h3>Рассадка</h3>
+   <p class="small">В классе 16 учащихся, среди них Вадим и Сергей. Их случайно разбивают на 4 равные группы. Найдите вероятность, что друзья окажутся в одной группе.</p>
+   <p style="margin-top:2mm">Сажаем Вадима. В его группе осталось <b>3</b> места, а претендентов на места <b>15</b>.</p>
+   <p>\(P=\dfrac{3}{15}=0{,}2\)</p>
+   <p class="hand" style="font-size:14pt;margin-top:1mm">сначала посади одного</p>
+  </div>
  </div>
 
- <div class="card" style="margin-top:8mm">
-  <h3>Две игральные кости</h3>
+ <div class="card" style="margin-top:7mm">
+  <h3>Монетки</h3>
   <div class="row">
    <div style="flex:1">
-    <p>Бросают две кости. Найдите вероятность, что в сумме выпадет 5 очков. Ответ округлите до сотых.</p>
-    <p style="margin-top:2mm">У каждой кости 6 граней, значит \(n=6\cdot 6=36\). Сумма 5 получается так: (1;4), (2;3), (3;2), (4;1). Это 4 разных исхода, поэтому \(m=4\).</p>
-    <p style="margin-top:1mm">\(P=\dfrac{4}{36}=\dfrac{1}{9}\approx 0{,}11\)</p>
-    <span class="ans">Ответ: 0,11</span>
+    <p class="small">Монету бросают четыре раза. Найдите вероятность, что орёл выпадет ровно два раза.</p>
+    <p style="margin-top:2mm">Всех исходов \(2^4=16\). Выписываем те, где ровно два орла, их <b>6</b>.</p>
+    <p>\(P=\dfrac{6}{16}=0{,}375\)</p>
+    <p class="small muted" style="margin-top:2mm">Так же решаются задачи про жребий перед матчами: «начинает / не начинает» — та же монетка.</p>
    </div>
-   <div>
-    <table class="dice" id="dice"></table>
-    <p class="hand" style="font-size:14pt;margin-top:1.5mm">все 36 сумм, жёлтые — пятёрки</p>
+   <div style="font-family:Manrope;font-weight:800;letter-spacing:.12em;font-size:10pt;line-height:1.55;columns:2;column-gap:7mm">
+    <span>ООРР</span><br><span>ОРОР</span><br><span>ОРРО</span><br><span>РООР</span><br><span>РОРО</span><br><span>РРОО</span>
    </div>
   </div>
  </div>
 
- <div class="card" style="margin-top:8mm">
-  <h3>Монета три раза</h3>
-  <p>Монету бросают трижды. Найдите вероятность, что орёл выпадет ровно два раза.</p>
-  <p style="margin-top:2mm">Выписываем все исходы, их \(2^3=8\): ООО, <span class="ok">ООР</span>, <span class="ok">ОРО</span>, <span class="ok">РОО</span>, ОРР, РОР, РРО, РРР. Ровно два орла в трёх из них.</p>
-  <p style="margin-top:1mm">\(P=\dfrac{3}{8}=0{,}375\)</p>
-  <span class="ans">Ответ: 0,375</span>
+ <div class="card" style="margin-top:7mm">
+  <h3>Две игральные кости</h3>
+  <div class="row">
+   <div style="flex:1">
+    <p class="small">Бросают две кости. Найдите вероятность, что сумма очков равна 5 или 6.</p>
+    <p style="margin-top:2mm">Исходов \(6\cdot 6=36\). Сумма 5 — четыре клетки, сумма 6 — пять клеток, всего <b>9</b>.</p>
+    <p>\(P=\dfrac{9}{36}=0{,}25\)</p>
+    <p class="small muted" style="margin-top:2mm">Не уверен — нарисуй таблицу и обведи нужные клетки. Минута, зато без ошибок.</p>
+   </div>
+   <div>
+    <table class="dice" id="dice"></table>
+    <p class="hand" style="font-size:14pt;margin-top:1.5mm">жёлтые — суммы 5 и 6</p>
+   </div>
+  </div>
  </div>
 
 </section>
 
 <section class="page">
  <h2 >Где теряют <mark>балл</mark></h2>
- <ol class="steps">
+ <ol class="steps" style="gap:2mm">
   <li><b>1.</b><span>Считают <span class="bad">(1;4) и (4;1) одним исходом</span>. Кости разные, исходы тоже <span class="ok">разные</span>.</span></li>
   <li><b>2.</b><span>Берут в n только «остальные». Если 5 насосов из 1000 подтекают, то <span class="ok">n = 1000</span>, а <span class="bad">не 995</span>.</span></li>
   <li><b>3.</b><span>Пишут в бланк обычную дробь. Нужна десятичная: <span class="ok">0,375</span>, а <span class="bad">не 3/8</span>.</span></li>
-  <li><b>4.</b><span>Округляют, когда не просят, или забывают округлить, когда в условии сказано «до сотых».</span></li>
+  <li><b>4.</b><span>«На 100 качественных сумок приходится 3 с дефектом»: всего сумок <span class="ok">103</span>, а <span class="bad">не 100</span>.</span></li>
+  <li><b>5.</b><span>В задаче про пары теннисистов сам игрок соперником быть не может: из 76 участников вариантов <span class="ok">75</span>.</span></li>
  </ol>
 
- <h2 style="margin-top:12mm">Сколько всего <mark>исходов</mark></h2>
+ <h2 style="margin-top:8mm">Сколько всего <mark>исходов</mark></h2>
  <p class="muted" style="margin:-3mm 0 5mm">Шпаргалка для n. Эти числа встречаются почти в каждом варианте.</p>
  <div class="card"><table class="cheat">
   <tr><td>Монету бросают k раз</td><td>\(2^k\)</td><td class="muted">2 раза — 4, 3 раза — 8</td></tr>
@@ -95,6 +111,12 @@
   <tr><td>Жребий среди N участников</td><td>\(N\)</td><td class="muted">номер места не важен</td></tr>
   <tr><td>Билеты, насосы, ручки в коробке</td><td>всё вместе</td><td class="muted">и брак, и исправные</td></tr>
  </table></div>
+
+ <div class="card" style="margin-top:6mm;padding:4mm 7mm">
+  <h3>Часы</h3>
+  <p class="small">Часы сломались и остановились. Найдите вероятность, что часовая стрелка остановилась, достигнув отметки 7, но не дойдя до 1.</p>
+  <p style="margin-top:2mm">Циферблат — 12 одинаковых промежутков, от 7 до 1 их 6. \(P=\dfrac{6}{12}=0{,}5\)</p>
+ </div>
 
  <div class="card yel" style="position:absolute;left:16mm;right:17mm;bottom:22mm;display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center">
   <div>
@@ -127,7 +149,7 @@
 </section>
 
 <script>
-// таблица сумм двух костей: подсвечиваем сумму 5
+// таблица сумм двух костей: подсвечиваем суммы 5 и 6
 (function(){const t=document.getElementById('dice');let h='<tr><th>+</th>'+[1,2,3,4,5,6].map(i=>'<th>'+i+'</th>').join('')+'</tr>';
- for(let a=1;a<=6;a++){h+='<tr><th>'+a+'</th>';for(let b=1;b<=6;b++)h+='<td'+(a+b===5?' class="hit"':'')+'>'+(a+b)+'</td>';h+='</tr>'}t.innerHTML=h})();
+ for(let a=1;a<=6;a++){h+='<tr><th>'+a+'</th>';for(let b=1;b<=6;b++)h+='<td'+((a+b===5||a+b===6)?' class="hit"':'')+'>'+(a+b)+'</td>';h+='</tr>'}t.innerHTML=h})();
 </script>
