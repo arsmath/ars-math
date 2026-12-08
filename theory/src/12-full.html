@@ -1,0 +1,124 @@
+<!-- n: 12 -->
+<!-- title: Наибольшее и наименьшее значение -->
+<!-- kind: full -->
+<!-- file: ege-12-ekstremumy-polnyi.pdf -->
+<style>
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.5mm}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3.5mm}
+.r{border:2px solid var(--ink);border-radius:10px;padding:2.5mm 3mm;background:#fff;box-shadow:3px 3px 0 var(--ink)}
+.r h4{font-size:9.5pt;font-weight:800;text-transform:uppercase;letter-spacing:.02em;margin:0 0 1.5mm}
+.r svg.pic{display:block;width:100%;height:24mm;margin:0 0 1.5mm}
+.r p{font-size:9.5pt;line-height:1.35;margin:0}
+.r .f{font-size:10.5pt;margin-top:1mm}
+.sec{margin:5mm 0 3mm}
+svg.pic text{font-family:Manrope;font-weight:700;font-size:10px;fill:#1b1a3a}
+</style>
+
+
+<section class="page">
+ <h1>Исследование функции:<br><mark>полная теория</mark></h1>
+ <p class="lead">В 12 задании просят одно из двух: наибольшее или наименьшее значение функции на отрезке либо точку максимума или минимума. Оба алгоритма начинаются с производной, поэтому сначала повторим, как её считать.</p>
+
+ <h2 class="sec">Таблица <mark>производных</mark></h2>
+ <div class="g3">
+  <div class="r"><h4>Степени</h4><p class="f">\(C'=0,\ (x^n)'=nx^{n-1}\)</p><p class="f">\((\sqrt x)'=\dfrac1{2\sqrt x}\)</p><p class="f">\(\left(\dfrac1x\right)'=-\dfrac1{x^2}\)</p></div>
+  <div class="r"><h4>Тригонометрия</h4><p class="f">\((\sin x)'=\cos x\)</p><p class="f">\((\cos x)'=-\sin x\)</p><p class="f">\((\operatorname{tg}x)'=\dfrac1{\cos^2x}\)</p></div>
+  <div class="r"><h4>Экспонента, логарифм</h4><p class="f">\((e^x)'=e^x,\ (a^x)'=a^x\ln a\)</p><p class="f">\((\ln x)'=\dfrac1x\)</p><p class="f">\((\log_ax)'=\dfrac1{x\ln a}\)</p></div>
+ </div>
+ <div class="g3" style="margin-top:3.5mm">
+  <div class="r"><h4>Произведение</h4><p class="f">\((uv)'=u'v+uv'\)</p></div>
+  <div class="r"><h4>Частное</h4><p class="f">\(\left(\dfrac uv\right)'=\dfrac{u'v-uv'}{v^2}\)</p></div>
+  <div class="r"><h4>Сложная функция</h4><p class="f">\(f(g(x))'=f'(g)\cdot g'\)</p><p>\((e^{2x})'=2e^{2x}\), \((\ln(x+3))'=\frac1{x+3}\).</p></div>
+ </div>
+
+ <h2 class="sec">Полезные <mark>преобразования</mark></h2>
+ <div class="g3">
+  <div class="r"><h4>Корни в степень</h4><p class="f">\(\sqrt{x^m}=x^{\frac m2}\)</p><p>\(x\sqrt x=x^{\frac32}\), \((x^{\frac32})'=\frac32\sqrt x\).</p></div>
+  <div class="r"><h4>Степень из логарифма</h4><p class="f">\(\ln b^m=m\ln b\)</p><p>\(\ln(x+6)^3=3\ln(x+6)\).</p></div>
+  <div class="r"><h4>Опорные значения</h4><p class="f">\(\ln1=0,\ e^0=1\)</p><p class="f">\(\cos0=1,\ \sin0=0\)</p></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Алгоритм 1: <mark>значение на отрезке</mark></h2>
+ <div class="g2" style="margin-top:4mm">
+  <div class="r"><h4>Шаги</h4><ol class="steps" style="gap:1.2mm"><li><b>1.</b><span>\(y'=\ldots\)</span></li><li><b>2.</b><span>\(y'=0\), оставляем корни из отрезка.</span></li><li><b>3.</b><span>Считаем \(y\) в этих точках и на концах, выбираем нужное.</span></li></ol><p style="margin-top:1mm">Подставляем в <b>исходную функцию</b>, ответ — значение \(y\).</p></div>
+  <div class="r"><h4>Пример</h4><p>\(y=x^3-x^2-8x+4\) на \([1;7]\).</p><p>\(y'=3x^2-2x-8=0\), \(D=100\), \(x=2\) или \(x=-\frac43\) (не в отрезке).</p><p>\(y(2)=-8\), \(y(1)=-4\), \(y(7)=354\). Наименьшее \(-8\).</p></div>
+ </div>
+ <div class="card tape" style="margin-top:4mm"><p>Хитрость: ответ в ЕГЭ — целое число или конечная дробь. Если на конце получается \(e^{-4}\) или \(\pi\), то этот конец почти наверняка не ответ. Считать такие значения до конца не нужно.</p></div>
+
+ <h2 class="sec">Алгоритм 2: <mark>точка экстремума</mark></h2>
+ <div class="g2">
+  <div class="r"><h4>Шаги</h4><ol class="steps" style="gap:1.2mm"><li><b>1.</b><span>\(y'=\ldots\)</span></li><li><b>2.</b><span>\(y'=0\) и точки, где \(y'\) не существует.</span></li><li><b>3.</b><span>Знаки \(y'\) на интервалах: подставляем удобные числа в <b>производную</b>.</span></li></ol></div>
+  <div class="r"><h4>Как читать знаки</h4>
+   <svg class="pic" viewBox="0 0 200 60"><path d="M10 34H190" stroke="#1b1a3a" stroke-width="1.4"/><path d="M184 30l6 4-6 4" fill="none" stroke="#1b1a3a" stroke-width="1.4"/>
+    <circle cx="70" cy="34" r="3" fill="#1b1a3a"/><circle cx="130" cy="34" r="3" fill="#1b1a3a"/>
+    <text x="34" y="26" font-size="13" fill="#2e9e5b">+</text><text x="97" y="26" font-size="13" fill="#e0457b">−</text><text x="158" y="26" font-size="13" fill="#2e9e5b">+</text>
+    <path d="M22 50L60 40M80 40L120 50M140 50L178 40" stroke="#5b3df5" stroke-width="1.6"/>
+    <text x="58" y="14" font-size="10">max</text><text x="120" y="14" font-size="10">min</text></svg>
+   <p>\(+\to-\) — максимум, \(-\to+\) — минимум. Ответ — \(x\).</p></div>
+ </div>
+ <div class="r" style="margin-top:3.5mm"><h4>Пример</h4><p>\(y=x^3-6x^2+9x+5\). \(y'=3x^2-12x+9=0\), \(x=1\) или \(x=3\). \(y'(0)=9&gt;0\), \(y'(2)=-3&lt;0\), \(y'(4)=9&gt;0\). Максимум в \(x=1\).</p></div>
+</section>
+
+<section class="page">
+ <h2>Виды функций <mark>в банке</mark></h2>
+ <div class="g2" style="margin-top:4mm">
+  <div class="r"><h4>Многочлены и скобки</h4><p>Скобки раскрываем: \((x-4)^2(x+5)+8=x^3-3x^2-24x+88\). Дальше обычное квадратное уравнение.</p></div>
+  <div class="r"><h4>Со степенью \(\frac32\)</h4><p>\(y=\frac23x\sqrt x-6x-5\): \(y'=\sqrt x-6=0\), \(x=36\). \(y(36)=144-216-5=-77\).</p></div>
+  <div class="r"><h4>Тригонометрические</h4><p>\(y'=-69\sin x+71=0\Rightarrow\sin x=\frac{71}{69}\) — нет корней. Функция монотонна, ответ на конце: \(y(0)=69+48=117\).</p><p style="margin-top:1mm">С тангенсом: \(\cos^2x=1\Rightarrow x=0\).</p></div>
+  <div class="r"><h4>Логарифмические</h4><p>\(y=11\ln(x+4)-11x-5\): \(\frac{11}{x+4}=11\), \(x=-3\). \(y(-3)=11\ln1+33-5=28\).</p><p style="margin-top:1mm">Помни про ОДЗ: под логарифмом плюс.</p></div>
+  <div class="r"><h4>Показательные</h4><p>\(y=e^{2x}-2e^x+8\): \(y'=2e^x(e^x-1)=0\), \(x=0\), \(y(0)=7\). Уравнение \(e^x=0\) решений не имеет.</p></div>
+  <div class="r"><h4>Произведения с \(e\)</h4><p class="f">\((u\cdot e^{g})'=e^{g}(u'+u\cdot g')\)</p><p>\((x-27)e^{28-x}\): \(y'=e^{28-x}(28-x)\), \(x=28\), \(y=1\).</p></div>
+  <div class="r"><h4>Произведение с косинусом</h4><p>\(y=(2x-1)\cos x-2\sin x+5\): \(y'=-(2x-1)\sin x\). На \(\left(0;\frac\pi2\right)\) \(\sin x&gt;0\), значит \(x=0{,}5\).</p></div>
+  <div class="r"><h4>Частные</h4><p>\(y=\frac{x^2+441}x\): \(y'=\frac{x^2-441}{x^2}\), \(x=21\), \(y=42\). Дробь можно разделить почленно: \(x+\frac{441}x\).</p></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Разборы <mark>по типам</mark></h2>
+ <div class="g2" style="margin-top:4mm;gap:5mm">
+  <div class="card"><h3>Тип 1. Многочлен на отрезке</h3><p>Наименьшее \(y=18x^2-x^3+19\) на \([-7;10]\).</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(y'=3x(12-x)=0\), в отрезке \(x=0\).</span></li><li><b>2.</b><span>\(y(0)=19\); на концах больше.</span></li></ol><span class="ans">Ответ: 19</span></div>
+  <div class="card"><h3>Тип 2. Точка с корнем</h3><p>Точка максимума \(y=17+15x-2x^{\frac32}\).</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(y'=15-3\sqrt x=0\), \(x=25\).</span></li><li><b>2.</b><span>Знаки \(+\to-\): максимум.</span></li></ol><span class="ans">Ответ: 25</span></div>
+  <div class="card"><h3>Тип 3. Тригонометрия</h3><p>Наименьшее \(y=8\cos x+\frac{30}\pi x+19\) на \(\left[-\frac{2\pi}3;0\right]\).</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(\sin x=\frac{30}{8\pi}&gt;1\): возрастает.</span></li><li><b>2.</b><span>\(y\left(-\frac{2\pi}3\right)=-4-20+19\).</span></li></ol><span class="ans">Ответ: −5</span></div>
+  <div class="card"><h3>Тип 4. Логарифм</h3><p>Наибольшее \(y=\ln(8x)-8x+7\) на \(\left[\frac1{16};\frac5{16}\right]\).</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(\frac1x-8=0\), \(x=\frac18\).</span></li><li><b>2.</b><span>\(y=\ln1-1+7=6\).</span></li></ol><span class="ans">Ответ: 6</span></div>
+  <div class="card"><h3>Тип 5. Произведение с \(e\)</h3><p>Точка минимума \(y=(x^2-17x+17)e^{7-x}\).</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(y'=-e^{7-x}(x^2-19x+34)\).</span></li><li><b>2.</b><span>\(x=2,\ 17\); знаки \(-,+,-\).</span></li></ol><span class="ans">Ответ: 2</span></div>
+  <div class="card"><h3>Тип 6. Частное</h3><p>Точка максимума \(y=-\frac x{x^2+225}\).</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(y'=\frac{x^2-225}{(x^2+225)^2}\).</span></li><li><b>2.</b><span>\(x=\pm15\); знаки \(+,-,+\).</span></li></ol><span class="ans">Ответ: −15</span></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Частые <mark>ошибки</mark></h2>
+ <ol class="steps" style="gap:2mm">
+  <li><b>1.</b><span>Спросили <span class="ok">значение</span> — пишем \(y\); спросили <span class="ok">точку</span> — пишем \(x\).</span></li>
+  <li><b>2.</b><span>Не отбросили корень вне отрезка.</span></li>
+  <li><b>3.</b><span>Забыли производную внутренней функции: \((e^{2x})'=2e^{2x}\), а <span class="bad">не \(e^{2x}\)</span>.</span></li>
+  <li><b>4.</b><span>Перепутали знак при производной \(e^{7-x}\): там множитель \(-1\).</span></li>
+ </ol>
+
+ <h2 style="margin-top:5mm">Проверь <mark>себя</mark></h2>
+ <ol class="steps tasks" style="gap:2.5mm">
+  <li><b>1.</b><span>Найдите наибольшее значение функции \(y=x^3-3x+2\) на отрезке \([-2;0]\).</span></li>
+  <li><b>2.</b><span>Найдите точку минимума функции \(y=x^3-12x+7\).</span></li>
+  <li><b>3.</b><span>Найдите наименьшее значение функции \(y=x-\ln x\) на отрезке \([0{,}5;3]\).</span></li>
+  <li><b>4.</b><span>Найдите точку максимума функции \(y=(x+2)^2e^{-x}\).</span></li>
+  <li><b>5.</b><span>Найдите наибольшее значение \(y=12x-12\operatorname{tg}x+5\) на \(\left[0;\frac\pi4\right]\).</span></li>
+  <li><b>6.</b><span>Найдите точку максимума функции \(y=-\frac{x^2+16}x\).</span></li>
+ </ol>
+ <p style="margin-top:3mm;font-size:9pt;color:var(--muted)"><b style="color:var(--ink)">Ответы:</b> 1) 4 &nbsp; 2) 2 &nbsp; 3) 1 &nbsp; 4) 0 &nbsp; 5) 5 &nbsp; 6) 4</p>
+
+ <div class="card yel" style="margin-top:6mm;display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center">
+  <div>
+   <h3 style="font-size:14pt">Подпишись на мой Telegram-канал</h3>
+   <p>Там выходят разборы заданий ЕГЭ, новые конспекты и много полезных материалов. А если хочешь заниматься со мной, записывайся на пробное занятие.</p>
+  </div>
+  <div style="text-align:right;line-height:1.25"><p class="hand" style="color:var(--ink);font-size:15pt">канал</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/arsmath" style="color:inherit;text-decoration:none">t.me/arsmath</a></p><p class="hand" style="color:var(--ink);font-size:15pt;margin-top:1.5mm">запись на занятия</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/snmbound" style="color:inherit;text-decoration:none">t.me/snmbound</a></p></div>
+ </div>
+
+</section>

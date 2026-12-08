@@ -1,0 +1,80 @@
+<!-- n: 12 -->
+<!-- title: Наибольшее и наименьшее значение -->
+<!-- file: ege-12-ekstremumy.pdf -->
+
+<section class="page">
+ <h1>Задание 12:<br><mark>два алгоритма</mark></h1>
+ <p class="hand" style="position:absolute;right:20mm;top:31mm;transform:rotate(-4deg);text-align:right">34% ошибаются<br>в этом номере ↘</p>
+ <p class="lead">По статистике 12 задание — одно из самых сложных в первой части: неверный ответ дают около 34% выпускников. Хотя все задачи решаются по двум алгоритмам, и оба начинаются с производной.</p>
+
+ <div class="grid2" style="margin-top:4mm;gap:5mm">
+  <div class="card"><h3>Наибольшее / наименьшее значение на отрезке</h3>
+   <ol class="steps" style="gap:1.5mm;margin-top:2mm">
+    <li><b>1.</b><span>Находим \(y'\).</span></li>
+    <li><b>2.</b><span>Решаем \(y'=0\), берём корни <b>из отрезка</b>.</span></li>
+    <li><b>3.</b><span>Подставляем эти точки и концы отрезка в <b>исходную</b> функцию.</span></li>
+   </ol>
+   <p class="small" style="margin-top:2mm">Ответ — значение \(y\).</p></div>
+  <div class="card"><h3>Точка максимума / минимума</h3>
+   <ol class="steps" style="gap:1.5mm;margin-top:2mm">
+    <li><b>1.</b><span>Находим \(y'\).</span></li>
+    <li><b>2.</b><span>Решаем \(y'=0\).</span></li>
+    <li><b>3.</b><span>Расставляем знаки \(y'\) на интервалах (подставляем числа в производную).</span></li>
+   </ol>
+   <p class="small" style="margin-top:2mm">\(+\to-\) — максимум, \(-\to+\) — минимум. Ответ — \(x\).</p></div>
+ </div>
+
+ <div class="card tape" style="margin-top:3mm;padding-top:3mm;padding-bottom:3mm"><p class="small">\(y=x^3-12x+5\) на \([-3;0]\). \(y'=3x^2-12=0\), \(x=\pm2\), на отрезке \(x=-2\).</p>
+  <p class="small" style="margin-top:1.5mm">\(y(-2)=21\), \(y(-3)=14\), \(y(0)=5\). Наибольшее — \(21\).</p></div>
+
+ <h2 style="margin-top:4mm">Таблица <mark>производных</mark></h2>
+ <div class="card"><table class="cheat tight">
+  <tr><td>\((x^n)'=nx^{n-1}\)</td><td>\((\sqrt x)'=\dfrac1{2\sqrt x}\)</td><td>\(\left(\dfrac1x\right)'=-\dfrac1{x^2}\)</td></tr>
+  <tr><td>\((e^x)'=e^x\)</td><td>\((\ln x)'=\dfrac1x\)</td><td>\((\sin x)'=\cos x\)</td></tr>
+  <tr><td>\((\cos x)'=-\sin x\)</td><td>\((\operatorname{tg}x)'=\dfrac1{\cos^2x}\)</td><td>\((uv)'=u'v+uv'\)</td></tr>
+  <tr><td colspan="2">\(\left(\dfrac uv\right)'=\dfrac{u'v-uv'}{v^2}\)</td><td>\(f(g(x))'=f'(g)\cdot g'\)</td></tr>
+ </table></div>
+</section>
+
+<section class="page">
+ <h2>Подсказки <mark>по видам</mark></h2>
+ <div class="grid2" style="gap:4mm">
+  <div class="card"><h3>Корень в функции</h3><p class="small">\(x\sqrt x=x^{\frac32}\), \((x^{\frac32})'=\frac32\sqrt x\). Пример: \(y=1+27x-2x\sqrt x\), \(y'=27-3\sqrt x=0\), \(x=81\).</p></div>
+  <div class="card"><h3>Скобки в квадрате</h3><p class="small">Раскрой скобки, получится многочлен: \((x+10)^2x+2=x^3+20x^2+100x+2\).</p></div>
+  <div class="card"><h3>Тригонометрия</h3><p class="small">Часто \(\sin x=\frac{71}{69}&gt;1\) — корней нет. Значит, функция монотонна, ответ на конце отрезка (где \(\cos0=1\) или \(\sin\) красивый).</p></div>
+  <div class="card"><h3>Логарифм</h3><p class="small">Ответ целый, значит в нужной точке \(\ln1=0\): \(y=11\ln(x+4)-11x-5\), \(x=-3\), \(y=28\). \(\ln(x+3)^7=7\ln(x+3)\).</p></div>
+  <div class="card"><h3>Экспонента в произведении</h3><p class="small">\(\bigl(u\cdot e^{g}\bigr)'=e^{g}(u'+u\cdot g')\). \(e^g&gt;0\), поэтому решаем только скобку. В ответе точка, где \(e^0=1\).</p></div>
+  <div class="card"><h3>Дробь</h3><p class="small">\(y=\frac{49}x+x+11\): \(y'=1-\frac{49}{x^2}\). Через \(x=0\) знак не считаем — точка выколота.</p></div>
+ </div>
+
+ <h2 style="margin-top:6mm">Частые <mark>ошибки</mark></h2>
+ <ol class="steps" style="gap:2mm">
+  <li><b>1.</b><span>Просили значение, а записали точку \(x\) — и наоборот.</span></li>
+  <li><b>2.</b><span>Не проверили, лежит ли корень в отрезке.</span></li>
+  <li><b>3.</b><span>Подставили в производную вместо функции (для значения нужна исходная).</span></li>
+ </ol>
+
+ <div class="card yel" style="position:absolute;left:16mm;right:17mm;bottom:22mm;display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center">
+  <div>
+   <h3 style="font-size:14pt">Подпишись на мой Telegram-канал</h3>
+   <p>Там выходят разборы заданий ЕГЭ, новые конспекты и много полезных материалов. А если хочешь заниматься со мной, записывайся на пробное занятие.</p>
+  </div>
+  <div style="text-align:right;line-height:1.25"><p class="hand" style="color:var(--ink);font-size:15pt">канал</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/arsmath" style="color:inherit;text-decoration:none">t.me/arsmath</a></p><p class="hand" style="color:var(--ink);font-size:15pt;margin-top:1.5mm">запись на занятия</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/snmbound" style="color:inherit;text-decoration:none">t.me/snmbound</a></p></div>
+ </div>
+
+</section>
+
+<section class="page">
+ <h2>Проверь <mark>себя</mark></h2>
+ <ol class="steps tasks" style="gap:5mm">
+  <li><b>1.</b><span>Найдите наибольшее значение функции \(y=x^3-3x+2\) на отрезке \([-2;0]\).</span></li>
+  <li><b>2.</b><span>Найдите точку минимума функции \(y=x^3-12x+7\).</span></li>
+  <li><b>3.</b><span>Найдите наименьшее значение функции \(y=x-\ln x\) на отрезке \([0{,}5;3]\).</span></li>
+  <li><b>4.</b><span>Найдите точку максимума функции \(y=(x+2)^2e^{-x}\).</span></li>
+  <li><b>5.</b><span>Найдите наибольшее значение функции \(y=12x-12\operatorname{tg}x+5\) на отрезке \(\left[0;\frac\pi4\right]\).</span></li>
+  <li><b>6.</b><span>Найдите точку максимума функции \(y=-\dfrac{x^2+16}x\).</span></li>
+ </ol>
+ <div style="position:absolute;left:16mm;right:16mm;bottom:17mm;font-size:9pt;color:var(--muted)">
+  <b style="color:var(--ink)">Ответы:</b> 1) 4 &nbsp; 2) 2 &nbsp; 3) 1 &nbsp; 4) 0 &nbsp; 5) 5 &nbsp; 6) 4
+ </div>
+</section>

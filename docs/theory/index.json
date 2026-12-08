@@ -158,5 +158,37 @@
   "pages": 4,
   "kb": 531,
   "kind": "konspekt"
+ },
+ {
+  "n": 11,
+  "title": "Графики функций",
+  "file": "ege-11-grafiki-polnyi.pdf",
+  "pages": 5,
+  "kb": 731,
+  "kind": "full"
+ },
+ {
+  "n": 11,
+  "title": "Графики функций",
+  "file": "ege-11-grafiki.pdf",
+  "pages": 3,
+  "kb": 534,
+  "kind": "konspekt"
+ },
+ {
+  "n": 12,
+  "title": "Наибольшее и наименьшее значение",
+  "file": "ege-12-ekstremumy-polnyi.pdf",
+  "pages": 5,
+  "kb": 765,
+  "kind": "full"
+ },
+ {
+  "n": 12,
+  "title": "Наибольшее и наименьшее значение",
+  "file": "ege-12-ekstremumy.pdf",
+  "pages": 3,
+  "kb": 513,
+  "kind": "konspekt"
  }
 ]
