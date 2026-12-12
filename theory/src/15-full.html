@@ -1,0 +1,128 @@
+<!-- n: 15 -->
+<!-- title: Неравенства -->
+<!-- kind: full -->
+<!-- file: ege-15-neravenstva-polnyi.pdf -->
+<style>
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.5mm}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3.5mm}
+.r{border:2px solid var(--ink);border-radius:10px;padding:2.5mm 3mm;background:#fff;box-shadow:3px 3px 0 var(--ink)}
+.r h4{font-size:9.5pt;font-weight:800;text-transform:uppercase;letter-spacing:.02em;margin:0 0 1.5mm}
+.r svg.pic{display:block;width:100%;height:24mm;margin:0 0 1.5mm}
+.r p{font-size:9.5pt;line-height:1.35;margin:0}
+.r .f{font-size:10.5pt;margin-top:1mm}
+.sec{margin:5mm 0 3mm}
+svg.pic text{font-family:Manrope;font-weight:700;font-size:10px;fill:#1b1a3a}
+</style>
+
+
+<section class="page">
+ <h1>Неравенства:<br><mark>полная теория</mark></h1>
+ <p class="lead">15 задание стоит 2 балла. Если собрать неравенства с ЕГЭ прошлых лет и из банка ФИПИ, они делятся на 5 видов. Разберём каждый — и к 15 номеру вы будете готовы полностью.</p>
+
+ <h2 class="sec">Пять <mark>видов</mark></h2>
+ <div class="g2">
+  <div class="r"><h4>1. Показательные, замена сразу</h4><p class="f">\(\dfrac2{7^x-7}\ge\dfrac5{7^x-4}\)</p><p>Видна одна «кирпичная» степень \(t=7^x\).</p></div>
+  <div class="r"><h4>2. Логарифмические, замена сразу</h4><p class="f">\(\lg^4x-4\lg^3x+5\lg^2x-2\lg x\ge0\)</p><p>Замена \(y=\log_ax\).</p></div>
+  <div class="r"><h4>3. Показательные разные</h4><p class="f">\(3^{x^2}\cdot5^{x-1}\ge3\)</p><p>Разные основания: делим или логарифмируем.</p></div>
+  <div class="r"><h4>4. Логарифмические разные</h4><p class="f" style="font-size:8.5pt">\(\log_2(14-14x)\ge\log_2(x^2-5x+4)+\log_2(x+5)\)</p><p>Свойства логарифмов + ограничения.</p></div>
+ </div>
+ <div class="r" style="margin-top:3.5mm"><h4>5. Метод рационализации</h4><p class="f">\(\dfrac{\log_2(2x^2-17x+35)-1}{\log_7(x+6)}\le0\)</p><p>Логарифмы или степени в произведении или дроби, сравниваемой с нулём.</p></div>
+
+ <h2 class="sec">Метод <mark>интервалов</mark></h2>
+ <div class="g3">
+  <div class="r"><h4>Шаг 1</h4><p>Переносим всё влево, справа \(0\). Приводим к одной дроби. Умножать на выражение с неизвестным знаком <b>нельзя</b>.</p></div>
+  <div class="r"><h4>Шаг 2</h4><p>Раскладываем числитель и знаменатель на множители (дискриминант, Виет, ФСУ, теорема Безу).</p></div>
+  <div class="r"><h4>Шаг 3</h4><p>Нули на прямой: знаменатель выколот всегда. Знак проверяем в одной точке, около корня чётной кратности знак не меняется.</p></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Показательные <mark>неравенства</mark></h2>
+ <div class="g2" style="margin-top:4mm">
+  <div class="r"><h4>Простейшие</h4><p class="f">\(a^{f}&gt;a^{g}\Leftrightarrow\begin{cases}f&gt;g,&amp;a&gt;1\\ f&lt;g,&amp;0&lt;a&lt;1\end{cases}\)</p><p>\(3^x&gt;-2\) — \(x\) любое, \(3^x&lt;-2\) — нет решений. Не путай!</p></div>
+  <div class="r"><h4>Замена</h4><p>\(t=a^x&gt;0\). Ограничение \(t&gt;0\) учитываем при переходе обратно (писать его не обязательно). Ответ возвращаем к \(x\): \(0&lt;7^x&lt;4\Rightarrow x&lt;\log_74\).</p></div>
+  <div class="r"><h4>Однородные</h4><p>\(2\cdot5^{2x}-6\cdot10^x+4\cdot4^x\): делим на \(4^x&gt;0\), замена \(a=\left(\frac52\right)^x\).</p></div>
+  <div class="r"><h4>Логарифмирование</h4><p>\(3^{x^2}\cdot5^{x-1}\ge3\): берём \(\log_3\) обеих частей: \(x^2+(x-1)\log_35\ge1\), \((x-1)(x+1+\log_35)\ge0\).</p></div>
+ </div>
+
+ <h2 class="sec">Разборы <mark>из курса</mark></h2>
+ <div class="g2" style="gap:4.5mm">
+  <div class="card"><h3>15.2</h3><p>\(\dfrac2{7^x-7}\ge\dfrac5{7^x-4}\)</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(t=7^x\): \(\dfrac{27-3t}{(t-7)(t-4)}\ge0\)</span></li><li><b>2.</b><span>Делим на \(-3\), знак меняем: \(\dfrac{t-9}{(t-7)(t-4)}\le0\)</span></li><li><b>3.</b><span>\(t&lt;4\) или \(7&lt;t\le9\)</span></li></ol><span class="ans">\((-\infty;\log_74)\cup(1;\log_79]\)</span></div>
+  <div class="card"><h3>15.12</h3><p style="font-size:9pt">\((4^x-5\cdot2^x)^2-20(4^x-5\cdot2^x)-96\le0\)</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(y=4^x-5\cdot2^x\): \(-4\le y\le24\) — это система</span></li><li><b>2.</b><span>\(t=2^x\): \(t^2-5t+4\ge0\) и \(t^2-5t-24\le0\)</span></li><li><b>3.</b><span>\(0&lt;t\le1\) или \(4\le t\le8\)</span></li></ol><span class="ans">\((-\infty;0]\cup[2;3]\)</span></div>
+ </div>
+ <div class="card tape" style="margin-top:4mm"><p><b>Нужна ли фраза «функция возрастает, поэтому знак сохраняется»?</b> Нет, это миф. Её можно писать или не писать, но если написать с ошибкой — снимут баллы.</p></div>
+</section>
+
+<section class="page">
+ <h2>Логарифмические <mark>неравенства</mark></h2>
+ <div class="g2" style="margin-top:4mm">
+  <div class="r"><h4>Простейшие</h4><p class="f" style="font-size:9pt">\(\log_af&gt;\log_ag\Leftrightarrow\begin{cases}f&gt;g&gt;0,&amp;a&gt;1\\ 0&lt;f&lt;g,&amp;0&lt;a&lt;1\end{cases}\)</p><p>Положительность нужна только у меньшего выражения.</p></div>
+  <div class="r"><h4>Свойства</h4><p class="f">\(\log_ab+\log_ac=\log_a(bc)\)</p><p class="f">\(\log_{a^k}b^m=\frac mk\log_ab\)</p><p>Применяем к уже ограниченным выражениям.</p></div>
+  <div class="r"><h4>Ловушка 1: чётная степень</h4><p>\(\log_5(x-4)^2=2\log_5|x-4|\). Без модуля ОДЗ сужается и теряются решения.</p></div>
+  <div class="r"><h4>Ловушка 2: произведение</h4><p>\(\ln(x(x+2))=\ln x+\ln(x+2)\) — только при \(x&gt;0\). Безопасно справа налево, опасно слева направо.</p></div>
+  <div class="r"><h4>Переменное основание</h4><p>\(b=x^2-6x+10=(x-3)^2+1\ge1\): при \(x\ne3\) основание больше \(1\), и знак сохраняется.</p></div>
+  <div class="r"><h4>Замена</h4><p>\(y=\log_ax\), \(x&gt;0\). При \(x&gt;0\) \(\log_8x^2=2\log_8x\) — пишем «т.к. \(x&gt;0\)».</p></div>
+ </div>
+
+ <h2 class="sec">Разбор <mark>15.23</mark></h2>
+ <div class="card"><p>\(\log_2(14-14x)\ge\log_2(x^2-5x+4)+\log_2(x+5)\)</p>
+  <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>Система ограничений: \(14-14x&gt;0\), \((x-1)(x-4)&gt;0\), \(x+5&gt;0\), то есть \(-5&lt;x&lt;1\).</span></li>
+  <li><b>2.</b><span>\(14(1-x)\ge(1-x)(4-x)(x+5)\). Делим на \(1-x&gt;0\): \(14\ge-x^2-x+20\).</span></li>
+  <li><b>3.</b><span>\((x+3)(x-2)\ge0\): \(x\le-3\) или \(x\ge2\). Пересекаем с \(-5&lt;x&lt;1\).</span></li></ol>
+  <span class="ans">Ответ: \((-5;-3]\)</span></div>
+</section>
+
+<section class="page">
+ <h2>Метод <mark>рационализации</mark></h2>
+ <p style="margin-top:3mm">Если выражение — произведение или дробь, сравниваемая с нулём, каждый множитель можно заменить на выражение того же знака. Ограничения выписываем отдельно, справа обязательно ноль.</p>
+ <div class="g2" style="margin-top:3mm">
+  <div class="r"><h4>Логарифмы</h4><p class="f">\(\log_af-\log_ag\ \to\ (a-1)(f-g)\)</p><p class="f">\(\log_af\ \to\ (a-1)(f-1)\)</p></div>
+  <div class="r"><h4>Степени</h4><p class="f">\(a^f-a^g\ \to\ (a-1)(f-g)\)</p><p class="f">\(a^f-1\ \to\ (a-1)f\)</p><p class="f">\(|f|-|g|\ \to\ (f-g)(f+g)\)</p></div>
+ </div>
+
+ <h2 class="sec">Разборы <mark>из курса</mark></h2>
+ <div class="g2" style="gap:4.5mm">
+  <div class="card"><h3>15.31</h3><p>\(\dfrac{\log_2(2x^2-17x+35)-1}{\log_7(x+6)}\le0\)</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>Ограничения: \(x&gt;-6\), \(x\ne-5\), \(x&lt;3{,}5\) или \(x&gt;5\).</span></li><li><b>2.</b><span>\(\dfrac{2x^2-17x+33}{x+5}\le0\), \(\dfrac{(2x-11)(x-3)}{x+5}\le0\).</span></li><li><b>3.</b><span>\(x&lt;-5\) или \(3\le x\le5{,}5\); пересекаем.</span></li></ol><span class="ans">\((-6;-5)\cup[3;3{,}5)\cup(5;5{,}5]\)</span></div>
+  <div class="card"><h3>15.34</h3><p>\(\dfrac{\log_3(9x)\cdot\log_4(64x)}{5x^2-|x|}\le0\)</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(x&gt;0\), поэтому \(|x|=x\).</span></li><li><b>2.</b><span>\(\dfrac{(9x-1)(64x-1)}{x(5x-1)}\le0\). Знаменатель \(\ne0\), совокупность здесь не нужна.</span></li><li><b>3.</b><span>Интервалы при \(x&gt;0\).</span></li></ol><span class="ans">\(\left(0;\frac1{64}\right]\cup\left[\frac19;\frac15\right)\)</span></div>
+ </div>
+ <div class="card tape" style="margin-top:4mm"><p><b>15.35.</b> \(9\cdot27^x-3\cdot9^{x+1}+3^{x+3}-9=9(3^x-1)^3\). Устно найти нули и расставить знаки в нерациональном неравенстве — 0 баллов (ЕГЭ 2025). Сначала рационализация: \((3^x-1)^3\to x\). И не смешивай \(x\) и \(t\) на одной прямой.</p></div>
+</section>
+
+<section class="page">
+ <h2>Система или <mark>совокупность</mark></h2>
+ <div class="g2" style="margin-top:4mm">
+  <div class="r"><h4>Система «{»</h4><p>Двойное неравенство разбиваем на два; снимаем логарифмы и навешиваем ограничения; записываем ОДЗ (пересечение <b>всех</b> условий).</p></div>
+  <div class="r"><h4>Совокупность «[»</h4><p>Ответ из нескольких промежутков: \(t\le1\) или \(t\ge4\). «Произведение \(\ne0\)» — это система, а не совокупность.</p></div>
+ </div>
+ <div class="card tape" style="margin-top:3mm;padding-top:2.5mm;padding-bottom:2.5mm"><p><b>ОДЗ или равносильные переходы?</b> Можно и так, и так. Но если пишешь ОДЗ, найди его полностью: нерешённое ОДЗ или любая ошибка в нём — 0 баллов. Я решаю через равносильные переходы.</p></div>
+
+ <h2 class="sec" style="margin:3.5mm 0 2mm">Частые <mark>ошибки</mark></h2>
+ <ol class="steps" style="gap:1.2mm">
+  <li><b>1.</b><span>Не развернули знак при делении на отрицательное число.</span></li>
+  <li><b>2.</b><span>Перепутали «нет решений» и «\(x\) — любое».</span></li>
+  <li><b>3.</b><span>Поставили знак на прямой там, где логарифм не определён.</span></li>
+  <li><b>4.</b><span>Корни квадратного нашли устно с ошибкой. Через дискриминант арифметическая ошибка — минус балл, устно — 0.</span></li>
+ </ol>
+
+ <h2 class="sec" style="margin:3.5mm 0 2mm">Проверь <mark>себя</mark></h2>
+ <ol class="steps tasks" style="gap:1.5mm">
+  <li><b>1.</b><span>\(4^x-3\cdot2^x+2\le0\)</span></li>
+  <li><b>2.</b><span>\(\log_{0{,}5}(x+2)&gt;-2\)</span></li>
+  <li><b>3.</b><span>\(\dfrac{x-3}{2^x-4}\ge0\)</span></li>
+  <li><b>4.</b><span>\(\dfrac{\log_3x-1}{x-5}\le0\)</span></li>
+ </ol>
+ <p style="margin-top:2mm;font-size:9pt;color:var(--muted)"><b style="color:var(--ink)">Ответы:</b> 1) \([0;1]\) &nbsp; 2) \((-2;2)\) &nbsp; 3) \((-\infty;2)\cup[3;+\infty)\) &nbsp; 4) \([3;5)\)</p>
+
+  <div class="card yel" style="margin-top:6mm;display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center">
+  <div>
+   <h3 style="font-size:14pt">Подпишись на мой Telegram-канал</h3>
+   <p>Там выходят разборы заданий ЕГЭ, новые конспекты и много полезных материалов. А если хочешь заниматься со мной, записывайся на пробное занятие.</p>
+  </div>
+  <div style="text-align:right;line-height:1.25"><p class="hand" style="color:var(--ink);font-size:15pt">канал</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/arsmath" style="color:inherit;text-decoration:none">t.me/arsmath</a></p><p class="hand" style="color:var(--ink);font-size:15pt;margin-top:1.5mm">запись на занятия</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/snmbound" style="color:inherit;text-decoration:none">t.me/snmbound</a></p></div>
+ </div>
+
+</section>

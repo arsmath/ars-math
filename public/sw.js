@@ -1,7 +1,7 @@
 /* Arsinus — service worker: приложение открывается и без интернета.
    Страница и данные (банк, прогресс, аккаунт) — сначала сеть, при её отсутствии — кэш.
    Статика и MathJax/шрифты — из кэша. Оплата, вход и ИИ — только сеть. */
-const VERSION = '5bda365385';
+const VERSION = '79d0cb4561';
 const SHELL = 'ars-shell-' + VERSION;
 const RUNTIME = 'ars-runtime-v1';
 const PRECACHE = ['/', '/vendor/mathjax/tex-svg.js', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png'];

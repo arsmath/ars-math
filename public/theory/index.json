@@ -222,5 +222,21 @@
   "pages": 3,
   "kb": 463,
   "kind": "konspekt"
+ },
+ {
+  "n": 15,
+  "title": "Неравенства",
+  "file": "ege-15-neravenstva-polnyi.pdf",
+  "pages": 5,
+  "kb": 742,
+  "kind": "full"
+ },
+ {
+  "n": 15,
+  "title": "Неравенства",
+  "file": "ege-15-neravenstva.pdf",
+  "pages": 3,
+  "kb": 494,
+  "kind": "konspekt"
  }
 ]
