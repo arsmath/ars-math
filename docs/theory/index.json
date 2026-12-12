@@ -44,7 +44,7 @@
   "title": "Стереометрия",
   "file": "ege-03-stereometriya.pdf",
   "pages": 4,
-  "kb": 627,
+  "kb": 628,
   "kind": "konspekt"
  },
  {
@@ -205,6 +205,22 @@
   "file": "ege-13-uravneniya.pdf",
   "pages": 3,
   "kb": 567,
+  "kind": "konspekt"
+ },
+ {
+  "n": 14,
+  "title": "Стереометрия",
+  "file": "ege-14-stereometriya-polnyi.pdf",
+  "pages": 5,
+  "kb": 710,
+  "kind": "full"
+ },
+ {
+  "n": 14,
+  "title": "Стереометрия",
+  "file": "ege-14-stereometriya.pdf",
+  "pages": 3,
+  "kb": 463,
   "kind": "konspekt"
  }
 ]

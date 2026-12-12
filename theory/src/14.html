@@ -1,0 +1,75 @@
+<!-- n: 14 -->
+<!-- title: Стереометрия -->
+<!-- file: ege-14-stereometriya.pdf -->
+
+<section class="page">
+ <h1>Задание 14:<br><mark>стереометрия</mark></h1>
+ <p class="hand" style="position:absolute;right:20mm;top:31mm;transform:rotate(-4deg);text-align:right">3 балла:<br>а) доказать, б) найти ↘</p>
+ <p class="lead">В пункте а) доказываем, в пункте б) считаем угол, расстояние, площадь сечения или объём. Пункт а) часто лёгкий и даёт балл сам по себе, поэтому не пропускай его.</p>
+
+ <div class="grid2" style="margin-top:3mm;gap:5mm;grid-template-columns:70mm minmax(0,1fr)">
+  <div class="card" style="padding:2mm"><svg viewBox="0 0 220 130" style="width:100%"><polygon points="20,80 170,80 205,120 55,120" fill="#dbeafe" stroke="#1b1a3a" stroke-width="1.2"/><line x1="90" y1="14" x2="90" y2="100" stroke="#1b1a3a" stroke-width="1.6"/><line x1="90" y1="14" x2="150" y2="100" stroke="#e11d48" stroke-width="1.6"/><line x1="90" y1="100" x2="150" y2="100" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="4 2"/><line x1="135" y1="86" x2="165" y2="114" stroke="#16a34a" stroke-width="2"/><polyline points="90,92 97,92 97,100" fill="none" stroke="#1b1a3a"/><polyline points="143,100 146,92 153,93" fill="none" stroke="#1b1a3a"/><circle cx="90" cy="14" r="2.5" fill="#1b1a3a"/><text x="96" y="16" font-size="10">A</text><text x="64" y="58" font-size="9">перпендикуляр</text><text x="124" y="48" font-size="9" fill="#e11d48">наклонная</text><text x="96" y="112" font-size="9" fill="#2563eb">проекция</text><text x="166" y="112" font-size="9" fill="#16a34a">a</text></svg></div>
+  <div class="card"><h3>Теорема о трёх перпендикулярах</h3>
+   <p class="small" style="margin-top:1.5mm">Прямая \(a\) в плоскости перпендикулярна <b>проекции</b> наклонной — значит, перпендикулярна и самой <b>наклонной</b>.</p>
+   <p class="small" style="margin-top:1.5mm"><b>Обратная:</b> \(a\perp\) наклонной \(\Rightarrow a\perp\) проекции.</p>
+   <p class="small" style="margin-top:1.5mm">Главный инструмент для доказательств перпендикулярности в а).</p></div>
+ </div>
+
+ <h2 style="margin-top:4mm">Признаки, <mark>которые доказываем</mark></h2>
+ <div class="grid2" style="gap:3mm;grid-template-columns:repeat(2,minmax(0,1fr))">
+  <div class="card" style="padding:3mm 4mm"><h3 style="font-size:11pt">Прямая \(\perp\) плоскости</h3><p class="small">Прямая перпендикулярна <b>двум пересекающимся</b> прямым плоскости.</p></div>
+  <div class="card" style="padding:3mm 4mm"><h3 style="font-size:11pt">Плоскости \(\perp\)</h3><p class="small">Одна плоскость проходит через перпендикуляр к другой.</p></div>
+  <div class="card" style="padding:3mm 4mm"><h3 style="font-size:11pt">Прямая \(\parallel\) плоскости</h3><p class="small">Прямая параллельна какой-то прямой этой плоскости.</p></div>
+  <div class="card" style="padding:3mm 4mm"><h3 style="font-size:11pt">Плоскости \(\parallel\)</h3><p class="small">Две пересекающиеся прямые одной параллельны двум прямым другой.</p></div>
+ </div>
+
+ <h2 style="margin-top:4mm">Как строить <mark>сечения</mark></h2>
+ <ol class="steps" style="gap:1.5mm">
+  <li><b>1.</b><span>Соединяем две точки, если они лежат в одной грани.</span></li>
+  <li><b>2.</b><span>Параллельные грани плоскость сечения пересекает по параллельным прямым.</span></li>
+  <li><b>3.</b><span>Метод следов: продлеваем прямую сечения до пересечения с ребром или прямой основания и получаем новую точку.</span></li>
+ </ol>
+</section>
+
+<section class="page">
+ <h2>Углы и <mark>расстояния</mark></h2>
+ <div class="grid2" style="gap:4mm;grid-template-columns:repeat(2,minmax(0,1fr))">
+  <div class="card"><h3>Угол между прямыми</h3><p class="small">Параллельно переносим одну прямую (часто через среднюю линию) до пересечения со второй. Угол от \(0^\circ\) до \(90^\circ\): если косинус вышел отрицательным, берём модуль.</p></div>
+  <div class="card"><h3>Прямая и плоскость</h3><p class="small">Угол между прямой и её проекцией на плоскость. Опускаем перпендикуляр из точки прямой, \(\sin\varphi=\dfrac{h}{\text{наклонная}}\).</p></div>
+  <div class="card"><h3>Угол между плоскостями</h3><p class="small">1) Линейный угол: два перпендикуляра к линии пересечения в одной точке.<br>2) Через проекцию: \(S_{\text{пр}}=S\cos\varphi\).</p></div>
+  <div class="card"><h3>Точка — плоскость</h3><p class="small">1) Перпендикуляр к плоскости (часто по ТТП).<br>2) Объёмом: \(V=\frac13S\cdot h\) считаем двумя способами, \(h=\dfrac{3V}{S}\).</p></div>
+  <div class="card"><h3>Скрещивающиеся прямые</h3><p class="small">Длина общего перпендикуляра. Или: одна прямая лежит в плоскости, параллельной другой, — ищем расстояние от точки до этой плоскости.</p></div>
+  <div class="card"><h3>Площадь сечения</h3><p class="small">Разбиваем на треугольники; ромб и дельтоид — \(\frac12d_1d_2\) при \(d_1\perp d_2\); или \(S=\dfrac{S_{\text{пр}}}{\cos\varphi}\).</p></div>
+ </div>
+
+ <h2 style="margin-top:5mm">Частые <mark>ошибки</mark></h2>
+ <ol class="steps" style="gap:1.5mm">
+  <li><b>1.</b><span>Нашли тупой угол вместо острого. Отрицательный косинус — это смежный угол.</span></li>
+  <li><b>2.</b><span>Нашли синус или косинус, а спрашивали угол: ответ \(\arccos\frac{14}{55}\), а не \(\frac{14}{55}\).</span></li>
+  <li><b>3.</b><span>Для перпендикулярности прямой и плоскости показали <b>одну</b> перпендикулярную прямую, а нужно две.</span></li>
+ </ol>
+
+  <div class="card yel" style="position:absolute;left:16mm;right:17mm;bottom:22mm;display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center">
+  <div>
+   <h3 style="font-size:14pt">Подпишись на мой Telegram-канал</h3>
+   <p>Там выходят разборы заданий ЕГЭ, новые конспекты и много полезных материалов. А если хочешь заниматься со мной, записывайся на пробное занятие.</p>
+  </div>
+  <div style="text-align:right;line-height:1.25"><p class="hand" style="color:var(--ink);font-size:15pt">канал</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/arsmath" style="color:inherit;text-decoration:none">t.me/arsmath</a></p><p class="hand" style="color:var(--ink);font-size:15pt;margin-top:1.5mm">запись на занятия</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/snmbound" style="color:inherit;text-decoration:none">t.me/snmbound</a></p></div>
+ </div>
+
+</section>
+
+<section class="page">
+ <h2>Проверь <mark>себя</mark></h2>
+ <p class="small" style="margin-bottom:3mm">Тренируем пункт б) на простых фигурах.</p>
+ <ol class="steps tasks" style="gap:5mm">
+  <li><b>1.</b><span>В кубе \(ABCDA_1B_1C_1D_1\) с ребром \(4\) найдите расстояние от точки \(A\) до плоскости \(A_1BD\).</span></li>
+  <li><b>2.</b><span>Все рёбра правильной четырёхугольной пирамиды \(SABCD\) равны \(2\). Найдите угол между ребром \(SA\) и плоскостью основания.</span></li>
+  <li><b>3.</b><span>В кубе \(ABCDA_1B_1C_1D_1\) найдите угол между прямыми \(A_1B\) и \(B_1C\).</span></li>
+  <li><b>4.</b><span>Все рёбра правильной треугольной призмы \(ABCA_1B_1C_1\) равны \(2\). Найдите угол между прямой \(AB_1\) и плоскостью \(ABC\).</span></li>
+  <li><b>5.</b><span>В кубе \(ABCDA_1B_1C_1D_1\) с ребром \(1\) найдите расстояние между прямыми \(AA_1\) и \(BD\).</span></li>
+ </ol>
+ <div style="position:absolute;left:16mm;right:16mm;bottom:17mm;font-size:9pt;color:var(--muted);line-height:1.6">
+  <b style="color:var(--ink)">Ответы:</b> 1) \(\frac{4\sqrt3}3\) &nbsp; 2) \(45^\circ\) &nbsp; 3) \(60^\circ\) &nbsp; 4) \(45^\circ\) &nbsp; 5) \(\frac{\sqrt2}2\)
+ </div>
+</section>

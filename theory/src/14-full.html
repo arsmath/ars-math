@@ -1,0 +1,138 @@
+<!-- n: 14 -->
+<!-- title: Стереометрия -->
+<!-- kind: full -->
+<!-- file: ege-14-stereometriya-polnyi.pdf -->
+<style>
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.5mm}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3.5mm}
+.r{border:2px solid var(--ink);border-radius:10px;padding:2.5mm 3mm;background:#fff;box-shadow:3px 3px 0 var(--ink)}
+.r h4{font-size:9.5pt;font-weight:800;text-transform:uppercase;letter-spacing:.02em;margin:0 0 1.5mm}
+.r svg.pic{display:block;width:100%;height:24mm;margin:0 0 1.5mm}
+.r p{font-size:9.5pt;line-height:1.35;margin:0}
+.r .f{font-size:10.5pt;margin-top:1mm}
+.sec{margin:5mm 0 3mm}
+svg.pic text{font-family:Manrope;font-weight:700;font-size:10px;fill:#1b1a3a}
+</style>
+
+
+<section class="page">
+ <h1>Стереометрия:<br><mark>полная теория</mark></h1>
+ <p class="lead">14 задание стоит 3 балла. Пункт а) — доказательство, пункт б) — вычисление. Балл за а) можно получить, даже если б) не вышел, а б) разрешено решать, пользуясь утверждением а) без доказательства. Почти всё держится на нескольких теоремах.</p>
+
+ <div class="g2" style="margin-top:4mm;grid-template-columns:72mm minmax(0,1fr)">
+  <div class="r" style="padding:1.5mm"><svg  viewBox="0 0 220 130" style="width:100%"><polygon points="20,80 170,80 205,120 55,120" fill="#dbeafe" stroke="#1b1a3a" stroke-width="1.2"/><line x1="90" y1="14" x2="90" y2="100" stroke="#1b1a3a" stroke-width="1.6"/><line x1="90" y1="14" x2="150" y2="100" stroke="#e11d48" stroke-width="1.6"/><line x1="90" y1="100" x2="150" y2="100" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="4 2"/><line x1="135" y1="86" x2="165" y2="114" stroke="#16a34a" stroke-width="2"/><polyline points="90,92 97,92 97,100" fill="none" stroke="#1b1a3a"/><polyline points="143,100 146,92 153,93" fill="none" stroke="#1b1a3a"/><circle cx="90" cy="14" r="2.5" fill="#1b1a3a"/><text x="96" y="16" font-size="10">A</text><text x="64" y="58" font-size="9">перпендикуляр</text><text x="124" y="48" font-size="9" fill="#e11d48">наклонная</text><text x="96" y="112" font-size="9" fill="#2563eb">проекция</text><text x="166" y="112" font-size="9" fill="#16a34a">a</text></svg></div>
+  <div class="r"><h4>Теорема о трёх перпендикулярах (ТТП)</h4>
+   <p>Если прямая \(a\), лежащая в плоскости, перпендикулярна проекции наклонной, то она перпендикулярна и самой наклонной.</p>
+   <p style="margin-top:1.5mm"><b>Обратная:</b> если \(a\) перпендикулярна наклонной, то она перпендикулярна и проекции.</p>
+   <p style="margin-top:1.5mm">Пример: в кубе \(BN\perp CM\) в основании, \(BN\) — проекция \(B_1N\), значит \(B_1N\perp CM\).</p></div>
+ </div>
+
+ <h2 class="sec">Признаки <mark>для пункта а)</mark></h2>
+ <div class="g2">
+  <div class="r"><h4>Прямая перпендикулярна плоскости</h4><p>Если прямая перпендикулярна двум <b>пересекающимся</b> прямым плоскости. Одной прямой мало!</p><p style="margin-top:1mm">\(SB^2=SA^2+AB^2\) и \(SD^2=SA^2+AD^2\) \(\Rightarrow SA\perp(ABC)\).</p></div>
+  <div class="r"><h4>Перпендикулярность плоскостей</h4><p>Если одна плоскость проходит через прямую, перпендикулярную другой плоскости.</p><p style="margin-top:1mm">Ищем в первой плоскости перпендикуляр ко второй.</p></div>
+  <div class="r"><h4>Прямая параллельна плоскости</h4><p>Если прямая (не лежащая в плоскости) параллельна какой-нибудь прямой этой плоскости. Ищем её через среднюю линию или теорему Фалеса.</p></div>
+  <div class="r"><h4>Параллельность плоскостей</h4><p>Если две пересекающиеся прямые одной плоскости соответственно параллельны двум прямым другой.</p></div>
+ </div>
+
+ <h2 class="sec">Правильные <mark>фигуры</mark></h2>
+ <div class="g3">
+  <div class="r"><h4>Правильная пирамида</h4><p>В основании правильный многоугольник, высота падает в его центр. Боковые рёбра равны.</p></div>
+  <div class="r"><h4>Правильная призма</h4><p>Прямая призма с правильным многоугольником в основании. Боковые грани — равные прямоугольники.</p></div>
+  <div class="r"><h4>Правильный тетраэдр</h4><p>Все 6 рёбер равны, все грани — правильные треугольники. Противоположные рёбра перпендикулярны.</p></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Построение <mark>сечений</mark></h2>
+ <div class="g3" style="margin-top:4mm">
+  <div class="r"><h4>Правило 1</h4><p>Две точки в одной грани соединяем отрезком — это сторона сечения.</p></div>
+  <div class="r"><h4>Правило 2</h4><p>Параллельные грани сечение пересекает по параллельным отрезкам.</p></div>
+  <div class="r"><h4>Правило 3. Следы</h4><p>Продлеваем сторону сечения до пересечения с прямой ребра в той же грани — получаем точку в соседней грани.</p></div>
+ </div>
+ <div class="card tape" style="margin-top:4mm"><p><b>Пример (14.4).</b> Пирамида \(SABC\), точка \(M\) на \(AC\), точка \(N\) на продолжении \(BC\). Прямая \(NM\) лежит в плоскости основания, продлеваем её до \(AB\): \(K=NM\cap AB\). Сечение — \(\triangle SMK\). Само построение в решении лучше описывать словами.</p></div>
+
+ <h2 class="sec">Формулы <mark>объёмов и площадей</mark></h2>
+ <div class="g3">
+  <div class="r"><h4>Призма, цилиндр</h4><p class="f">\(V=S_{\text{осн}}\cdot h\)</p><p class="f">\(S_{\text{бок.цил}}=2\pi Rh\)</p></div>
+  <div class="r"><h4>Пирамида, конус</h4><p class="f">\(V=\frac13S_{\text{осн}}\cdot h\)</p><p class="f">\(S_{\text{бок.кон}}=\pi Rl\)</p></div>
+  <div class="r"><h4>Шар</h4><p class="f">\(V=\frac43\pi R^3\)</p><p class="f">\(S=4\pi R^2\)</p></div>
+ </div>
+ <div class="g3" style="margin-top:3.5mm">
+  <div class="r"><h4>Треугольник</h4><p class="f">\(S=\frac12ab\sin\gamma\)</p><p>Равносторонний: \(S=\frac{a^2\sqrt3}4\), \(h=\frac{a\sqrt3}2\).</p></div>
+  <div class="r"><h4>Четырёхугольник</h4><p class="f">\(S=\frac12d_1d_2\sin\varphi\)</p><p>Если диагонали перпендикулярны: \(\frac12d_1d_2\).</p></div>
+  <div class="r"><h4>Трапеция</h4><p class="f">\(S=\frac{a+b}2\cdot h\)</p><p>Высоту трапеции в пространстве ищем через проекцию и теорему Пифагора.</p></div>
+ </div>
+
+ <h2 class="sec">Площадь <mark>через проекцию</mark></h2>
+ <div class="g2">
+  <div class="r"><h4>Формула</h4><p class="f">\(S_{\text{пр}}=S\cdot\cos\varphi\)</p><p>\(\varphi\) — угол между плоскостью фигуры и плоскостью проекции. Удобно, когда сечение сложное, а проекция на основание простая.</p></div>
+  <div class="r"><h4>Пример (14.12)</h4><p>Проекция пятиугольного сечения на основание: \(440\sqrt3\). \(\cos\varphi=\frac{20}{29}\). \(S=440\sqrt3\cdot\frac{29}{20}=638\sqrt3\).</p></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Углы <mark>в пространстве</mark></h2>
+ <div class="g3" style="margin-top:4mm">
+  <div class="r"><h4>Между прямыми</h4><p>Переносим одну прямую параллельно до пересечения со второй (средняя линия, диагональ соседней грани). Считаем угол по теореме косинусов.</p><p style="margin-top:1mm">Угол между прямыми от \(0^\circ\) до \(90^\circ\). Отрицательный косинус — берём смежный угол.</p></div>
+  <div class="r"><h4>Прямая и плоскость</h4><p>Угол между наклонной и её проекцией. Опускаем перпендикуляр \(h\) из точки прямой:</p><p class="f">\(\sin\varphi=\dfrac{h}{l}\)</p><p>\(l\) — отрезок наклонной от этой точки до плоскости.</p></div>
+  <div class="r"><h4>Между плоскостями</h4><p><b>Способ 1.</b> Линейный угол: в точке линии пересечения проводим перпендикуляры к ней в обеих плоскостях.</p><p style="margin-top:1mm"><b>Способ 2.</b> \(\cos\varphi=\dfrac{S_{\text{пр}}}{S}\).</p></div>
+ </div>
+
+ <h2 class="sec">Метод <mark>координат</mark></h2>
+ <div class="g2">
+  <div class="r"><h4>Векторы</h4><p class="f">\(\cos\varphi=\dfrac{|x_1x_2+y_1y_2+z_1z_2|}{|\vec a|\cdot|\vec b|}\)</p><p>Модуль в числителе сразу даёт острый угол между прямыми.</p></div>
+  <div class="r"><h4>Плоскость</h4><p class="f">\(ax+by+cz+d=0\)</p><p>Подставляем три точки плоскости и находим коэффициенты. \((a;b;c)\) — вектор нормали.</p></div>
+  <div class="r"><h4>Расстояние от точки</h4><p class="f">\(\rho=\dfrac{|ax_0+by_0+cz_0+d|}{\sqrt{a^2+b^2+c^2}}\)</p></div>
+  <div class="r"><h4>Угол прямой и плоскости</h4><p class="f">\(\sin\varphi=\dfrac{|\vec l\cdot\vec n|}{|\vec l|\cdot|\vec n|}\)</p><p>Для двух плоскостей — косинус угла между нормалями.</p></div>
+ </div>
+ <div class="card tape" style="margin-top:4mm"><p><b>Пример (14.5).</b> \(B(0;0;0)\), \(D(3;4;0)\), \(B_1(0;0;6)\), \(K(0;4;3)\). Плоскость \(B_1DK\): \(4x+3y+4z=24\). Расстояние от \(B\): \(\dfrac{24}{\sqrt{41}}\). Координаты — запасной путь, когда не видно геометрии.</p></div>
+</section>
+
+<section class="page">
+ <h2>Расстояния</h2>
+ <div class="g3" style="margin-top:4mm">
+  <div class="r"><h4>Точка — прямая</h4><p>Высота треугольника, образованного точкой и отрезком прямой: \(h=\dfrac{2S}{a}\).</p></div>
+  <div class="r"><h4>Точка — плоскость</h4><p>Перпендикуляр (часто через ТТП) или объём: \(V=\frac13S\cdot h\), \(h=\dfrac{3V}S\).</p></div>
+  <div class="r"><h4>Скрещивающиеся прямые</h4><p>Общий перпендикуляр. Если одна прямая перпендикулярна плоскости, содержащей другую, — перпендикуляр из точки пересечения.</p></div>
+ </div>
+
+ <h2 class="sec">Разборы <mark>из курса</mark></h2>
+ <div class="g2" style="gap:4.5mm">
+  <div class="card"><h3>14.1. Угол между прямыми</h3><p>\(SABCD\), \(ABCD\) — прямоугольник, \(AB=8\), \(BC=6\), \(SA=\sqrt{21}\), \(SB=\sqrt{85}\), \(SD=\sqrt{57}\). Угол между \(SC\) и \(BD\).</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(SA\perp AB\) и \(SA\perp AD\) по обратной теореме Пифагора.</span></li><li><b>2.</b><span>\(M\) — середина \(SA\), \(OM\parallel SC\), \(OM=\frac{11}2\), \(BO=5\), \(BM^2=\frac{277}4\).</span></li><li><b>3.</b><span>\(\cos\angle BOM=-\frac{14}{55}\) — тупой, берём смежный.</span></li></ol><span class="ans">Ответ: \(\arccos\frac{14}{55}\)</span></div>
+  <div class="card"><h3>14.16. Расстояние между прямыми</h3><p>Куб, \(M,N\) — середины \(AB\) и \(AD\), \(B_1N=3\sqrt5\). Расстояние между \(B_1N\) и \(CM\).</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(BN\perp CM\), по ТТП \(CM\perp(BB_1N)\).</span></li><li><b>2.</b><span>Ребро \(2\sqrt5\), \(BN=5\), \(K=BN\cap CM\), \(BK=2\), \(KN=3\).</span></li><li><b>3.</b><span>\(KE\perp B_1N\): \(KE=KN\cdot\frac{BB_1}{B_1N}=3\cdot\frac23\).</span></li></ol><span class="ans">Ответ: 2</span></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Частые <mark>ошибки</mark></h2>
+ <ol class="steps" style="gap:1.5mm">
+  <li><b>1.</b><span>Нашли тупой угол вместо острого.</span></li>
+  <li><b>2.</b><span>Нашли синус, косинус или тангенс, а надо угол: пишем \(\arccos\), \(\arcsin\) или \(\operatorname{arctg}\).</span></li>
+    <li><b>3.</b><span>Для перпендикулярности прямой и плоскости нашли только одну перпендикулярную прямую.</span></li>
+  <li><b>4.</b><span>Назвали пирамиду правильной только из-за равных сторон основания.</span></li>
+  <li><b>5.</b><span>Подставили \(3{,}14\) вместо \(\pi\). Ответ с \(\pi\) во второй части — это нормально.</span></li>
+ </ol>
+ <div class="card tape" style="margin-top:3mm"><p><b>Частые вопросы.</b> Можно ли в б) пользоваться утверждением а)? Да. Нужно ли расписывать построение сечения? Не обязательно, но лучше коротко описать.</p></div>
+
+ <h2 class="sec">Проверь <mark>себя</mark></h2>
+ <ol class="steps tasks" style="gap:2mm">
+  <li><b>1.</b><span>Куб с ребром \(4\): расстояние от \(A\) до плоскости \(A_1BD\).</span></li>
+  <li><b>2.</b><span>Правильная пирамида \(SABCD\), все рёбра \(2\): угол между \(SA\) и основанием.</span></li>
+  <li><b>3.</b><span>Куб: угол между прямыми \(A_1B\) и \(B_1C\).</span></li>
+  <li><b>4.</b><span>Правильная призма \(ABCA_1B_1C_1\), все рёбра \(2\): угол между \(AB_1\) и \(ABC\).</span></li>
+  <li><b>5.</b><span>Куб с ребром \(1\): расстояние между \(AA_1\) и \(BD\).</span></li>
+ </ol>
+ <p style="margin-top:3mm;font-size:9pt;color:var(--muted)"><b style="color:var(--ink)">Ответы:</b> 1) \(\frac{4\sqrt3}3\) &nbsp; 2) \(45^\circ\) &nbsp; 3) \(60^\circ\) &nbsp; 4) \(45^\circ\) &nbsp; 5) \(\frac{\sqrt2}2\)</p>
+
+  <div class="card yel" style="margin-top:6mm;display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center">
+  <div>
+   <h3 style="font-size:14pt">Подпишись на мой Telegram-канал</h3>
+   <p>Там выходят разборы заданий ЕГЭ, новые конспекты и много полезных материалов. А если хочешь заниматься со мной, записывайся на пробное занятие.</p>
+  </div>
+  <div style="text-align:right;line-height:1.25"><p class="hand" style="color:var(--ink);font-size:15pt">канал</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/arsmath" style="color:inherit;text-decoration:none">t.me/arsmath</a></p><p class="hand" style="color:var(--ink);font-size:15pt;margin-top:1.5mm">запись на занятия</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/snmbound" style="color:inherit;text-decoration:none">t.me/snmbound</a></p></div>
+ </div>
+
+</section>
