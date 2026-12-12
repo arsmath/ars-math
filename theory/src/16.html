@@ -1,0 +1,68 @@
+<!-- n: 16 -->
+<!-- title: Экономическая задача -->
+<!-- file: ege-16-ekonomika.pdf -->
+
+<section class="page">
+ <h1>Задание 16:<br><mark>экономика</mark></h1>
+ <p class="hand" style="position:absolute;right:20mm;top:31mm;transform:rotate(-4deg);text-align:right">решаем<br>«с табличкой» ↘</p>
+ <p class="lead">Задача про кредиты и вклады, которую легко решить «с табличкой»: по годам записываем долг после начисления процентов и после платежа. Из таблицы получается уравнение — это и есть математическая модель.</p>
+
+ <h2 style="margin-top:4mm">Равные <mark>платежи</mark></h2>
+ <div class="card"><table class="cheat tight">
+  <tr><td><b>Год</b></td><td><b>После начисления</b></td><td><b>После платежа</b></td></tr>
+  <tr><td>1</td><td>\(kS\)</td><td>\(kS-x\)</td></tr>
+  <tr><td>2</td><td>\(k(kS-x)\)</td><td>\(k^2S-kx-x=0\)</td></tr>
+ </table>
+ <p class="small" style="margin-top:2mm">\(k=1+\frac r{100}\). Общий вид: \(k^nS=x(k^{n-1}+\dots+k+1)\). Пример: \(550\,000\), 20%, 2 года: \(1{,}44S=2{,}2x\), \(x=360\,000\).</p></div>
+
+ <h2 style="margin-top:4mm">Долг убывает <mark>равномерно</mark></h2>
+ <div class="card"><p class="small">«Долг на одну и ту же величину меньше» — дифференцированные платежи. Таблица не нужна, работает формула:</p>
+  <p style="margin-top:2mm;text-align:center">\(\text{Выплаты}=S+\dfrac r{100}\cdot(\text{сумма долгов перед начислениями})\)</p>
+  <p class="small" style="margin-top:2mm">14 месяцев, 4%: долги \(S,\frac{13}{14}S,\dots,\frac1{14}S\), сумма \(\frac{15}2S\). Выплаты \(S+0{,}04\cdot7{,}5S=1{,}3S\).</p></div>
+
+ <div class="grid2" style="gap:4mm;margin-top:4mm;grid-template-columns:repeat(2,minmax(0,1fr))">
+  <div class="card"><h3>Таблица долгов</h3><p class="small">Долг задан таблицей (\(S\), \(0{,}7S\), \(0{,}4S\), 0): платёж = \(k\cdot\)долг − следующий долг.</p></div>
+  <div class="card"><h3>Вклады</h3><p class="small">Итог \(=S\cdot1{,}1^4+x\cdot1{,}1^2+x\cdot1{,}1\). «Банк начислил» = итог минус всё вложенное.</p></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Виды задач <mark>из ЕГЭ</mark></h2>
+ <div class="grid2" style="gap:3.5mm;grid-template-columns:repeat(2,minmax(0,1fr))">
+  <div class="card"><h3>Долг остаётся \(S\)</h3><p class="small">Первые годы платим только проценты \(\frac r{100}S\), потом гасим равными платежами.</p></div>
+  <div class="card"><h3>Как в 2022</h3><p class="small">Платежи \(x,x,y\). Приводим всё к последнему году: \(k^3S=k^2x+kx+y\).</p></div>
+  <div class="card"><h3>Как в 2018</h3><p class="small">Месяцы 1–20 долг убывает равномерно до заданного, в 21-й гасится. Сумма долгов — арифметическая прогрессия.</p></div>
+  <div class="card"><h3>Как в 2021 и 2023</h3><p class="small">Два периода с разными ставками или разным шагом убывания. Считаем проценты по каждому периоду отдельно.</p></div>
+ </div>
+
+ <h2 style="margin-top:4mm">Советы <mark>по счёту</mark></h2>
+ <ol class="steps" style="gap:1.5mm">
+  <li><b>1.</b><span>Десятичные дроби переводим в обыкновенные: \(1{,}2=\frac65\), \(1{,}25=\frac54\). Ничего не округляем.</span></li>
+  <li><b>2.</b><span>Не умножаем обе части на одно и то же число, ищем общий знаменатель.</span></li>
+  <li><b>3.</b><span>Ответ пишем в тех единицах, что в вопросе: «800» в тыс. — это 800 000 рублей.</span></li>
+  <li><b>4.</b><span>«Не меньше», «меньше» — решаем неравенство, а не уравнение. Целое число: выделяем целую часть, а не пишем «≈».</span></li>
+ </ol>
+
+  <div class="card yel" style="position:absolute;left:16mm;right:17mm;bottom:22mm;display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center">
+  <div>
+   <h3 style="font-size:14pt">Подпишись на мой Telegram-канал</h3>
+   <p>Там выходят разборы заданий ЕГЭ, новые конспекты и много полезных материалов. А если хочешь заниматься со мной, записывайся на пробное занятие.</p>
+  </div>
+  <div style="text-align:right;line-height:1.25"><p class="hand" style="color:var(--ink);font-size:15pt">канал</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/arsmath" style="color:inherit;text-decoration:none">t.me/arsmath</a></p><p class="hand" style="color:var(--ink);font-size:15pt;margin-top:1.5mm">запись на занятия</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/snmbound" style="color:inherit;text-decoration:none">t.me/snmbound</a></p></div>
+ </div>
+
+</section>
+
+<section class="page">
+ <h2>Проверь <mark>себя</mark></h2>
+ <ol class="steps tasks" style="gap:5mm">
+  <li><b>1.</b><span>Кредит 210 000 рублей под 10% годовых гасится двумя равными платежами. Найдите платёж.</span></li>
+  <li><b>2.</b><span>Кредит 600 тыс. рублей на 6 лет, 10% годовых, долг каждый год уменьшается на одну и ту же величину. Найдите общую сумму выплат.</span></li>
+  <li><b>3.</b><span>Кредит 1,2 млн рублей на 12 месяцев, 1% в месяц, долг уменьшается равномерно. Найдите общую сумму выплат.</span></li>
+  <li><b>4.</b><span>Кредит 100 тыс. рублей погашен за 2 года платежами 55 и 60,5 тыс. рублей. Найдите ставку \(r\%\).</span></li>
+  <li><b>5.</b><span>Вклад 1 млн рублей под 10% годовых на 3 года. Сколько начислит банк?</span></li>
+ </ol>
+ <div style="position:absolute;left:16mm;right:16mm;bottom:17mm;font-size:9pt;color:var(--muted);line-height:1.6">
+  <b style="color:var(--ink)">Ответы:</b> 1) 121 000 руб. &nbsp; 2) 810 тыс. руб. &nbsp; 3) 1,278 млн руб. &nbsp; 4) 10 &nbsp; 5) 331 000 руб.
+ </div>
+</section>

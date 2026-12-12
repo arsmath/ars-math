@@ -238,5 +238,21 @@
   "pages": 3,
   "kb": 494,
   "kind": "konspekt"
+ },
+ {
+  "n": 16,
+  "title": "Экономическая задача",
+  "file": "ege-16-ekonomika-polnyi.pdf",
+  "pages": 4,
+  "kb": 638,
+  "kind": "full"
+ },
+ {
+  "n": 16,
+  "title": "Экономическая задача",
+  "file": "ege-16-ekonomika.pdf",
+  "pages": 3,
+  "kb": 474,
+  "kind": "konspekt"
  }
 ]

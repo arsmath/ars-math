@@ -1,0 +1,114 @@
+<!-- n: 16 -->
+<!-- title: Экономическая задача -->
+<!-- kind: full -->
+<!-- file: ege-16-ekonomika-polnyi.pdf -->
+<style>
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.5mm}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3.5mm}
+.r{border:2px solid var(--ink);border-radius:10px;padding:2.5mm 3mm;background:#fff;box-shadow:3px 3px 0 var(--ink)}
+.r h4{font-size:9.5pt;font-weight:800;text-transform:uppercase;letter-spacing:.02em;margin:0 0 1.5mm}
+.r svg.pic{display:block;width:100%;height:24mm;margin:0 0 1.5mm}
+.r p{font-size:9.5pt;line-height:1.35;margin:0}
+.r .f{font-size:10.5pt;margin-top:1mm}
+.sec{margin:5mm 0 3mm}
+svg.pic text{font-family:Manrope;font-weight:700;font-size:10px;fill:#1b1a3a}
+</style>
+
+
+<section class="page">
+ <h1>Экономика:<br><mark>полная теория</mark></h1>
+ <p class="lead">16 задание стоит 2 балла и легко решается «с табличкой». Главное — правильно составить математическую модель: чаще всего это уравнение после таблицы, иногда неравенство или система.</p>
+
+ <h2 class="sec" style="margin:4mm 0 2.5mm">Обозначения</h2>
+ <div class="g3">
+  <div class="r"><h4>Коэффициент</h4><p class="f">\(k=1+\frac r{100}\)</p><p>20% → \(\frac65\), 25% → \(\frac54\).</p></div>
+  <div class="r"><h4>Месяц платежа</h4><p>Пусть март — месяц платежа: в таблице январь (начисление) и март (платёж).</p></div>
+  <div class="r"><h4>Единицы</h4><p>Считаем в тыс. или млн, но ответ — в единицах из вопроса.</p></div>
+ </div>
+
+ <h2 class="sec" style="margin:4mm 0 2.5mm">Равные платежи <mark>(аннуитет)</mark></h2>
+ <div class="g2">
+  <div class="r"><h4>Таблица на 3 года</h4><table class="cheat tight" style="margin-top:1mm">
+   <tr><td>январь</td><td>март (после платежа)</td></tr>
+   <tr><td>\(kS\)</td><td>\(kS-x\)</td></tr>
+   <tr><td>\(k(kS-x)\)</td><td>\(k^2S-kx-x\)</td></tr>
+   <tr><td>\(\dots\)</td><td>\(k^3S-k^2x-kx-x=0\)</td></tr></table></div>
+  <div class="r"><h4>Общая формула</h4><p class="f">\(k^nS=x\,(k^{n-1}+\dots+k+1)\)</p><p>Для двух лет: \(k^2S=x(k+1)\). Для четырёх: \(k^4S=x(k+1)(k^2+1)\).</p></div>
+ </div>
+
+ <h2 class="sec" style="margin:4mm 0 2.5mm">Разборы</h2>
+ <div class="g2" style="gap:4.5mm">
+  <div class="card"><h3>16.3. Ищем платёж</h3><p>25%, три равных платежа, выплаты на 104 800 больше кредита.</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(\frac{125}{64}S=x\cdot\frac{61}{16}\), \(S=\frac{244}{125}x\).</span></li><li><b>2.</b><span>\(3x-S=\frac{131}{125}x=104\,800\), \(x=100\,000\).</span></li></ol><span class="ans">Ответ: 300 000 рублей</span></div>
+  <div class="card"><h3>16.4. Ищем ставку</h3><p>За 4 года по 58 564, за 2 года по 106 964.</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>Делим уравнения: \(\frac{x_2}{x_4}=\frac{k^2+1}{k^2}\).</span></li><li><b>2.</b><span>\(\frac1{k^2}=\frac{48\,400}{58\,564}\), \(k=1{,}1\).</span></li></ol><span class="ans">Ответ: 10</span></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Разные <mark>платежи</mark></h2>
+ <div class="g2" style="margin-top:4mm">
+  <div class="r"><h4>Долг задан таблицей</h4><p>Платёж \(=k\cdot\)долг − следующий долг. 16.7: 25%, долги \(S,\,0{,}7S,\,0{,}4S,\,0\). Платежи \(0{,}55S;\ 0{,}475S;\ 0{,}5S\).</p></div>
+  <div class="r"><h4>Делимость</h4><p>16.8: платежи \(\frac{9S}{20},\ \frac{81S}{200},\ \frac{23S}{50}\) — целые, значит \(S\) кратно 200.</p></div>
+  <div class="r"><h4>Долг остаётся \(S\)</h4><p>Первые годы платим только проценты \((k-1)S\), потом гасим. 16.10: \((1{,}3S-338)\cdot1{,}3=338\), \(S=460\).</p></div>
+  <div class="r"><h4>Как в 2022</h4><p>Платежи \(x,x,y\). Всё приводим к последнему году: \(k^3S=k^2x+kx+y\). Плюс условие на сумму \(2x+y\).</p></div>
+ </div>
+
+ <h2 class="sec">Разбор <mark>16.15</mark></h2>
+ <div class="card"><p>900 тыс., 30%, три года, платежи 2027 и 2028 равны, сумма всех платежей 1482,3 тыс. Найти платёж 2029 года.</p>
+  <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(1{,}3^3\cdot900=1{,}3^2x+1{,}3x+y\): \(1977{,}3=2{,}99x+y\).</span></li>
+  <li><b>2.</b><span>\(2x+y=1482{,}3\). Вычитаем: \(0{,}99x=495\), \(x=500\).</span></li>
+  <li><b>3.</b><span>\(y=1482{,}3-1000=482{,}3\) тыс.</span></li></ol>
+  <span class="ans">Ответ: 482 300 рублей</span></div>
+
+ <h2 class="sec">Срок <mark>кредита</mark></h2>
+ <div class="card"><p>16.5: 1,4 млн, 10%, платёж не больше 320 тыс. Платим максимум и считаем остаток по годам: \(1220\to1022\to804{,}2\to564{,}62\to301{,}08\to11{,}19\). На 7-й год гасим остаток. <b>Ответ: 7 лет.</b></p></div>
+</section>
+
+<section class="page">
+ <h2>Долг убывает <mark>равномерно</mark></h2>
+ <p style="margin-top:3mm">Условие «долг на одну и ту же величину меньше» — это дифференцированные платежи. Тело кредита гасится равными долями, а проценты начисляются на текущий долг.</p>
+ <div class="card tape" style="margin-top:3mm"><p style="text-align:center">\(\text{Все выплаты}=S+\dfrac r{100}\cdot(D_1+D_2+\dots+D_n)\)</p><p style="margin-top:1mm">\(D_i\) — долги перед каждым начислением процентов. Они образуют арифметическую прогрессию: сумма \(=\frac{D_1+D_n}2\cdot n\).</p></div>
+
+ <div class="g2" style="margin-top:4mm">
+  <div class="r"><h4>16.17. Выплаты за год</h4><p>12 млн на 48 мес. В 2030 году последние 12 месяцев: долги \(3;\ 2{,}75;\dots;0{,}25\), сумма \(19{,}5\). \(3+\frac r{100}\cdot19{,}5=3{,}195\), \(r=1\).</p></div>
+  <div class="r"><h4>16.19. Как в 2018</h4><p>21 мес., 3%, долг уменьшается на 30 тыс. Долги \(S,\dots,S-600\), сумма \(21S-6300\). \(1{,}63S-189=1604\), \(S=1100\) тыс.</p></div>
+  <div class="r"><h4>16.22. Как в 2021</h4><p>600 тыс., долги \(600,500,400\) под \(r\%\) и \(300,200,100\) под 15%. \(600+15r+90=930\), \(r=16\).</p></div>
+  <div class="r"><h4>16.27. Как в 2023</h4><p>500 тыс., 30%, в 2030 долг \(D\). Сумма долгов \(2500-10k+3D\), \(k=\frac{500-D}5\). Из условия \(D=200\). Платёж 2035: \(40\cdot1{,}3=52\) тыс.</p></div>
+ </div>
+ <div class="card tape" style="margin-top:4mm"><p><b>Ошибка.</b> Перепутали задачу с дополнительным условием («в 20-м месяце долг 100 тыс.») и обычные диф. платежи. Там шаг убывания \(\frac{300-100}{20}=10\), а не \(\frac{300}{21}\).</p></div>
+</section>
+
+<section class="page">
+ <h2>Вклады</h2>
+ <div class="g2" style="margin-top:4mm">
+  <div class="r"><h4>Итог</h4><p class="f">\(S\cdot1{,}1^4+x\cdot1{,}1^2+x\cdot1{,}1\)</p><p>Пополнения в начале 3-го и 4-го годов растут 2 и 1 год.</p></div>
+  <div class="r"><h4>«Банк начислил»</h4><p>Итог минус всё вложенное: \(0{,}4641S+0{,}31x\). Не забываем вычесть пополнения.</p></div>
+ </div>
+ <div class="card" style="margin-top:3.5mm"><p><b>16.28.</b> \(14{,}641+2{,}31x\ge30\Rightarrow x\ge6{,}65\), наименьшее целое \(x=7\). Решаем неравенство и следим за строгостью: «не меньше» — это \(\ge\).</p></div>
+
+ <h2 class="sec">Частые <mark>ошибки</mark></h2>
+ <ol class="steps" style="gap:1.2mm">
+  <li><b>1.</b><span>Ответ не в тех единицах: спрашивают рубли, а написали «800» (тыс.).</span></li>
+  <li><b>2.</b><span>Округлили по своему желанию. Считаем в обыкновенных дробях.</span></li>
+  <li><b>3.</b><span>Использовали «≈» или «...» вместо выделения целой части.</span></li>
+  <li><b>4.</b><span>Решили уравнение, а надо неравенство, или перепутали строгость.</span></li>
+ </ol>
+
+ <h2 class="sec">Проверь <mark>себя</mark></h2>
+ <ol class="steps tasks" style="gap:1.5mm">
+  <li><b>1.</b><span>210 000 рублей под 10%, два равных платежа. Найдите платёж.</span></li>
+  <li><b>2.</b><span>600 тыс. на 6 лет, 10%, долг убывает равномерно. Сумма выплат?</span></li>
+  <li><b>3.</b><span>100 тыс., платежи 55 и 60,5 тыс. за 2 года. Найдите \(r\).</span></li>
+ </ol>
+ <p style="margin-top:2mm;font-size:9pt;color:var(--muted)"><b style="color:var(--ink)">Ответы:</b> 1) 121 000 руб. &nbsp; 2) 810 тыс. руб. &nbsp; 3) 10</p>
+
+  <div class="card yel" style="margin-top:6mm;display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center">
+  <div>
+   <h3 style="font-size:14pt">Подпишись на мой Telegram-канал</h3>
+   <p>Там выходят разборы заданий ЕГЭ, новые конспекты и много полезных материалов. А если хочешь заниматься со мной, записывайся на пробное занятие.</p>
+  </div>
+  <div style="text-align:right;line-height:1.25"><p class="hand" style="color:var(--ink);font-size:15pt">канал</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/arsmath" style="color:inherit;text-decoration:none">t.me/arsmath</a></p><p class="hand" style="color:var(--ink);font-size:15pt;margin-top:1.5mm">запись на занятия</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/snmbound" style="color:inherit;text-decoration:none">t.me/snmbound</a></p></div>
+ </div>
+
+</section>
