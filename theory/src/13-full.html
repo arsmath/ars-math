@@ -1,0 +1,150 @@
+<!-- n: 13 -->
+<!-- title: Тригонометрические уравнения -->
+<!-- kind: full -->
+<!-- file: ege-13-uravneniya-polnyi.pdf -->
+<style>
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.5mm}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3.5mm}
+.r{border:2px solid var(--ink);border-radius:10px;padding:2.5mm 3mm;background:#fff;box-shadow:3px 3px 0 var(--ink)}
+.r h4{font-size:9.5pt;font-weight:800;text-transform:uppercase;letter-spacing:.02em;margin:0 0 1.5mm}
+.r svg.pic{display:block;width:100%;height:24mm;margin:0 0 1.5mm}
+.r p{font-size:9.5pt;line-height:1.35;margin:0}
+.r .f{font-size:10.5pt;margin-top:1mm}
+.sec{margin:5mm 0 3mm}
+svg.pic text{font-family:Manrope;font-weight:700;font-size:10px;fill:#1b1a3a}
+</style>
+
+
+<section class="page">
+ <h1>Уравнения:<br><mark>полная теория</mark></h1>
+ <p class="lead">13 задание — первое во второй части, за него дают до 2 баллов. В пункте а) решаем уравнение, в пункте б) отбираем корни на отрезке. Почти всегда это тригонометрия, иногда логарифмы, степени или корни. Начнём с окружности: без неё не решить ни а), ни б).</p>
+
+ <div class="g2" style="margin-top:4mm;grid-template-columns:70mm minmax(0,1fr)">
+  <div class="r" style="padding:1.5mm"><svg  viewBox="0 0 200 200" style="width:100%"><line x1="22" y1="100" x2="182" y2="100" stroke="#999" stroke-width=".8"/><line x1="100" y1="182" x2="100" y2="18" stroke="#999" stroke-width=".8"/><circle cx="100" cy="100" r="62" fill="none" stroke="#222" stroke-width="1.4"/><circle cx="162.0" cy="100.0" r="2.2" fill="#e0a800"/><text x="177.0" y="103.0" font-size="8.5" text-anchor="middle">0</text><circle cx="153.7" cy="69.0" r="2.2" fill="#222"/><text x="166.7" y="64.5" font-size="8.5" text-anchor="middle">π/6</text><circle cx="143.8" cy="56.2" r="2.2" fill="#222"/><text x="154.4" y="48.6" font-size="8.5" text-anchor="middle">π/4</text><circle cx="131.0" cy="46.3" r="2.2" fill="#222"/><text x="138.5" y="36.3" font-size="8.5" text-anchor="middle">π/3</text><circle cx="100.0" cy="38.0" r="2.2" fill="#e0a800"/><text x="100.0" y="26.0" font-size="8.5" text-anchor="middle">π/2</text><circle cx="69.0" cy="46.3" r="2.2" fill="#222"/><text x="61.5" y="36.3" font-size="8.5" text-anchor="middle">2π/3</text><circle cx="56.2" cy="56.2" r="2.2" fill="#222"/><text x="45.6" y="48.6" font-size="8.5" text-anchor="middle">3π/4</text><circle cx="46.3" cy="69.0" r="2.2" fill="#222"/><text x="33.3" y="64.5" font-size="8.5" text-anchor="middle">5π/6</text><circle cx="38.0" cy="100.0" r="2.2" fill="#e0a800"/><text x="23.0" y="103.0" font-size="8.5" text-anchor="middle">π</text><circle cx="46.3" cy="131.0" r="2.2" fill="#222"/><text x="33.3" y="141.5" font-size="8.5" text-anchor="middle">7π/6</text><circle cx="56.2" cy="143.8" r="2.2" fill="#222"/><text x="45.6" y="157.4" font-size="8.5" text-anchor="middle">5π/4</text><circle cx="69.0" cy="153.7" r="2.2" fill="#222"/><text x="61.5" y="169.7" font-size="8.5" text-anchor="middle">4π/3</text><circle cx="100.0" cy="162.0" r="2.2" fill="#e0a800"/><text x="100.0" y="180.0" font-size="8.5" text-anchor="middle">3π/2</text><circle cx="131.0" cy="153.7" r="2.2" fill="#222"/><text x="138.5" y="169.7" font-size="8.5" text-anchor="middle">5π/3</text><circle cx="143.8" cy="143.8" r="2.2" fill="#222"/><text x="154.4" y="157.4" font-size="8.5" text-anchor="middle">7π/4</text><circle cx="153.7" cy="131.0" r="2.2" fill="#222"/><text x="166.7" y="141.5" font-size="8.5" text-anchor="middle">11π/6</text><text x="131.0" y="109" font-size="6.5" fill="#777" text-anchor="middle">½</text><text x="97" y="71.0" font-size="6.5" fill="#777" text-anchor="end">½</text><text x="143.8" y="109" font-size="6.5" fill="#777" text-anchor="middle">√2/2</text><text x="97" y="58.2" font-size="6.5" fill="#777" text-anchor="end">√2/2</text><text x="153.7" y="109" font-size="6.5" fill="#777" text-anchor="middle">√3/2</text><text x="97" y="48.3" font-size="6.5" fill="#777" text-anchor="end">√3/2</text><text x="186" y="97" font-size="8" fill="#777">cos</text><text x="103" y="16" font-size="8" fill="#777">sin</text></svg></div>
+  <div class="r"><h4>Значения в первой четверти</h4>
+   <table class="cheat tight" style="margin-top:1mm">
+    <tr><td>\(x\)</td><td>\(0\)</td><td>\(\frac\pi6\)</td><td>\(\frac\pi4\)</td><td>\(\frac\pi3\)</td><td>\(\frac\pi2\)</td></tr>
+    <tr><td>\(\sin\)</td><td>\(0\)</td><td>\(\frac12\)</td><td>\(\frac{\sqrt2}2\)</td><td>\(\frac{\sqrt3}2\)</td><td>\(1\)</td></tr>
+    <tr><td>\(\cos\)</td><td>\(1\)</td><td>\(\frac{\sqrt3}2\)</td><td>\(\frac{\sqrt2}2\)</td><td>\(\frac12\)</td><td>\(0\)</td></tr>
+    <tr><td>\(\operatorname{tg}\)</td><td>\(0\)</td><td>\(\frac{\sqrt3}3\)</td><td>\(1\)</td><td>\(\sqrt3\)</td><td>—</td></tr>
+   </table>
+   <p style="margin-top:2mm">Косинус — координата по горизонтали, синус — по вертикали. В других четвертях значения те же, меняется только знак.</p>
+   <p style="margin-top:1.5mm">Знаки: I — все плюс; II — плюс только \(\sin\); III — плюс только \(\operatorname{tg}\); IV — плюс только \(\cos\).</p></div>
+ </div>
+
+ <h2 class="sec">Простейшие <mark>уравнения</mark></h2>
+ <div class="g3">
+  <div class="r"><h4>Синус</h4><p class="f">\(\sin x=a,\ |a|\le1\)</p><p class="f">\(x=\arcsin a+2\pi n\)</p><p class="f">\(x=\pi-\arcsin a+2\pi n\)</p><p style="margin-top:1mm">\(\sin x=-\frac12\):<br>\(x=-\frac\pi6+2\pi n\),<br>\(x=-\frac{5\pi}6+2\pi n\).</p></div>
+  <div class="r"><h4>Косинус</h4><p class="f">\(\cos x=a,\ |a|\le1\)</p><p class="f">\(x=\pm\arccos a+2\pi n\)</p><p style="margin-top:1mm">\(\cos x=-\frac{\sqrt2}2\):<br>\(x=\pm\frac{3\pi}4+2\pi n\).</p></div>
+  <div class="r"><h4>Тангенс</h4><p class="f">\(\operatorname{tg}x=a\) — любое \(a\)</p><p class="f">\(x=\operatorname{arctg}a+\pi n\)</p><p style="margin-top:1mm">\(\operatorname{tg}x=\frac13\): \(x=\operatorname{arctg}\frac13+\pi n\) — так и пишем в ответ.</p></div>
+ </div>
+ <div class="g3" style="margin-top:3.5mm">
+  <div class="r"><h4>Ноль</h4><p class="f">\(\sin x=0:\ x=\pi n\)</p><p class="f">\(\cos x=0:\ x=\frac\pi2+\pi n\)</p></div>
+  <div class="r"><h4>Единица</h4><p class="f">\(\sin x=1:\ x=\frac\pi2+2\pi n\)</p><p class="f">\(\cos x=1:\ x=2\pi n\)</p></div>
+  <div class="r"><h4>Минус единица</h4><p class="f" style="font-size:9.5pt">\(\sin x=-1:\ x=-\frac\pi2+2\pi n\)</p><p class="f" style="font-size:9.5pt">\(\cos x=-1:\ x=\pi+2\pi n\)</p></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Формулы <mark>для преобразований</mark></h2>
+ <div class="g2" style="margin-top:4mm">
+  <div class="r"><h4>Основное тождество</h4><p class="f">\(\sin^2x+\cos^2x=1\)</p><p>Отсюда \(\cos^2x=1-\sin^2x\) — так переводим уравнение в одну функцию.</p><p class="f">\(\operatorname{tg}x=\dfrac{\sin x}{\cos x}\)</p></div>
+  <div class="r"><h4>Двойной угол</h4><p class="f">\(\sin2x=2\sin x\cos x\)</p><p class="f">\(\cos2x=\cos^2x-\sin^2x\)</p><p class="f">\(\cos2x=2\cos^2x-1=1-2\sin^2x\)</p><p>Выбираем ту форму, где останется одна функция.</p></div>
+  <div class="r"><h4>Сумма и разность</h4><p class="f">\(\sin(x\pm y)=\sin x\cos y\pm\cos x\sin y\)</p><p class="f">\(\cos(x\pm y)=\cos x\cos y\mp\sin x\sin y\)</p><p>\(\sqrt2\sin\left(x+\frac\pi4\right)=\sin x+\cos x\).</p></div>
+  <div class="r"><h4>Чётность и период</h4><p class="f">\(\sin(-x)=-\sin x,\ \cos(-x)=\cos x\)</p><p class="f">\(\sin(x+2\pi k)=\sin x\)</p><p>\(\sin(4\pi-x)=\sin(-x)=-\sin x\); \(\sin\left(x-\frac{5\pi}2\right)=\sin\left(x-\frac\pi2\right)\).</p></div>
+ </div>
+
+ <h2 class="sec">Формулы <mark>приведения</mark></h2>
+ <div class="g2">
+  <div class="r"><h4>Правило</h4><ol class="steps" style="gap:1.5mm;margin-top:1mm">
+   <li><b>1.</b><span>Угол \(\frac\pi2\) или \(\frac{3\pi}2\) (вертикальная ось) — функция меняется: \(\sin\leftrightarrow\cos\). Угол \(\pi\) или \(2\pi\) — не меняется.</span></li>
+   <li><b>2.</b><span>Знак: считаем \(x\) маленьким острым углом и смотрим, в какой четверти лежит аргумент. Ставим знак <b>исходной</b> функции там.</span></li></ol></div>
+  <div class="r"><h4>Примеры из банка</h4>
+   <p class="f">\(\cos\left(\frac{3\pi}2-x\right)=-\sin x\)</p>
+   <p class="f">\(\sin\left(\frac{3\pi}2+x\right)=-\cos x\)</p>
+   <p class="f">\(\sin\left(\frac\pi2-x\right)=\cos x\)</p>
+   <p class="f">\(\cos\left(x-\frac\pi2\right)=\sin x\)</p>
+   <p class="f">\(\sin(x+\pi)=-\sin x\)</p>
+   <p class="f">\(\cos(\pi-2x)=-\cos2x\)</p></div>
+ </div>
+ <div class="card tape" style="margin-top:4mm"><p><b>Разбор знака.</b> \(\cos\left(\frac{3\pi}2-x\right)\): угол \(\frac{3\pi}2\) — косинус меняется на синус. При маленьком \(x\) аргумент чуть меньше \(\frac{3\pi}2\), это III четверть, косинус там отрицательный. Итог: \(-\sin x\).</p></div>
+</section>
+
+<section class="page">
+ <h2>Разборы <mark>по типам</mark></h2>
+ <div class="g2" style="margin-top:4mm;gap:4.5mm">
+  <div class="card"><h3>Тип 1. Вынос множителя</h3><p>\(\sin2x=\sqrt2\cos\left(x-\frac\pi2\right)\)</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(2\sin x\cos x-\sqrt2\sin x=0\)</span></li><li><b>2.</b><span>\(\sin x(2\cos x-\sqrt2)=0\)</span></li><li><b>3.</b><span>\(x=\pi n\); \(x=\pm\frac\pi4+2\pi n\)</span></li></ol>
+   <p class="small" style="margin-top:1.5mm">Делить на \(\sin x\) нельзя: потеряем серию \(\pi n\).</p></div>
+  <div class="card"><h3>Тип 2. Квадратное через замену</h3><p>\(4\cos^2x-8\sin x+1=0\)</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(4\sin^2x+8\sin x-5=0\)</span></li><li><b>2.</b><span>\(t=\sin x\): \(t=\frac12\) или \(t=-\frac52\) (нет)</span></li><li><b>3.</b><span>\(x=\frac\pi6+2\pi n,\ \frac{5\pi}6+2\pi n\)</span></li></ol></div>
+  <div class="card"><h3>Тип 3. Группировка</h3><p>\(\sin2x+\sqrt2\sin x=2\cos x+\sqrt2\)</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(\sin x(2\cos x+\sqrt2)-{}\)<br>\(-(2\cos x+\sqrt2)=0\)</span></li><li><b>2.</b><span>\((2\cos x+\sqrt2)(\sin x-1)=0\)</span></li><li><b>3.</b><span>\(x=\pm\frac{3\pi}4+2\pi n\); \(x=\frac\pi2+2\pi n\)</span></li></ol></div>
+  <div class="card"><h3>Тип 4. Формула суммы</h3><p>\(2\sin^2x+\sqrt2\sin\left(x+\frac\pi4\right)=\cos x\)</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(\sqrt2\sin\left(x+\frac\pi4\right)=\sin x+\cos x\)</span></li><li><b>2.</b><span>\(2\sin^2x+\sin x=0\)</span></li><li><b>3.</b><span>\(x=\pi n\); \(x=-\frac\pi6+2\pi n,\ -\frac{5\pi}6+2\pi n\)</span></li></ol></div>
+  <div class="card"><h3>Тип 5. Однородное</h3><p>\(2\cos^2x+2\sin2x=3\)</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(3=3\sin^2x+3\cos^2x\):<br>\(3\sin^2x-4\sin x\cos x+{}\)<br>\(+\cos^2x=0\)</span></li><li><b>2.</b><span>Делим на \(\cos^2x\): \(3\operatorname{tg}^2x-4\operatorname{tg}x+1=0\)</span></li><li><b>3.</b><span>\(x=\frac\pi4+\pi n\); \(x=\operatorname{arctg}\frac13+\pi n\)</span></li></ol></div>
+  <div class="card"><h3>Тип 6. Показательное</h3><p>\(9^{\sin x}+9^{-\sin x}=\frac{10}3\)</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(t=9^{\sin x}&gt;0\): \(3t^2-10t+3=0\)</span></li><li><b>2.</b><span>\(t=3\) или \(\frac13\): \(\sin x=\pm\frac12\)</span></li><li><b>3.</b><span>\(x=\pm\frac\pi6+\pi n\)</span></li></ol></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Уравнения <mark>с ОДЗ</mark></h2>
+ <div class="g2" style="margin-top:4mm">
+  <div class="r"><h4>Дробь</h4><p>\(\dfrac{\sin2x}{\sin\left(\frac{7\pi}2-x\right)}=\sqrt2\). Знаменатель \(-\cos x\ne0\). Сокращаем: \(-2\sin x=\sqrt2\), \(x=-\frac\pi4+2\pi n,\ -\frac{3\pi}4+2\pi n\).</p></div>
+  <div class="r"><h4>Логарифм</h4><p>\(\log_3(2\cos x)\): нужно \(\cos x&gt;0\). Корни из \(2\cos x=9\) отпадают сразу (\(\cos x\le1\)).</p></div>
+  <div class="r"><h4>Корень в знаменателе</h4><p>\(\sqrt{11\sin x}\) внизу: \(\sin x&gt;0\). Из серии \(\pm\frac\pi4+2\pi n\) остаётся только \(\frac\pi4+2\pi n\).</p></div>
+  <div class="r"><h4>Иррациональное</h4><p>\(\sqrt{f}=g\Leftrightarrow f=g^2,\ g\ge0\). \(\sqrt{x^3-4x^2-10x+29}=3-x\): корни \(\pm2,\ 5\), но \(x=5\) даёт \(3-x&lt;0\).</p></div>
+ </div>
+ <div class="card tape" style="margin-top:4mm"><p>Отбор по ОДЗ удобнее всего делать на окружности: закрашиваем разрешённую дугу и выкалываем точки, где знаменатель обращается в ноль.</p></div>
+
+ <h2 class="sec">Отбор корней <mark>в пункте б)</mark></h2>
+ <div class="g2">
+  <div class="r"><h4>Способ 1. Окружность</h4><ol class="steps" style="gap:1.5mm;margin-top:1mm">
+   <li><b>1.</b><span>Отмечаем концы отрезка и дугу между ними (против часовой).</span></li>
+   <li><b>2.</b><span>Отмечаем точки серий из а).</span></li>
+   <li><b>3.</b><span>Подписываем точки на дуге, считая от ближайшего \(\pi k\).</span></li></ol>
+   <p style="margin-top:1.5mm">\(\left[\frac{5\pi}2;\frac{7\pi}2\right]\), серии \(\pi n\), \(\pm\frac{5\pi}6+2\pi n\): \(\frac{17\pi}6,\ 3\pi,\ \frac{19\pi}6\).</p></div>
+  <div class="r"><h4>Способ 2. Двойное неравенство</h4><p>Для серии \(x=\frac\pi4+2\pi n\) на \(\left[\frac{7\pi}2;5\pi\right]\):</p>
+   <p class="f">\(\frac72\le\frac14+2n\le5\)</p><p class="f">\(\frac{13}8\le n\le\frac{19}8\Rightarrow n=2\)</p>
+   <p>\(x=\frac\pi4+4\pi=\frac{17\pi}4\). Надёжно для серий с шагом \(\frac{\pi n}2\) и для \(\operatorname{arctg}\).</p></div>
+ </div>
+ <div class="card tape" style="margin-top:4mm"><p><b>Арктангенс на отрезке.</b> \(\operatorname{arctg}\frac13\in\left(0;\frac\pi4\right)\). На \(\left[-\frac{3\pi}2;-\frac\pi2\right]\) из серии \(\operatorname{arctg}\frac13+\pi n\) подходит \(n=-1\): \(-\pi+\operatorname{arctg}\frac13\).</p></div>
+</section>
+
+<section class="page">
+ <h2>Как <mark>оформить</mark></h2>
+ <div class="g2" style="margin-top:4mm">
+  <div class="r"><h4>Критерии</h4><p><b>2 балла</b> — оба пункта верно и с обоснованием.</p><p style="margin-top:1mm"><b>1 балл</b> — обоснованно решён только а), или из-за вычислительной ошибки ответы неверные, но все шаги обоих пунктов верные.</p><p style="margin-top:1mm"><b>0</b> — всё остальное.</p></div>
+  <div class="r"><h4>Что писать</h4><p>Преобразования, серии с \(n\in\mathbb Z\), рисунок окружности с отрезком или двойное неравенство. В конце — ответ к а) и к б) отдельно.</p></div>
+ </div>
+
+ <h2 class="sec">Частые <mark>ошибки</mark></h2>
+ <ol class="steps" style="gap:1.2mm">
+  <li><b>1.</b><span>Разделили на \(\sin x\) или \(\cos x\), который может быть нулём, — <span class="bad">потеряли серию</span>.</span></li>
+  <li><b>2.</b><span>Не выбросили \(\sin x=2\) или \(t=-\frac52\) после замены.</span></li>
+  <li><b>3.</b><span>Ошиблись со знаком в формуле приведения. Проверяй подстановкой \(x=0\).</span></li>
+  <li><b>4.</b><span>Забыли ОДЗ у дроби, логарифма или корня.</span></li>
+  <li><b>5.</b><span>Пропустили корень на конце отрезка.</span></li>
+ </ol>
+
+ <h2 class="sec">Проверь <mark>себя</mark></h2>
+ <ol class="steps tasks" style="gap:1.5mm">
+  <li><b>1.</b><span>\(2\sin^2x-\sin x=0\), отрезок \(\left[\pi;\frac{5\pi}2\right]\).</span></li>
+  <li><b>2.</b><span>\(2\cos^2x+3\sin x-3=0\), отрезок \(\left[-2\pi;-\frac\pi2\right]\).</span></li>
+  <li><b>3.</b><span>\(\cos2x+\sin x=0\), отрезок \(\left[\pi;\frac{5\pi}2\right]\).</span></li>
+  <li><b>4.</b><span>\(\sin2x=\cos x\), отрезок \(\left[-\pi;\frac\pi2\right]\).</span></li>
+  <li><b>5.</b><span>\(2\sin^2x+\sin2x=0\), отрезок \(\left[-\pi;\frac\pi2\right]\).</span></li>
+ </ol>
+ <p style="margin-top:3mm;font-size:9pt;color:var(--muted);line-height:1.6"><b style="color:var(--ink)">Ответы б):</b> 1) \(\pi;\ 2\pi;\ \frac{13\pi}6\) &nbsp; 2) \(-\frac{11\pi}6;\ -\frac{3\pi}2;\ -\frac{7\pi}6\) &nbsp; 3) \(\frac{7\pi}6;\ \frac{11\pi}6;\ \frac{5\pi}2\) &nbsp; 4) \(-\frac\pi2;\ \frac\pi6;\ \frac\pi2\) &nbsp; 5) \(-\pi;\ -\frac\pi4;\ 0\)</p>
+
+  <div class="card yel" style="margin-top:6mm;display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center">
+  <div>
+   <h3 style="font-size:14pt">Подпишись на мой Telegram-канал</h3>
+   <p>Там выходят разборы заданий ЕГЭ, новые конспекты и много полезных материалов. А если хочешь заниматься со мной, записывайся на пробное занятие.</p>
+  </div>
+  <div style="text-align:right;line-height:1.25"><p class="hand" style="color:var(--ink);font-size:15pt">канал</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/arsmath" style="color:inherit;text-decoration:none">t.me/arsmath</a></p><p class="hand" style="color:var(--ink);font-size:15pt;margin-top:1.5mm">запись на занятия</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/snmbound" style="color:inherit;text-decoration:none">t.me/snmbound</a></p></div>
+ </div>
+
+</section>

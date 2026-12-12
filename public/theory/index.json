@@ -44,7 +44,7 @@
   "title": "Стереометрия",
   "file": "ege-03-stereometriya.pdf",
   "pages": 4,
-  "kb": 628,
+  "kb": 627,
   "kind": "konspekt"
  },
  {
@@ -189,6 +189,22 @@
   "file": "ege-12-ekstremumy.pdf",
   "pages": 3,
   "kb": 513,
+  "kind": "konspekt"
+ },
+ {
+  "n": 13,
+  "title": "Тригонометрические уравнения",
+  "file": "ege-13-uravneniya-polnyi.pdf",
+  "pages": 5,
+  "kb": 909,
+  "kind": "full"
+ },
+ {
+  "n": 13,
+  "title": "Тригонометрические уравнения",
+  "file": "ege-13-uravneniya.pdf",
+  "pages": 3,
+  "kb": 567,
   "kind": "konspekt"
  }
 ]

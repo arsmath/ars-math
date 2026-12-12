@@ -483,10 +483,14 @@ for fn in sorted(os.listdir(CD)) if os.path.isdir(CD) else []:
     m = {}
     exec(open(os.path.join(CD, fn), encoding='utf-8').read(), m)
     n = m['N']
+    old = next((t for t in T if t['n'] == n), None)   # для части 2 берём критерии и баллы у прежних задач номера
     if m.get('MODE') != 'add':
         T = [t for t in T if t['n'] != n]
     for grp, q, a, sol, *svg in m['TASKS']:
-        t = {'n': n, 'grp': grp, 'q': q, 'a': a, 'sol': sol}
+        if n >= 13:
+            t = {'n': n, 'grp': grp, 'q': q, 'ans': a, 'sol': sol, 'crit': m.get('CRIT', old and old['crit']), 'max': m.get('MAX', old and old['max'])}
+        else:
+            t = {'n': n, 'grp': grp, 'q': q, 'a': a, 'sol': sol}
         if svg: t['svg'] = svg[0]
         T.append(t)
 T.sort(key=lambda t: t['n'])   # стабильно: внутри номера порядок сохраняется
