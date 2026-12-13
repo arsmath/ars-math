@@ -39,7 +39,7 @@
   add({lo:-Infinity,hi:c[0],hiL:p.critL[0]},cntOf(p.roots(c[0]-1)));
   c.forEach((x,i)=>{add({pt:x,L:p.critL[i]},cntOf(p.roots(x)));const nx=c[i+1];add({lo:x,loL:p.critL[i],hi:nx===undefined?Infinity:nx,hiL:p.critL[i+1]},cntOf(p.roots(nx===undefined?x+1:(x+nx)/2)))});
   return parts}
- function parDraw(){const a=+$('parA').value,p=pp,v=p.v,P=plane(v);let s=P.grid;
+ function parDraw(){let a=+$('parA').value;{const c=pp.crit.find(x=>Math.abs(x-a)<1e-4);if(c!==undefined)a=c}const p=pp,v=p.v,P=plane(v);let s=P.grid;
   if(p.circle){s+=`<circle cx="${P.sx(0)}" cy="${P.sy(0)}" r="${P.sx(p.circle)-P.sx(0)}" class="lf"/>`;s+=P.curve(x=>x+a,'lp')}
   else{s+=P.curve(p.f,'lf');s+=`<line x1="0" x2="320" y1="${P.sy(a)}" y2="${P.sy(a)}" class="lp"/>`}
   const r=p.roots(a);
@@ -48,18 +48,21 @@
   $('parSvg').innerHTML=s;$('parAv').textContent=nf(a);const c=cntOf(r);
   $('parCnt').innerHTML=`<span style="color:${col(c)}">${c===Infinity?'∞':c}</span> ${word(c).replace(/^\d+ /,'')}`;
   const thumb=(a-p.amin)/(p.amax-p.amin)*100;$('parStrip').querySelector('.pmark').style.left=thumb+'%';
-  $('parAns').querySelectorAll('[data-i]').forEach(e=>e.classList.toggle('on',e.dataset.i==String(parAns(p).findIndex(x=>x.pt!==undefined?Math.abs(a-x.pt)<1e-9:a>x.lo&&a<x.hi))))}
+  document.querySelectorAll('#parCrit [data-c]').forEach(b=>b.setAttribute('aria-pressed',Math.abs(p.crit[+b.dataset.c]-a)<1e-4));$('parAns').querySelectorAll('[data-i]').forEach(e=>e.classList.toggle('on',e.dataset.i==String(parAns(p).findIndex(x=>x.pt!==undefined?Math.abs(a-x.pt)<1e-9:a>x.lo&&a<x.hi))))}
  function parSet(p){pp=p;const sl=$('parA');sl.min=p.amin;sl.max=p.amax;sl.value=Math.min(p.amax,Math.max(p.amin,1));
   $('parPick').querySelectorAll('.chip').forEach((b,i)=>b.setAttribute('aria-pressed',PAR[i]===p));$('parEq').innerHTML=p.tex;tex($('parEq'));
   const parts=parAns(p),pc=x=>(Math.min(p.amax,Math.max(p.amin,x))-p.amin)/(p.amax-p.amin)*100;
   let st='';parts.forEach(q=>{if(q.pt===undefined){const l=pc(q.lo),r=pc(q.hi);if(r>l)st+=`<i style="left:${l}%;width:${r-l}%;background:${col(q.cnt)}"></i>`}});
-  parts.forEach(q=>{if(q.pt!==undefined)st+=`<b style="left:${pc(q.pt)}%;background:${col(q.cnt)}" title="a = ${q.L}"></b>`});
+  parts.forEach(q=>{if(q.pt!==undefined)st+=`<b data-pt="${q.pt}" style=""left:${pc(q.pt)}%;background:${col(q.cnt)}" title="a = ${q.L}"></b>`});
   $('parStrip').innerHTML=st+'<span class="pmark"></span>';
+  let cb=$('parCrit');if(!cb){cb=document.createElement('div');cb.id='parCrit';cb.className='parcrit';$('parStrip').after(cb)}
+  cb.innerHTML='<span>Граничные точки:</span>'+p.crit.map((x,i)=>`<button type="button" class="chip" data-c="${i}">a = ${p.critL[i]}</button>`).join('');
+  cb.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{$('parA').value=p.crit[+b.dataset.c];$('parA').dispatchEvent(new Event('input'))});
   $('parAns').innerHTML='<b>Ответ по полосе:</b>'+parts.map((q,i)=>`<div data-i="${i}"><span class="dotc" style="background:${col(q.cnt)}"></span>${q.pt!==undefined?`a = ${q.L}`:q.lo===-Infinity?`a < ${q.hiL}`:q.hi===Infinity?`a > ${q.loL}`:`${q.loL} < a < ${q.hiL}`} — ${word(q.cnt)}</div>`).join('')+`<p class="muted" style="margin:8px 0 0">${p.hint}</p>`;
   parDraw()}
  function parInit(){$('parPick').innerHTML=PAR.map((p,i)=>`<button type="button" class="chip" data-i="${i}">${p.name}</button>`).join('');
   $('parPick').querySelectorAll('.chip').forEach(b=>b.onclick=()=>parSet(PAR[+b.dataset.i]));
-  $('parA').oninput=()=>{const sl=$('parA');const a=+sl.value;const c=pp.crit.find(x=>Math.abs(x-a)<.06);if(c!==undefined)sl.value=c;parDraw()};
+  $('parA').oninput=()=>{const sl=$('parA');const a=+sl.value;const c=pp.crit.find(x=>Math.abs(x-a)<(pp.amax-pp.amin)*.025);sl.value=c!==undefined?c:Math.round(a*10)/10;parDraw()};
   $('parA').addEventListener('input',()=>{const a=+$('parA').value,c=pp.crit.find(x=>Math.abs(x-a)<1e-9);if(c!==undefined)$('parAv').textContent=pp.critL[pp.crit.indexOf(c)]});
   parSet(PAR[0])}
 

@@ -147,6 +147,7 @@ nav a.nl:hover{color:var(--ink)}
 .goalmap div.p2{border-style:dashed}
 .goalmap div.p2.on{border-style:solid;background:var(--pen);border-color:var(--pen);color:#fff}
 .goalmap div.half{opacity:.6}
+.parcrit{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:.85rem;color:var(--muted)}.parcrit .chip{padding:6px 12px}
 .gsum{margin-top:12px;font-size:1rem}.gsum b{color:var(--pen)}
 .goals{flex-wrap:wrap}
 @media (max-width:700px){.goalmap{grid-template-columns:repeat(10,1fr)}}
@@ -591,7 +592,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <p class="sub">Двигай, крути и проверяй руками то, что в учебнике дано формулой. Каждый тренажёр привязан к заданию ЕГЭ.</p>
   <div class="chips labtabs" id="labTabs" role="tablist">
     <button type="button" class="chip" data-lab="uc" aria-pressed="true">Тригонометрический круг</button>
-    <button type="button" class="chip" data-lab="par" aria-pressed="false">Параметр · 19</button>
+    <button type="button" class="chip" data-lab="par" aria-pressed="false">Параметр · 18</button>
     <button type="button" class="chip" data-lab="tan" aria-pressed="false">Касательная · 9</button>
     <button type="button" class="chip" data-lab="cr" aria-pressed="false">Кредит · 13</button>
     <button type="button" class="chip" data-lab="pr" aria-pressed="false">Вероятность · 4, 5</button>
@@ -616,7 +617,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div></div>
   <div class="labp" data-labp="par" hidden><div class="twolab">
     <div class="circle"><svg id="parSvg" viewBox="0 0 320 240" role="img" aria-label="График к задаче с параметром"></svg>
-      <div class="lab-sl"><label for="parA">a = <b id="parAv">1</b></label><input type="range" id="parA" min="-6" max="8" step="0.1" value="1"></div>
+      <div class="lab-sl"><label for="parA">a = <b id="parAv">1</b></label><input type="range" id="parA" min="-6" max="8" step="any" value="1"></div>
       <div class="parstrip" id="parStrip" aria-hidden="true"></div>
     </div>
     <div class="labnote"><div class="chips" id="parPick"></div><div id="parEq" class="lab-eq"></div><div class="lab-big" id="parCnt"></div><div id="parAns" class="parans"></div>
