@@ -151,4 +151,5 @@ GT[9].push(...GX8);
 (function(){const o=Object.assign({},GT),ex=/Наименьш|наибольш|экстремум|минимум|максимум|k²\/x/;for(const k in GT)delete GT[k];
  Object.assign(GT,{1:o[1],2:o[2],3:o[3],4:o[4],5:o[5],6:o[7],7:o[8],8:o[9].filter(t=>!ex.test(t[0])),9:o[10],
   10:o[11].concat(o[13].filter(t=>/[Вв]клад|Налог|скидка|Акции/.test(t[0]))),11:o[12],12:o[9].filter(t=>ex.test(t[0]))});
+ [1,3].forEach(n=>{GT[n]=GT[n].map(([nm,fn])=>[nm,()=>{const t=fn();if(!t.svg&&typeof figFor==='function')t.svg=figFor(n,t.q);return t}])});
  for(const k in G)delete G[k];for(const n in GT)G[n]=()=>{const[name,fn]=P(GT[n]);const t=fn();t.type=name;return t}})();

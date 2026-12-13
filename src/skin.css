@@ -555,3 +555,7 @@ html.gated,html.gated body{overflow:hidden}
 .qzs span{font-size:.88rem}.qzs em{font-style:normal;color:var(--muted);font-size:.78rem}
 .seg{display:flex;gap:4px}.seg button{border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:9px;padding:6px 9px;font:600 .8rem inherit;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--pen);border-color:var(--pen);color:#fff}
+.vpick{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.vpick .vmeta{font-size:.85rem;margin:6px 0 12px}
+.vsel{display:flex;flex-direction:column;gap:6px;width:100%}.vsel select{width:100%;min-height:44px;font-size:16px}
+#vCard .vcard{margin-top:12px;box-shadow:none}

@@ -499,6 +499,7 @@ for t in T:
     if t['n'] in (1, 3, 14, 17) and not t.get('svg'):
         _s = _fig(t['n'], t['grp'], t['q']) if t['n'] < 4 else _fig2(t['n'], t['q'])
         if _s: t['svg'] = _s
+import genfigs; genfigs.main()   # чертежи для генератора (src/figlib.js)
 T.sort(key=lambda t: t['n'])   # стабильно: внутри номера порядок сохраняется
 # номера и id заново, по порядку
 _cnt = {}

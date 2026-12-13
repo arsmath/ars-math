@@ -115,26 +115,32 @@ function renderExamTab(){if(!BANK)return;const box=$('tab-exam');
  box.dataset.view='lobby';const pro=isPro();
  if(!cons.init){cons.nums=new Set(Array.from({length:pro?12:6},(_,k)=>k+1));cons.init=1}
  const cs=examState('custom'),cr=exams.custom;
- box.innerHTML=`<p class="sub" style="margin-top:0">Пробники — 19 заданий в формате ЕГЭ с таймером на 3 часа 55 минут. Или собери свой вариант из нужных номеров. Часть 1 проверяется автоматически, часть 2 — по критериям ФИПИ сам или через ИИ по фото. Можно закрыть страницу: таймер и ответы сохранятся.</p>
- <div class="vgrid">${BANK.variants.map(v=>{const s=examState(v.id),r=exams[v.id],lk=!v.free&&!pro;
-  let st='Не начат',act='Начать';if(s&&!s.done){st=`Идёт · осталось ${hms(s.start+EXAM_MS-Date.now())}`;act='Продолжить'}else if(r){st=`Результат: <b>${r.score} из 33</b> · ≈${toTest(r.score)} тестовых`;act='Решить заново'}
-  return`<div class="vcard${lk?' lk':''}"><div class="vt"><b>${v.title}</b>${v.free?'<span class="pill done">бесплатно</span>':isPro()?'':'<span class="pill pro">PRO</span>'}</div><div class="vm">19 заданий · 3:55 · максимум 32 балла</div><div class="vs">${st}</div>
-  <div class="ctas">${lk?'<button class="btn sm red" data-pro>Открыть в PRO</button>':`<button class="btn sm${s&&!s.done?' red':''}" data-start="${v.id}">${act}</button>${r?`<button class="btn sm ghost" data-res="${v.id}">Разбор</button>`:''}`}</div></div>`}).join('')}</div>
- <div class="cons">
+ const vinfo=v=>{const s=examState(v.id),r=exams[v.id];return s&&!s.done?`идёт, осталось ${hms(s.start+EXAM_MS-Date.now())}`:r?`${r.score} из 32 · ≈${toTest(r.score)} тестовых`:'не начат'};
+ if(!BANK.variants.some(v=>v.id===cons.vsel))cons.vsel=(BANK.variants.find(v=>{const s=examState(v.id);return s&&!s.done})||BANK.variants.find(v=>!exams[v.id]&&(v.free||pro))||BANK.variants[0]).id;
+ box.innerHTML=`<div class="cons">
   <div class="cons-h"><div><div class="eyebrow">Конструктор</div><h3>Собери свой вариант</h3></div>${pro?'':'<span class="pill pro">до 6 задач бесплатно · в PRO без ограничений</span>'}</div>
   <div class="prow"><span class="eyebrow">Номера · часть 1</span><div class="cchips">${Array.from({length:12},(_,k)=>k+1).map(n=>`<button type="button" class="chip" data-cn="${n}" aria-pressed="${cons.nums.has(n)}" title="${TOP[n]}">${n}</button>`).join('')}</div></div>
   <div class="prow"><span class="eyebrow">Номера · часть 2</span><div class="cchips">${Array.from({length:7},(_,k)=>k+13).map(n=>`<button type="button" class="chip" data-cn="${n}" aria-pressed="${cons.nums.has(n)}" title="${TOP[n]}">${n}</button>`).join('')}</div></div>
   <div class="cons-row">
    <label class="sel">Задач на номер<select id="cPer">${[1,2,3,5].map(k=>`<option value="${k}"${cons.per===k?' selected':''}>${k}</option>`).join('')}</select></label>
    <label class="sel">Таймер<select id="cTime"><option value="auto"${cons.time==='auto'?' selected':''}>по нормам ЕГЭ</option><option value="0"${cons.time==='0'?' selected':''}>без таймера</option><option value="1800000"${cons.time==='1800000'?' selected':''}>30 минут</option><option value="3600000"${cons.time==='3600000'?' selected':''}>1 час</option><option value="${EXAM_MS}"${cons.time===String(EXAM_MS)?' selected':''}>3:55</option></select></label>
-   <div class="chips"><button type="button" class="chip" data-q="p1">Вся часть 1</button><button type="button" class="chip" data-q="p2">Вся часть 2</button><button type="button" class="chip" data-q="all">Все 20</button><button type="button" class="chip" data-q="none">Сбросить</button></div>
+   <div class="chips"><button type="button" class="chip" data-q="p1">Вся часть 1</button><button type="button" class="chip" data-q="p2">Вся часть 2</button><button type="button" class="chip" data-q="all">Все 19</button><button type="button" class="chip" data-q="none">Сбросить</button></div>
   </div>
   <div class="cons-f"><span class="muted" id="cSum"></span><div class="ctas">${cs&&!cs.done?'<button class="btn sm red" id="cCont" type="button">Продолжить свой вариант</button>':''}${cr?'<button class="btn sm ghost" id="cRes" type="button">Разбор прошлого</button>':''}<button class="btn sm red" id="cGo" type="button">Собрать и начать</button></div></div>
- </div>`;
- box.querySelectorAll('[data-pro]').forEach(b=>b.onclick=()=>paywall('Пробники №2 и дальше доступны в PRO. Пробник №1 — бесплатно, попробуй его.'));
- box.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{const id=b.dataset.start,s=examState(id);if(!s||s.done)store.set(exKey(id),{start:Date.now(),ans:{},done:false});runExam(id)});
- box.querySelectorAll('[data-res]').forEach(b=>b.onclick=()=>showResults(b.dataset.res));
- const est=()=>{const ts=[...cons.nums].reduce((a,n)=>a+cons.per*(n<=12?6:25),0);return ts*60000};
+ </div>
+ <div class="vpick"><div class="cons-h"><div><div class="eyebrow">Пробники в формате ЕГЭ</div><h3>Готовые варианты</h3></div></div>
+  <p class="muted vmeta">В каждом 19 заданий, таймер 3:55, максимум 32 первичных балла. Часть 1 проверяется автоматически, часть 2 ты оцениваешь сам по критериям ФИПИ. Можно закрыть страницу: таймер и ответы сохранятся.</p>
+  <label class="sel vsel">Вариант<select id="vSel">${BANK.variants.map(v=>`<option value="${v.id}"${v.id===cons.vsel?' selected':''}>${v.title}${!v.free&&!pro?' 🔒':''} — ${vinfo(v)}</option>`).join('')}</select></label>
+  <div id="vCard"></div></div>`;
+ const vcard=()=>{const v=BANK.variants.find(x=>x.id===cons.vsel),s=examState(v.id),r=exams[v.id],lk=!v.free&&!pro;
+  const act=s&&!s.done?'Продолжить':r?'Решить заново':'Начать';
+  $('vCard').innerHTML=`<div class="vcard${lk?' lk':''}"><div class="vt"><b>${v.title}</b>${v.free?'<span class="pill done">бесплатно</span>':pro?'':'<span class="pill pro">PRO</span>'}</div><div class="vs">${r?`Результат: <b>${r.score} из 32</b> · ≈${toTest(r.score)} тестовых`:s&&!s.done?`Идёт · осталось ${hms(s.start+EXAM_MS-Date.now())}`:'Не начат'}</div>
+  <div class="ctas">${lk?'<button class="btn sm red" data-pro>Открыть в PRO</button>':`<button class="btn sm${s&&!s.done?' red':''}" data-start="${v.id}">${act}</button>${r?`<button class="btn sm ghost" data-res="${v.id}">Разбор</button>`:''}`}</div></div>`;
+  $('vCard').querySelectorAll('[data-pro]').forEach(b=>b.onclick=()=>paywall('Пробники №2 и дальше доступны в PRO. Пробник №1 — бесплатно, попробуй его.'));
+  $('vCard').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{const id=b.dataset.start,s=examState(id);if(!s||s.done)store.set(exKey(id),{start:Date.now(),ans:{},done:false});runExam(id)});
+  $('vCard').querySelectorAll('[data-res]').forEach(b=>b.onclick=()=>showResults(b.dataset.res))};
+ vcard();$('vSel').onchange=e=>{cons.vsel=e.target.value;vcard()};
+ const est=()=>{const ts=[...cons.nums].reduce((a,n)=>a+cons.per*(n<=12?6:25),0);return Math.min(ts*60000,EXAM_MS)};   // не дольше настоящего экзамена
  const sum=()=>{const n=cons.nums.size*cons.per;const tm=cons.time==='auto'?est():+cons.time;$('cSum').textContent=n?`${n} ${n%10===1&&n%100!==11?'задача':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'задачи':'задач'} · ${tm?'таймер '+dur(tm):'без таймера'}${!pro&&n>6?' · бесплатно до 6 задач':''}`:'Выбери хотя бы один номер'};
  box.querySelectorAll('[data-cn]').forEach(b=>b.onclick=()=>{const n=+b.dataset.cn;cons.nums.has(n)?cons.nums.delete(n):cons.nums.add(n);b.setAttribute('aria-pressed',cons.nums.has(n));sum()});
  box.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const q=b.dataset.q;cons.nums=new Set(q==='p1'?Array.from({length:12},(_,k)=>k+1):q==='p2'?Array.from({length:7},(_,k)=>k+13):q==='all'?Array.from({length:19},(_,k)=>k+1):[]);
@@ -182,7 +188,7 @@ function finishExam(id){clearInterval(exTimer);const v=getVariant(id);const st=e
 
 function showResults(id){const v=getVariant(id);const st=examState(id)||{ans:{},p2:{}};if(!v){renderExamTab();return}const box=$('tab-exam');box.dataset.view='res';const tasks=v.tasks;const mx=maxOf(tasks);const full=!v.custom;
  box.innerHTML=`<div class="result"><div><div class="eyebrow">${v.title} · первичные баллы</div><div class="big"><span id="exTotal">0</span> / ${mx.p1+mx.p2}</div></div>${full?`<div><div class="eyebrow">≈ тестовые</div><div class="big red" id="exTest">0</div></div>`:''}${mx.p1?`<div><div class="eyebrow">часть 1</div><div class="big sm">${st.p1||0} / ${mx.p1}</div></div>`:''}${mx.p2?`<div><div class="eyebrow">часть 2</div><div class="big sm"><span id="exP2">0</span> / ${mx.p2}</div></div>`:''}<div><div class="eyebrow">время</div><div class="big sm">${hms((v.ms?Math.min(v.ms,(st.end||Date.now())-st.start):(st.end||Date.now())-st.start))}</div></div>
- <p>${mx.p2?'Оцени вторую часть по критериям: нажми, сколько баллов поставил бы эксперт, или проверь фото через ИИ. ':''}${full?'Тестовые баллы — перевод по шкале прошлых лет, официальная шкала на 2027 год может немного отличаться.':''}</p></div>
+ <p>${mx.p2?'Оцени вторую часть по критериям: нажми, сколько баллов поставил бы эксперт. ':''}${full?'Тестовые баллы — перевод по шкале прошлых лет, официальная шкала на 2027 год может немного отличаться.':''}</p></div>
  ${mx.p1?`<div class="restable">${tasks.map((t,i)=>{if(t.n>12)return'';const a=st.ans[i]||'',pv=parse(a),ok=pv!==null&&Math.abs(pv-t.a)<1e-6;return`<div class="rr ${ok?'ok':'bad'}"><b>${t.n}</b><span>${a?esc(a):'—'}</span><span>${fmt(t.a)}</span><i>${ok?'✓':'✗'}</i></div>`}).join('')}</div>`:''}
  <div class="tasks" id="resP2"></div><div class="tfoot"><button class="btn" id="exBack" type="button">К вариантам</button>${mx.p1?'<button class="btn ghost" id="exP1" type="button">Разбор части 1</button>':''}</div><div class="tasks" id="resP1"></div>`;
  tasks.forEach((t,i)=>{if(t.n<=12)return;let c;c=taskCard(t,{exam:true,photo:true,onScore:sc=>{const b=c.querySelector('.selfscore [data-p="'+sc+'"]');if(b)b.click()}});revealP2(c,t,false);const m=t.max||MAXP[t.n];const ss=document.createElement('div');ss.className='selfscore';
@@ -191,7 +197,7 @@ function showResults(id){const v=getVariant(id);const st=examState(id)||{ans:{},
  function tot(){const s2=examState(id)||{p2:{}};const p2=Object.values(s2.p2||{}).reduce((a,b)=>a+b,0);if($('exP2'))$('exP2').textContent=p2;$('exTotal').textContent=(s2.p1||0)+p2;if($('exTest'))$('exTest').textContent=toTest((s2.p1||0)+p2);
   if(exams[id]){const byN={};Object.entries(s2.p2||{}).forEach(([i,p])=>{const t=tasks[+i];if(t)byN[t.n]=p});exams[id].p2=p2;exams[id].score=(s2.p1||0)+p2;exams[id].p2map=byN;save();renderProgress()}}
  tot();
- if(full){const sb=shareBtn('📸 Поделиться',()=>{const sc=+$('exTotal').textContent||0,ts=toTest(sc);return{kicker:v.title+' · пробник ЕГЭ',emoji:ts>=80?'🏆':ts>=60?'💪':'📝',big:ts+' баллов',sub:`${sc} первичных из 33 в пробнике с таймером 3:55`,text:`Написал пробник ЕГЭ по профилю на ${ts} баллов. Проверь себя:`,url:HOME+'?utm_source=exam#trainer'}});box.querySelector('.tfoot').appendChild(sb)}
+ if(full){const sb=shareBtn('📸 Поделиться',()=>{const sc=+$('exTotal').textContent||0,ts=toTest(sc);return{kicker:v.title+' · пробник ЕГЭ',emoji:ts>=80?'🏆':ts>=60?'💪':'📝',big:ts+' баллов',sub:`${sc} первичных из 32 в пробнике с таймером 3:55`,text:`Написал пробник ЕГЭ по профилю на ${ts} баллов. Проверь себя:`,url:HOME+'?utm_source=exam#trainer'}});box.querySelector('.tfoot').appendChild(sb)}
  $('exBack').onclick=()=>{renderExamTab()};
  if($('exP1'))$('exP1').onclick=()=>{const w=$('resP1');if(w.childElementCount){w.innerHTML='';return}tasks.forEach((t,i)=>{if(t.n>12)return;const c=taskCard(t,{exam:true});const inp=c.querySelector('input');inp.value=st.ans[i]||'';const pv=parse(inp.value);const ok=pv!==null&&Math.abs(pv-t.a)<1e-6;
   c.classList.add(ok?'ok':'bad');inp.disabled=true;c.querySelector('.verdict').textContent=ok?'верно!':'ответ: '+fmt(t.a);const so=c.querySelector('.sol');so.hidden=false;so.innerHTML='<b>Решение.</b> '+t.sol;tex(so);w.appendChild(c)})};

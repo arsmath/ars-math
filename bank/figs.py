@@ -106,7 +106,7 @@ class Fig:
                 A, B = T(it[1]), T(it[2]); m = ((A[0] + B[0]) / 2, (A[1] + B[1]) / 2); C = T(cen)
                 u = _unit((B[0] - A[0], B[1] - A[1])); nrm = (-u[1], u[0])
                 if (m[0] - C[0]) * nrm[0] + (m[1] - C[1]) * nrm[1] < 0: nrm = (-nrm[0], -nrm[1])
-                g.append(f'<text x="{f(m[0] + nrm[0] * 11)}" y="{f(m[1] + nrm[1] * 11 + 4)}" text-anchor="middle" font-size="11" fill="currentColor">{it[3]}</text>')
+                g.append(f'<text x="{f(m[0] + nrm[0] * 11)}" y="{f(m[1] + nrm[1] * 11 + 4)}" text-anchor="middle" font-size="11"' + (f' style="fill:{PEN}" font-weight="700"' if it[3] == '?' else ' fill="currentColor"') + f'>{it[3]}</text>')
         for it in s.items:
             if it[0] == 'dot':
                 a = T(it[1])
@@ -302,7 +302,7 @@ def circle(q, grp):
     F = Fig(); O = (0, 0); R = 1.0
     F.cen = O
     F.circ(O, R)
-    showO = '$O$' in q or 'центральн' in q
+    showO = '$O$' in q or 'центральн' in q.lower()
 
     def on(nm, deg): F.pt(nm, _on(O, R, deg), d=_on((0, 0), 1, deg)); F.dot(nm)
 
@@ -338,7 +338,7 @@ def circle(q, grp):
         on('A', 210); on('B', 95); on('C', 330)
     elif re.search(r'вписанный угол|центральный угол', q):
         on('A', 215); on('B', 325); on('C', 100); F.seg('C', 'A'); F.seg('C', 'B')
-        if 'центральн' in q: F.seg(O, 'A'); F.seg(O, 'B')
+        if 'центральн' in q.lower(): F.seg(O, 'A'); F.seg(O, 'B')
     elif re.search(r'\$135\^\\circ\$', q):
         on('A', 210); on('B', 330); on('C', 270); F.poly('ABC'); showO = True
     else:   # треугольник, вписанный в окружность
@@ -416,7 +416,7 @@ def solid(q, grp):
     hexa = 'ABCDEF' in q or 'шестиугольн' in ql
     S = Solid(*((0.0, 0.4) if hexa else (0.25, 0.3) if poly and rot else (0.45, 0.35) if poly else (0.0, 0.32)))
     F = S.F
-    if re.search(r'тетраэдр|[Вв]не плоскости', ql) and '$ABCD$' in q or 'отмечена точка $d$' in ql:
+    if re.search(r'тетраэдр|[Вв]не плоскости', ql) and ('$ABCD$' in q or '$' not in q.split('тетраэдр')[0][-40:]) or 'отмечена точка $d$' in ql:
         pyramid(S, TRI, 2.6, 'ABC', hide_e=[('A', 'C')], top='D')
         _draw_mentions(F, q, pen=True, dash_if=lambda a, b: {a, b} == {'A', 'C'})
         return F
@@ -449,6 +449,7 @@ def solid(q, grp):
             else: dims = (2.8, 1.7, 1.9)
             a, b, c = dims
             prism(S, [(0, 0), (a, 0), (a, b), (0, b)], c, 'ABCD', hidden='D')
+            if re.search(r'диагонал', ql) and not re.search(r'\$[A-Z]', q): F.seg('A', 'C_1', pen=True)
             if re.search(r'вписан в куб|сфер|шар', ql):
                 ctr = (a / 2, b / 2, c / 2); r = min(dims) / 2
                 F.circ(S.pr(ctr), r); F.dot(S.pr(ctr))
@@ -584,6 +585,8 @@ def _marks(F, q):
             k += 1
     for a, b, v in re.findall(r'\$([A-Z])([A-Z])\s*=\s*(\d+(?:\{,\}\d+)?)\$', q):
         if a in F.P and b in F.P: F.note(a, b, _num(v))
+    for a, b in re.findall(r'Найдите \$([A-Z])([A-Z])\$', q):
+        if a in F.P and b in F.P: F.note(a, b, '?')
 
 
 def fig(n, grp, q):

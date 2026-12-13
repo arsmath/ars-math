@@ -5,7 +5,7 @@
  const GROUPS={home:['sections','features','ege','lab'],trainer:['trainer'],formulas:['formulas','cards'],game:['game'],author:['author','signup']};
  const secs=[...main.children].filter(e=>e.tagName==='SECTION');
  secs.forEach(s=>{s.dataset.page=Object.keys(GROUPS).find(k=>GROUPS[k].includes(s.id))||'home'});
- const st=document.createElement('style');st.textContent='.static main>section.pg-off{display:none!important}.static .tabbar{justify-content:stretch;padding-left:2px;padding-right:2px}.static .tabbar a{flex:1 1 0;min-width:0;padding:4px 1px;font-size:10px;white-space:nowrap}';document.head.appendChild(st);
+ const st=document.createElement('style');st.textContent='.static main>section.pg-off{display:none!important}.static .tabbar{justify-content:stretch;padding-left:2px;padding-right:2px}.static .tabbar a{flex:1 1 0;min-width:0;padding:4px 1px;font-size:10px;white-space:nowrap}.static main>section:not(#sections){padding-top:14px!important}.static #trainer .sec-head,.static #trainer>.wrap>h2{margin-top:0}';document.head.appendChild(st);
  const tb=document.querySelector('.tabbar');
  const home=tb&&tb.querySelector('a[href="#sections"]');if(home)home.innerHTML='<span>🏠</span>Главная';
  const pageOf=el=>{const s=el&&el.closest&&el.closest('main>section');return s?s.dataset.page:null};
