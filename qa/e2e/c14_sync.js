@@ -5,7 +5,8 @@ const cloud=new Map();const net={}; // net[dev] = 'off' | число: сколь
 const CS=dev=>`{setItem(k,v,cb){__cs('${dev}','set',k,v).then(()=>cb(null,true),e=>cb(String(e)))},getItems(ks,cb){__cs('${dev}','get',ks).then(r=>cb(null,r),e=>cb(String(e)))},getItem(k,cb){__cs('${dev}','get',[k]).then(r=>cb(null,r[k]||''),e=>cb(String(e)))}}`;
 const prep=dev=>async ctx=>{await ctx.exposeBinding('__cs',async(_,d,op,a,b)=>{
   if(net[d]==='off')throw 'offline';
-  if(op==='set'){if(typeof net[d]==='number'){if(net[d]<=0){net[d]='off';throw 'offline'}net[d]--}cloud.set(a,b);return true}
+  // как в настоящем Telegram: значение не длиннее 4096 БАЙТ (не символов), иначе ошибка DATA_TOO_LONG
+  if(op==='set'){if(typeof net[d]==='number'){if(net[d]<=0){net[d]='off';throw 'offline'}net[d]--}if(Buffer.byteLength(b,'utf8')>4096)throw 'DATA_TOO_LONG';cloud.set(a,b);return true}
   const o={};for(const k of a)o[k]=cloud.get(k)||'';return o})};
 const dev=(b,name,extra={})=>open(b,{cloud:CS(name),prep:prep(name),wait:2500,...extra});
 const W=ms=>new Promise(r=>setTimeout(r,ms));
@@ -59,5 +60,9 @@ const CJ=k=>{const d=cloudSnap();return d&&d[k]?JSON.parse(d[k]):null};
  const old=new Map(cloud);cloud.clear();const snap=JSON.stringify({'ars-stats':JSON.stringify({4:{ok:2,all:3}}),'ars-name':'"Старый"'});
  cloud.set('b0',snap);cloud.set('bn','1');cloud.set('bt',String(Date.now()-1000));
  const G=await dev(b,'G',{wait:4500});ok((await L(G,'ars-stats'))?.[4]?.all===3&&CJ('ars-name')==='Старый','10. прогресс из старого формата перенесён');
- const errs=[A,B,C,D,E,F,G].flatMap(x=>x.errs);ok(errs.length===0,'без ошибок JS: '+errs.join('; '));
+ // 11. кириллица: 4000 символов — это до 8000 байт; запись не должна упираться в лимит 4096 байт (DATA_TOO_LONG)
+ const ru='Решить задачу про кредит. '.repeat(250);await set(G,'ars-big2',ru);await W(4000);
+ ok(CJ('ars-big2')===ru,'11. длинный русский текст ушёл в облако (лимит 4096 байт)');
+ const H=await dev(b,'H',{wait:4500});ok((await L(H,'ars-big2'))===ru&&(await L(H,'ars-name'))==='Старый','11. новое устройство получило его без искажений');
+ const errs=[A,B,C,D,E,F,G,H].flatMap(x=>x.errs);ok(errs.length===0,'без ошибок JS: '+errs.join('; '));
  await b.close();process.exit(done()?1:0)})();

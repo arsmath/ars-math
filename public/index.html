@@ -3158,7 +3158,9 @@ const CLOUD=(function(){const CS=TGW&&TGW.isVersionAtLeast&&TGW.isVersionAtLeast
   const n=+(h.bn||0),t=+(h.bt||0);if(!n)return null; // старый формат: один снимок со временем bt
   const keys=Array.from({length:n},(_,i)=>'b'+i);const parts=await call('getItems',keys);
   const d=JSON.parse(keys.map(k=>parts[k]||'').join('')),m={};for(const k in d)m[k]=t;return{d,m,raw:''}}
- async function write(x,r){const s=JSON.stringify({d:x.d,m:x.m}),n=Math.ceil(s.length/CH)||1,ns=LS.getItem('ars-sync-slot')==='a'?'b':'a',k='x'+DEV+ns;
+ // Telegram ограничивает значение 4096 БАЙТАМИ (DATA_TOO_LONG), а кириллица — 2 байта: всё не-ASCII пишем как \uXXXX,
+ // тогда символ = байт и куски по CH символов влезают; JSON.parse при чтении вернёт текст как был
+ async function write(x,r){const s=JSON.stringify({d:x.d,m:x.m}).replace(/[\u007f-\uffff]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0')),n=Math.ceil(s.length/CH)||1,ns=LS.getItem('ars-sync-slot')==='a'?'b':'a',k='x'+DEV+ns;
   const ptr=JSON.stringify({k,n,t:Date.now(),w:DEV+Math.random().toString(36).slice(2,6)});
   for(let i=0;i<n;i++)await call('setItem',k+i,s.slice(i*CH,(i+1)*CH));
   if(r&&r.raw)await call('setItem','sp0',r.raw);await call('setItem','sp',ptr);LS.setItem('ars-sync-slot',ns);
