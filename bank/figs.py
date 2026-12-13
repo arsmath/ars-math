@@ -14,6 +14,7 @@ class Fig:
         s.lab = {}      # имя -> направление подписи (или None = от центра)
         s.cen = None
         s.drawn = set()
+        s.polys = []
 
     def pt(s, name, p, show=True, d=None):
         s.P[name] = p
@@ -29,6 +30,7 @@ class Fig:
         s.items.append(('seg', a, b, dash, pen))
 
     def poly(s, names, dash=False, pen=False, close=True):
+        if all(isinstance(n, str) for n in names): s.polys.append(list(names))
         ps = [s.P.get(n, n) for n in names]
         for i in range(len(ps) - (0 if close else 1)):
             s.items.append(('seg', ps[i], ps[(i + 1) % len(ps)], dash, pen))
@@ -41,6 +43,15 @@ class Fig:
 
     def dot(s, p, pen=False):
         s.items.append(('dot', s.P.get(p, p), pen))
+
+    def angle(s, v, a, b, label='', pen=False):
+        s.items.append(('arc', s.P[v], s.P[a], s.P[b], label, pen))
+
+    def tick(s, a, b, k=1):
+        s.items.append(('tick', s.P[a], s.P[b], k))
+
+    def note(s, a, b, text):
+        s.items.append(('note', s.P[a], s.P[b], text))
 
     def right(s, v, a, b, k=0.16):
         v, a, b = (s.P.get(x, x) for x in (v, a, b))
@@ -72,6 +83,30 @@ class Fig:
                 d = 'M' + 'L'.join(f'{f(T(p)[0])} {f(T(p)[1])}' for p in it[1])
                 fill = f' style="fill:{PEN};fill-opacity:.18;stroke:none"' if it[4] else ' fill="none"'
                 g.append(f'<path d="{d}"{fill}{"" if it[4] else st(it[2], it[3])}/>')
+        for it in s.items:
+            if it[0] == 'arc':
+                V, A, B = T(it[1]), T(it[2]), T(it[3])
+                a1 = math.atan2(A[1] - V[1], A[0] - V[0]); a2 = math.atan2(B[1] - V[1], B[0] - V[0])
+                dl = (a2 - a1 + math.pi) % (2 * math.pi) - math.pi
+                r = 15 if it[4] != '?' else 13
+                pts = [(V[0] + r * math.cos(a1 + dl * i / 16), V[1] + r * math.sin(a1 + dl * i / 16)) for i in range(17)]
+                g.append(f'<path d="M' + 'L'.join(f'{f(x)} {f(y)}' for x, y in pts) + '" fill="none"' + (f' style="stroke:{PEN};stroke-width:1.6"' if it[5] or it[4] == '?' else ' stroke="currentColor" stroke-width="1.2"') + '/>')
+                if it[4]:
+                    am = a1 + dl / 2; rr = r + 6 + 3 * len(it[4])
+                    if abs(dl) < .6: rr += 8
+                    g.append(f'<text x="{f(V[0] + rr * math.cos(am))}" y="{f(V[1] + rr * math.sin(am) + 4)}" text-anchor="middle" font-size="11"'
+                             + (f' style="fill:{PEN}" font-weight="700"' if it[4] == '?' else ' fill="currentColor"') + f'>{it[4]}</text>')
+            elif it[0] == 'tick':
+                A, B = T(it[1]), T(it[2]); m = ((A[0] + B[0]) / 2, (A[1] + B[1]) / 2)
+                u = _unit((B[0] - A[0], B[1] - A[1])); nrm = (-u[1], u[0])
+                for j in range(it[3]):
+                    c = (m[0] + u[0] * (j - (it[3] - 1) / 2) * 4, m[1] + u[1] * (j - (it[3] - 1) / 2) * 4)
+                    g.append(f'<line x1="{f(c[0] - nrm[0] * 5)}" y1="{f(c[1] - nrm[1] * 5)}" x2="{f(c[0] + nrm[0] * 5)}" y2="{f(c[1] + nrm[1] * 5)}" stroke="currentColor" stroke-width="1.5"/>')
+            elif it[0] == 'note':
+                A, B = T(it[1]), T(it[2]); m = ((A[0] + B[0]) / 2, (A[1] + B[1]) / 2); C = T(cen)
+                u = _unit((B[0] - A[0], B[1] - A[1])); nrm = (-u[1], u[0])
+                if (m[0] - C[0]) * nrm[0] + (m[1] - C[1]) * nrm[1] < 0: nrm = (-nrm[0], -nrm[1])
+                g.append(f'<text x="{f(m[0] + nrm[0] * 11)}" y="{f(m[1] + nrm[1] * 11 + 4)}" text-anchor="middle" font-size="11" fill="currentColor">{it[3]}</text>')
         for it in s.items:
             if it[0] == 'dot':
                 a = T(it[1])
@@ -519,6 +554,38 @@ def _hull_edges(V):
     return out
 
 
+def _num(x):
+    return x.replace('{,}', ',')
+
+
+def _marks(F, q):
+    """Отметки как на ЕГЭ: дуги данных углов с градусами, «?» у искомого, засечки на равных сторонах, длины."""
+    def rays(v):
+        if len(v) == 3: return v[1], v[0], v[2]
+        for pl in F.polys:
+            if v in pl:
+                i = pl.index(v); return v, pl[i - 1], pl[(i + 1) % len(pl)]
+        return None
+    done = set()
+    for m in re.finditer(r'(?:[Уу]гол|\\angle)\s*\$?\s*([A-Z]{1,3})\$?\s*(?:равен|=)\s*\$?\s*(\d+(?:\{,\}\d+)?)\s*\^\\circ', q):
+        v, d = m.group(1), m.group(2)
+        if len(v) == 2 or d == '90' or v in done: continue
+        r = rays(v)
+        if r and all(x in F.P for x in r): F.angle(*r, label=_num(d) + '°'); done.add(v)
+    for m in re.finditer(r'Найдите (?:вписанный |центральный )?угол \$([A-Z]{1,3})\$', q):
+        v = m.group(1); r = rays(v)
+        if r and all(x in F.P for x in r) and v not in done: F.angle(*r, label='?')
+    k = 1
+    for grp in [re.findall(r'[A-Z]{2}', m.group(0)) for m in re.finditer(r'\$[A-Z]{2}\$ и \$[A-Z]{2}\$ равны', q)] + \
+               [re.findall(r'[A-Z]{2}', c) for c in re.findall(r'\$((?:[A-Z]{2}=)+[A-Z]{2})(?:=[^$]*)?\$', q)]:
+        segs = [x for x in grp if x[0] in F.P and x[1] in F.P]
+        if len(segs) >= 2:
+            for x in segs: F.tick(x[0], x[1], k)
+            k += 1
+    for a, b, v in re.findall(r'\$([A-Z])([A-Z])\s*=\s*(\d+(?:\{,\}\d+)?)\$', q):
+        if a in F.P and b in F.P: F.note(a, b, _num(v))
+
+
 def fig(n, grp, q):
     try:
         if n == 1:
@@ -526,6 +593,7 @@ def fig(n, grp, q):
             if 'окружн' in g: F = circle(q, grp)
             elif re.search(r'трапец|параллелограмм|ромб', g): F = quad(q, grp)
             else: F = triangle(q, grp)
+            _marks(F, q)
             return F.svg('Чертёж к задаче')
         if n == 3:
             F = solid(q, grp)
@@ -657,6 +725,7 @@ def fig2(n, q):
     try:
         if n == 17:
             F = _f17(q)
+            if F: _marks(F, q.split('б)')[0])
             return F.svg('Чертёж к задаче') if F else None
         if n == 14:
             F = solid(q, '')
