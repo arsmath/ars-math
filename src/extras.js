@@ -57,7 +57,12 @@ const duelMine=seed=>(store.get('ars-duels',{})||{})[seed]||null;
 function duelOpen(ch){const mine=duelMine(ch.seed),me=window.TG_UID||'',base={seed:ch.seed,tasks:duelTasks(ch.seed),res:mine,play:false};
  if(mine&&(ch.uid&&ch.uid===me||!ch.uid&&ch.score===mine.score&&ch.time===mine.time))DUEL=base; // своя ссылка
  else DUEL=mine?{...base,challenge:ch}:{challenge:ch}}
-function renderDuel(){const box=$('tab-duel');if(!box)return;const ch=DUEL&&DUEL.challenge;
+/* незаконченная дуэль переживает перезагрузку (B5): зерно, время старта, соперник и ответы — в ars-duel-run */
+const DRUN='ars-duel-run';
+function duelRun(){const r=store.get(DRUN,null);if(!r||typeof r.seed!=='number'||!(Date.now()-r.t0<6*36e5)||duelMine(r.seed)){if(r)store.set(DRUN,null);return null}return r}
+function renderDuel(){const box=$('tab-duel');if(!box)return;
+ if(!(DUEL&&DUEL.play)){const run=duelRun();if(run&&!(DUEL&&DUEL.res)&&(!DUEL||!DUEL.challenge||DUEL.challenge.seed===run.seed)){DUEL={challenge:run.ch||(DUEL&&DUEL.challenge)||undefined};return duelPlay(run.seed,run)}}
+ const ch=DUEL&&DUEL.challenge;
  if(DUEL&&DUEL.play)return;
  if(DUEL&&DUEL.res)return duelResult();
  const nm=esc(store.get('ars-name','')||'');
@@ -68,16 +73,18 @@ function renderDuel(){const box=$('tab-duel');if(!box)return;const ch=DUEL&&DUEL
  $('duelGo').onclick=()=>{const name=$('duelName').value.trim().slice(0,20);if(!name){$('duelName').focus();toast('Напиши имя — его увидит соперник');return}store.set('ars-name',name);
   const seed=ch?ch.seed:(crypto.getRandomValues(new Uint32Array(1))[0]%1e6);duelPlay(seed)};
  if($('duelNew'))$('duelNew').onclick=()=>{DUEL=null;history.replaceState(null,'',location.pathname+location.search);renderDuel()}}
-function duelPlay(seed){const box=$('tab-duel');const tasks=duelTasks(seed);DUEL={...(DUEL||{}),seed,tasks,play:true,t0:Date.now()};if(typeof tgSign==='function'&&window.TG_UID){DUEL.sig=null;tgSign('d',seed).then(t=>{if(DUEL&&DUEL.seed===seed)DUEL.sig=t})}
+function duelPlay(seed,run){const box=$('tab-duel');const tasks=duelTasks(seed);DUEL={...(DUEL||{}),seed,tasks,play:true,t0:run?run.t0:Date.now()};
+ const runSave=()=>{const c=$('duelTasks');store.set(DRUN,{seed,t0:DUEL.t0,ch:DUEL.challenge||null,ans:c?[...c.children].map(x=>x.querySelector('input').value.slice(0,20)):[]})};if(typeof tgSign==='function'&&window.TG_UID){DUEL.sig=null;tgSign('d',seed).then(t=>{if(DUEL&&DUEL.seed===seed)DUEL.sig=t})}
  box.innerHTML=`<div class="runbar"><div><span class="eyebrow">Дуэль</span><b>5 задач</b></div><div><span class="eyebrow">Время</span><b id="duelClock">0:00</b></div>${DUEL.challenge?`<div><span class="eyebrow">${esc(DUEL.challenge.name)}</span><b>${DUEL.challenge.score}/5 · ${mmss(DUEL.challenge.time)}</b></div>`:''}</div><div class="tasks" id="duelTasks"></div><div class="tfoot"><button class="btn red" type="button" id="duelDone">Завершить и сравнить</button></div>`;
- tasks.forEach(t=>$('duelTasks').appendChild(taskCard(t,{exam:true})));
+ tasks.forEach((t,i)=>{const c=taskCard(t,{exam:true});if(run&&run.ans&&run.ans[i])c.querySelector('input').value=run.ans[i];$('duelTasks').appendChild(c)});
+ $('duelTasks').addEventListener('input',runSave);runSave();if(run)toast('Дуэль продолжается — время идёт с начала');
  clearInterval(duelPlay.t);duelPlay.t=setInterval(()=>{const c=$('duelClock');if(!c||!DUEL||!DUEL.play)return clearInterval(duelPlay.t);c.textContent=mmss(Math.round((Date.now()-DUEL.t0)/1000))},1000);
  $('duelDone').onclick=()=>{const cards=[...$('duelTasks').children];const empty=cards.filter(c=>!c.querySelector('input').value.trim()).length;
   if(empty&&!confirm(`Без ответа ${empty} ${plural(empty,'задача','задачи','задач')}. Завершить?`))return;
   clearInterval(duelPlay.t);const time=Math.round((Date.now()-DUEL.t0)/1000);
   const ans=cards.map(c=>c.querySelector('input').value.trim());const ok=tasks.map((t,i)=>{const v=parse(ans[i]);return v!==null&&near(v,t.a)});
   tasks.forEach((t,i)=>{const st=stats[t.n]||(stats[t.n]={ok:0,all:0});st.all++;if(ok[i])st.ok++;else srsAdd(t);countToday(t.n)});save();
-  DUEL={...DUEL,play:false,res:{score:ok.filter(Boolean).length,time,ans,ok}};{const all=store.get('ars-duels',{})||{};all[DUEL.seed]=DUEL.res;const ks=Object.keys(all);if(ks.length>30)delete all[ks[0]];store.set('ars-duels',all)}duelNotify();gameEv('duel');duelResult();$('trainer').scrollIntoView({behavior:reduce?'auto':'smooth'})}}
+  store.set(DRUN,null);  DUEL={...DUEL,play:false,res:{score:ok.filter(Boolean).length,time,ans,ok}};{const all=store.get('ars-duels',{})||{};all[DUEL.seed]=DUEL.res;const ks=Object.keys(all);if(ks.length>30)delete all[ks[0]];store.set('ars-duels',all)}duelNotify();gameEv('duel');duelResult();$('trainer').scrollIntoView({behavior:reduce?'auto':'smooth'})}}
 function duelLink(){const r=DUEL.res,name=store.get('ars-name','')||'Я';return HOME+'#duel='+DUEL.seed+'.'+r.score+'.'+r.time+(window.TG_UID?'.u'+window.TG_UID+(DUEL.sig?'.s'+DUEL.sig:''):'')+'.'+encodeURIComponent(name)}
 /* сыграл чужой вызов в Телеграме — бот сам напишет автору вызова результат */
 function duelNotify(){const ch=DUEL&&DUEL.challenge,r=DUEL&&DUEL.res;if(!ch||!ch.uid||!ch.sig||!r||ch.uid===window.TG_UID||!TGM||!TGM.check)return;
@@ -142,5 +149,6 @@ function extrasInit(){renderPlan();renderSrs();checkAch(true);adsInit();
  const sp=new URLSearchParams(location.search);const hw=sp.get('hw');
  if(sp.has('quiz')||location.hash==='#quiz'){setTab('quiz');setTimeout(()=>$('trainer').scrollIntoView({behavior:'instant'}),50);return}
  if(hw&&/^[A-Za-z0-9]{4,12}$/.test(hw)){openHW(hw.toUpperCase(),sp.has('print'),sp.get('key')||'');return}
- const ch=duelFromHash();if(ch){duelOpen(ch);setTab('duel');setTimeout(()=>$('trainer').scrollIntoView({behavior:'instant'}),50)}}
+ const ch=duelFromHash();if(ch){duelOpen(ch);setTab('duel');setTimeout(()=>$('trainer').scrollIntoView({behavior:'instant'}),50);return}
+ if(duelRun()){setTab('duel');setTimeout(()=>{if(typeof window.ARS_PAGE==='function')window.ARS_PAGE('trainer');$('trainer').scrollIntoView({behavior:'instant'})},50)}}
 addEventListener('hashchange',()=>{const ch=duelFromHash();if(ch&&!(DUEL&&DUEL.play)){duelOpen(ch);setTab('duel');$('trainer').scrollIntoView({behavior:reduce?'auto':'smooth'})}});

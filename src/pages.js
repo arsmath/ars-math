@@ -14,7 +14,7 @@
  function mark(a){if(!tb)return;tb.querySelectorAll('a').forEach(x=>x.classList.toggle('on',x===a))}
  function show(p,a){if(p!==cur){cur=p;secs.forEach(s=>s.classList.toggle('pg-off',s.dataset.page!==p));window.scrollTo(0,0);
    try{window.dispatchEvent(new Event('resize'))}catch(e){}
-   if(BB){try{p==='home'?BB.hide():BB.show()}catch(e){}}}
+   if(typeof window.ARS_BBUPD==='function')window.ARS_BBUPD();else if(BB){try{p==='home'?BB.hide():BB.show()}catch(e){}}}
   if(tb)mark(a||[...tb.querySelectorAll('a')].find(x=>{const t=document.getElementById(x.getAttribute('href').slice(1));const ex=['tab-exam','tab-prog'].some(i=>{const e=document.getElementById(i);return e&&!e.hidden});return t&&pageOf(t)===p&&(!x.dataset.tabGo||x.dataset.tabGo==='num'&&!ex||x.dataset.tabGo==='exam'&&ex)&&getComputedStyle(x).display!=='none'})||null)}
  window.ARS_PAGE=show;window.ARS_MARK=()=>{if(cur)mark([...tb.querySelectorAll('a')].find(x=>{const t=document.getElementById(x.getAttribute('href').slice(1));const ex=['tab-exam','tab-prog'].some(i=>{const e=document.getElementById(i);return e&&!e.hidden});return t&&pageOf(t)===cur&&(!x.dataset.tabGo||x.dataset.tabGo==='num'&&!ex||x.dataset.tabGo==='exam'&&ex)&&getComputedStyle(x).display!=='none'})||null)};
  // любой переход к блоку из кода (scrollIntoView) сначала открывает его страницу
@@ -27,7 +27,8 @@
   const el=document.getElementById(id),p=pageOf(el);if(!p)return;
   e.preventDefault();const was=cur;show(p,tb&&tb.contains(a)?a:null);
   if(was===p||!el.matches('main>section'))orig.call(el,{block:'start'})});
- if(BB){try{BB.onClick(()=>show('home'))}catch(e){}}
+ window.ARS_CUR=()=>cur; // «Назад» обрабатывает tg.js (один обработчик)
+ if(BB&&typeof window.ARS_BBUPD!=='function'){try{BB.onClick(()=>show('home'))}catch(e){}}
  const t0=location.hash&&document.getElementById(location.hash.slice(1));
  show(pageOf(t0)||'home');
 })();

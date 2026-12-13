@@ -53,11 +53,15 @@ if(TGM){const html=document.documentElement;html.classList.add('static'); // PRO
    fb.onclick=()=>{try{TGW.isFullscreen?TGW.exitFullscreen():TGW.requestFullscreen()}catch(e){}};
    $('theme').before(fb);TGW.onEvent('fullscreenChanged',ico);
    TGW.onEvent('fullscreenFailed',e=>toast(e&&e.error==='UNSUPPORTED'?'Обнови Telegram, чтобы открыть во весь экран':'Не получилось открыть во весь экран'))}
-  // «Назад»: закрыть открытое окно, иначе вернуться наверх
+  // «Назад» — один обработчик на всё приложение (B19, B20): открытое окно → закрыть; другой раздел → на главную; главная → наверх
   const BB=TGW.BackButton;const open=()=>document.querySelector('.shm,.modal:not([hidden])');
-  const upd=()=>{try{(open()||scrollY>500)?BB.show():BB.hide()}catch(e){}};
-  BB.onClick(()=>{const m=open();if(m){if(m.classList.contains('shm'))m.remove();else m.hidden=true}else scrollTo({top:0,behavior:reduce?'auto':'smooth'});setTimeout(upd,350)});
+  const page=()=>typeof window.ARS_CUR==='function'?window.ARS_CUR():null;
+  const upd=window.ARS_BBUPD=()=>{try{const pg=page();(open()||(pg&&pg!=='home')||scrollY>500)?BB.show():BB.hide()}catch(e){}};
+  BB.onClick(()=>{const m=open(),pg=page();if(m){if(m.classList.contains('shm'))m.parentNode.removeChild(m);else m.hidden=true}
+   else if(pg&&pg!=='home'&&typeof window.ARS_PAGE==='function')window.ARS_PAGE('home');
+   else scrollTo({top:0,behavior:reduce?'auto':'smooth'});setTimeout(upd,350)});
   addEventListener('scroll',()=>{clearTimeout(upd.t);upd.t=setTimeout(upd,120)},{passive:true});
+  new MutationObserver(()=>{clearTimeout(upd.m);upd.m=setTimeout(upd,60)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
   new MutationObserver(upd).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
   // внешние ссылки — через Телеграм, а не внутри мини-приложения
   document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="http"]');if(!a||a.hasAttribute('download'))return;
