@@ -1,0 +1,531 @@
+"""Схематичные чертежи к заданиям №1 (планиметрия) и №3 (стереометрия).
+fig(n, grp, q) -> svg-строка или None. Чертёж строится по группе и тексту условия:
+буквы вершин, биссектрисы/высоты/медианы, средние линии, касательные и т. п.
+Цвета через currentColor и var(--pen), чтобы работало в тёмной теме."""
+import math, re
+
+PEN = 'var(--pen)'
+
+
+class Fig:
+    def __init__(s):
+        s.P = {}        # имя -> (x, y) в координатах модели (y вверх)
+        s.items = []    # примитивы
+        s.lab = {}      # имя -> направление подписи (или None = от центра)
+        s.cen = None
+        s.drawn = set()
+
+    def pt(s, name, p, show=True, d=None):
+        s.P[name] = p
+        if show: s.lab[name] = d
+        return p
+
+    def seg(s, a, b, dash=False, pen=False):
+        if isinstance(a, str) and isinstance(b, str):
+            k = frozenset((a, b))
+            if k in s.drawn: return
+            s.drawn.add(k)
+        a = s.P.get(a, a); b = s.P.get(b, b)
+        s.items.append(('seg', a, b, dash, pen))
+
+    def poly(s, names, dash=False, pen=False, close=True):
+        ps = [s.P.get(n, n) for n in names]
+        for i in range(len(ps) - (0 if close else 1)):
+            s.items.append(('seg', ps[i], ps[(i + 1) % len(ps)], dash, pen))
+
+    def path(s, pts, dash=False, pen=False, fill=False):
+        s.items.append(('path', pts, dash, pen, fill))
+
+    def circ(s, c, r, n=72):
+        s.path([(c[0] + r * math.cos(2 * math.pi * i / n), c[1] + r * math.sin(2 * math.pi * i / n)) for i in range(n + 1)])
+
+    def dot(s, p, pen=False):
+        s.items.append(('dot', s.P.get(p, p), pen))
+
+    def right(s, v, a, b, k=0.16):
+        v, a, b = (s.P.get(x, x) for x in (v, a, b))
+        u = _unit(_sub(a, v)); w = _unit(_sub(b, v))
+        p1 = _add(v, _mul(u, k)); p3 = _add(v, _mul(w, k)); p2 = _add(p1, _mul(w, k))
+        s.items.append(('path', [p1, p2, p3], False, False, False))
+
+    def svg(s, label='Чертёж'):
+        pts = list(s.P.values())
+        for it in s.items:
+            if it[0] == 'seg': pts += [it[1], it[2]]
+            elif it[0] == 'path': pts += it[1]
+            elif it[0] == 'dot': pts.append(it[1])
+        x0 = min(p[0] for p in pts); x1 = max(p[0] for p in pts)
+        y0 = min(p[1] for p in pts); y1 = max(p[1] for p in pts)
+        sc = min(220 / max(x1 - x0, 1e-6), 165 / max(y1 - y0, 1e-6))
+        M = 20
+        W = round((x1 - x0) * sc + 2 * M); H = round((y1 - y0) * sc + 2 * M)
+        T = lambda p: ((p[0] - x0) * sc + M, (y1 - p[1]) * sc + M)
+        f = lambda v: f'{v:.1f}'.rstrip('0').rstrip('.')
+        cen = s.cen or ((x0 + x1) / 2, (y0 + y1) / 2)
+        g = []
+        st = lambda dash, pen: (f' style="stroke:{PEN};stroke-width:2"' if pen else ' stroke="currentColor" stroke-width="1.5"') + (' stroke-dasharray="4 3"' if dash else '')
+        for it in s.items:
+            if it[0] == 'seg':
+                a, b = T(it[1]), T(it[2])
+                g.append(f'<line x1="{f(a[0])}" y1="{f(a[1])}" x2="{f(b[0])}" y2="{f(b[1])}"{st(it[3], it[4])}/>')
+            elif it[0] == 'path':
+                d = 'M' + 'L'.join(f'{f(T(p)[0])} {f(T(p)[1])}' for p in it[1])
+                fill = f' style="fill:{PEN};fill-opacity:.18;stroke:none"' if it[4] else ' fill="none"'
+                g.append(f'<path d="{d}"{fill}{"" if it[4] else st(it[2], it[3])}/>')
+        for it in s.items:
+            if it[0] == 'dot':
+                a = T(it[1])
+                g.append(f'<circle cx="{f(a[0])}" cy="{f(a[1])}" r="{3 if it[2] else 2.2}"'
+                         + (f' style="fill:{PEN}"' if it[2] else ' fill="currentColor"') + '/>')
+        for nm, d in s.lab.items():
+            p = s.P[nm]
+            if d is None:
+                d = _sub(p, cen)
+                if abs(d[0]) + abs(d[1]) < 1e-9: d = (0.0, 1.0)
+            d = _unit(d)
+            a = T(p)
+            x = a[0] + d[0] * 11; y = a[1] - d[1] * 11 + 4.5
+            base, sub = (nm[0], nm[2:]) if '_' in nm else (nm, '')
+            t = base + (f'<tspan font-size="9" dy="3">{sub}</tspan>' if sub else '')
+            g.append(f'<text x="{f(x)}" y="{f(y)}" text-anchor="middle" font-size="14" font-style="italic" font-family="KaTeX_Math,Times New Roman,serif" fill="currentColor">{t}</text>')
+        return (f'<svg class="fig" viewBox="0 0 {W} {H}" style="max-width:{min(W, 260)}px;width:100%;display:block;margin:10px auto" '
+                f'role="img" aria-label="{label}">' + ''.join(g) + '</svg>')
+
+
+def _sub(a, b): return (a[0] - b[0], a[1] - b[1])
+def _add(a, b): return (a[0] + b[0], a[1] + b[1])
+def _mul(a, k): return (a[0] * k, a[1] * k)
+def _unit(a):
+    l = math.hypot(*a) or 1
+    return (a[0] / l, a[1] / l)
+def _mid(a, b): return ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+def _foot(p, a, b):
+    d = _sub(b, a); t = ((p[0] - a[0]) * d[0] + (p[1] - a[1]) * d[1]) / (d[0] ** 2 + d[1] ** 2)
+    return _add(a, _mul(d, t))
+def _inter(p1, p2, p3, p4):
+    d1 = _sub(p2, p1); d2 = _sub(p4, p3)
+    den = d1[0] * d2[1] - d1[1] * d2[0]
+    if abs(den) < 1e-9: return None
+    t = ((p3[0] - p1[0]) * d2[1] - (p3[1] - p1[1]) * d2[0]) / den
+    return _add(p1, _mul(d1, t))
+def _on(c, r, deg): return (c[0] + r * math.cos(math.radians(deg)), c[1] + r * math.sin(math.radians(deg)))
+
+
+def _math(q):
+    return re.findall(r'\$([^$]*)\$', q)
+
+
+def _names(q):
+    """Отрезки/углы/многоугольники из формул: списки вершин."""
+    out = []
+    for m in re.finditer(r'(\S*)\s*\$([^$]*)\$', q):
+        for tok in re.findall(r'(?:[A-Z](?:_1)?){2,}', m.group(2)):
+            out.append((re.findall(r'[A-Z](?:_1)?', tok), m.group(1).lower()))
+    return out
+
+
+def _draw_mentions(F, q, skip=(), pen=False, dash_if=lambda a, b: False):
+    for vs, before in _names(q):
+        if ''.join(vs) in skip or len(vs) > 4: continue
+        if not all(v in F.P for v in vs): continue
+        close = len(vs) >= 4 or (len(vs) == 3 and re.match(r'(треуг|трапец|четырёх|многоуг)', before))
+        for i in range(len(vs) - (0 if close else 1)):
+            a, b = vs[i], vs[(i + 1) % len(vs)]
+            if frozenset((a, b)) in F.drawn: continue
+            F.seg(a, b, dash=dash_if(a, b), pen=pen)
+
+
+# ---------------------------------------------------------------- №1
+CEV = {'биссектрис': 'bis', 'высот': 'h', 'медиан': 'med'}
+
+
+def _cevians(q):
+    """[(вид, 'AD'), ...] из текста."""
+    res = []
+    for m in re.finditer(r'\$([A-Z])([A-Z])\$\s*—\s*(биссектрис|высот|медиан)', q):
+        res.append((CEV[m.group(3)], m.group(1) + m.group(2)))
+    for m in re.finditer(r'(биссектрис|высот|медиан)\w*\s+((?:\$[A-Z]{2}\$(?:,\s*|\s+и\s+)?)+)', q):
+        for s in re.findall(r'\$([A-Z]{2})\$', m.group(2)):
+            res.append((CEV[m.group(1)], s))
+    seen = set(); out = []
+    for k, s in res:
+        if s not in seen: seen.add(s); out.append((k, s))
+    return out
+
+
+def _cevian_pt(F, kind, v, tri):
+    a, b = [x for x in tri if x != v]
+    V, A, B = F.P[v], F.P[a], F.P[b]
+    if kind == 'med': return _mid(A, B)
+    if kind == 'h': return _foot(V, A, B)
+    la = math.dist(V, A); lb = math.dist(V, B)
+    return _add(A, _mul(_sub(B, A), la / (la + lb)))
+
+
+def triangle(q, grp):
+    F = Fig()
+    m = re.search(r'угол \$([ABC])\$ равен \$90', q)
+    eq = re.search(r'\$([ABC])([ABC])\$ и \$([ABC])([ABC])\$ равны|\$([ABC])([ABC])\s*=\s*([ABC])([ABC])', q)
+    apex = None
+    if eq:
+        g = [x for x in eq.groups() if x]
+        apex = (set(g[:2]) & set(g[2:])).pop() if set(g[:2]) & set(g[2:]) else None
+    if 'равносторон' in grp.lower() or 'равносторон' in q:
+        L = {'A': (0, 0), 'B': (3, 0), 'C': (1.5, 2.6)}
+    elif m or 'Прямоуг' in grp or 'прямоугольн' in q:
+        r = m.group(1) if m else 'C'
+        o = [x for x in 'ABC' if x != r]
+        L = {r: (0, 0), o[0]: (0, 2.2), o[1]: (3.3, 0)}
+    elif apex or 'Равнобедр' in grp or 'равнобедрен' in q:
+        apex = apex or 'B'
+        o = [x for x in 'ABC' if x != apex]
+        L = {o[0]: (0, 0), o[1]: (3, 0), apex: (1.5, 2.3)}
+    else:
+        L = {'A': (0, 0), 'B': (1.2, 2.1), 'C': (3.5, 0)}
+    for k, p in L.items(): F.pt(k, p)
+    F.poly('ABC')
+    if m or ('Прямоуг' in grp):
+        r = m.group(1) if m else 'C'
+        o = [x for x in 'ABC' if x != r]
+        F.right(r, o[0], o[1])
+    cev = _cevians(q)
+    if not cev and 'из вершины прямого угла' in q:
+        for k, nm in (('bis', 'CD'), ('med', 'CM'), ('h', 'CH')):
+            if re.search({'bis': 'биссектрис', 'med': 'медиан', 'h': 'высот'}[k], q): cev.append((k, nm))
+    if not cev and re.search(r'[Вв]ысот', q):
+        cev.append(('h', 'BH'))
+    for kind, s in cev:
+        v, p = s
+        if v not in 'ABC' or p in 'ABC': continue
+        F.pt(p, _cevian_pt(F, kind, v, 'ABC'), show=bool(re.search(r'\$' + s, q)), d=None)
+        F.seg(v, p, pen=True)
+        if kind == 'h':
+            a, b = [x for x in 'ABC' if x != v]
+            P = F.P[p]
+            if math.dist(P, F.P[a]) > 0.2 and math.dist(P, F.P[b]) > 0.2:
+                F.right(p, v, a if math.dist(P, F.P[a]) > 0.2 else b)
+            # высота вне треугольника: продолжение стороны
+            A, B = F.P[a], F.P[b]
+            if (P[0] - A[0]) * (P[0] - B[0]) + (P[1] - A[1]) * (P[1] - B[1]) > 1e-6:
+                F.seg(b if math.dist(P, B) < math.dist(P, A) else a, p, dash=True)
+    if len(cev) >= 2 and re.search(r'пересекаются в точке \$([A-Z])\$', q):
+        o = re.search(r'пересекаются в точке \$([A-Z])\$', q).group(1)
+        (k1, s1), (k2, s2) = cev[:2]
+        X = _inter(F.P[s1[0]], F.P[s1[1]], F.P[s2[0]], F.P[s2[1]])
+        if X: F.pt(o, X); F.dot(o)
+    ml = re.search(r'\$([A-Z])([A-Z])\$\s*—\s*средняя линия', q)
+    if ml:
+        par = re.search(r'параллельная стороне \$([ABC])([ABC])\$', q)
+        side = par.groups() if par else ('A', 'B')
+        v = [x for x in 'ABC' if x not in side][0]
+        d, e = ml.groups()
+        F.pt(d, _mid(F.P[v], F.P[side[0]])); F.pt(e, _mid(F.P[v], F.P[side[1]]))
+        F.seg(d, e, pen=True)
+    ext = re.search(r'\$CBD\$ — внешний|[Вв]нешний угол при вершине \$([A-Z])\$', q)
+    if ext:
+        v = ext.group(1) or 'B'
+        a = 'A' if v != 'A' else 'C'
+        if ext.group(0).startswith('$CBD'): v, a = 'B', 'A'
+        P = _add(F.P[v], _mul(_sub(F.P[v], F.P[a]), 0.55))
+        if ext.group(0).startswith('$CBD'): F.pt('D', P); F.seg(v, 'D')
+        else: F.seg(v, P)
+    _draw_mentions(F, q)
+    return F
+
+
+def quad(q, grp):
+    F = Fig(); g = grp.lower()
+    if 'трапец' in g:
+        iso = 'равнобедренн' in q
+        L = {'A': (0, 0), 'B': (1 if iso else 0.7, 1.7), 'C': (2.6, 1.7), 'D': (3.6 if iso else 3.8, 0)}
+    elif 'ромб' in g:
+        L = {'A': (0, 0), 'B': _on((0, 0), 2, 50), 'D': (2, 0)}
+        L['C'] = _add(L['B'], L['D'])
+    else:
+        L = {'A': (0, 0), 'B': (0.9, 1.7), 'C': (3.9, 1.7), 'D': (3, 0)}
+    for k, p in L.items(): F.pt(k, p)
+    F.poly('ABCD')
+    if 'трапец' in g:
+        if 'средн' in q:
+            F.pt('M', _mid(F.P['A'], F.P['B']), show=False); F.pt('N', _mid(F.P['C'], F.P['D']), show=False)
+            F.seg('M', 'N', pen=True)
+        if 'диагонал' in q: F.seg('A', 'C')
+        if re.search(r'[Вв]ысот', q):
+            F.pt('H', (F.P['B'][0], 0), show=False); F.seg('B', 'H', pen=True); F.right('H', 'B', 'D')
+    elif 'ромб' in g:
+        if 'диагонал' in q: F.seg('A', 'C'); F.seg('B', 'D')
+    else:
+        mm = re.search(r'Точка \$([A-Z])\$ — середина стороны \$([A-Z])([A-Z])\$', q)
+        if mm: F.pt(mm.group(1), _mid(F.P[mm.group(2)], F.P[mm.group(3)]))
+        if re.search(r'[Вв]ысота', q):
+            F.pt('H', (F.P['B'][0], 0), show=False); F.seg('B', 'H', pen=True); F.right('H', 'B', 'D')
+    _draw_mentions(F, q, skip={'ABCD'}, pen=True)
+    return F
+
+
+def circle(q, grp):
+    F = Fig(); O = (0, 0); R = 1.0
+    F.cen = O
+    F.circ(O, R)
+    showO = '$O$' in q or 'центральн' in q
+
+    def on(nm, deg): F.pt(nm, _on(O, R, deg), d=_on((0, 0), 1, deg)); F.dot(nm)
+
+    def tang(angles, names):
+        for i, nm in enumerate(names):
+            a, b = angles[i], angles[(i + 1) % 4]
+            if b < a: b += 360
+            F.pt(nm, _on(O, R / math.cos(math.radians((b - a) / 2)), (a + b) / 2), d=_on((0, 0), 1, (a + b) / 2))
+        F.poly(names)
+
+    if re.search(r'вписана окружность', q):
+        tang([75, 165, 250, 330], 'BADC')
+    elif re.search(r'трапеци\w+, описанной около окружности', q):
+        tang([90, 180, 270, 340] if 'прямоугольн' in q else [90, 205, 270, 335], 'BADC')
+    elif re.search(r'[Чч]етырёхугольник\w* \$?A?B?C?D?\$? ?вписан|вписанного в окружность четырёхугольника', q):
+        for nm, d in zip('ABCD', (215, 125, 40, 305)): on(nm, d)
+        F.poly('ABCD')
+    elif 'касается окружности' in q:
+        C = F.pt('C', (2.3, 0), d=(1, 0)); a = math.degrees(math.acos(R / 2.3))
+        F.pt('A', _on(O, R, a), d=_on((0, 0), 1, a)); F.pt('B', (R, 0), d=(0.6, -1))
+        if '$D$' in q: F.pt('D', (-R, 0), d=(-1, 0)); F.seg('C', 'D')
+        F.seg('C', 'A'); F.seg('C', O); F.seg(O, 'A', dash=True); F.right('A', O, 'C'); showO = True
+    elif 'касательные' in q:
+        F.pt('C', (2.4, 0), d=(1, 0)); a = math.degrees(math.acos(R / 2.4))
+        F.pt('A', _on(O, R, a), d=_on((0, 0), 1, a)); F.pt('B', _on(O, R, -a), d=_on((0, 0), 1, -a))
+        F.seg('A', 'C'); F.seg('B', 'C'); F.seg(O, 'A', dash=True); F.seg(O, 'B', dash=True); showO = True
+    elif 'касательной' in q:
+        on('B', 270); on('A', 2); F.pt('C', (1.4, -R), d=(0, -1)); F.seg((-1.0, -R), 'C'); F.seg('A', 'B')
+    elif 'диаметры' in q:
+        mm = re.search(r'\$AOD\$ равен \$(\d+)', q); k = int(mm.group(1)) if mm else 110
+        on('A', 160); on('C', 340); on('D', 160 + k); on('B', 340 + k); F.seg('A', 'C'); F.seg('B', 'D'); showO = True
+    elif re.search(r'отмечены точки', q):
+        on('A', 210); on('B', 95); on('C', 330)
+    elif re.search(r'вписанный угол|центральный угол', q):
+        on('A', 215); on('B', 325); on('C', 100); F.seg('C', 'A'); F.seg('C', 'B')
+        if 'центральн' in q: F.seg(O, 'A'); F.seg(O, 'B')
+    elif re.search(r'\$135\^\\circ\$', q):
+        on('A', 210); on('B', 330); on('C', 270); F.poly('ABC'); showO = True
+    else:   # треугольник, вписанный в окружность
+        on('A', 150); on('B', 300); on('C', 5); F.poly('ABC')
+        if 'описанной окружности' in q or 'описанной около' in q: showO = True
+    if showO:
+        F.pt('O', O, d=(-0.5, -1) if 'касательные' not in q else (-1, 0)); F.dot('O')
+    _draw_mentions(F, q)
+    return F
+
+
+# ---------------------------------------------------------------- №3
+class Solid:
+    def __init__(s, bx=0.45, by=0.35):
+        s.F = Fig(); s.bx, s.by = bx, by; s.V = {}; s.hid = set(); s.hide_e = set()
+
+    def pr(s, p): return (p[0] + s.bx * p[1], p[2] + s.by * p[1])
+
+    def v(s, nm, p, show=True):
+        s.V[nm] = p; s.F.pt(nm, s.pr(p), show=show)
+
+    def edges(s, es, pen=False):
+        for a, b in es:
+            s.F.seg(a, b, dash=(a in s.hid or b in s.hid or (a, b) in s.hide_e or (b, a) in s.hide_e), pen=pen)
+
+    def ring(s, c, r, z_dashback=True, fill=False, pen=False, full=False):
+        t0 = math.atan2(s.bx, 1)
+        P = lambda t: s.pr((c[0] + r * math.cos(t), c[1] + r * math.sin(t), c[2]))
+        front = [P(t0 - math.pi * i / 36) for i in range(37)]       # sin(t - t0) < 0
+        back = [P(t0 + math.pi * i / 36) for i in range(37)]
+        if fill: s.F.path(front + back[::-1][1:], fill=True)
+        s.F.path(front, pen=pen)
+        s.F.path(back, dash=z_dashback and not full, pen=pen)
+        return P(t0), P(t0 + math.pi)
+
+    def silh(s, c, r):
+        t0 = math.atan2(s.bx, 1)
+        return ((c[0] + r * math.cos(t0), c[1] + r * math.sin(t0), c[2]), (c[0] - r * math.cos(t0), c[1] - r * math.sin(t0), c[2]))
+
+
+def _sb(nm):
+    return nm + '_1'
+
+
+def prism(S, base, h, names, hidden=(), hide_e=()):
+    for nm, (x, y) in zip(names, base):
+        S.v(nm, (x, y, 0)); S.v(_sb(nm), (x, y, h))
+    S.hid = set(hidden); S.hide_e = set(hide_e)
+    n = len(names); es = []
+    for i in range(n):
+        a, b = names[i], names[(i + 1) % n]
+        es += [(a, b), (_sb(a), _sb(b)), (a, _sb(a))]
+    S.edges(es)
+
+
+def pyramid(S, base, h, names, hidden=(), hide_e=()):
+    cx = sum(p[0] for p in base) / len(base); cy = sum(p[1] for p in base) / len(base)
+    for nm, (x, y) in zip(names, base): S.v(nm, (x, y, 0))
+    S.v('S', (cx, cy, h)); S.hid = set(hidden); S.hide_e = set(hide_e)
+    n = len(names)
+    S.edges([(names[i], names[(i + 1) % n]) for i in range(n)] + [('S', x) for x in names])
+    S.V['O'] = (cx, cy, 0)
+    return (cx, cy)
+
+
+TRI = [(0, 0), (1.3, -1.1), (2.5, 0.2)]
+HEX = [(math.cos(math.radians(a)) * 1.4 + 1.4, math.sin(math.radians(a)) * 1.4) for a in (180, 240, 300, 0, 60, 120)]
+
+
+def solid(q, grp):
+    g = grp.lower(); ql = q.lower()
+    ql = ql.replace('куб.', 'кв.')
+    rot = re.search(r'цилиндр|конус|шар|сфер', g + ' ' + ql)
+    poly = re.search(r'куб|параллелепипед|призм|пирамид', g + ' ' + ql)
+    hexa = 'ABCDEF' in q or 'шестиугольн' in ql
+    S = Solid(*((0.0, 0.4) if hexa else (0.25, 0.3) if poly and rot else (0.45, 0.35) if poly else (0.0, 0.32)))
+    F = S.F
+    if poly:
+        names = re.findall(r'\$((?:[A-Z](?:_1)?){4,})\$', q)
+        nm = max(names, key=len) if names else ''
+        cube = 'куб' in g
+        if hexa and not cube:
+            if 'пирамид' in g and 'призм' not in ql: pyramid(S, HEX, 3.2, 'ABCDEF', hidden='EF')
+            else: prism(S, HEX, 2.4, 'ABCDEF', hidden='EF')
+        elif not cube and nm.startswith('ABCA_1') or not cube and ('треугольн' in ql and 'призм' in ql):
+            prism(S, TRI, 2.2, 'ABC', hide_e=[('A', 'C')])
+        elif not cube and 'SABC' in nm or not cube and re.search(r'пирамид', g) and not re.search(r'призм|параллелепипед|куб', ql):
+            if 'SABCD' in nm or 'четырёхугольн' in ql:
+                pyramid(S, [(0, 0), (2.2, 0), (2.2, 2.2), (0, 2.2)], 2.6, 'ABCD', hidden='D')
+            else:
+                pyramid(S, TRI, 2.6, 'ABC', hide_e=[('A', 'C')])
+            if '$O$' in q: S.v('O', S.V['O']); F.seg('S', 'O', dash=True); F.dot('O')
+            if 'средн' in ql:
+                a, b, c = S.V['A'], S.V['B'], S.V['C']
+                m1 = S.pr(tuple((a[i] + b[i]) / 2 for i in range(3))); m2 = S.pr(tuple((c[i] + b[i]) / 2 for i in range(3)))
+                F.seg(m1, m2, pen=True); F.seg('S', m1, pen=True); F.seg('S', m2, pen=True)
+            if 'точка $e$' in ql: S.v('E', tuple((S.V['S'][i] + S.V['B'][i]) / 2 for i in range(3))); F.dot('E')
+            for k in list(F.lab):
+                if k != 'S' and k not in q: F.lab.pop(k)
+        else:
+            if 'куб' in g + ql and 'параллелепипед' not in ql: dims = (2, 2, 2)
+            elif 'цилиндр' in ql: dims = (2.2, 2.2, 2.0)
+            elif 'четырёхугольн' in ql: dims = (1.8, 1.8, 2.8)
+            else: dims = (2.8, 1.7, 1.9)
+            a, b, c = dims
+            prism(S, [(0, 0), (a, 0), (a, b), (0, b)], c, 'ABCD', hidden='D')
+            if re.search(r'вписан в куб|сфер|шар', ql):
+                ctr = (a / 2, b / 2, c / 2); r = min(dims) / 2
+                F.circ(S.pr(ctr), r); F.dot(S.pr(ctr))
+            if 'цилиндр' in ql:
+                r = min(a, b) / 2
+                for z in (0, c): S.ring((a / 2, b / 2, z), r, full=z > 0)
+                s1, s2 = S.silh((a / 2, b / 2, 0), r)
+                F.seg(S.pr(s1), S.pr((s1[0], s1[1], c))); F.seg(S.pr(s2), S.pr((s2[0], s2[1], c)))
+        if 'S' not in S.V and 'треугольн' in ql and 'призм' in ql and 'средн' in ql:
+            m1 = tuple((S.V['A'][i] + S.V['B'][i]) / 2 for i in range(3)); m2 = tuple((S.V['C'][i] + S.V['B'][i]) / 2 for i in range(3))
+            p = [m1, m2, (m2[0], m2[1], m2[2] + 2.2), (m1[0], m1[1], m1[2] + 2.2)]
+            F.path([S.pr(x) for x in p + p[:1]], pen=True)
+        if 'цилиндр' in ql and 'призм' in ql and 'треугольн' in ql:
+            pass
+        # подсветка: вершины многогранника из условия и упомянутые отрезки
+        vm = re.search(r'вершинами которого являются (?:вершины|точки)(.*?)(?:прямоугольного|правильной|прямой|куба|\.)', q)
+        if vm:
+            vs = re.findall(r'\$([A-Z](?:_1)?)\$', vm.group(1))
+            vs = [x for x in vs if x in S.V]
+            for x in vs: F.dot(x, pen=True)
+            for a, b in _hull_edges({x: S.V[x] for x in vs}):
+                F.seg(a, b, pen=True, dash=a in S.hid or b in S.hid or (a, b) in S.hide_e or (b, a) in S.hide_e)
+        skip = {n for n in names}
+        _draw_mentions(F, q, skip=skip, pen=True, dash_if=lambda a, b: a in S.hid or b in S.hid)
+        if not re.search(r'\$[A-Z]', q):
+            for k in list(F.lab):
+                if k not in 'S': F.lab.pop(k)
+        F.cen = S.pr(tuple(sum(p[i] for p in S.V.values()) / len(S.V) for i in range(3)))
+        return F
+    if not rot: return None
+    r, h = 1.2, 2.4
+    if 'конус' in g + ql and 'цилиндр' not in ql and 'шар' not in g + ql and 'сфер' not in ql:
+        vessel = 'сосуд' in ql
+        if vessel:   # сосуд остриём вниз
+            S.ring((0, 0, h), r, full=True)
+            a, b = S.silh((0, 0, h), r)
+            F.seg(S.pr(a), S.pr((0, 0, 0))); F.seg(S.pr(b), S.pr((0, 0, 0)))
+            k = 2 / 3 if '\\tfrac23' in q else 0.5
+            S.ring((0, 0, h * k), r * k, fill=True, pen=True, full=True)
+        else:
+            S.ring((0, 0, 0), r)
+            a, b = S.silh((0, 0, 0), r)
+            F.seg(S.pr(a), S.pr((0, 0, h))); F.seg(S.pr(b), S.pr((0, 0, h)))
+            F.seg(S.pr((0, 0, 0)), S.pr((0, 0, h)), dash=True); F.seg(S.pr((0, 0, 0)), S.pr((r, 0, 0)), dash=True)
+            F.dot(S.pr((0, 0, 0)))
+            if re.search(r'плоскость|параллельно основанию|делящую', ql):
+                k = 1 / 3 if '1:2' in q else 0.5
+                S.ring((0, 0, h * k), r * (1 - k), pen=True)
+        return F
+    if 'шар' in g + ql or 'сфер' in ql:
+        R = 1.3
+        F.circ(S.pr((0, 0, 0)), R); S.ring((0, 0, 0), R)
+        F.dot(S.pr((0, 0, 0)))
+        if 'конус' in ql:
+            if 'радиус основания конуса равен радиусу шара' in ql or 'вписан в шар' in ql:
+                zc, rc = 0, R
+            else:
+                zc, rc = -0.5, math.sqrt(R * R - 0.25)
+            a, b = S.silh((0, 0, zc), rc)
+            if zc != 0: S.ring((0, 0, zc), rc)
+            F.seg(S.pr(a), S.pr((0, 0, R)), pen=True); F.seg(S.pr(b), S.pr((0, 0, R)), pen=True)
+        elif 'цилиндр' in ql:
+            for z in (-R, R): S.ring((0, 0, z), R, full=z > 0)
+            a, b = S.silh((0, 0, 0), R)
+            for p in (a, b): F.seg(S.pr((p[0], p[1], -R)), S.pr((p[0], p[1], R)))
+        else:
+            F.seg(S.pr((0, 0, 0)), S.pr((R, 0, 0)), dash=True)
+        return F
+    # цилиндр (и конус в цилиндре)
+    S.ring((0, 0, 0), r)
+    S.ring((0, 0, h), r, full=True)
+    a, b = S.silh((0, 0, 0), r)
+    for p in (a, b): F.seg(S.pr(p), S.pr((p[0], p[1], h)))
+    if 'конус' in ql:
+        F.seg(S.pr(a), S.pr((0, 0, h)), pen=True); F.seg(S.pr(b), S.pr((0, 0, h)), pen=True)
+    if re.search(r'уровень жидкости|налили|сосуд', ql):
+        S.ring((0, 0, h * 0.45), r, fill=True, pen=True)
+    return F
+
+
+def _hull_edges(V):
+    ks = list(V); P = [V[k] for k in ks]; n = len(P)
+    if n < 4: return [(ks[i], ks[j]) for i in range(n) for j in range(i + 1, n)]
+    sub = lambda a, b: tuple(a[i] - b[i] for i in range(3))
+    cross = lambda a, b: (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+    dot = lambda a, b: sum(a[i] * b[i] for i in range(3))
+    planes = []
+    for i in range(n):
+        for j in range(i + 1, n):
+            for k in range(j + 1, n):
+                nr = cross(sub(P[j], P[i]), sub(P[k], P[i]))
+                L = math.sqrt(dot(nr, nr))
+                if L < 1e-9: continue
+                nr = tuple(x / L for x in nr); d = dot(nr, P[i])
+                sd = [dot(nr, p) - d for p in P]
+                if all(x <= 1e-7 for x in sd) or all(x >= -1e-7 for x in sd):
+                    on = frozenset(m for m in range(n) if abs(sd[m]) < 1e-7)
+                    if on not in planes: planes.append(on)
+    out = []
+    for i in range(n):
+        for j in range(i + 1, n):
+            if sum(1 for f in planes if i in f and j in f) >= 2: out.append((ks[i], ks[j]))
+    return out
+
+
+def fig(n, grp, q):
+    try:
+        if n == 1:
+            g = grp.lower()
+            if 'окружн' in g: F = circle(q, grp)
+            elif re.search(r'трапец|параллелограмм|ромб', g): F = quad(q, grp)
+            else: F = triangle(q, grp)
+            return F.svg('Чертёж к задаче')
+        if n == 3:
+            F = solid(q, grp)
+            return F.svg('Чертёж к задаче') if F else None
+    except Exception as e:  # чертёж не обязателен
+        print('fig fail', n, grp, e)
+    return None

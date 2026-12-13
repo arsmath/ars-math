@@ -493,6 +493,12 @@ for fn in sorted(os.listdir(CD)) if os.path.isdir(CD) else []:
             t = {'n': n, 'grp': grp, 'q': q, 'a': a, 'sol': sol}
         if svg: t['svg'] = svg[0]
         T.append(t)
+# схематичные чертежи к №1 и №3 (bank/figs.py), если своего нет
+import sys; sys.path.insert(0, HERE); from figs import fig as _fig
+for t in T:
+    if t['n'] in (1, 3) and not t.get('svg'):
+        _s = _fig(t['n'], t['grp'], t['q'])
+        if _s: t['svg'] = _s
 T.sort(key=lambda t: t['n'])   # стабильно: внутри номера порядок сохраняется
 # номера и id заново, по порядку
 _cnt = {}
