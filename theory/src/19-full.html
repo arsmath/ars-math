@@ -1,0 +1,124 @@
+<!-- n: 19 -->
+<!-- title: Теория чисел -->
+<!-- kind: full -->
+<!-- file: ege-19-teoriya-chisel-polnyi.pdf -->
+<style>
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.5mm}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3.5mm}
+.r{border:2px solid var(--ink);border-radius:10px;padding:2.5mm 3mm;background:#fff;box-shadow:3px 3px 0 var(--ink)}
+.r h4{font-size:9.5pt;font-weight:800;text-transform:uppercase;letter-spacing:.02em;margin:0 0 1.5mm}
+.r svg.pic{display:block;width:100%;height:24mm;margin:0 0 1.5mm}
+.r p{font-size:9.5pt;line-height:1.35;margin:0}
+.r .f{font-size:10.5pt;margin-top:1mm}
+.sec{margin:5mm 0 3mm}
+svg.pic text{font-family:Manrope;font-weight:700;font-size:10px;fill:#1b1a3a}
+</style>
+
+
+<section class="page">
+ <h1>Теория чисел:<br><mark>полная теория</mark></h1>
+ <p class="lead">Задание 19 — на логику, сложной теории тут нет. Часто это самое лёгкое задание второй части: по статистике его решают чаще, чем неравенство или экономическую задачу. Самый частый сценарий пункта а) — ответ «да, вот пример».</p>
+
+ <h2 class="sec">Виды <mark>чисел</mark></h2>
+ <div class="g3">
+  <div class="r"><h4>Множества</h4><p>\(\mathbb N\) — натуральные: \(1,2,3,\dots\)<br>\(\mathbb Z\) — целые: \(\dots,-1,0,1,\dots\)<br>\(\mathbb Q\) — рациональные \(\frac mn\)<br>\(\mathbb R\) — действительные.</p></div>
+  <div class="r"><h4>Простые и составные</h4><p>Простое делится только на 1 и на себя: \(2,3,5,7,11,\dots\) \(1\) — ни простое, ни составное. \(2\) — единственное чётное простое.</p></div>
+  <div class="r"><h4>Разложение</h4><p>Любое натуральное число раскладывается на простые множители единственным образом: \(100=2^2\cdot5^2\).</p></div>
+  <div class="r"><h4>НОД и НОК</h4><p>НОД\((16;30;12)=2\), НОК\((75;60)=300\). Взаимно простые — НОД равен \(1\): \(8\) и \(9\).</p></div>
+  <div class="r"><h4>Делитель и кратное</h4><p>Делители \(50\): \(1,2,5,10,25,50\). Кратные \(50\): \(50,100,150,\dots\)</p></div>
+  <div class="r"><h4>Среднее арифметическое</h4><p class="f">\(\frac{a_1+a_2+\dots+a_n}n\)</p><p>Сумма \(=\) среднее \(\times\) количество.</p></div>
+ </div>
+
+ <h2 class="sec">Прогрессии</h2>
+ <div class="g2">
+  <div class="r"><h4>Арифметическая</h4><p>\(a_n=a_1+(n-1)d\), \(S_n=\frac{a_1+a_n}2\cdot n\).<br>\(3+13+\dots+73=\frac{3+73}2\cdot8=304\).</p></div>
+  <div class="r"><h4>Геометрическая</h4><p>\(b_n=b_1q^{n-1}\), \(b_1\ne0\), \(q\ne0\): \(2,6,18,54,\dots\)</p></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Делимость <mark>и остатки</mark></h2>
+ <div class="g3" style="margin-top:4mm">
+  <div class="r"><h4>На 2, 5, 10</h4><p>Последняя цифра чётная / \(0\) или \(5\) / \(0\).</p></div>
+  <div class="r"><h4>На 4 и 8</h4><p>Две / три последние цифры образуют число, делящееся на \(4\) / \(8\).</p></div>
+  <div class="r"><h4>На 3 и 9</h4><p>Сумма цифр делится на \(3\) / \(9\).</p></div>
+  <div class="r"><h4>На 11</h4><p>Суммы цифр на чётных и нечётных местах равны или их разность делится на \(11\): \(1925\).</p></div>
+  <div class="r"><h4>Составные</h4><p>\(72=8\cdot9\), \(12=3\cdot4\): проверяем взаимно простые множители.</p></div>
+  <div class="r"><h4>Сумма</h4><p>Если каждое слагаемое делится на \(k\), то и сумма делится на \(k\). \(2a_1+4d\) чётное — не равно \(99\).</p></div>
+ </div>
+
+ <h2 class="sec">Десятичная <mark>запись</mark></h2>
+ <div class="g2">
+  <div class="r"><h4>Запись через цифры</h4><p class="f">\(\overline{abc}=100a+10b+c\)</p><p>\(\overline{abc}-(a+b+c)=99a+9b\) — делится на \(9\).</p></div>
+  <div class="r"><h4>Остатки</h4><p>Число и сумма его цифр дают одинаковый остаток при делении на \(3\) и на \(9\). Квадраты при делении на \(9\) дают только \(0,1,4,7\).</p></div>
+ </div>
+
+ <h2 class="sec">Уравнения <mark>в целых числах</mark></h2>
+ <div class="g2">
+  <div class="r"><h4>Подбор с ограничениями</h4><p>\(2a=8b+9c\), где \(a,b,c\) — цифры: \(c\) чётное. \(a=9,\ b=0,\ c=2\) подходит.</p></div>
+  <div class="r"><h4>Сложение неравенств</h4><p>Если \(a\lt b\) и \(c\lt d\), то \(a+c\lt b+d\). Так оцениваем суммы: \(a_1\ge1,\ a_2\ge2,\ a_3\ge3\Rightarrow a_1+a_2+a_3\ge6\).</p></div>
+ </div>
+ <h2 class="sec">Как <mark>оценивать</mark></h2>
+ <div class="g2">
+  <div class="r"><h4>Минимальная сумма</h4><p>\(n\) различных натуральных \(\ge\frac{n(n+1)}2\); \(n\) различных чётных \(\ge n(n+1)\); \(n\) чисел, оканчивающихся на 3, \(\ge5n^2-2n\).</p></div>
+  <div class="r"><h4>Выделение целой части</h4><p>\(\frac{\overline{abc}}{a+b+c}=1+\frac{99a+9b}{a+b+c}\). Чтобы оценить отношение, оцениваем дробь: уменьшаем знаменатель или числитель.</p></div>
+ </div>
+</section>
+
+<section class="page">
+
+ <h2>Разборы <mark>из курса</mark></h2>
+ <div class="g2" style="margin-top:4mm;gap:4.5mm">
+  <div class="card"><h3>19.3. Минимальная сумма</h3><p>35 различных чисел, чётные или на 3, сумма 1062. Сколько минимум оканчиваются на 3?</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>Числа на 3 нечётные, сумма чётная — их \(n\) чётно.</span></li><li><b>2.</b><span>\(n=4\): \(2+\dots+62=992\) и \(3+\dots+33=72\), \(1064\gt1062\).</span></li><li><b>3.</b><span>\(n=6\): \(870+168=1038\), меняем \(58\) на \(82\).</span></li></ol><span class="ans">\(6\)</span></div>
+  <div class="card"><h3>19.7. Остатки по 9</h3><p>\(A\) — трёхзначное, \(S\) — сумма цифр. Наименьшее \(AS\gt1503\)?</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(A\equiv S\pmod 9\), \(AS\equiv S^2\in\{0,1,4,7\}\).</span></li><li><b>2.</b><span>\(1505\equiv2\), \(1506\equiv3\) — нельзя. \(1504\): делители \(188,376,752\) — не подходят.</span></li><li><b>3.</b><span>\(1507=137\cdot11\), \(1+3+7=11\).</span></li></ol><span class="ans">\(1507\)</span></div>
+  <div class="card"><h3>19.6. Перебор малых случаев</h3><p>Камни: четыре по 7 т и девять по 22 т. Наименьшая положительная разность масс двух групп?</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>Всего \(226\), разность \(226-2X\) чётная, \(X=22k+7m\), \(m\le4\).</span></li><li><b>2.</b><span>Разности \(2\) и \(4\): \(X\in\{111;112;114;115\}\) — не представимы.</span></li><li><b>3.</b><span>\(X=110=5\cdot22\).</span></li></ol><span class="ans">\(6\)</span></div>
+  <div class="card"><h3>19.11. Крайние случаи</h3><p>Контейнеры 20 т и 40 т, с песком \(60\%\) штук. Наибольшая доля массы песка?</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>Штук \(5m\), с песком \(3m\).</span></li><li><b>2.</b><span>Песок \(\le120m\), остальное \(\ge40m\).</span></li><li><b>3.</b><span>\(\frac{120m}{160m}=75\%\), пример: песок по 40 т, остальные по 20 т.</span></li></ol><span class="ans">\(75\%\)</span></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Ещё <mark>разборы</mark></h2>
+ <div class="g2" style="margin-top:4mm;gap:4.5mm">
+  <div class="card"><h3>19.12. «Нет, вот почему»</h3><p>100 различных чисел, сумма 5120. Может ли не быть числа 14? Минимум кратных 14?</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>Без 14 сумма \(\ge5151-14=5137\) — нет.</span></li><li><b>2.</b><span>Кратных \(\le3\): \(\ge5460-308=5152\) — много.</span></li><li><b>3.</b><span>Четыре: \(1..103\) без \(70,84,98\), \(103\to119\).</span></li></ol><span class="ans">б) нет; в) \(4\)</span></div>
+  <div class="card"><h3>19.14. Пары соседей</h3><p>Каждый член в 10 раз больше или меньше предыдущего, сумма 3024. Наибольшая длина?</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>Два соседа дают \(\ge11\). При \(n=2k\): \(11k\le3024\), \(n\le548\).</span></li><li><b>2.</b><span>При \(n=2k+1\): \(11k+1\le3024\), \(n\le549\).</span></li><li><b>3.</b><span>Пример: \(10,1,10,\dots,10\) — 275 десяток и 274 единицы.</span></li></ol><span class="ans">\(549\)</span></div>
+  <div class="card"><h3>19.16. Вычёркивание цифр</h3><p>Наименьшее число, из которого вычёркиванием получаются все числа от 1 до 50.</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>Для \(11,22,33,44\) нужны по две цифры \(1..4\), плюс \(0,5..9\) — не меньше 14 цифр.</span></li><li><b>2.</b><span>Вторая 1 — после первых \(2,3,4\) (числа \(21,31,41\)).</span></li><li><b>3.</b><span>\(5\) раньше \(0\) — число \(50\).</span></li></ol><span class="ans">\(12341234506789\)</span></div>
+  <div class="card"><h3>19.17. Средние без одного</h3><p>\(a_1..a_6\) — цифры, \(M_1=1\), \(M_2=2\). Наибольшее \(M_3\)?</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(a_k=S-5M_k\): \(a_1=S-5\le9\Rightarrow S\le14\).</span></li><li><b>2.</b><span>\(M_3=\frac{S-a_3}5\le\frac{14}5\).</span></li><li><b>3.</b><span>Пример: \(9,4,0,1,0,0\).</span></li></ol><span class="ans">\(2{,}8\)</span></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Ошибки <mark>и вопросы</mark></h2>
+ <div class="g2" style="margin-top:3mm">
+  <div class="r"><h4>Ошибка №1</h4><p>Решили б) и в) на конкретных значениях, а не в общем виде. Пример доказывает только «да».</p></div>
+  <div class="r"><h4>Угадал ответ — засчитают?</h4><p>Нет. «Да» или «нет» без примера или обоснования оценивается нулём.</p></div>
+  <div class="r"><h4>Пункт в)</h4><p>Нужны оба шага: оценка (больше нельзя) и пример (это значение достигается).</p></div>
+  <div class="r"><h4>Пример проверяй</h4><p>Подставь числа в условие: различность, натуральность, сумма — всё должно сходиться.</p></div>
+ </div>
+
+ <h2 class="sec">Проверь <mark>себя</mark></h2>
+ <ol class="steps tasks" style="gap:2.5mm">
+  <li><b>1.</b><span>Может ли сумма 7 нечётных чисел равняться 100?</span></li>
+  <li><b>2.</b><span>Какова наименьшая сумма 10 различных натуральных чисел?</span></li>
+  <li><b>3.</b><span>Делится ли число \(123456\) на 72?</span></li>
+  <li><b>4.</b><span>Найдите НОД\((84;120)\) и НОК\((84;120)\).</span></li>
+  <li><b>5.</b><span>Может ли трёхзначное число минус сумма его цифр равняться 500?</span></li>
+ </ol>
+ <p style="margin-top:3mm;font-size:9pt;color:var(--muted)"><b style="color:var(--ink)">Ответы:</b> 1) нет &nbsp; 2) \(55\) &nbsp; 3) нет, сумма цифр 21 &nbsp; 4) \(12\) и \(840\) &nbsp; 5) нет, разность делится на 9</p>
+
+  <div class="card yel" style="margin-top:6mm;display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center">
+  <div>
+   <h3 style="font-size:14pt">Подпишись на мой Telegram-канал</h3>
+   <p>Там выходят разборы заданий ЕГЭ, новые конспекты и много полезных материалов. А если хочешь заниматься со мной, записывайся на пробное занятие.</p>
+  </div>
+  <div style="text-align:right;line-height:1.25"><p class="hand" style="color:var(--ink);font-size:15pt">канал</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/arsmath" style="color:inherit;text-decoration:none">t.me/arsmath</a></p><p class="hand" style="color:var(--ink);font-size:15pt;margin-top:1.5mm">запись на занятия</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/snmbound" style="color:inherit;text-decoration:none">t.me/snmbound</a></p></div>
+ </div>
+
+</section>

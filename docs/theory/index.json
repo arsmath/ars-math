@@ -286,5 +286,21 @@
   "pages": 3,
   "kb": 505,
   "kind": "konspekt"
+ },
+ {
+  "n": 19,
+  "title": "Теория чисел",
+  "file": "ege-19-teoriya-chisel-polnyi.pdf",
+  "pages": 5,
+  "kb": 704,
+  "kind": "full"
+ },
+ {
+  "n": 19,
+  "title": "Теория чисел",
+  "file": "ege-19-teoriya-chisel.pdf",
+  "pages": 3,
+  "kb": 457,
+  "kind": "konspekt"
  }
 ]

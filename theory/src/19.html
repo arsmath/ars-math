@@ -1,0 +1,70 @@
+<!-- n: 19 -->
+<!-- title: Теория чисел -->
+<!-- file: ege-19-teoriya-chisel.pdf -->
+
+<section class="page">
+ <h1>Задание 19:<br><mark>теория чисел</mark></h1>
+ <p class="hand" style="position:absolute;right:20mm;top:31mm;transform:rotate(-4deg);text-align:right">а) почти всегда<br>«да, вот пример» ↘</p>
+ <p class="lead">Задание на логику, сложной теории здесь нет. По статистике его решают чаще, чем неравенство или экономическую задачу. Самый частый сценарий пункта а) — ответ «да, вот пример».</p>
+
+ <h2 style="margin-top:4mm">Три типа <mark>ответов</mark></h2>
+ <div class="card"><table class="cheat tight">
+  <tr><td>«Да» — приводим конкретный пример и проверяем его</td><td>пример</td></tr>
+  <tr><td>«Нет» — доказываем: чётность, делимость, оценка суммы</td><td>почему</td></tr>
+  <tr><td>«Наибольшее/наименьшее» — оценка + пример, что она достигается</td><td>оценка + пример</td></tr>
+ </table></div>
+ <p class="small" style="margin-top:2mm">Просто «да» или «нет» без обоснования не засчитывают.</p>
+
+ <h2 style="margin-top:4mm">Признаки <mark>делимости</mark></h2>
+ <div class="card"><table class="cheat tight">
+  <tr><td>на 2 / 5 / 10 — последняя цифра чётная / 0 или 5 / 0</td><td>последняя</td></tr>
+  <tr><td>на 4 / 8 — число из двух / трёх последних цифр делится на 4 / 8</td><td>окончание</td></tr>
+  <tr><td>на 3 / 9 — сумма цифр делится на 3 / 9</td><td>сумма цифр</td></tr>
+  <tr><td>на 11 — суммы цифр на чётных и нечётных местах равны или их разность делится на 11</td><td>чередование</td></tr>
+  <tr><td>на 6, 12, 72… — по взаимно простым множителям: \(72=8\cdot9\)</td><td>составные</td></tr>
+ </table></div>
+</section>
+
+<section class="page">
+ <h2>Главные <mark>приёмы</mark></h2>
+ <div class="grid2" style="gap:3.5mm;grid-template-columns:repeat(2,minmax(0,1fr))">
+  <div class="card"><h3>Десятичная запись</h3><p class="small">\(\overline{abc}=100a+10b+c\). Число минус сумма цифр: \(99a+9b\) — делится на 9. Число и сумма цифр дают одинаковый остаток при делении на 3 и на 9.</p></div>
+  <div class="card"><h3>Минимальная сумма</h3><p class="small">\(n\) различных натуральных \(\ge1+2+\dots+n=\frac{n(n+1)}2\). \(n\) различных чётных \(\ge n(n+1)\). Если минимум больше данной суммы — ответ «нет».</p></div>
+  <div class="card"><h3>Чётность и остатки</h3><p class="small">Сумма нечётных чисел чётна, только если их чётное количество. Смотрим обе части равенства по модулю 2, 3, 9, 10.</p></div>
+  <div class="card"><h3>Прогрессии</h3><p class="small">\(a_n=a_1+(n-1)d\), \(S_n=\frac{a_1+a_n}2\cdot n\). Среднее арифметическое членов \(=\frac{a_1+a_n}2\).</p></div>
+  <div class="card"><h3>Оценка + пример</h3><p class="small">В пункте в) сначала доказываем, что больше (меньше) нельзя, потом показываем пример, на котором значение достигается.</p></div>
+  <div class="card"><h3>Уравнения в целых числах</h3><p class="small">Подбираем целые решения: \(2a=8b+9c\) для цифр — \(c\) чётное, дальше перебор. Помогают делимость и ограничения \(0\le\) цифра \(\le9\).</p></div>
+  <div class="card"><h3>Свойства делимости</h3><p class="small">Если все слагаемые, кроме одного, делятся на \(k\), то сумма делится на \(k\) тогда и только тогда, когда делится и оставшееся слагаемое. \(2a_1+4d=99\) — невозможно.</p></div>
+  <div class="card"><h3>Целая часть</h3><p class="small">\(\frac{100a+10b+c}{a+b+c}=1+\frac{99a+9b}{a+b+c}\): дробь удобно оценивать, уменьшая знаменатель.</p></div>
+ </div>
+
+ <div class="card yel" style="position:absolute;left:16mm;right:17mm;bottom:22mm;display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center">
+  <div>
+   <h3 style="font-size:14pt">Подпишись на мой Telegram-канал</h3>
+   <p>Там выходят разборы заданий ЕГЭ, новые конспекты и много полезных материалов. А если хочешь заниматься со мной, записывайся на пробное занятие.</p>
+  </div>
+  <div style="text-align:right;line-height:1.25"><p class="hand" style="color:var(--ink);font-size:15pt">канал</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/arsmath" style="color:inherit;text-decoration:none">t.me/arsmath</a></p><p class="hand" style="color:var(--ink);font-size:15pt;margin-top:1.5mm">запись на занятия</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/snmbound" style="color:inherit;text-decoration:none">t.me/snmbound</a></p></div>
+ </div>
+
+</section>
+
+<section class="page">
+ <h2>Частые <mark>ошибки</mark></h2>
+ <ol class="steps" style="gap:1.5mm">
+  <li><b>1.</b><span>Решили б) и в) на конкретном примере, а не в общем виде. Пример доказывает только «да», для «нет» и оценки нужен общий вывод.</span></li>
+  <li><b>2.</b><span>Ответ «да» или «нет» без примера или обоснования — баллы не ставят.</span></li>
+  <li><b>3.</b><span>В пункте в) только оценка или только пример — нужно и то, и другое.</span></li>
+ </ol>
+
+ <h2 style="margin-top:5mm">Проверь <mark>себя</mark></h2>
+ <ol class="steps tasks" style="gap:5mm">
+  <li><b>1.</b><span>Может ли сумма 7 нечётных чисел равняться 100?</span></li>
+  <li><b>2.</b><span>Какова наименьшая сумма 10 различных натуральных чисел?</span></li>
+  <li><b>3.</b><span>Делится ли число \(123456\) на 72?</span></li>
+  <li><b>4.</b><span>Найдите сумму \(3+13+23+\dots+73\).</span></li>
+  <li><b>5.</b><span>Может ли трёхзначное число минус сумма его цифр равняться 500?</span></li>
+ </ol>
+ <div style="position:absolute;left:16mm;right:16mm;bottom:17mm;font-size:9pt;color:var(--muted);line-height:1.6">
+  <b style="color:var(--ink)">Ответы:</b> 1) нет, сумма нечётна &nbsp; 2) \(55\) &nbsp; 3) нет, сумма цифр \(21\) не делится на 9 &nbsp; 4) \(304\) &nbsp; 5) нет, разность делится на 9
+ </div>
+</section>
