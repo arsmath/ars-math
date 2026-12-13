@@ -30,7 +30,6 @@ const SKINS={def:['#0b1020','124,92,255','0,194,255','#7c5cff','#00c2ff','#9b85f
  neon:['#06140f','0,230,140','160,255,60','#00e68c','#a0ff3c','#3dffb0','#c8ff6b'],
  gold:['#141008','255,196,60','255,140,0','#ffc43c','#ff8c00','#ffd977','#ffb347']};
 const cardSkin=()=>SKINS[(TGM&&(store.get('ars-game',{})||{}).skin)||'def']||SKINS.def;
-const gchk=s=>{let h=2166136261;for(const c of 'arsΣ'+s)h=Math.imul(h^c.charCodeAt(0),16777619);return(h>>>0).toString(36).slice(0,4)};
 let GS=null;
 function gLoad(){GS=store.get('ars-game',null);const fresh=!GS;
  GS=Object.assign({bal:0,xp:0,day:null,inv:null,refs:[],thanked:0,ch:0,au:0,items:{},skins:[],skin:'def'},GS||{});
@@ -39,6 +38,10 @@ function gLoad(){GS=store.get('ars-game',null);const fresh=!GS;
 const gSave=()=>store.set('ars-game',GS);
 const gLevel=xp=>Math.floor(Math.sqrt((xp||0)/40))+1;
 const gNeed=l=>40*l*l; // xp до следующего уровня
+/* ссылка-приглашение: в Телеграме i<id>z<подпись воркера>; без подписи бот не напишет пригласившему */
+const invSig=()=>{const u=window.TG_UID,c=store.get('ars-sig-i',null);return u&&c&&c.u===u?c.t:''};
+async function invLink(){const u=window.TG_UID;if(!u)return gLink('i'+GS.id);let t=invSig();
+ if(!t&&typeof tgSign==='function'){t=await tgSign('i');if(t)store.set('ars-sig-i',{u,t})}return gLink('i'+u+(t?'z'+t:''))}
 function gLink(p){return TGM&&TGM.bot?'https://t.me/'+TGM.bot+'?start='+p:HOME+'?s='+p}
 function gSeed(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^(h>>>15),2246822507);h=Math.imul(h^(h>>>13),3266489909);return((h^=h>>>16)>>>0)/4294967296}}
 function gDay(){const d=dayStr();if(GS.day&&GS.day.d===d)return GS.day;
@@ -120,7 +123,7 @@ function renderGame(){const box=$('gameHub');if(!box||!GS)return;const D=gDay(),
  if(typeof renderAch==='function')renderAch();
  box.querySelectorAll('[data-q]').forEach(btn=>btn.onclick=()=>{const q=D.q[+btn.dataset.q];if(q.c)return;q.c=1;gSave();gAdd(QPOOL.find(x=>x[0]===q.id)[3],'задание выполнено')});
  if($('gChest'))$('gChest').onclick=()=>{D.chest=1;gSave();celebrate(160);gAdd(R.chest,'сундук открыт')};
- $('gInv').onclick=()=>{gameEv('invite');gShare('Готовлюсь к ЕГЭ по профильной математике в Arsinus: задачи, дуэли и 3D. Заходи — получишь бонус 🎁',gLink('i'+(window.TG_UID||GS.id)))};
+ $('gInv').onclick=async()=>{gameEv('invite');const l=await invLink();gShare('Готовлюсь к ЕГЭ по профильной математике в Arsinus: задачи, дуэли и 3D. Заходи — получишь бонус 🎁',l)};
  if($('gCh'))$('gCh').onclick=()=>{gOpen('https://t.me/'+GAME_CFG.channel);GS.ch=1;gSave();setTimeout(renderGame,600)};
  if($('gChOk'))$('gChOk').onclick=()=>{if(SUBGATE){SUBGATE.recheck();return}GS.ch=2;gSave();gAdd(R.channel,'подписка на канал')};
  box.querySelectorAll('[data-buy]').forEach(btn=>btn.onclick=()=>{const it=SHOP.find(x=>x[0]===btn.dataset.buy);if(GS.bal<it[4]){toast(`Не хватает ${it[4]-GS.bal} Σ. Решай задачи и выполняй задания!`);return}
@@ -162,13 +165,14 @@ const SUBGATE=(function(){const url=TGM&&TGM.check,ch=GAME_CFG.channel;if(!TGW||
 /* запуск */
 if(TGM){const fresh=gLoad();gFreeze();
  const sp=window.ARS_START||new URLSearchParams(location.search).get('s')||'';
- // пришёл по приглашению
- if(/^i(\d{3,15}|[a-z0-9]{6})$/.test(sp)&&sp.slice(1)!==GS.id&&sp.slice(1)!==window.TG_UID&&!GS.inv){GS.inv=sp.slice(1);gSave();setTimeout(()=>gAdd(GAME_CFG.reward.invited,'бонус за приглашение'),1200)}
- // друг поблагодарил
- const m=/^t([a-z0-9]{6})_([a-z0-9]{6})_([a-z0-9]{1,4})$/.exec(sp);
- // бот прислал «друг пришёл»: r<id друга>
- const rr=/^r(\d{3,15})$/.exec(sp);if(rr&&rr[1]!==window.TG_UID&&!GS.refs.includes(rr[1])){GS.refs.push(rr[1]);gSave();setTimeout(()=>{celebrate(160);gAdd(GAME_CFG.reward.inviter,'друг пришёл по твоей ссылке');if(typeof checkAch==='function')checkAch()},1200)}
- if(m&&m[1]===GS.id&&m[2]!==GS.id&&gchk(m[1]+m[2])===m[3]&&!GS.refs.includes(m[2])){GS.refs.push(m[2]);gSave();setTimeout(()=>{celebrate(160);gAdd(GAME_CFG.reward.inviter,'друг пришёл по твоей ссылке')},1200)}
+ // пришёл по приглашению: в Телеграме ссылка подписана, подпись проверяет воркер (B6)
+ const iv=/^i(\d{3,15})z[0-9a-f]{10}$/.exec(sp);
+ if(iv&&iv[1]!==window.TG_UID&&!GS.inv&&typeof tgPost==='function')tgPost('claim',{p:sp}).then(j=>{if(j&&j.ok&&!GS.inv){GS.inv=iv[1];gSave();gAdd(GAME_CFG.reward.invited,'бонус за приглашение')}});
+ if(!TGW&&/^i[a-z0-9]{6}$/.test(sp)&&sp.slice(1)!==GS.id&&!GS.inv){GS.inv=sp.slice(1);gSave();setTimeout(()=>gAdd(GAME_CFG.reward.invited,'бонус за приглашение'),1200)}
+ // бот прислал «друг пришёл»: r<id друга>z<подпись>; воркер подтверждает, что ссылка выдана именно тебе
+ const rr=/^r(\d{3,15})z[0-9a-f]{10}$/.exec(sp);
+ if(rr&&rr[1]!==window.TG_UID&&!GS.refs.includes(rr[1])&&typeof tgPost==='function')tgPost('claim',{p:sp}).then(j=>{if(j&&j.ok&&!GS.refs.includes(rr[1])){GS.refs.push(rr[1]);gSave();celebrate(160);gAdd(GAME_CFG.reward.inviter,'друг пришёл по твоей ссылке');if(typeof checkAch==='function')checkAch()}});
+ if(window.TG_UID&&!invSig()&&typeof tgSign==='function')tgSign('i').then(t=>{if(t)store.set('ars-sig-i',{u:window.TG_UID,t})});
  if(/[?&]s=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);
  chipUpd();
  $('coinChip').onclick=()=>$('game').scrollIntoView({behavior:reduce?'auto':'smooth'});

@@ -51,7 +51,7 @@ let DUEL=null;
 function duelTasks(seed){return seeded(seed,()=>{const all=[1,2,3,4,5,6,7,8,9,10,11,12];const nums=[];while(nums.length<5){const n=all.splice(Math.floor(Math.random()*all.length),1)[0];nums.push(n)}nums.sort((a,b)=>a-b);
  return nums.map((n,i)=>{const g=G[n]();return{id:'du'+seed+'_'+i,n,gen:1,type:g.type,q:g.q,a:g.a,sol:g.s,svg:g.svg}})})}
 const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
-function duelFromHash(){const m=/^#duel=(\d+)\.(\d)\.(\d+)(?:\.u(\d+))?\.?(.*)$/.exec(location.hash);if(!m)return null;let name='Друг';try{name=decodeURIComponent(m[5]).slice(0,30)||'Друг'}catch(e){}return{seed:+m[1]>>>0,score:+m[2],time:+m[3],uid:m[4]||'',name}}
+function duelFromHash(){const m=/^#duel=(\d+)\.(\d)\.(\d+)(?:\.u(\d+))?(?:\.s([0-9a-f]{10}))?\.?(.*)$/.exec(location.hash);if(!m)return null;let name='Друг';try{name=decodeURIComponent(m[6]).slice(0,30)||'Друг'}catch(e){}return{seed:+m[1]>>>0,score:+m[2],time:+m[3],uid:m[4]||'',sig:m[5]||'',name}}
 /* свои результаты дуэлей по зерну: открыл ссылку на уже сыгранную дуэль — сразу видишь сравнение */
 const duelMine=seed=>(store.get('ars-duels',{})||{})[seed]||null;
 function duelOpen(ch){const mine=duelMine(ch.seed),me=window.TG_UID||'',base={seed:ch.seed,tasks:duelTasks(ch.seed),res:mine,play:false};
@@ -68,7 +68,7 @@ function renderDuel(){const box=$('tab-duel');if(!box)return;const ch=DUEL&&DUEL
  $('duelGo').onclick=()=>{const name=$('duelName').value.trim().slice(0,20);if(!name){$('duelName').focus();toast('Напиши имя — его увидит соперник');return}store.set('ars-name',name);
   const seed=ch?ch.seed:(crypto.getRandomValues(new Uint32Array(1))[0]%1e6);duelPlay(seed)};
  if($('duelNew'))$('duelNew').onclick=()=>{DUEL=null;history.replaceState(null,'',location.pathname+location.search);renderDuel()}}
-function duelPlay(seed){const box=$('tab-duel');const tasks=duelTasks(seed);DUEL={...(DUEL||{}),seed,tasks,play:true,t0:Date.now()};
+function duelPlay(seed){const box=$('tab-duel');const tasks=duelTasks(seed);DUEL={...(DUEL||{}),seed,tasks,play:true,t0:Date.now()};if(typeof tgSign==='function'&&window.TG_UID){DUEL.sig=null;tgSign('d',seed).then(t=>{if(DUEL&&DUEL.seed===seed)DUEL.sig=t})}
  box.innerHTML=`<div class="runbar"><div><span class="eyebrow">Дуэль</span><b>5 задач</b></div><div><span class="eyebrow">Время</span><b id="duelClock">0:00</b></div>${DUEL.challenge?`<div><span class="eyebrow">${esc(DUEL.challenge.name)}</span><b>${DUEL.challenge.score}/5 · ${mmss(DUEL.challenge.time)}</b></div>`:''}</div><div class="tasks" id="duelTasks"></div><div class="tfoot"><button class="btn red" type="button" id="duelDone">Завершить и сравнить</button></div>`;
  tasks.forEach(t=>$('duelTasks').appendChild(taskCard(t,{exam:true})));
  clearInterval(duelPlay.t);duelPlay.t=setInterval(()=>{const c=$('duelClock');if(!c||!DUEL||!DUEL.play)return clearInterval(duelPlay.t);c.textContent=mmss(Math.round((Date.now()-DUEL.t0)/1000))},1000);
@@ -78,11 +78,11 @@ function duelPlay(seed){const box=$('tab-duel');const tasks=duelTasks(seed);DUEL
   const ans=cards.map(c=>c.querySelector('input').value.trim());const ok=tasks.map((t,i)=>{const v=parse(ans[i]);return v!==null&&near(v,t.a)});
   tasks.forEach((t,i)=>{const st=stats[t.n]||(stats[t.n]={ok:0,all:0});st.all++;if(ok[i])st.ok++;else srsAdd(t);countToday(t.n)});save();
   DUEL={...DUEL,play:false,res:{score:ok.filter(Boolean).length,time,ans,ok}};{const all=store.get('ars-duels',{})||{};all[DUEL.seed]=DUEL.res;const ks=Object.keys(all);if(ks.length>30)delete all[ks[0]];store.set('ars-duels',all)}duelNotify();gameEv('duel');duelResult();$('trainer').scrollIntoView({behavior:reduce?'auto':'smooth'})}}
-function duelLink(){const r=DUEL.res,name=store.get('ars-name','')||'Я';return HOME+'#duel='+DUEL.seed+'.'+r.score+'.'+r.time+(window.TG_UID?'.u'+window.TG_UID:'')+'.'+encodeURIComponent(name)}
+function duelLink(){const r=DUEL.res,name=store.get('ars-name','')||'Я';return HOME+'#duel='+DUEL.seed+'.'+r.score+'.'+r.time+(window.TG_UID?'.u'+window.TG_UID+(DUEL.sig?'.s'+DUEL.sig:''):'')+'.'+encodeURIComponent(name)}
 /* сыграл чужой вызов в Телеграме — бот сам напишет автору вызова результат */
-function duelNotify(){const ch=DUEL&&DUEL.challenge,r=DUEL&&DUEL.res;if(!ch||!ch.uid||!r||ch.uid===window.TG_UID||!TGM||!TGM.check)return;
+function duelNotify(){const ch=DUEL&&DUEL.challenge,r=DUEL&&DUEL.res;if(!ch||!ch.uid||!ch.sig||!r||ch.uid===window.TG_UID||!TGM||!TGM.check)return;
  const W=window.Telegram&&Telegram.WebApp;if(!W||!W.initData)return;const p=/start=([^&]+)/.exec(shareUrl(duelLink()));if(!p)return;
- try{fetch(new URL('duel',TGM.check.replace(/\/?$/,'/')).href,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:W.initData,to:ch.uid,score:r.score,time:r.time,chScore:ch.score,chTime:ch.time,name:store.get('ars-name','')||'',link:p[1]})}).then(x=>x.json()).then(j=>{if(j&&j.ok)toast(`${ch.name} получит твой результат в боте ⚔️`)}).catch(()=>{})}catch(e){}}
+ try{fetch(new URL('duel',TGM.check.replace(/\/?$/,'/')).href,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:W.initData,to:ch.uid,seed:String(DUEL.seed),sig:ch.sig,score:r.score,time:r.time,chScore:ch.score,chTime:ch.time,name:store.get('ars-name','')||'',link:p[1]})}).then(x=>x.json()).then(j=>{if(j&&j.ok)toast(`${ch.name} получит твой результат в боте ⚔️`)}).catch(()=>{})}catch(e){}}
 function duelResult(){const box=$('tab-duel');const r=DUEL.res,ch=DUEL.challenge,name=store.get('ars-name','')||'Я';
  let verdict='',emo='⚔️';if(ch){const win=r.score>ch.score||(r.score===ch.score&&r.time<ch.time),draw=r.score===ch.score&&r.time===ch.time;emo=draw?'🤝':win?'🏆':'💪';verdict=draw?'Ничья!':win?`Ты победил ${esc(ch.name)}!`:`Победа за ${esc(ch.name)}. Реванш?`;if(win){const key=DUEL.seed+':'+ch.name+':'+ch.score+':'+ch.time,done=store.get('ars-duel-won',[])||[];if(!done.includes(key)){done.push(key);store.set('ars-duel-won',done.slice(-50));celebrate();store.set('ars-duel-wins',(store.get('ars-duel-wins',0)||0)+1);checkAch();gameEv('duelwin')}}}
  const link0=duelLink(),link=shareUrl(link0);

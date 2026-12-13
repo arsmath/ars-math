@@ -16,6 +16,11 @@ function shareUrl(url){if(!TGM||!TGM.bot||/^https:\/\/t\.me\//.test(url))return 
  return tgLink(p)}
 /* ссылка через /start: бот отвечает кнопкой, которая открывает тренажёр с этим параметром (работает без «основного» мини-приложения) */
 function tgLink(p){return'https://t.me/'+TGM.bot+'?start='+p}
+/* подпись своих ссылок воркером (B4, B6): бот пишет пригласившему и автору дуэли только по подписанной ссылке */
+function tgPost(path,data){const W=window.Telegram&&Telegram.WebApp;if(!W||!W.initData||!TGM||!TGM.check)return Promise.resolve(null);
+ const ctl=new AbortController();setTimeout(()=>ctl.abort(),6000);
+ return fetch(new URL(path,TGM.check.replace(/\/?$/,'/')).href,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:W.initData,...data})}).then(r=>r.ok?r.json():null).catch(()=>null)}
+function tgSign(kind,seed){return tgPost('sign',{kind,seed}).then(j=>j&&/^[0-9a-f]{10}$/.test(j.tag)&&String(j.uid)===window.TG_UID?j.tag:null)}
 window.TG_UID=(()=>{try{const u=TGW&&TGW.initDataUnsafe&&TGW.initDataUnsafe.user;return u&&u.id?String(u.id):''}catch(e){return''}})();
 /* отправить ссылку в чат Телеграма; false — если мы не в Телеграме */
 function tgShare(text,url){if(!TGW)return false;
