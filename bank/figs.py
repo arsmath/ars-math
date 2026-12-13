@@ -4,7 +4,7 @@ fig(n, grp, q) -> svg-строка или None. Чертёж строится п
 Цвета через currentColor и var(--pen), чтобы работало в тёмной теме."""
 import math, re
 
-PEN = 'var(--pen)'
+PEN = 'var(--pen,#7c5cff)'
 
 
 class Fig:
@@ -74,14 +74,14 @@ class Fig:
         f = lambda v: f'{v:.1f}'.rstrip('0').rstrip('.')
         cen = s.cen or ((x0 + x1) / 2, (y0 + y1) / 2)
         g = []
-        st = lambda dash, pen: (f' style="stroke:{PEN};stroke-width:2"' if pen else ' stroke="currentColor" stroke-width="1.5"') + (' stroke-dasharray="4 3"' if dash else '')
+        st = lambda dash, pen: (f' stroke="#7c5cff" style="stroke:{PEN};stroke-width:2"' if pen else ' stroke="currentColor" stroke-width="1.5"') + (' stroke-dasharray="4 3"' if dash else '')
         for it in s.items:
             if it[0] == 'seg':
                 a, b = T(it[1]), T(it[2])
                 g.append(f'<line x1="{f(a[0])}" y1="{f(a[1])}" x2="{f(b[0])}" y2="{f(b[1])}"{st(it[3], it[4])}/>')
             elif it[0] == 'path':
                 d = 'M' + 'L'.join(f'{f(T(p)[0])} {f(T(p)[1])}' for p in it[1])
-                fill = f' style="fill:{PEN};fill-opacity:.18;stroke:none"' if it[4] else ' fill="none"'
+                fill = f' fill="#7c5cff" style="fill:{PEN};fill-opacity:.18;stroke:none"' if it[4] else ' fill="none"'
                 g.append(f'<path d="{d}"{fill}{"" if it[4] else st(it[2], it[3])}/>')
         for it in s.items:
             if it[0] == 'arc':
@@ -90,12 +90,12 @@ class Fig:
                 dl = (a2 - a1 + math.pi) % (2 * math.pi) - math.pi
                 r = 15 if it[4] != '?' else 13
                 pts = [(V[0] + r * math.cos(a1 + dl * i / 16), V[1] + r * math.sin(a1 + dl * i / 16)) for i in range(17)]
-                g.append(f'<path d="M' + 'L'.join(f'{f(x)} {f(y)}' for x, y in pts) + '" fill="none"' + (f' style="stroke:{PEN};stroke-width:1.6"' if it[5] or it[4] == '?' else ' stroke="currentColor" stroke-width="1.2"') + '/>')
+                g.append(f'<path d="M' + 'L'.join(f'{f(x)} {f(y)}' for x, y in pts) + '" fill="none"' + (f' stroke="#7c5cff" style="stroke:{PEN};stroke-width:1.6"' if it[5] or it[4] == '?' else ' stroke="currentColor" stroke-width="1.2"') + '/>')
                 if it[4]:
                     am = a1 + dl / 2; rr = r + 6 + 3 * len(it[4])
                     if abs(dl) < .6: rr += 8
                     g.append(f'<text x="{f(V[0] + rr * math.cos(am))}" y="{f(V[1] + rr * math.sin(am) + 4)}" text-anchor="middle" font-size="11"'
-                             + (f' style="fill:{PEN}" font-weight="700"' if it[4] == '?' else ' fill="currentColor"') + f'>{it[4]}</text>')
+                             + (f' fill="#7c5cff" style="fill:{PEN}" font-weight="700"' if it[4] == '?' else ' fill="currentColor"') + f'>{it[4]}</text>')
             elif it[0] == 'tick':
                 A, B = T(it[1]), T(it[2]); m = ((A[0] + B[0]) / 2, (A[1] + B[1]) / 2)
                 u = _unit((B[0] - A[0], B[1] - A[1])); nrm = (-u[1], u[0])
@@ -106,12 +106,12 @@ class Fig:
                 A, B = T(it[1]), T(it[2]); m = ((A[0] + B[0]) / 2, (A[1] + B[1]) / 2); C = T(cen)
                 u = _unit((B[0] - A[0], B[1] - A[1])); nrm = (-u[1], u[0])
                 if (m[0] - C[0]) * nrm[0] + (m[1] - C[1]) * nrm[1] < 0: nrm = (-nrm[0], -nrm[1])
-                g.append(f'<text x="{f(m[0] + nrm[0] * 11)}" y="{f(m[1] + nrm[1] * 11 + 4)}" text-anchor="middle" font-size="11"' + (f' style="fill:{PEN}" font-weight="700"' if it[3] == '?' else ' fill="currentColor"') + f'>{it[3]}</text>')
+                g.append(f'<text x="{f(m[0] + nrm[0] * 11)}" y="{f(m[1] + nrm[1] * 11 + 4)}" text-anchor="middle" font-size="11"' + (f' fill="#7c5cff" style="fill:{PEN}" font-weight="700"' if it[3] == '?' else ' fill="currentColor"') + f'>{it[3]}</text>')
         for it in s.items:
             if it[0] == 'dot':
                 a = T(it[1])
                 g.append(f'<circle cx="{f(a[0])}" cy="{f(a[1])}" r="{3 if it[2] else 2.2}"'
-                         + (f' style="fill:{PEN}"' if it[2] else ' fill="currentColor"') + '/>')
+                         + (f' fill="#7c5cff" style="fill:{PEN}"' if it[2] else ' fill="currentColor"') + '/>')
         for nm, d in s.lab.items():
             p = s.P[nm]
             if d is None:
