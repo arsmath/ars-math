@@ -26,7 +26,14 @@ const isPro=()=>!!((typeof ME!=='undefined'&&ME&&ME.premium)||DEMO_PRO||gPro());
 const freeN=n=>Math.max(3,Math.ceil(((BY&&BY[n])||[]).length/3));
 const locked=t=>!t||t.locked||(!t.free&&!t.gen&&!isPro()&&!((t.idx|0)<freeN(t.n)));
 function tex(el){if(window.MathJax&&MathJax.typesetPromise){(MathJax.startup&&MathJax.startup.promise||Promise.resolve()).then(()=>MathJax.typesetPromise([el])).catch(()=>{})}}
-function parse(v){v=v.trim().replace(',','.').replace('−','-');if(!/^-?\d+(\.\d+)?$/.test(v))return null;return+v}
+/* ответ — число, как в бланке ЕГЭ; любой знак минуса (−, –, —, ‐) считается минусом, пробелы внутри числа игнорируются (B11) */
+const normAns=v=>String(v).trim().replace(/[\u2212\u2012-\u2015\u2010\u2011\uFE63\uFF0D]/g,'-').replace(/[\s\u00a0\u202f]+/g,'').replace(',','.');
+function parse(v){v=normAns(v);if(!/^-?\d+(\.\d+)?$/.test(v))return null;return+v}
+/* подсказка, почему ответ не принят */
+function ansHint(v){v=normAns(v);if(!v)return'Впиши ответ числом, например 2,5';
+ const f=/^(-?\d+)\/(\d+)$/.exec(v);if(f&&+f[2]){const x=+f[1]/+f[2],ok=Math.abs(x*1e4-Math.round(x*1e4))<1e-9;return ok?`В бланке ЕГЭ дробей нет: запиши ${v} как ${String(+x.toFixed(4)).replace('.',',')}`:'В бланке ЕГЭ дробей нет — ответ всегда целое число или конечная десятичная дробь'}
+ if((v.match(/[.,]/g)||[]).length>1)return'Похоже, в числе две запятые. Напиши одно число, например 2,5';
+ return'Впиши ответ числом, например 2,5 или −3'}
 const plain=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent};
 const hms=ms=>{ms=Math.max(0,ms);const s=Math.floor(ms/1000);return Math.floor(s/3600)+':'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 const toPrice=()=>{document.getElementById(window.ARS_TG?'game':'price').scrollIntoView({behavior:reduce?'auto':'smooth'})};
@@ -76,7 +83,7 @@ function showDone(d,t,r){const inp=d.querySelector('input'),sol=d.querySelector(
  const b=document.createElement('button');b.type='button';b.className='btn sm ghost';b.textContent='Решить ещё раз';b.title='Тренировка: без зачёта в статистику и без Σ';
  b.onclick=()=>{d.dataset.retry=1;delete d.dataset.done;d.classList.remove('ok','bad');inp.disabled=false;inp.value='';vd.textContent='тренировка, без зачёта';sol.hidden=true;sol.innerHTML='';b.remove();inp.focus()};
  d.querySelector('.tools').prepend(b)}
-function checkCard(d,t){const inp=d.querySelector('input');const v=parse(inp.value);if(v===null){inp.focus();toast('Впиши ответ числом, например 2,5');return null}
+function checkCard(d,t){const inp=d.querySelector('input');const v=parse(inp.value);if(v===null){inp.focus();toast(ansHint(inp.value));return null}
  if(d.dataset.track&&!d.dataset.retry&&doneGet(t.id))return null;
  const ok=Math.abs(v-t.a)<1e-6;d.dataset.done=1;d.classList.add(ok?'ok':'bad');inp.disabled=true;d.querySelector('.verdict').textContent=ok?'верно!':'ответ: '+fmt(t.a);
  const sol=d.querySelector('.sol');sol.hidden=false;sol.innerHTML=(ok?'':mistakeHint(v,t))+'<b>Решение.</b> '+t.sol;tex(sol);countToday(t.n);if(!ok&&!t.srs)srsAdd(t);

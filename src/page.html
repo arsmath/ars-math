@@ -957,7 +957,12 @@ const FM={'Тригонометрия':[['Основное тождество',T
 'Планиметрия':[['Площадь треугольника',T`S=\tfrac12ah`],['Через угол',T`S=\tfrac12ab\sin\gamma`],['Формула Герона',T`S=\sqrt{p(p-a)(p-b)(p-c)}`],['Теорема косинусов',T`c^2=a^2+b^2-2ab\cos\gamma`],['Теорема синусов',T`\dfrac{a}{\sin\alpha}=2R`],['Радиус вписанной',T`r=\dfrac Sp`],['Площадь трапеции',T`S=\dfrac{a+b}2\,h`]],
 'Стереометрия и сечения':[['Призма',T`V=S_{\text{осн}}h`],['Пирамида',T`V=\tfrac13S_{\text{осн}}h`],['Цилиндр',T`V=\pi R^2h`],['Конус',T`V=\tfrac13\pi R^2h`],['Шар',T`V=\tfrac43\pi R^3`],['Площадь сферы',T`S=4\pi R^2`],['Площадь сечения через проекцию',T`S=\dfrac{S_{\text{пр}}}{\cos\varphi}`],['Угол между прямыми',T`\cos\varphi=\dfrac{|\vec a\cdot\vec b|}{|\vec a||\vec b|}`]]};
 let fc=0;Object.values(FM).forEach(a=>fc+=a.length);
-function renderF(q){q=q.trim().toLowerCase();let h='';for(const[g,rows]of Object.entries(FM)){const r=rows.filter(([n,f])=>!q||(g+' '+n+' '+f).toLowerCase().includes(q));if(r.length)h+=`<div class="fgroup"><h3>${g}</h3>${r.map(([n,f])=>`<div class="frow"><span>${n}</span><span class="fx">$${f}$</span></div>`).join('')}</div>`}
+/* поиск по формулам (B18): ё = е, окончания отрезаются (сечение → сечен), к формуле добавляются слова по её виду (V = → объём) */
+const fNorm=s=>s.toLowerCase().replace(/ё/g,'е');
+const fStem=w=>{const m=/^(.{4,}?)(ами|ями|ого|его|ому|ему|ыми|ими|ия|ие|ий|ья|ье|ая|яя|ое|ее|ые|ой|ей|ом|ем|ам|ям|ах|ях|ов|ев|ую|юю|а|я|о|е|и|ы|у|ю|ь)$/.exec(w);return m?m[1]:w};
+const fKw=f=>[[/V\s*=/,'объем'],[/S\s*=/,'площадь'],[/sin/,'синус'],[/cos/,'косинус'],[/\\(tg|tan)/,'тангенс tg'],[/\\log/,'логарифм log'],[/P\(/,'вероятность'],[/\\pi/,'пи круг'],[/R/,'радиус'],[/'/,'производная']].filter(([r])=>r.test(f)).map(x=>x[1]).join(' ');
+const fMatch=(q,hay)=>q.split(/\s+/).filter(Boolean).every(w=>hay.includes(fStem(w)));
+function renderF(q){q=fNorm(q.trim());let h='';for(const[g,rows]of Object.entries(FM)){const r=rows.filter(([n,f])=>!q||fMatch(q,fNorm(g+' '+n+' '+f+' '+fKw(f))));if(r.length)h+=`<div class="fgroup"><h3>${g}</h3>${r.map(([n,f])=>`<div class="frow"><span>${n}</span><span class="fx">$${f}$</span></div>`).join('')}</div>`}
  $('fgroups').innerHTML=h||'<p style="color:var(--muted)">Ничего не нашлось. Попробуй другое слово.</p>';tex($('fgroups'))}
 let fT;$('fsearch').addEventListener('input',e=>{clearTimeout(fT);fT=setTimeout(()=>renderF(e.target.value),200)});renderF('');
 
