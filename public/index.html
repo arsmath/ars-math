@@ -1029,6 +1029,14 @@ html.gated,html.gated body{overflow:hidden}
 .thgrid.sm{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .thcard.sm{padding:10px 12px;gap:10px;border-radius:14px}.thcard.sm .thn{width:32px;height:32px;border-radius:10px;font-size:.88rem}
 .thcard.sm b{font-size:.86rem;line-height:1.2}.thcard.sm small,.thcard.sm svg{display:none}
+.answer .ans{flex:1 1 0;min-width:0;max-width:15em}
+.pm{flex:none;width:44px;height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:700 1.4rem/1 var(--f-mono,monospace);cursor:pointer;touch-action:manipulation}
+.pm:active{transform:scale(.94)}.ans:disabled~.pm{display:none}
+.qzself{display:grid;gap:8px;margin:14px 0;text-align:left}
+.qzs{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.qzs span{font-size:.88rem}.qzs em{font-style:normal;color:var(--muted);font-size:.78rem}
+.seg{display:flex;gap:4px}.seg button{border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:9px;padding:6px 9px;font:600 .8rem inherit;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--pen);border-color:var(--pen);color:#fff}
 
 </style>
 
@@ -1053,7 +1061,7 @@ html.gated,html.gated body{overflow:hidden}
     <p class="lead">Строй сечения в 3D, решай бесконечный тренажёр первой части<span data-ai-only="mentor"> и разбирай задачи с ИИ-ментором, который не подсказывает ответ, а учит думать</span><span data-ai-off="mentor">, пиши пробники с таймером 3:55 и следи за прогнозом балла</span>.</p>
     <div class="ctas">
       <a class="btn red" href="#trainer">Начать бесплатно</a>
-      <a class="btn ghost" href="#mentor" data-ai-only="mentor">Спросить ментора</a><a class="btn ghost" href="#trainer" data-ai-off="mentor" data-tab-go="quiz">Мой балл за 5 минут</a>
+      <a class="btn ghost" href="#mentor" data-ai-only="mentor">Спросить ментора</a><a class="btn ghost" href="#trainer" data-ai-off="mentor" data-tab-go="quiz">Узнать свой балл</a>
     </div>
     <div class="nums4">
       <div><b>19</b><span>заданий ЕГЭ, все в тренажёре</span></div>
@@ -1886,7 +1894,7 @@ function lockedCard(n){const d=document.createElement('article');d.className='ta
 function taskCard(t,o={}){const n=t.n,p2=n>12;const d=document.createElement('article');d.className='task'+(p2?' p2':'');
  d.innerHTML=`<div class="no">${n}</div><div class="topic">Задание ${n} · ${t.grp?esc(t.grp):TOP[n]}${NEW[n]?' · <span class="new">новое в 2027</span>':''}${t.gen?` · <span class="new">аналог${t.type?': '+t.type.toLowerCase():''}</span>`:''}${p2?` · до ${t.max||MAXP[n]} баллов`:''}${t.src?` · <span class="src">${esc(t.src)}</span>`:''}</div>
  <div class="q">${t.q}</div>${t.svg||''}
- ${p2?`<div class="answer"><span class="note">Решение пишешь на листке, как на экзамене.</span></div>`:`<div class="answer"><label for="a_${t.id}">Ответ:</label><input class="ans" id="a_${t.id}" inputmode="decimal" autocomplete="off" maxlength="10"><span class="verdict" aria-live="polite"></span></div>`}
+ ${p2?`<div class="answer"><span class="note">Решение пишешь на листке, как на экзамене.</span></div>`:`<div class="answer"><label for="a_${t.id}">Ответ:</label><input class="ans" id="a_${t.id}" inputmode="decimal" autocomplete="off" maxlength="10"><button class="pm" type="button" aria-label="Поставить минус" title="Минус">−</button><span class="verdict" aria-live="polite"></span></div>`}
  <div class="tools"></div><div class="sol" hidden></div>`;
  const tools=d.querySelector('.tools'),sol=d.querySelector('.sol');
  const btn=(txt,cls,fn)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=txt;b.onclick=fn;tools.appendChild(b);return b};
@@ -2041,9 +2049,12 @@ function showResults(id){const v=getVariant(id);const st=examState(id)||{ans:{},
  $('trainer').scrollIntoView({behavior:reduce?'auto':'smooth'})}
 
 /* ---------- прогресс ---------- */
-function forecast(){let p1=0;for(let n=1;n<=12;n++){const s=stats[n];if(s&&s.all>=2)p1+=s.ok/s.all}
- let p2=0;for(let n=13;n<=19;n++){const s=p2s[n];let r=s&&s.max?s.sum/s.max:null;const ex=Object.values(exams).filter(e=>e.p2map&&e.p2map[n]!=null);if(ex.length){const er=ex.reduce((a,e)=>a+e.p2map[n],0)/(ex.length*MAXP[n]);r=r==null?er:(r+er)/2}if(r!=null)p2+=r*MAXP[n]}
- return{p1:Math.round(p1),p2:Math.round(p2),total:Math.round(p1+p2)}}
+/* Прогноз: точность по номеру сглаживаем (мало попыток — ближе к 50%), на экзамене
+   снижаем на 10% (волнение, нет подсказок). Номера без попыток считаем нерешёнными. */
+function forecast(){let p1=0,miss=[];for(let n=1;n<=12;n++){const s=stats[n];if(s&&s.all){p1+=.9*(s.ok+1.5)/(s.all+3)}else miss.push(n)}
+ let p2=0;for(let n=13;n<=19;n++){const s=p2s[n];let r=s&&s.max?s.sum/s.max:null;const ex=Object.values(exams).filter(e=>e.p2map&&e.p2map[n]!=null);if(ex.length){const er=ex.reduce((a,e)=>a+e.p2map[n],0)/(ex.length*MAXP[n]);r=r==null?er:(r+er)/2}if(r!=null)p2+=.85*r*MAXP[n]}
+ const t=p1+p2,att=12-miss.length,err=Math.round(1+(12-att)*.3+Math.sqrt(Math.max(1,t)));
+ return{p1:Math.round(p1),p2:Math.round(p2),total:Math.round(t),lo:toTest(Math.max(0,Math.round(t-err))),hi:toTest(Math.min(32,Math.round(t+err))),miss}}
 function renderProgress(){const box=$('tab-prog');if(!box)return;
  let bars='';for(let n=1;n<=19;n++){const s=n<=12?stats[n]:p2s[n];const pct=s?(n<=12?(s.all?s.ok/s.all:0):(s.max?s.sum/s.max:0)):0;const cnt=s?(n<=12?`${s.ok}/${s.all}`:`${s.sum}/${s.max} б.`):'—';
   bars+=`<div class="pbar"><b>${n}</b><span>${TOP[n]}</span><div class="track"><i style="width:${Math.round(pct*100)}%" class="${pct>=.8?'g':pct>=.5?'y':'r'}"></i></div><em>${cnt}</em></div>`}
@@ -2054,7 +2065,7 @@ function renderProgress(){const box=$('tab-prog');if(!box)return;
   <div class="pcard"><h3>Точность по номерам</h3><p class="muted">Часть 1 — доля верных ответов, часть 2 — баллы по самопроверке.</p><div class="pbars">${bars}</div></div>
   <div class="pside">
    <div class="pcard${pro?'':' locked'}"><h3>Прогноз первичного балла ${pro?'':'<span class="pill pro">PRO</span>'}</h3>
-    <div class="fc"><b>${pro?f.total:'??'}</b><span>из 32 первичных</span></div><p class="muted">${pro?`Часть 1: ≈${f.p1} из 12, часть 2: ≈${f.p2} из 20. Считаем по твоей точности в тренажёре и пробниках. Чем больше решаешь, тем точнее.`:'Считаем прогноз по твоей точности в каждом номере и результатам пробников.'}</p>
+    <div class="fc"><b>${pro?f.lo+'–'+f.hi:'??'}</b><span>тестовых · ≈${pro?f.total:'?'} из 32 первичных</span></div><p class="muted">${pro?`Часть 1: ≈${f.p1} из 12, часть 2: ≈${f.p2} из 20. Считаем по точности в тренажёре и пробниках с поправкой на волнение на экзамене.${f.miss.length?` Пока нет попыток по №${f.miss.join(', ')}: они считаются нерешёнными.`:''} Чем больше решаешь, тем уже коридор.`:'Считаем прогноз по твоей точности в каждом номере и результатам пробников.'}</p>
     ${pro?'':'<button class="btn sm red" type="button" data-topro>Открыть прогноз</button>'}</div>
    <div class="pcard${pro?'':' locked'}"><h3>Работа над ошибками ${pro?'':'<span class="pill pro">PRO</span>'}</h3>
     <p class="muted">${errs.length?`Задач на разбор: <b>${errs.length}</b>. ${pro?'Нажми, чтобы решить заново.':'В PRO они собраны в список: решаешь заново, пока не получится.'}`:'Ошибок пока нет. Решай задачи, и сюда попадут те, где ты ошибся.'}</p>
@@ -2175,6 +2186,10 @@ function renderPushRow(){const box=$('dpush');if(!box)return;const on=PUSH.on(),
 
 /* ссылки «Пройти пробник»: прокрутить к тренажёру и открыть вкладку */
 document.querySelectorAll('[data-tab-go]').forEach(a=>a.addEventListener('click',()=>setTab(a.dataset.tabGo)));
+
+// кнопка «−»: на телефонах цифровая клавиатура часто без минуса
+document.addEventListener('click',e=>{const b=e.target.closest('.pm');if(!b)return;const inp=b.parentElement.querySelector('input.ans');if(!inp||inp.disabled)return;
+ const v=inp.value.trim();inp.value=v.startsWith('-')||v.startsWith('−')?v.slice(1):'-'+v;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.focus()});
 
 /* Типичные ошибки: общий код для сайта и Telegram-бота (сервер загружает этот файл) */
 const near=(x,y)=>Math.abs(x-y)<1e-6*Math.max(1,Math.abs(y));
@@ -2695,16 +2710,16 @@ async function shareCard(o){const c=await makeCard(o);const blob=await new Promi
 function shareBtn(label,o){const b=document.createElement('button');b.type='button';b.className='btn ghost';b.textContent=label||'📸 Поделиться';b.onclick=async()=>{b.disabled=true;try{await shareCard(typeof o==='function'?o():o)}finally{b.disabled=false}};return b}
 
 /* =================== ТЕСТ «КАКОЙ У ТЕБЯ БАЛЛ» =================== */
-const QZ_N=[1,2,4,5,6,7,8,9,10,11],QZ_T=300;let QZ=null;
-function renderQuiz(){const box=$('tab-quiz');if(!box)return;if(QZ&&!QZ.done)return quizStep();if(QZ&&QZ.done)return quizResult();
+const QZ_N=[1,2,3,4,5,6,7,8,9,10,11,12],QZ_T=2700;let QZ=null;
+function renderQuiz(){const box=$('tab-quiz');if(!box)return;if(QZ&&!QZ.done)return quizStep();if(QZ&&QZ.done)return QZ.test==null?quizSelf():quizResult();
  const last=store.get('ars-quiz',null);
- box.innerHTML=`<div class="runlobby"><div class="big-emoji">🎯</div><h3>Какой у тебя балл ЕГЭ?</h3><p class="muted">10 задач первой части, 5 минут. В конце — примерный прогноз тестового балла и темы, которые стоит подтянуть.</p>
-  <div class="runstats"><div><b>10</b><span>задач</span></div><div><b>5:00</b><span>минут</span></div><div><b>${last?last.test:'?'}</b><span>${last?'прошлый результат':'твой балл'}</span></div></div>
+ box.innerHTML=`<div class="runlobby"><div class="big-emoji">🎯</div><h3>Какой у тебя балл ЕГЭ?</h3><p class="muted">Вся первая часть: 12 задач, по одной на каждый номер, 45 минут (на экзамене на неё обычно уходит час). Потом честно отметишь, что решаешь из второй части. Получишь коридор баллов и темы, которые стоит подтянуть. Закончить можно раньше.</p>
+  <div class="runstats"><div><b>12</b><span>задач</span></div><div><b>45:00</b><span>минут</span></div><div><b>${last?last.test:'?'}</b><span>${last?'прошлый результат':'твой балл'}</span></div></div>
   <button class="btn red" type="button" id="qzGo">Начать тест</button></div>`;
  $('qzGo').onclick=()=>{QZ={tasks:QZ_N.map((n,i)=>{const g=G[n]();return{id:'qz'+Date.now()+i,n,gen:1,type:g.type,q:g.q,a:g.a,sol:g.s,svg:g.svg}}),i:0,ok:[],ans:[],t0:Date.now()};
   clearInterval(renderQuiz.t);renderQuiz.t=setInterval(()=>{if(!QZ||QZ.done)return clearInterval(renderQuiz.t);const left=QZ_T-Math.floor((Date.now()-QZ.t0)/1000);const c=$('qzClock');if(c)c.textContent=mmss(Math.max(0,left));if(left<=0)quizFinish()},500);quizStep()}}
 function quizStep(){const box=$('tab-quiz'),t=QZ.tasks[QZ.i];const left=Math.max(0,QZ_T-Math.floor((Date.now()-QZ.t0)/1000));
- box.innerHTML=`<div class="runbar"><div><span class="eyebrow">Задача</span><b>${QZ.i+1} / 10</b></div><div class="qzdots">${QZ.tasks.map((_,k)=>`<i class="${k<QZ.i?(QZ.ok[k]?'ok':'bad'):k===QZ.i?'cur':''}"></i>`).join('')}</div><div><span class="eyebrow">Осталось</span><b id="qzClock">${mmss(left)}</b></div></div><div class="tasks" id="qzTask"></div>`;
+ box.innerHTML=`<div class="runbar"><div><span class="eyebrow">Задача</span><b>${QZ.i+1} / 12</b></div><div class="qzdots">${QZ.tasks.map((_,k)=>`<i class="${k<QZ.i?(QZ.ok[k]?'ok':'bad'):k===QZ.i?'cur':''}"></i>`).join('')}</div><div><span class="eyebrow">Осталось</span><b id="qzClock">${mmss(left)}</b></div></div><div class="tasks" id="qzTask"></div>`;
  const c=taskCard(t,{exam:true});const tools=c.querySelector('.tools');const inp=c.querySelector('input');
  const go=skip=>{const v=skip?null:parse(inp.value);if(!skip&&v===null){inp.focus();toast('Впиши ответ числом или нажми «Пропустить»');return}
   const ok=v!==null&&near(v,t.a);QZ.ok[QZ.i]=ok;if(!ok)srsAdd(t);QZ.ans[QZ.i]=skip?'':inp.value.trim();
@@ -2716,16 +2731,28 @@ function quizStep(){const box=$('tab-quiz'),t=QZ.tasks[QZ.i];const left=Math.max
  tools.innerHTML='';tools.append(a,s);inp.addEventListener('keydown',e=>{if(e.key==='Enter')a.click()});
  $('qzTask').appendChild(c);setTimeout(()=>inp.focus({preventScroll:true}),60)}
 function quizFinish(){if(!QZ||QZ.done)return;clearInterval(renderQuiz.t);QZ.done=true;gameEv('quiz');QZ.time=Math.min(QZ_T,Math.round((Date.now()-QZ.t0)/1000));
- const k=QZ.ok.filter(Boolean).length;const p1=Math.round(k*1.3),p2=k>=10?8:k>=9?6:k>=8?4:k>=6?2:0;QZ.test=toTest(Math.min(32,p1+p2));QZ.k=k;
- const prev=store.get('ars-quiz',null);store.set('ars-quiz',{test:QZ.test,k,date:Date.now(),best:Math.max(QZ.test,prev?prev.best||prev.test:0)});
- if(k>=7)celebrate();checkAch();quizResult();$('trainer').scrollIntoView({behavior:reduce?'auto':'smooth'})}
+ QZ.k=QZ.ok.filter(Boolean).length;QZ.self={};quizSelf();$('trainer').scrollIntoView({behavior:reduce?'auto':'smooth'})}
+/* вторая часть: самооценка. «Решаю» ≈ 70% баллов номера (проверка строгая), «иногда» ≈ 30% */
+const QZ_W={y:.7,s:.3,n:0};
+function quizSelf(){const box=$('tab-quiz');
+ box.innerHTML=`<div class="runlobby"><div class="eyebrow">Первая часть: ${QZ.k} из 12 за ${mmss(QZ.time)}</div><h3>Теперь вторая часть</h3><p class="muted">Отметь честно, как у тебя с этими номерами. Решать их здесь не нужно: на них уходит по 15–30 минут.</p>
+  <div class="qzself">${[13,14,15,16,17,18,19].map(n=>`<div class="qzs"><span><b>№${n}</b> ${TOP[n]} <em>${MAXP[n]} б.</em></span><div class="seg" data-n="${n}">${[['y','Решаю'],['s','Иногда'],['n','Нет']].map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${QZ.self[n]===k}">${l}</button>`).join('')}</div></div>`).join('')}</div>
+  <button class="btn red" type="button" id="qzCalc">Показать прогноз</button></div>`;
+ box.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{const n=b.parentElement.dataset.n;QZ.self[n]=b.dataset.k;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ $('qzCalc').onclick=()=>{
+  // часть 1: каждая верная задача = 1 первичный балл; одна задача на номер, поэтому погрешность ±1–2
+  let p2=0;for(let n=13;n<=19;n++)p2+=MAXP[n]*QZ_W[QZ.self[n]||'n'];
+  const k=QZ.k,prim=k+p2,err=1+Math.round(Math.sqrt(k*(12-k)/12)+p2*.25);
+  QZ.prim=Math.round(prim);QZ.lo=toTest(Math.max(0,Math.round(prim-err)));QZ.hi=toTest(Math.min(32,Math.round(prim+err)));QZ.test=toTest(QZ.prim);
+  const prev=store.get('ars-quiz',null);store.set('ars-quiz',{test:QZ.test,k,date:Date.now(),best:Math.max(QZ.test,prev?prev.best||prev.test:0)});
+  if(k>=9)celebrate();checkAch();quizResult()}}
 function quizResult(){const box=$('tab-quiz');const weak=[...new Set(QZ.tasks.filter((t,i)=>!QZ.ok[i]).map(t=>t.n))];
  const verdict=QZ.test>=80?'Это уровень на 80+. Осталось добить вторую часть.':QZ.test>=60?'Хорошая база! Подтяни темы ниже — и 70+ реально.':QZ.test>=40?'Порог пройден, но запаса мало. План ниже поможет.':'Есть над чем поработать — начни с тем ниже, это быстро даёт баллы.';
- box.innerHTML=`<div class="runlobby"><div class="eyebrow">Твой прогноз на ЕГЭ</div><div class="qzbig">≈${QZ.test}</div><h3>${QZ.k} из 10 за ${mmss(QZ.time)}</h3><p class="muted">${verdict} Прогноз примерный: он по 10 задачам первой части. Точнее покажет пробник.</p>
+ box.innerHTML=`<div class="runlobby"><div class="eyebrow">Твой прогноз на ЕГЭ</div><div class="qzbig">${QZ.lo===QZ.hi?QZ.lo:QZ.lo+'–'+QZ.hi}</div><h3>≈${QZ.prim} первичных · первая часть ${QZ.k}/12</h3><p class="muted">${verdict} Это коридор, а не точное число: по одной задаче на номер, а вторая часть посчитана по твоей самооценке. Точнее покажет полный пробник.</p>
   ${weak.length?`<div class="eyebrow">Подтянуть</div><div class="chips qzweak">${weak.map(n=>`<button type="button" class="chip" data-n="${n}">№${n} · ${TOP[n]}</button>`).join('')}</div>`:''}
   <div class="ctas" style="justify-content:center" id="qzActs"><button class="btn ghost" type="button" id="qzPlan">Составить план</button><button class="btn ghost" type="button" id="qzAgain">Пройти ещё раз</button></div>
   <button class="linkbtn" type="button" id="qzRev">Показать решения</button></div><div class="tasks" id="qzReview"></div>`;
- $('qzActs').prepend(shareBtn('📸 Поделиться баллом',()=>({kicker:'Мой прогноз на ЕГЭ',emoji:'🎯',big:'≈'+QZ.test,sub:`${QZ.k} из 10 задач за ${mmss(QZ.time)}. Узнай свой балл за 5 минут`,cta:'А какой балл у тебя?',text:`Мой прогноз на ЕГЭ по профилю — ≈${QZ.test} баллов. Проверь свой за 5 минут:`,url:HOME+'?quiz=1&utm_source=quiz'})));
+ $('qzActs').prepend(shareBtn('📸 Поделиться баллом',()=>({kicker:'Мой прогноз на ЕГЭ',emoji:'🎯',big:QZ.lo+'–'+QZ.hi,sub:`Первая часть ЕГЭ: ${QZ.k} из 12. Узнай свой балл`,cta:'А какой балл у тебя?',text:`Мой прогноз на ЕГЭ по профилю — ${QZ.lo}–${QZ.hi} баллов. Проверь свой:`,url:HOME+'?quiz=1&utm_source=quiz'})));
  $('qzActs').firstChild.className='btn red';
  box.querySelectorAll('.qzweak [data-n]').forEach(b=>b.onclick=()=>{setTab('num');openNum(+b.dataset.n,0);$('numHead').scrollIntoView({behavior:reduce?'auto':'smooth'})});
  $('qzPlan').onclick=()=>{setTab('num');planForm();$('plan').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})};

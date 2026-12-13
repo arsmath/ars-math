@@ -43,7 +43,7 @@ function lockedCard(n){const d=document.createElement('article');d.className='ta
 function taskCard(t,o={}){const n=t.n,p2=n>12;const d=document.createElement('article');d.className='task'+(p2?' p2':'');
  d.innerHTML=`<div class="no">${n}</div><div class="topic">Задание ${n} · ${t.grp?esc(t.grp):TOP[n]}${NEW[n]?' · <span class="new">новое в 2027</span>':''}${t.gen?` · <span class="new">аналог${t.type?': '+t.type.toLowerCase():''}</span>`:''}${p2?` · до ${t.max||MAXP[n]} баллов`:''}${t.src?` · <span class="src">${esc(t.src)}</span>`:''}</div>
  <div class="q">${t.q}</div>${t.svg||''}
- ${p2?`<div class="answer"><span class="note">Решение пишешь на листке, как на экзамене.</span></div>`:`<div class="answer"><label for="a_${t.id}">Ответ:</label><input class="ans" id="a_${t.id}" inputmode="decimal" autocomplete="off" maxlength="10"><span class="verdict" aria-live="polite"></span></div>`}
+ ${p2?`<div class="answer"><span class="note">Решение пишешь на листке, как на экзамене.</span></div>`:`<div class="answer"><label for="a_${t.id}">Ответ:</label><input class="ans" id="a_${t.id}" inputmode="decimal" autocomplete="off" maxlength="10"><button class="pm" type="button" aria-label="Поставить минус" title="Минус">−</button><span class="verdict" aria-live="polite"></span></div>`}
  <div class="tools"></div><div class="sol" hidden></div>`;
  const tools=d.querySelector('.tools'),sol=d.querySelector('.sol');
  const btn=(txt,cls,fn)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=txt;b.onclick=fn;tools.appendChild(b);return b};
@@ -198,9 +198,12 @@ function showResults(id){const v=getVariant(id);const st=examState(id)||{ans:{},
  $('trainer').scrollIntoView({behavior:reduce?'auto':'smooth'})}
 
 /* ---------- прогресс ---------- */
-function forecast(){let p1=0;for(let n=1;n<=12;n++){const s=stats[n];if(s&&s.all>=2)p1+=s.ok/s.all}
- let p2=0;for(let n=13;n<=19;n++){const s=p2s[n];let r=s&&s.max?s.sum/s.max:null;const ex=Object.values(exams).filter(e=>e.p2map&&e.p2map[n]!=null);if(ex.length){const er=ex.reduce((a,e)=>a+e.p2map[n],0)/(ex.length*MAXP[n]);r=r==null?er:(r+er)/2}if(r!=null)p2+=r*MAXP[n]}
- return{p1:Math.round(p1),p2:Math.round(p2),total:Math.round(p1+p2)}}
+/* Прогноз: точность по номеру сглаживаем (мало попыток — ближе к 50%), на экзамене
+   снижаем на 10% (волнение, нет подсказок). Номера без попыток считаем нерешёнными. */
+function forecast(){let p1=0,miss=[];for(let n=1;n<=12;n++){const s=stats[n];if(s&&s.all){p1+=.9*(s.ok+1.5)/(s.all+3)}else miss.push(n)}
+ let p2=0;for(let n=13;n<=19;n++){const s=p2s[n];let r=s&&s.max?s.sum/s.max:null;const ex=Object.values(exams).filter(e=>e.p2map&&e.p2map[n]!=null);if(ex.length){const er=ex.reduce((a,e)=>a+e.p2map[n],0)/(ex.length*MAXP[n]);r=r==null?er:(r+er)/2}if(r!=null)p2+=.85*r*MAXP[n]}
+ const t=p1+p2,att=12-miss.length,err=Math.round(1+(12-att)*.3+Math.sqrt(Math.max(1,t)));
+ return{p1:Math.round(p1),p2:Math.round(p2),total:Math.round(t),lo:toTest(Math.max(0,Math.round(t-err))),hi:toTest(Math.min(32,Math.round(t+err))),miss}}
 function renderProgress(){const box=$('tab-prog');if(!box)return;
  let bars='';for(let n=1;n<=19;n++){const s=n<=12?stats[n]:p2s[n];const pct=s?(n<=12?(s.all?s.ok/s.all:0):(s.max?s.sum/s.max:0)):0;const cnt=s?(n<=12?`${s.ok}/${s.all}`:`${s.sum}/${s.max} б.`):'—';
   bars+=`<div class="pbar"><b>${n}</b><span>${TOP[n]}</span><div class="track"><i style="width:${Math.round(pct*100)}%" class="${pct>=.8?'g':pct>=.5?'y':'r'}"></i></div><em>${cnt}</em></div>`}
@@ -211,7 +214,7 @@ function renderProgress(){const box=$('tab-prog');if(!box)return;
   <div class="pcard"><h3>Точность по номерам</h3><p class="muted">Часть 1 — доля верных ответов, часть 2 — баллы по самопроверке.</p><div class="pbars">${bars}</div></div>
   <div class="pside">
    <div class="pcard${pro?'':' locked'}"><h3>Прогноз первичного балла ${pro?'':'<span class="pill pro">PRO</span>'}</h3>
-    <div class="fc"><b>${pro?f.total:'??'}</b><span>из 32 первичных</span></div><p class="muted">${pro?`Часть 1: ≈${f.p1} из 12, часть 2: ≈${f.p2} из 20. Считаем по твоей точности в тренажёре и пробниках. Чем больше решаешь, тем точнее.`:'Считаем прогноз по твоей точности в каждом номере и результатам пробников.'}</p>
+    <div class="fc"><b>${pro?f.lo+'–'+f.hi:'??'}</b><span>тестовых · ≈${pro?f.total:'?'} из 32 первичных</span></div><p class="muted">${pro?`Часть 1: ≈${f.p1} из 12, часть 2: ≈${f.p2} из 20. Считаем по точности в тренажёре и пробниках с поправкой на волнение на экзамене.${f.miss.length?` Пока нет попыток по №${f.miss.join(', ')}: они считаются нерешёнными.`:''} Чем больше решаешь, тем уже коридор.`:'Считаем прогноз по твоей точности в каждом номере и результатам пробников.'}</p>
     ${pro?'':'<button class="btn sm red" type="button" data-topro>Открыть прогноз</button>'}</div>
    <div class="pcard${pro?'':' locked'}"><h3>Работа над ошибками ${pro?'':'<span class="pill pro">PRO</span>'}</h3>
     <p class="muted">${errs.length?`Задач на разбор: <b>${errs.length}</b>. ${pro?'Нажми, чтобы решить заново.':'В PRO они собраны в список: решаешь заново, пока не получится.'}`:'Ошибок пока нет. Решай задачи, и сюда попадут те, где ты ошибся.'}</p>
@@ -332,3 +335,7 @@ function renderPushRow(){const box=$('dpush');if(!box)return;const on=PUSH.on(),
 
 /* ссылки «Пройти пробник»: прокрутить к тренажёру и открыть вкладку */
 document.querySelectorAll('[data-tab-go]').forEach(a=>a.addEventListener('click',()=>setTab(a.dataset.tabGo)));
+
+// кнопка «−»: на телефонах цифровая клавиатура часто без минуса
+document.addEventListener('click',e=>{const b=e.target.closest('.pm');if(!b)return;const inp=b.parentElement.querySelector('input.ans');if(!inp||inp.disabled)return;
+ const v=inp.value.trim();inp.value=v.startsWith('-')||v.startsWith('−')?v.slice(1):'-'+v;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.focus()});
