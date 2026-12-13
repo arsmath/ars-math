@@ -206,7 +206,7 @@ function finishExam(id){clearInterval(exTimer);const v=getVariant(id);const st=e
  let p1=0;v.tasks.forEach((t,i)=>{if(t.n>12)return;const a=parse(st.ans[i]||'');const ok=a!==null&&Math.abs(a-t.a)<1e-6;if(ok)p1++;
   const s=stats[t.n]||(stats[t.n]={ok:0,all:0});s.all++;if(ok)s.ok++;if(!t.gen){errs=errs.filter(x=>x!==t.id);if(!ok)errs.push(t.id)}});
  st.p1=p1;st.p2={};store.set(exKey(id),st);const time=v.ms?Math.min(v.ms,st.end-st.start):st.end-st.start;
- exams[id]={score:p1,p1,p2:0,time,date:st.end,custom:!!v.custom,max:maxOf(v.tasks)};save();gameEv('exam',{p1});showResults(id)}
+ exams[id]={score:p1,p1,p2:0,time,date:st.end,custom:!!v.custom,max:maxOf(v.tasks)};save();gameEv('exam',{p1});showResults(id);if(typeof checkAch==='function')checkAch()}
 
 function showResults(id){const v=getVariant(id);const st=examState(id)||{ans:{},p2:{}};if(!v){renderExamTab();return}const box=$('tab-exam');box.dataset.view='res';const tasks=v.tasks;const mx=maxOf(tasks);const full=!v.custom;
  box.innerHTML=`<div class="result"><div><div class="eyebrow">${v.title} · первичные баллы</div><div class="big"><span id="exTotal">0</span> / ${mx.p1+mx.p2}</div></div>${full?`<div><div class="eyebrow">≈ тестовые</div><div class="big red" id="exTest">0</div></div>`:''}${mx.p1?`<div><div class="eyebrow">часть 1</div><div class="big sm">${st.p1||0} / ${mx.p1}</div></div>`:''}${mx.p2?`<div><div class="eyebrow">часть 2</div><div class="big sm"><span id="exP2">0</span> / ${mx.p2}</div></div>`:''}<div><div class="eyebrow">время</div><div class="big sm">${hms((v.ms?Math.min(v.ms,(st.end||Date.now())-st.start):(st.end||Date.now())-st.start))}</div></div>
@@ -217,7 +217,7 @@ function showResults(id){const v=getVariant(id);const st=examState(id)||{ans:{},
   ss.innerHTML=`<span>Баллы за задание ${t.n}:</span><div class="chips">${Array.from({length:m+1},(_,k)=>`<button type="button" class="chip" data-p="${k}" aria-pressed="${(st.p2||{})[i]===k}">${k}</button>`).join('')}</div>`;c.appendChild(ss);
   ss.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const s2=examState(id);s2.p2=s2.p2||{};s2.p2[i]=+b.dataset.p;store.set(exKey(id),s2);ss.querySelectorAll('[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));tot()});$('resP2').appendChild(c)});
  function tot(){const s2=examState(id)||{p2:{}};const p2=Object.values(s2.p2||{}).reduce((a,b)=>a+b,0);if($('exP2'))$('exP2').textContent=p2;$('exTotal').textContent=(s2.p1||0)+p2;if($('exTest'))$('exTest').textContent=toTest((s2.p1||0)+p2);
-  if(exams[id]){const byN={};Object.entries(s2.p2||{}).forEach(([i,p])=>{const t=tasks[+i];if(t)byN[t.n]=p});exams[id].p2=p2;exams[id].score=(s2.p1||0)+p2;exams[id].p2map=byN;save();renderProgress()}}
+  if(exams[id]){const byN={};Object.entries(s2.p2||{}).forEach(([i,p])=>{const t=tasks[+i];if(t)byN[t.n]=p});exams[id].p2=p2;exams[id].score=(s2.p1||0)+p2;exams[id].p2map=byN;save();renderProgress();if(typeof checkAch==='function')checkAch()}}
  tot();
  if(full){const sb=shareBtn('📸 Поделиться',()=>{const sc=+$('exTotal').textContent||0,ts=toTest(sc);return{kicker:v.title+' · пробник ЕГЭ',emoji:ts>=80?'🏆':ts>=60?'💪':'📝',big:ts+' баллов',sub:`${sc} первичных из 32 в пробнике с таймером 3:55`,text:`Написал пробник ЕГЭ по профилю на ${ts} баллов. Проверь себя:`,url:HOME+'?utm_source=exam#trainer'}});box.querySelector('.tfoot').appendChild(sb)}
  $('exBack').onclick=()=>{renderExamTab()};
