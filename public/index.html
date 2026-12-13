@@ -3102,6 +3102,40 @@ function renderAuthor(){const box=$('authorBox');if(!box||!TGM)return;const A=AU
  bindAuthor(box)}
 if(TGM)renderAuthor();
 
+/* ---------- Страницы в Telegram: каждый пункт нижнего меню — отдельный экран ---------- */
+(function(){const H=document.documentElement;if(!H.classList.contains('static'))return;
+ const main=document.getElementById('top');if(!main)return;
+ // какие блоки на какой странице; всё, что не перечислено, попадает на «Главную»
+ const GROUPS={home:['sections','features','ege','lab'],trainer:['trainer'],formulas:['formulas','cards'],game:['game'],author:['author','signup']};
+ const secs=[...main.children].filter(e=>e.tagName==='SECTION');
+ secs.forEach(s=>{s.dataset.page=Object.keys(GROUPS).find(k=>GROUPS[k].includes(s.id))||'home'});
+ const st=document.createElement('style');st.textContent='.static main>section.pg-off{display:none!important}.static .tabbar{justify-content:stretch;padding-left:2px;padding-right:2px}.static .tabbar a{flex:1 1 0;min-width:0;padding:4px 1px;font-size:10px;white-space:nowrap}';document.head.appendChild(st);
+ const tb=document.querySelector('.tabbar');
+ const home=tb&&tb.querySelector('a[href="#sections"]');if(home)home.innerHTML='<span>🏠</span>Главная';
+ const pageOf=el=>{const s=el&&el.closest&&el.closest('main>section');return s?s.dataset.page:null};
+ const BB=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.BackButton;
+ let cur=null;
+ function mark(a){if(!tb)return;tb.querySelectorAll('a').forEach(x=>x.classList.toggle('on',x===a))}
+ function show(p,a){if(p!==cur){cur=p;secs.forEach(s=>s.classList.toggle('pg-off',s.dataset.page!==p));window.scrollTo(0,0);
+   try{window.dispatchEvent(new Event('resize'))}catch(e){}
+   if(BB){try{p==='home'?BB.hide():BB.show()}catch(e){}}}
+  if(tb)mark(a||[...tb.querySelectorAll('a')].find(x=>{const t=document.getElementById(x.getAttribute('href').slice(1));return t&&pageOf(t)===p&&!x.dataset.tabGo&&getComputedStyle(x).display!=='none'})||null)}
+ window.ARS_PAGE=show;
+ // любой переход к блоку из кода (scrollIntoView) сначала открывает его страницу
+ const orig=Element.prototype.scrollIntoView;
+ Element.prototype.scrollIntoView=function(o){const p=pageOf(this);if(p&&p!==cur){show(p);if(this.matches('main>section'))return}
+  return orig.call(this,o)};
+ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
+  const id=a.getAttribute('href').slice(1);
+  if(id==='top'||id===''){e.preventDefault();show('home');return}
+  const el=document.getElementById(id),p=pageOf(el);if(!p)return;
+  e.preventDefault();const was=cur;show(p,tb&&tb.contains(a)?a:null);
+  if(was===p||!el.matches('main>section'))orig.call(el,{block:'start'})});
+ if(BB){try{BB.onClick(()=>show('home'))}catch(e){}}
+ const t0=location.hash&&document.getElementById(location.hash.slice(1));
+ show(pageOf(t0)||'home');
+})();
+
 
 /* =================== ФОРМУЛЫ =================== */
 const FM={'Тригонометрия':[['Основное тождество',T`\sin^2\alpha+\cos^2\alpha=1`],['Тангенс',T`\operatorname{tg}\alpha=\dfrac{\sin\alpha}{\cos\alpha}`],['Синус двойного угла',T`\sin2\alpha=2\sin\alpha\cos\alpha`],['Косинус двойного угла',T`\cos2\alpha=\cos^2\alpha-\sin^2\alpha`],['Связь с тангенсом',T`1+\operatorname{tg}^2\alpha=\dfrac{1}{\cos^2\alpha}`],['sin x = 0',T`x=\pi k`],['cos x = 0',T`x=\dfrac{\pi}{2}+\pi k`],['sin x = a',T`x=(-1)^k\arcsin a+\pi k`],['cos x = a',T`x=\pm\arccos a+2\pi k`]],

@@ -7,7 +7,7 @@ subprocess.run([sys.executable, os.path.join(D, 'bank', 'build_bank.py')], check
 page = open(os.path.join(D, 'src', 'page.html'), encoding='utf-8').read()
 gens = open(os.path.join(D, 'src', 'gens.js'), encoding='utf-8').read()
 gens += '\n' + open(os.path.join(D, 'src', 'gens2.js'), encoding='utf-8').read()
-trainer = '\n'.join(open(os.path.join(D, 'src', f), encoding='utf-8').read() for f in ('trainer.js', 'hints.js', 'extras.js', 'srs.js', 'steps.js', 'labs.js', 'viral.js', 'tg.js', 'theory.js', 'game.js', 'author.js'))
+trainer = '\n'.join(open(os.path.join(D, 'src', f), encoding='utf-8').read() for f in ('trainer.js', 'hints.js', 'extras.js', 'srs.js', 'steps.js', 'labs.js', 'viral.js', 'tg.js', 'theory.js', 'game.js', 'author.js', 'pages.js'))
 # конспекты PDF (собираются отдельно: node theory/make.js)
 _tf = os.path.join(D, 'public', 'theory', 'index.json')
 THEORY = json.load(open(_tf, encoding='utf-8')) if os.path.exists(_tf) else []
