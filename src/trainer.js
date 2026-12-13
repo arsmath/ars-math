@@ -20,9 +20,11 @@ function save(){store.set('ars-stats',stats);store.set('ars-p2',p2s);store.set('
 const gBuy=()=>store.get('ars-game',{})||{};
 const gPro=()=>(gBuy().proUntil||0)>Date.now();
 const varOpen=v=>!!(v.free||(gBuy().vars||[]).includes(v.id));
-const anaLim=()=>{const a=gBuy().ana;return 3+(a&&a.d===new Date().toISOString().slice(0,10)?a.n:0)};
+const anaLim=()=>{const a=gBuy().ana;return 10+(a&&a.d===new Date().toISOString().slice(0,10)?a.n:0)};
 const isPro=()=>!!((typeof ME!=='undefined'&&ME&&ME.premium)||DEMO_PRO||gPro());
-const locked=t=>!t||t.locked||(!t.free&&!t.gen&&!isPro());
+/* бесплатно: первая треть задач каждого номера (не меньше 3) */
+const freeN=n=>Math.max(3,Math.ceil(((BY&&BY[n])||[]).length/3));
+const locked=t=>!t||t.locked||(!t.free&&!t.gen&&!isPro()&&!((t.idx|0)<freeN(t.n)));
 function tex(el){if(window.MathJax&&MathJax.typesetPromise){(MathJax.startup&&MathJax.startup.promise||Promise.resolve()).then(()=>MathJax.typesetPromise([el])).catch(()=>{})}}
 function parse(v){v=v.trim().replace(',','.').replace('−','-');if(!/^-?\d+(\.\d+)?$/.test(v))return null;return+v}
 const plain=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent};
@@ -32,9 +34,10 @@ const toPrice=()=>{document.getElementById(window.ARS_TG?'game':'price').scrollI
 async function loadBank(){
  if(window.BANK_EMBED)BANK=window.BANK_EMBED;
  else{try{const r=await fetch('/api/bank',{credentials:'same-origin'});if(r.ok)BANK=await r.json()}catch(e){}}
+ if(BANK&&BANK.variants)BANK.variants.forEach(v=>{if(v.id==='v2')v.free=true}); // два пробника бесплатно
  if(!BANK){$('tab-num').innerHTML='<p class="muted">Не получилось загрузить задачи. Обнови страницу.</p>';return}
  BY={};BANK.tasks.forEach(t=>(BY[t.n]=BY[t.n]||[]).push(t));
- const total=BANK.tasks.length,free=BANK.tasks.filter(t=>t.free).length;
+ const total=BANK.tasks.length,free=BANK.tasks.filter(t=>t.free||(t.idx|0)<freeN(t.n)).length;
  document.querySelectorAll('.bankN').forEach(e=>e.textContent=total);document.querySelectorAll('.bankFree').forEach(e=>e.textContent=free);
  document.querySelectorAll('.varN').forEach(e=>e.textContent=BANK.variants.length);document.querySelectorAll('.typeN').forEach(e=>e.textContent=Object.values(GT).reduce((s,x)=>s+x.length,0));
  renderNumPicker();openNum(cur.n,cur.i);renderExamTab();renderProgress();renderDaily();if(!loadBank.once){loadBank.once=1;extrasInit()}}
@@ -123,7 +126,7 @@ function renderExamTab(){if(!BANK)return;const box=$('tab-exam');
  const vinfo=v=>{const s=examState(v.id),r=exams[v.id];return s&&!s.done?`идёт, осталось ${hms(s.start+EXAM_MS-Date.now())}`:r?`${r.score} из 32 · ≈${toTest(r.score)} тестовых`:'не начат'};
  if(!BANK.variants.some(v=>v.id===cons.vsel))cons.vsel=(BANK.variants.find(v=>{const s=examState(v.id);return s&&!s.done})||BANK.variants.find(v=>!exams[v.id]&&(varOpen(v)||pro))||BANK.variants[0]).id;
  box.innerHTML=`<div class="cons">
-  <div class="cons-h"><div><div class="eyebrow">Конструктор</div><h3>Собери свой вариант</h3></div>${pro?'':'<span class="pill pro">до 6 задач бесплатно · в PRO без ограничений</span>'}</div>
+  <div class="cons-h"><div><div class="eyebrow">Конструктор</div><h3>Собери свой вариант</h3></div>${pro?'':'<span class="pill pro">до 12 задач бесплатно · в PRO без ограничений</span>'}</div>
   <div class="prow"><span class="eyebrow">Номера · часть 1</span><div class="cchips">${Array.from({length:12},(_,k)=>k+1).map(n=>`<button type="button" class="chip" data-cn="${n}" aria-pressed="${cons.nums.has(n)}" title="${TOP[n]}">${n}</button>`).join('')}</div></div>
   <div class="prow"><span class="eyebrow">Номера · часть 2</span><div class="cchips">${Array.from({length:7},(_,k)=>k+13).map(n=>`<button type="button" class="chip" data-cn="${n}" aria-pressed="${cons.nums.has(n)}" title="${TOP[n]}">${n}</button>`).join('')}</div></div>
   <div class="cons-row">
@@ -141,7 +144,7 @@ function renderExamTab(){if(!BANK)return;const box=$('tab-exam');
   const act=s&&!s.done?'Продолжить':r?'Решить заново':'Начать';
   $('vCard').innerHTML=`<div class="vcard${lk?' lk':''}"><div class="vt"><b>${v.title}</b>${v.free?'<span class="pill done">бесплатно</span>':varOpen(v)?'<span class="pill done">открыт за Σ</span>':pro?'':'<span class="pill pro">PRO</span>'}</div><div class="vs">${r?`Результат: <b>${r.score} из 32</b> · ≈${toTest(r.score)} тестовых`:s&&!s.done?`Идёт · осталось ${hms(s.start+EXAM_MS-Date.now())}`:'Не начат'}</div>
   <div class="ctas">${lk?'<button class="btn sm red" data-pro>Открыть в PRO</button>':`<button class="btn sm${s&&!s.done?' red':''}" data-start="${v.id}">${act}</button>${r?`<button class="btn sm ghost" data-res="${v.id}">Разбор</button>`:''}`}</div></div>`;
-  $('vCard').querySelectorAll('[data-pro]').forEach(b=>b.onclick=()=>paywall('Пробники №2 и дальше доступны в PRO. Пробник №1 бесплатный, а любой другой можно открыть за сигмы в «Наградах».'));
+  $('vCard').querySelectorAll('[data-pro]').forEach(b=>b.onclick=()=>paywall('Пробники №3 и дальше доступны в PRO. Пробники №1 и №2 бесплатные, а любой другой можно открыть за сигмы в «Наградах».'));
   $('vCard').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{const id=b.dataset.start,s=examState(id);if(!s||s.done)store.set(exKey(id),{start:Date.now(),ans:{},done:false});runExam(id)});
   $('vCard').querySelectorAll('[data-res]').forEach(b=>b.onclick=()=>showResults(b.dataset.res))};
  vcard();$('vSel').onchange=e=>{cons.vsel=e.target.value;vcard()};
@@ -153,7 +156,7 @@ function renderExamTab(){if(!BANK)return;const box=$('tab-exam');
  $('cPer').onchange=e=>{cons.per=+e.target.value;sum()};$('cTime').onchange=e=>{cons.time=e.target.value;sum()};
  if($('cCont'))$('cCont').onclick=()=>runExam('custom');if($('cRes'))$('cRes').onclick=()=>showResults('custom');
  $('cGo').onclick=()=>{const nums=[...cons.nums].sort((a,b)=>a-b);if(!nums.length){toast('Выбери хотя бы один номер');return}
-  const total=nums.length*cons.per;if(!pro&&total>6){paywall('Бесплатно — свой вариант до 6 задач. В PRO собирай варианты любого размера из всего банка и бесконечных аналогов.');return}
+  const total=nums.length*cons.per;if(!pro&&total>12){paywall('Бесплатно — свой вариант до 12 задач. В PRO собирай варианты любого размера из всего банка и бесконечных аналогов.');return}
   const tasks=[];let k=0;for(const n of nums){const pool=(BY[n]||[]).filter(t=>!locked(t));const used=new Set();
    for(let i=0;i<cons.per;i++){let t;if(n<=12&&(i>=pool.length||Math.random()<.6)){const g=G[n]();t={id:'cg'+Date.now()+'_'+(k++),n,gen:1,q:g.q,a:g.a,sol:g.s,svg:g.svg}}
     else{const left=pool.filter(x=>!used.has(x.id));if(!left.length)break;t=P(left);used.add(t.id)}tasks.push(t)}}
@@ -164,7 +167,7 @@ function renderExamTab(){if(!BANK)return;const box=$('tab-exam');
 
 let exTimer=null;
 function runExam(id){const v=getVariant(id);const s=examState(id);if(!v||!s){renderExamTab();return}const box=$('tab-exam');box.dataset.view='run';const tasks=v.tasks;
- if(tasks.some(t=>locked(t))){paywall('Этот пробник доступен в PRO.');store.set(exKey(id),null);renderExamTab();return}
+ {const bv=BANK.variants.find(x=>x.id===id);if(!(bv&&varOpen(bv))&&tasks.some(t=>locked(t))){paywall('Этот пробник доступен в PRO.');store.set(exKey(id),null);renderExamTab();return}}
  const mx=maxOf(tasks);
  box.innerHTML=`<div class="exbar" id="exbar"><div><div class="eyebrow">${v.title}</div><b class="clock" id="clock">${v.ms?hms(v.ms):'без таймера'}</b></div><div class="exprog" id="exprog"></div><div class="exact" id="exact"><button class="btn sm red" id="exFinish" type="button">Завершить</button></div></div>
  <div class="exnav${tasks.length>20?' many':''}" id="exnav">${tasks.map((t,i)=>`<a href="#ex_${i}" data-i="${i}" class="${t.n>12?'p2':''}" title="Задание ${t.n}">${t.n}</a>`).join('')}</div><div class="tasks" id="exTasks"></div>
