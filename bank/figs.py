@@ -449,7 +449,7 @@ def solid(q, grp):
             else: dims = (2.8, 1.7, 1.9)
             a, b, c = dims
             prism(S, [(0, 0), (a, 0), (a, b), (0, b)], c, 'ABCD', hidden='D')
-            if re.search(r'диагонал', ql) and not re.search(r'\$[A-Z]', q): F.seg('A', 'C_1', pen=True)
+            if re.search(r'диагонал', ql) and not re.search(r'\$[A-Z]', q): F.seg('A_1', 'C', pen=True)  # не AC_1: в этой проекции она почти параллельна рёбрам AD и B_1C_1 и сливается с ними
             if re.search(r'вписан в куб|сфер|шар', ql):
                 ctr = (a / 2, b / 2, c / 2); r = min(dims) / 2
                 F.circ(S.pr(ctr), r); F.dot(S.pr(ctr))
