@@ -146,6 +146,9 @@ nav a.nl:hover{color:var(--ink)}
 .goalmap div.on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
 .goalmap div.p2{border-style:dashed}
 .goalmap div.p2.on{border-style:solid;background:var(--pen);border-color:var(--pen);color:#fff}
+.goalmap div.half{opacity:.6}
+.gsum{margin-top:12px;font-size:1rem}.gsum b{color:var(--pen)}
+.goals{flex-wrap:wrap}
 @media (max-width:700px){.goalmap{grid-template-columns:repeat(10,1fr)}}
 .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:.8rem;color:var(--muted)}
 .legend i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:6px;border-radius:2px}
@@ -510,13 +513,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section id="ege"><div class="wrap">
   <div class="eyebrow">ЕГЭ по профилю</div>
   <h2 style="margin-top:8px">Какой балл тебе нужен?</h2>
-  <p class="sub">В экзамене 19 заданий. Выбери цель, и мы подсветим номера, которые нужно решать стабильно.</p>
+  <p class="sub">Выбери цель, и мы подсветим номера, которые нужно решать стабильно. Или собери свой набор: тапай по клеткам, во второй части каждый тап добавляет балл.</p>
   <div class="examfacts"><span>часть 1: <b>1–12</b>, краткий ответ</span><span>часть 2: <b>13–19</b>, развёрнутое решение</span><span>максимум <b>32</b> первичных</span><span><b>3 ч 55 мин</b></span></div>
   <div class="goals" role="group" aria-label="Целевой балл">
-    <button data-g="40">40+</button><button data-g="70" aria-pressed="true">70+</button><button data-g="80">80+</button><button data-g="90">90+</button>
+    <button data-g="40">40+</button><button data-g="70" aria-pressed="true">70+</button><button data-g="80">80+</button><button data-g="90">90+ · 14 и 17</button><button data-g="90p">90+ · параметр</button>
   </div>
   <div class="goalmap" id="goalmap"></div>
   <div class="legend"><span><i style="background:var(--ink)"></i>часть 1, 1 балл</span><span><i style="background:var(--pen)"></i>часть 2, балл в углу клетки</span></div>
+  <div class="gsum" id="gsum"></div>
   <p class="goaltext" id="goaltext"></p>
 </div></section>
 
@@ -927,13 +931,20 @@ const SEC=(function(){
  svg.addEventListener('pointerup',()=>drag=false);svg.addEventListener('pointercancel',()=>drag=false);set(60)})();
 
 /* =================== ЦЕЛЬ =================== */
-(function(){const PTS={13:2,14:3,15:2,16:2,17:3,18:4,19:4};
- const G2={40:{on:[1,2,3,4,6,7,8,10],t:'Для 40+ хватит уверенной базы первой части: планиметрия, векторы, стереометрия, вероятность, уравнения, вычисления, производная и текстовые задачи. Главное — не терять баллы на арифметике.'},
- 70:{on:[1,2,3,4,5,6,7,8,9,10,11,12,13,15],t:'Для 70+ нужна вся первая часть без ошибок и задания 13 и 15 из второй. Это реально за учебный год регулярных занятий.'},
- 80:{on:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],t:'Для 80+ добавляются стереометрия 14 (тут помогут 3D-сечения) и экономическая задача 16. Важно аккуратное оформление.'},
- 90:{on:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],t:'Для 90+ нужна почти вся вторая часть, включая планиметрию 17 и параметр 18. Задача 19 на теорию чисел — запас прочности.'}};
- const m=$('goalmap');for(let n=1;n<=19;n++){const d=document.createElement('div');d.innerHTML=n+(PTS[n]?`<small>${PTS[n]}</small>`:'');d.title=n>12?`Часть 2, до ${PTS[n]} баллов`:'Часть 1, 1 балл';if(n>12)d.classList.add('p2');m.appendChild(d)}
- function show(g){[...m.children].forEach((d,i)=>d.classList.toggle('on',G2[g].on.includes(i+1)));$('goaltext').textContent=G2[g].t+' Перевод в тестовые баллы по шкале прошлых лет.';document.querySelectorAll('.goals button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g==g))}
+(function(){const PTS={13:2,14:3,15:2,16:2,17:3,18:4,19:4},P1=[1,2,3,4,5,6,7,8,9,10,11,12];
+ const SC=[0,6,11,17,22,27,34,40,46,52,58,64,70,72,74,76,78,80,82,84,86,88,90,92,94,95,96,97,98,99,100,100,100];
+ const G2={40:{on:{1:1,2:1,3:1,4:1,6:1,7:1,8:1,10:1},t:'Для 40+ хватит уверенной базы первой части: планиметрия, векторы, стереометрия, вероятность, уравнения, вычисления, производная и текстовые задачи. Главное не терять баллы на арифметике.'},
+ 70:{on:{13:2},t:'Для 70+ хватает всей первой части без ошибок и задания 13. Это реально за учебный год регулярных занятий.'},
+ 80:{on:{13:2,15:2,16:2,19:1},t:'Для 80+ к 13 добавь неравенство 15, экономику 16 и пункт «а» в 19 (его часто можно решить подбором). Стереометрию 14 можно пропустить.'},
+ 90:{on:{13:2,14:3,15:2,16:2,17:3},t:'Для 90+ без параметра: вся вторая часть до 17 включительно. Стереометрия 14 и планиметрия 17 дают по 3 балла.'},
+ '90p':{on:{13:2,15:2,16:2,18:4},t:'Для 90+ через параметр: 13, 15, 16 и задача 18 на 4 балла. Геометрию 14 и 17 можно оставить про запас.'}};
+ for(const k of ['70','80','90','90p'])P1.forEach(n=>G2[k].on[n]=1);
+ let cur={};const m=$('goalmap');
+ for(let n=1;n<=19;n++){const d=document.createElement('div');d.dataset.n=n;d.title=n>12?`Часть 2, до ${PTS[n]} баллов. Тапни, чтобы выбрать балл`:'Часть 1, 1 балл. Тапни, чтобы отметить';if(n>12)d.classList.add('p2');d.style.cursor='pointer';
+  d.onclick=()=>{const mx=PTS[n]||1;cur[n]=((cur[n]||0)+1)%(mx+1);paint();$('goaltext').textContent='Свой набор. Тапай по клеткам: часть 1 включается и выключается, во второй части каждый тап добавляет балл.';document.querySelectorAll('.goals button').forEach(b=>b.setAttribute('aria-pressed',false))};m.appendChild(d)}
+ function paint(){let s=0;[...m.children].forEach(d=>{const n=+d.dataset.n,v=cur[n]||0,mx=PTS[n]||1;s+=v;d.classList.toggle('on',v>0);d.classList.toggle('half',v>0&&v<mx);d.innerHTML=n+(PTS[n]?`<small>${v&&v<mx?v+'/'+mx:mx}</small>`:'')});
+  $('gsum').innerHTML=`Первичный балл: <b>${s}</b> из 32 → примерно <b>${SC[s]}</b> тестовых`}
+ function show(g){cur={...G2[g].on};paint();$('goaltext').textContent=G2[g].t+' Перевод в тестовые баллы по шкале прошлых лет.';document.querySelectorAll('.goals button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g==g))}
  document.querySelectorAll('.goals button').forEach(b=>b.onclick=()=>show(b.dataset.g));show(70)})();
 
 %%TRAINER%%
