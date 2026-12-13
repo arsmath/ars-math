@@ -1,0 +1,122 @@
+<!-- n: 18 -->
+<!-- title: Параметры -->
+<!-- kind: full -->
+<!-- file: ege-18-parametry-polnyi.pdf -->
+<style>
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.5mm}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3.5mm}
+.r{border:2px solid var(--ink);border-radius:10px;padding:2.5mm 3mm;background:#fff;box-shadow:3px 3px 0 var(--ink)}
+.r h4{font-size:9.5pt;font-weight:800;text-transform:uppercase;letter-spacing:.02em;margin:0 0 1.5mm}
+.r svg.pic{display:block;width:100%;height:24mm;margin:0 0 1.5mm}
+.r p{font-size:9.5pt;line-height:1.35;margin:0}
+.r .f{font-size:10.5pt;margin-top:1mm}
+.sec{margin:5mm 0 3mm}
+svg.pic text{font-family:Manrope;font-weight:700;font-size:10px;fill:#1b1a3a}
+</style>
+
+
+<section class="page">
+ <h1>Параметры:<br><mark>полная теория</mark></h1>
+ <p class="lead">18 задание стоит 4 балла. Половина задач легко группируется по видам и решается предсказуемо. Задача — научиться решать «классику»: если выпадет нестандартная задача, её мало кто решит.</p>
+
+ <h2 class="sec">Что такое <mark>параметр</mark></h2>
+ <div class="g2">
+  <div class="r"><h4>Определение</h4><p>Параметр — число (чаще всего \(a\)), вместо которого можно подставить любое значение. Решить задачу с параметром — найти все \(a\), при которых выполнено условие задачи.</p></div>
+  <div class="r"><h4>Пример</h4><p>При каких \(a\) уравнение \(\frac{9x^2-a^2}{3x-9-2a}=0\) имеет 2 корня? При \(a=0\) корень один: \(x=0\). При \(a=3\) — два: \(x=\pm1\). Разные \(a\) — разное количество корней.</p></div>
+ </div>
+
+ <h2 class="sec">Графики: <mark>за что отвечают числа</mark></h2>
+ <div class="g3">
+  <div class="r"><h4>Прямая \(y=kx+b\)</h4><p>\(k=\mathrm{tg}\,\alpha\) — наклон. \(b\) — точка пересечения с \(Oy\). Строим по двум точкам или от \((0;b)\) с наклоном \(k\).</p></div>
+  <div class="r"><h4>Парабола \(y=ax^2+bx+c\)</h4><p>\(a\) — ветви и «ширина». \(x_0=-\frac b{2a}\) — вершина. \(c\) — пересечение с \(Oy\). \(D\) — число точек на \(Ox\).</p></div>
+  <div class="r"><h4>Окружность</h4><p>\((x-x_0)^2+(y-y_0)^2=R^2\). Выделяем полные квадраты. \(R=0\) — точка, \(R^2\lt 0\) — пусто.</p></div>
+  <div class="r"><h4>Гипербола \(y=\frac kx+b\)</h4><p>\(k\gt 0\) — I и III четверти, \(k\lt 0\) — II и IV. \(|k|\) — удалённость веток от осей. \(b\) — горизонтальная асимптота.</p></div>
+  <div class="r"><h4>Корень и полуокружность</h4><p>\(y=\pm\sqrt{\pm x}\) — четыре «половинки параболы». \(y=\sqrt{R^2-(x-x_0)^2}\) — верхняя полуокружность.</p></div>
+  <div class="r"><h4>Модуль</h4><p>\(y=|x-a|+b\) — уголок с вершиной \((a;b)\). \(|y|=f(x)\) — отражаем \(f\ge0\) вниз. \(f(|x|)\) — отражаем правую часть влево.</p></div>
+ </div>
+ <div class="card tape" style="margin-top:4mm"><p><b>Области.</b> \(y\gt f(x)\) — выше графика, \(y\lt f(x)\) — ниже (граница пунктиром при строгом знаке). \((x-x_0)^2+(y-y_0)^2\le R^2\) — круг, \(\ge\) — снаружи.</p></div>
+</section>
+
+<section class="page">
+ <h2>Семейства <mark>и касание</mark></h2>
+ <div class="g2" style="margin-top:4mm;align-items:start">
+  <div class="card"><svg  viewBox="0 0 220 165" style="width:100%;height:auto;display:block">
+<line x1="8" y1="110" x2="212" y2="110" stroke="#bbb" stroke-width=".8"/><line x1="110" y1="4" x2="110" y2="135" stroke="#bbb" stroke-width=".8"/>
+<line x1="20.0" y1="218.0" x2="200.0" y2="38.0" stroke="#aaa" stroke-width="1.2" stroke-dasharray="4 3"/><line x1="20.0" y1="38.0" x2="200.0" y2="218.0" stroke="#aaa" stroke-width="1.2" stroke-dasharray="4 3"/><line x1="104.6" y1="146.9" x2="144.2" y2="8.3" stroke="#777" stroke-width="1.2"/>
+<line x1="102.8" y1="142.4" x2="158.6" y2="30.8" stroke="#e0b400" stroke-width="2.2"/><line x1="61.4" y1="30.8" x2="117.2" y2="142.4" stroke="#e0b400" stroke-width="2.2"/>
+<polyline points="66.8,6.3 70.4,22.9 74.0,38.0 77.6,51.7 81.2,63.9 84.8,74.7 88.4,84.1 92.0,92.0 95.6,98.5 99.2,103.5 102.8,107.1 106.4,109.3 110.0,110.0 113.6,109.3 117.2,107.1 120.8,103.5 124.4,98.5 128.0,92.0 131.6,84.1 135.2,74.7 138.8,63.9 142.4,51.7 146.0,38.0 149.6,22.9 153.2,6.3" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="110" cy="128" r="3" fill="#111"/><circle cx="128" cy="92" r="2.8" fill="#e0b400"/><circle cx="92" cy="92" r="2.8" fill="#e0b400"/>
+<text x="116" y="134" font-size="10">P</text><text x="172" y="46" font-size="10">y=x²</text>
+<line x1="6" y1="150" x2="22" y2="150" stroke="#e0b400" stroke-width="2.2"/><text x="25" y="153" font-size="9">касание</text>
+<line x1="82" y1="150" x2="98" y2="150" stroke="#777" stroke-width="1.2"/><text x="101" y="153" font-size="9">2 точки</text>
+<line x1="150" y1="150" x2="166" y2="150" stroke="#aaa" stroke-width="1.2" stroke-dasharray="4 3"/><text x="169" y="153" font-size="9">нет</text>
+</svg><p style="font-size:9pt;margin-top:1mm">Прямые \(y=kx-1\) вращаются вокруг \(P(0;-1)\). Касание: \(x^2-kx+1=0\), \(D=k^2-4=0\), \(k=\pm2\). При \(|k|\gt 2\) — две точки, при \(|k|\lt 2\) — ни одной.</p></div>
+  <div class="r"><h4>Как \(a\) двигает график</h4><p>\(y=f(x-a)\) — сдвиг вправо на \(a\).<br>\(y=f(x)+a\) — сдвиг вверх.<br>\(y=a(x-2)+3\) — прямые через \((2;3)\).<br>\(y=-x+a\) — параллельные прямые.<br>\(y=|x-a|\) — уголок едет по \(Ox\).<br>\((x-a)^2+y^2=4\) — окружность едет по \(Ox\).<br>\(x^2+y^2=a^2\) — меняется радиус.</p></div>
+ </div>
+
+ <h2 class="sec">Касание: <mark>два способа</mark></h2>
+ <div class="g2">
+  <div class="r"><h4>Через \(D=0\)</h4><p>Прямая \(y=-x+4a-1\) и парабола \(y=-x^2+4x+5\):</p><p class="f">\(x^2-5x+4a-6=0\)</p><p class="f">\(D=49-16a=0,\ a=\frac{49}{16}\)</p></div>
+  <div class="r"><h4>Через производную</h4><p>В точке касания \(x_0\): \(f'(x_0)=k\) и \(f(x_0)=kx_0+b\). Удобно, когда приравнивание даёт не квадратное уравнение.</p></div>
+  <div class="r"><h4>Прямая и гипербола</h4><p>\(y=a(3-x)\) и \(y=\frac5{x+2}\): \(ax^2-ax-6a+5=0\), \(D=25a^2-20a=0\), \(a=\frac45\) (\(a\ne0\)).</p></div>
+  <div class="r"><h4>Касается ли?</h4><p>Подставляем \(a\) и решаем систему. Одна общая точка ещё не значит касание: проверяем, что \(D=0\) или совпадают производные.</p></div>
+ </div>
+ <div class="card tape" style="margin-top:4mm"><p><b>Расстояние от точки до прямой</b> \(Ax+By+C=0\): \(d=\frac{|Ax_0+By_0+C|}{\sqrt{A^2+B^2}}\). Пользоваться можно, я обычно обхожусь без неё.</p></div>
+</section>
+
+<section class="page">
+ <h2>Типовые <mark>приёмы</mark></h2>
+ <div class="g2" style="margin-top:4mm;gap:4.5mm">
+  <div class="card"><h3>Дробь = 0 (18.2)</h3><p>\(\frac{x^3+x^2-9a^2x-2x+a}{x^3-9a^2x}=1\), ровно один корень.</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(x^2-2x+a=0\), \(x\ne0,\ x\ne\pm3a\).</span></li><li><b>2.</b><span>\(D=0\): \(a=1\).</span></li><li><b>3.</b><span>Корень в запрещённой точке: \(x=0\Rightarrow a=0\); \(x=3a\Rightarrow a=\frac59\); \(x=-3a\Rightarrow a=-\frac79\).</span></li></ol><span class="ans">\(\left\{-\frac79;0;\frac59;1\right\}\)</span></div>
+  <div class="card"><h3>\(A^2=B^2\) (18.9)</h3><p>\((2x+\ln(x+2a))^2=\)<br>\(=(2x-\ln(x+2a))^2\), один корень на \([0;1]\).</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(8x\ln(x+2a)=0\): \(x=0\) (при \(a\gt 0\)) или \(x=1-2a\).</span></li><li><b>2.</b><span>\(1-2a\in[0;1]\iff a\in\left[0;\frac12\right]\); при \(a=\frac12\) корни совпадают.</span></li></ol><span class="ans">\(\{0\}\cup\left[\frac12;+\infty\right)\)</span></div>
+  <div class="card"><h3>Иррациональное (18.13)</h3><p>\(\sqrt{15x^2+6ax+9}=x^2+ax+3\), ровно три корня.</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>Квадрат: \(x^2\left((x+a)^2-9\right)=0\), корни \(0,\ 3-a,\ -3-a\).</span></li><li><b>2.</b><span>\(g\ge0\): \(12-3a\ge0\), \(3a+12\ge0\). Различны: \(a\ne\pm3\).</span></li></ol><span class="ans">\([-4;-3)\cup(-3;3)\cup(3;4]\)</span></div>
+  <div class="card"><h3>Чётность (18.14)</h3><p>\(x^2+(a+7)^2=\)<br>\(=|x-7-a|+|x+a+7|\), единственный корень.</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(x\to-x\) не меняет уравнение — корень \(x=0\): \(|a+7|\in\{0;2\}\).</span></li><li><b>2.</b><span>Проверка: \(a=-7\) даёт \(x^2=2|x|\) — три корня; \(a=-5,-9\) подходят.</span></li></ol><span class="ans">\(\{-9;-5\}\)</span></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Графические <mark>разборы</mark></h2>
+ <div class="g2" style="margin-top:4mm;gap:4.5mm">
+  <div class="card"><h3>18.5. Две параболы</h3><p>\(x+y=a,\ |y|=|x^2+2x|\), ровно два решения.</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(|a-x|=|x^2+2x|\): \(x^2+3x-a=0\) или \(x^2+x+a=0\).</span></li><li><b>2.</b><span>\(D_1=9+4a\), \(D_2=1-4a\). Вместе дают 4 корня при \(-\frac94\lt a\lt \frac14\) (3 при \(a=0,-2\) — общий корень).</span></li></ol><span class="ans">\(\left(-\infty;-\frac94\right)\cup\left(\frac14;+\infty\right)\)</span></div>
+  <div class="card"><h3>18.3. Прямая и параболы</h3><p>\(y=4x+a,\ 2|y|=x^2-4x\), ровно два решения.</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(y=\pm\frac{x^2-4x}2\) при \(x\notin(0;4)\).</span></li><li><b>2.</b><span>Границы: касания \(a=-18\), \(a=2\); через \((0;0)\) и \((4;0)\): \(a=0\), \(a=-16\).</span></li></ol><span class="ans">\((-\infty;-18)\cup(-16;0)\cup(2;+\infty)\)</span></div>
+  <div class="card"><h3>18.17. Замена</h3><p>\(a\left(x+\frac9x\right)^2-2\left(x+\frac9x\right)-\)<br>\(-49a+14=0\), два корня.</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(t=x+\frac9x\), \(|t|\ge6\); \(|t|\gt 6\) — два \(x\), \(t=\pm6\) — один.</span></li><li><b>2.</b><span>\((t-7)(at+7a-2)=0\). \(t=7\) уже даёт два корня, второй \(t\) должен быть \(|t|\lt 6\) или \(7\).</span></li></ol><span class="ans">\(\{0;\frac17\}\cup\left(\frac2{13};2\right)\)</span></div>
+  <div class="card"><h3>18.18. Кусочная функция</h3><p>\(f^2+(a+2)f+1=0\), \(f=5x+|x-a^2|-4|x+1|-a^2\).</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(f\) растёт, кроме отрезка \([-1;a^2]\), где \(f=-4\).</span></li><li><b>2.</b><span>Нужны два разных \(t\ne-4\): \(a\lt -4\) или \(a\gt 0\), и \(a\ne\frac94\).</span></li></ol><span class="ans">\((-\infty;-4)\cup\left(0;\frac94\right)\cup\left(\frac94;+\infty\right)\)</span></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Частые <mark>вопросы</mark></h2>
+ <div class="g2" style="margin-top:3mm">
+  <div class="r"><h4>Расписывать нахождение \(a\)?</h4><p>Да. Каждое граничное значение \(a\) нужно получить вычислением.</p></div>
+  <div class="r"><h4>Координаты точек — по чертежу?</h4><p>Нет. Точки пересечения и касания находим математически, а не «видим».</p></div>
+  <div class="r"><h4>Касание — на глаз?</h4><p>Нет. Через \(D=0\) или производную.</p></div>
+  <div class="r"><h4>Только ответ без пояснений?</h4><p>Нужно объяснить, почему промежутки именно такие: сколько решений на каждом.</p></div>
+ </div>
+
+ <h2 class="sec">Проверь <mark>себя</mark></h2>
+ <ol class="steps tasks" style="gap:2.5mm">
+  <li><b>1.</b><span>При каких \(a\) уравнение \(x^2-4x+a=0\) имеет два различных корня?</span></li>
+  <li><b>2.</b><span>При каких \(k\) прямая \(y=kx\) касается параболы \(y=x^2+1\)?</span></li>
+  <li><b>3.</b><span>При каких \(a\) уравнение \(\frac{x-a}{x-2}=0\) имеет корень?</span></li>
+  <li><b>4.</b><span>При каких \(a\) окружность \(x^2+y^2=a^2\) и прямая \(y=2\) имеют одну общую точку?</span></li>
+  <li><b>5.</b><span>При каких \(a\) уравнение \(\frac{x^2-a^2}{x-1}=0\) имеет ровно один корень?</span></li>
+ </ol>
+ <p style="margin-top:3mm;font-size:9pt;color:var(--muted)"><b style="color:var(--ink)">Ответы:</b> 1) \(a\lt 4\) &nbsp; 2) \(k=\pm2\) &nbsp; 3) \(a\ne2\) &nbsp; 4) \(a=\pm2\) &nbsp; 5) \(a\in\{-1;0;1\}\)</p>
+
+  <div class="card yel" style="margin-top:6mm;display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center">
+  <div>
+   <h3 style="font-size:14pt">Подпишись на мой Telegram-канал</h3>
+   <p>Там выходят разборы заданий ЕГЭ, новые конспекты и много полезных материалов. А если хочешь заниматься со мной, записывайся на пробное занятие.</p>
+  </div>
+  <div style="text-align:right;line-height:1.25"><p class="hand" style="color:var(--ink);font-size:15pt">канал</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/arsmath" style="color:inherit;text-decoration:none">t.me/arsmath</a></p><p class="hand" style="color:var(--ink);font-size:15pt;margin-top:1.5mm">запись на занятия</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/snmbound" style="color:inherit;text-decoration:none">t.me/snmbound</a></p></div>
+ </div>
+
+</section>

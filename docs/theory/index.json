@@ -270,5 +270,21 @@
   "pages": 3,
   "kb": 451,
   "kind": "konspekt"
+ },
+ {
+  "n": 18,
+  "title": "Параметры",
+  "file": "ege-18-parametry-polnyi.pdf",
+  "pages": 5,
+  "kb": 765,
+  "kind": "full"
+ },
+ {
+  "n": 18,
+  "title": "Параметры",
+  "file": "ege-18-parametry.pdf",
+  "pages": 3,
+  "kb": 505,
+  "kind": "konspekt"
  }
 ]

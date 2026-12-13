@@ -1,0 +1,80 @@
+<!-- n: 18 -->
+<!-- title: Параметры -->
+<!-- file: ege-18-parametry.pdf -->
+
+<section class="page">
+ <h1>Задание 18:<br><mark>параметры</mark></h1>
+ <p class="hand" style="position:absolute;right:20mm;top:31mm;transform:rotate(-4deg);text-align:right">4 балла,<br>половина — графически ↘</p>
+ <p class="lead">Параметр \(a\) — это число, вместо которого можно подставить любое значение. Решить задачу с параметром — найти все \(a\), при которых выполнено условие. Половина задач легко группируется по видам и решается предсказуемо.</p>
+
+ <h2 style="margin-top:4mm">Графики, <mark>которые нужно знать</mark></h2>
+ <div class="card"><table class="cheat tight">
+  <tr><td>\(y=kx+b\): \(k\) — наклон, \(b\) — пересечение с \(Oy\)</td><td>прямая</td></tr>
+  <tr><td>\(y=ax^2+bx+c\): \(x_0=-\frac b{2a}\), \(c\) — пересечение с \(Oy\), \(D\) — число нулей</td><td>парабола</td></tr>
+  <tr><td>\((x-x_0)^2+(y-y_0)^2=R^2\); при \(R=0\) — точка</td><td>окружность</td></tr>
+  <tr><td>\(y=\frac kx+b\): \(k\) — четверти, \(b\) — сдвиг асимптоты</td><td>гипербола</td></tr>
+  <tr><td>\(y=\sqrt{R^2-(x-x_0)^2}\) — верхняя половина круга</td><td>полуокружность</td></tr>
+  <tr><td>\(y=|x-a|+b\) — уголок с вершиной \((a;b)\)</td><td>модуль</td></tr>
+  <tr><td>\(y\ge f(x)\) — всё выше графика, \((x-x_0)^2+(y-y_0)^2\le R^2\) — круг</td><td>области</td></tr>
+ </table></div>
+
+ <h2 style="margin-top:4mm">Алгоритм <mark>графического метода</mark></h2>
+ <ol class="steps" style="gap:1.5mm">
+  <li><b>1.</b><span>Преобразуй уравнения так, чтобы одно не содержало \(a\) (его рисуем один раз), а другое было семейством: прямые, уголки, окружности.</span></li>
+  <li><b>2.</b><span>Пойми, как \(a\) двигает семейство: сдвиг, поворот вокруг точки, изменение радиуса.</span></li>
+  <li><b>3.</b><span>Найди граничные положения (через «углы», концы, касание) и вычисли их, а не «на глаз».</span></li>
+  <li><b>4.</b><span>Объясни, почему ответ состоит именно из этих промежутков: перечисли, сколько решений в каждом.</span></li>
+ </ol>
+</section>
+
+<section class="page">
+ <h2>Касание <mark>и семейства</mark></h2>
+ <div class="grid2" style="gap:3.5mm;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start">
+  <div class="card"><svg  viewBox="0 0 220 165" style="width:100%;height:auto;display:block">
+<line x1="8" y1="110" x2="212" y2="110" stroke="#bbb" stroke-width=".8"/><line x1="110" y1="4" x2="110" y2="135" stroke="#bbb" stroke-width=".8"/>
+<line x1="20.0" y1="218.0" x2="200.0" y2="38.0" stroke="#aaa" stroke-width="1.2" stroke-dasharray="4 3"/><line x1="20.0" y1="38.0" x2="200.0" y2="218.0" stroke="#aaa" stroke-width="1.2" stroke-dasharray="4 3"/><line x1="104.6" y1="146.9" x2="144.2" y2="8.3" stroke="#777" stroke-width="1.2"/>
+<line x1="102.8" y1="142.4" x2="158.6" y2="30.8" stroke="#e0b400" stroke-width="2.2"/><line x1="61.4" y1="30.8" x2="117.2" y2="142.4" stroke="#e0b400" stroke-width="2.2"/>
+<polyline points="66.8,6.3 70.4,22.9 74.0,38.0 77.6,51.7 81.2,63.9 84.8,74.7 88.4,84.1 92.0,92.0 95.6,98.5 99.2,103.5 102.8,107.1 106.4,109.3 110.0,110.0 113.6,109.3 117.2,107.1 120.8,103.5 124.4,98.5 128.0,92.0 131.6,84.1 135.2,74.7 138.8,63.9 142.4,51.7 146.0,38.0 149.6,22.9 153.2,6.3" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="110" cy="128" r="3" fill="#111"/><circle cx="128" cy="92" r="2.8" fill="#e0b400"/><circle cx="92" cy="92" r="2.8" fill="#e0b400"/>
+<text x="116" y="134" font-size="10">P</text><text x="172" y="46" font-size="10">y=x²</text>
+<line x1="6" y1="150" x2="22" y2="150" stroke="#e0b400" stroke-width="2.2"/><text x="25" y="153" font-size="9">касание</text>
+<line x1="82" y1="150" x2="98" y2="150" stroke="#777" stroke-width="1.2"/><text x="101" y="153" font-size="9">2 точки</text>
+<line x1="150" y1="150" x2="166" y2="150" stroke="#aaa" stroke-width="1.2" stroke-dasharray="4 3"/><text x="169" y="153" font-size="9">нет</text>
+</svg><p class="small" style="margin-top:1mm">Прямые \(y=kx-1\) вращаются вокруг \(P\). Граница — касание: \(x^2-kx+1=0\), \(D=k^2-4=0\), \(k=\pm2\).</p></div>
+  <div>
+   <div class="card"><h3>Касание: два способа</h3><p class="small"><b>Через \(D=0\)</b>: приравниваем, получаем квадратное уравнение.<br><b>Через производную</b>: \(f'(x_0)=k\) и \(f(x_0)=kx_0+b\).</p></div>
+   <div class="card" style="margin-top:3.5mm"><h3>Сдвиги</h3><p class="small">\(y=f(x-a)\) — вправо на \(a\); \(y=f(x)+a\) — вверх. \(y=a(x-2)+3\) — прямые через \((2;3)\). \((x-a)^2+y^2=4\) — окружность едет по \(Ox\).</p></div>
+  </div>
+ </div>
+
+ <h2 style="margin-top:4mm">Типовые <mark>приёмы</mark></h2>
+ <div class="grid2" style="gap:3.5mm;grid-template-columns:repeat(2,minmax(0,1fr))">
+  <div class="card"><h3>Дробь = 0</h3><p class="small">Числитель \(=0\), знаменатель \(\ne0\). Отдельно ищем \(a\), при которых корень числителя попадает в ноль знаменателя.</p></div>
+  <div class="card"><h3>\(A^2=B^2\)</h3><p class="small">\((A-B)(A+B)=0\) — разваливается на два простых уравнения. Следим за ОДЗ и совпадением корней.</p></div>
+  <div class="card"><h3>Иррациональные</h3><p class="small">\(\sqrt f=g\iff f=g^2,\ g\ge0\). После возведения корни часто находятся явно — проверяем условие \(g\ge0\).</p></div>
+  <div class="card"><h3>Чётность</h3><p class="small">Если \(x\to-x\) не меняет уравнение, корни парные. Единственный корень — только \(x=0\). Найденные \(a\) обязательно проверяем.</p></div>
+ </div>
+
+ <div class="card yel" style="position:absolute;left:16mm;right:17mm;bottom:22mm;display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center">
+  <div>
+   <h3 style="font-size:14pt">Подпишись на мой Telegram-канал</h3>
+   <p>Там выходят разборы заданий ЕГЭ, новые конспекты и много полезных материалов. А если хочешь заниматься со мной, записывайся на пробное занятие.</p>
+  </div>
+  <div style="text-align:right;line-height:1.25"><p class="hand" style="color:var(--ink);font-size:15pt">канал</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/arsmath" style="color:inherit;text-decoration:none">t.me/arsmath</a></p><p class="hand" style="color:var(--ink);font-size:15pt;margin-top:1.5mm">запись на занятия</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/snmbound" style="color:inherit;text-decoration:none">t.me/snmbound</a></p></div>
+ </div>
+
+</section>
+
+<section class="page">
+ <h2>Проверь <mark>себя</mark></h2>
+ <ol class="steps tasks" style="gap:5mm">
+  <li><b>1.</b><span>При каких \(a\) уравнение \(x^2-4x+a=0\) имеет два различных корня?</span></li>
+  <li><b>2.</b><span>При каких \(k\) прямая \(y=kx\) касается параболы \(y=x^2+1\)?</span></li>
+  <li><b>3.</b><span>При каких \(a\) уравнение \(\frac{x-a}{x-2}=0\) имеет корень?</span></li>
+  <li><b>4.</b><span>При каких \(a\) окружность \(x^2+y^2=a^2\) и прямая \(y=2\) имеют ровно одну общую точку?</span></li>
+  <li><b>5.</b><span>При каких \(a\) уравнение \(x^2+a^2=2|x|+1\) может иметь единственный корень? Проверьте найденные \(a\).</span></li>
+ </ol>
+ <div style="position:absolute;left:16mm;right:16mm;bottom:17mm;font-size:9pt;color:var(--muted);line-height:1.6">
+  <b style="color:var(--ink)">Ответы:</b> 1) \(a\lt 4\) &nbsp; 2) \(k=\pm2\) &nbsp; 3) \(a\ne2\) &nbsp; 4) \(a=\pm2\) &nbsp; 5) \(a=\pm1\) дают \(x^2=2|x|\) — три корня, так что таких \(a\) нет
+ </div>
+</section>
