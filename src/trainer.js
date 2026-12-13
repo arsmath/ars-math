@@ -236,7 +236,7 @@ function renderProgress(){const box=$('tab-prog');if(!box)return;
    <div class="pcard"><h3>История пробников</h3>${hist||'<p class="muted">Ещё не было. Попробуй бесплатный Пробник №1.</p>'}</div>
    ${ME?`<div class="pcard"><h3>Аккаунт</h3><p class="muted">Ты вошёл как <b>${esc(ME.name||'Ученик')}</b>. Удаление аккаунта сотрёт прогресс, статистику и подписки на уведомления. Отменить это нельзя.</p><button class="btn sm ghost" type="button" id="delAcc">Удалить аккаунт</button></div>`:''}
    <div class="pcard"><h3>Готовиться вместе веселее</h3>${ONLINE?`<p class="muted">Позови друга по личной ссылке: ему — ${(CONF.ref||{}).friendDays||7} дней PRO, тебе — ${(CONF.ref||{}).rewardDays||30} дней после его первой оплаты.</p><button class="btn sm red" type="button" data-toref>Пригласить друга</button>`:'<p class="muted">Вызови друга на дуэль: 5 одинаковых задач, побеждает тот, кто решит больше и быстрее.</p><button class="btn sm red" type="button" data-toduel>Вызвать на дуэль</button>'}</div>
-  </div></div><div class="pgrid2"><div id="achBox"></div><div id="schoolBox"></div></div>`;
+  </div></div><div id="schoolBox"></div>`;
  renderAch();renderSchools();
  box.querySelectorAll('[data-topro]').forEach(b=>b.onclick=toPrice);
  if($('delAcc'))$('delAcc').onclick=async e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Точно удалить? Нажми ещё раз';b.classList.add('red');setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Удалить аккаунт';b.classList.remove('red')}},5000);return}

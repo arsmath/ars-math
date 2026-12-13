@@ -173,5 +173,5 @@ if(TGM){const fresh=gLoad();gFreeze();
  chipUpd();
  $('coinChip').onclick=()=>$('game').scrollIntoView({behavior:reduce?'auto':'smooth'});
  // реклама автора под тренажёром
- const tr=$('trainer');if(tr){const ad=document.createElement('div');ad.className='wrap';ad.innerHTML=authorAd();tr.after(ad);bindAuthor(ad)}
+ const tr=$('trainer');if(tr){const ad=document.createElement('div');ad.style.marginTop='18px';ad.innerHTML=authorAd();(tr.querySelector('.wrap')||tr).appendChild(ad);bindAuthor(ad)}
  renderGame()}
