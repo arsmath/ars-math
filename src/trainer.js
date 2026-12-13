@@ -20,7 +20,7 @@ function save(){store.set('ars-stats',stats);store.set('ars-p2',p2s);store.set('
 const gBuy=()=>store.get('ars-game',{})||{};
 const gPro=()=>(gBuy().proUntil||0)>Date.now();
 const varOpen=v=>!!(v.free||(gBuy().vars||[]).includes(v.id));
-const anaLim=()=>{const a=gBuy().ana;return 10+(a&&a.d===new Date().toISOString().slice(0,10)?a.n:0)};
+const anaLim=()=>{const a=gBuy().ana;return 10+(a&&a.d===dayStr()?a.n:0)};
 const isPro=()=>!!((typeof ME!=='undefined'&&ME&&ME.premium)||DEMO_PRO||gPro());
 /* бесплатно: первая треть задач каждого номера (не меньше 3) */
 const freeN=n=>Math.max(3,Math.ceil(((BY&&BY[n])||[]).length/3));
@@ -95,7 +95,7 @@ function revealP2(d,t,record){if(d.dataset.done)return;d.dataset.done=1;const mx
  tex(sol)}
 
 /* ---------- по номерам ---------- */
-let cur={n:1,i:0},streak=0,analogsToday=()=>store.get('ars-an-'+new Date().toISOString().slice(0,10),0);
+let cur={n:1,i:0},streak=0,analogsToday=()=>store.get('ars-an-'+dayStr(),0);
 function renderNumPicker(){const mk=(a,b)=>{let h='';for(let n=a;n<=b;n++){const s=stats[n],q=p2s[n];const pct=n<=12?(s&&s.all?Math.round(s.ok/s.all*100):0):(q&&q.max?Math.round(q.sum/q.max*100):0);
   h+=`<button type="button" class="nb" data-n="${n}" aria-pressed="${n===cur.n}" title="${TOP[n]}"><b>${n}</b><small>${TOP[n]}</small><i style="width:${pct}%"></i></button>`}return h};
  $('numPick').innerHTML=`<div class="prow"><span class="eyebrow">Часть 1 · краткий ответ</span><div class="nbs">${mk(1,12)}</div></div><div class="prow"><span class="eyebrow">Часть 2 · развёрнутое решение</span><div class="nbs p2">${mk(13,19)}</div></div>`;
@@ -111,7 +111,7 @@ function openNum(n,i){if(!BANK)return;cur={n,i};const list=BY[n]||[];const fr=li
  $('numFoot').innerHTML=`<button class="btn ghost sm" id="prevT" type="button" ${i===0?'disabled':''}>← Назад</button><button class="btn sm" id="nextT" type="button" ${i>=list.length-1?'disabled':''}>Следующая →</button>${an?`<button class="btn sm red" id="anT" type="button">Аналог · ${left}</button>`:''}${n===13||n===15?'<button class="btn sm red" id="stepT" type="button">🪜 Решить по шагам</button>':''}`;
  if($('stepT'))$('stepT').onclick=()=>{$('numHead').querySelectorAll('.dot').forEach(b=>b.setAttribute('aria-pressed','false'));stepTrainer(n,$('numTask'));$('numTask').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})};
  $('prevT').onclick=()=>openNum(n,i-1);$('nextT').onclick=()=>openNum(n,i+1);
- if(an)$('anT').onclick=()=>{if(!isPro()){const u=analogsToday();if(u>=anaLim()){paywall('Аналоги на сегодня закончились. В «Наградах» можно купить ещё 5 за сигмы, а в PRO аналогов сколько угодно.');return}store.set('ars-an-'+new Date().toISOString().slice(0,10),u+1)}
+ if(an)$('anT').onclick=()=>{if(!isPro()){const u=analogsToday();if(u>=anaLim()){paywall('Аналоги на сегодня закончились. В «Наградах» можно купить ещё 5 за сигмы, а в PRO аналогов сколько угодно.');return}store.set('ars-an-'+dayStr(),u+1)}
   const g=G[n]();const t2={id:'g'+Date.now(),n,gen:1,type:g.type,q:g.q,a:g.a,sol:g.s,svg:g.svg};$('numTask').innerHTML='';$('numTask').appendChild(taskCard(t2));$('numHead').querySelectorAll('.dot').forEach(b=>b.setAttribute('aria-pressed','false'));
   $('anT').textContent='Аналог · '+(isPro()?'∞':Math.max(0,anaLim()-analogsToday()))};
  updStat()}
@@ -163,7 +163,7 @@ function renderExamTab(){if(!BANK)return;const box=$('tab-exam');
   $('vCard').querySelectorAll('[data-res]').forEach(b=>b.onclick=()=>showResults(b.dataset.res))};
  vcard();$('vSel').onchange=e=>{cons.vsel=e.target.value;vcard()};
  const est=()=>{const ts=[...cons.nums].reduce((a,n)=>a+cons.per*(n<=12?6:25),0);return Math.min(ts*60000,EXAM_MS)};   // не дольше настоящего экзамена
- const sum=()=>{const n=cons.nums.size*cons.per;const tm=cons.time==='auto'?est():+cons.time;$('cSum').textContent=n?`${n} ${n%10===1&&n%100!==11?'задача':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'задачи':'задач'} · ${tm?'таймер '+dur(tm):'без таймера'}${!pro&&n>6?' · бесплатно до 6 задач':''}`:'Выбери хотя бы один номер'};
+ const sum=()=>{const n=cons.nums.size*cons.per;const tm=cons.time==='auto'?est():+cons.time;$('cSum').textContent=n?`${n} ${n%10===1&&n%100!==11?'задача':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'задачи':'задач'} · ${tm?'таймер '+dur(tm):'без таймера'}${!pro&&n>12?' · бесплатно до 12 задач':''}`:'Выбери хотя бы один номер'};
  box.querySelectorAll('[data-cn]').forEach(b=>b.onclick=()=>{const n=+b.dataset.cn;cons.nums.has(n)?cons.nums.delete(n):cons.nums.add(n);b.setAttribute('aria-pressed',cons.nums.has(n));sum()});
  box.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const q=b.dataset.q;cons.nums=new Set(q==='p1'?Array.from({length:12},(_,k)=>k+1):q==='p2'?Array.from({length:7},(_,k)=>k+13):q==='all'?Array.from({length:19},(_,k)=>k+1):[]);
   box.querySelectorAll('[data-cn]').forEach(x=>x.setAttribute('aria-pressed',cons.nums.has(+x.dataset.cn)));sum()});

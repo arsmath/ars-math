@@ -127,7 +127,7 @@ function renderGame(){const box=$('gameHub');if(!box||!GS)return;const D=gDay(),
  if($('gCh'))$('gCh').onclick=()=>{gOpen('https://t.me/'+GAME_CFG.channel);GS.ch=1;gSave();setTimeout(renderGame,600)};
  if($('gChOk'))$('gChOk').onclick=()=>{if(SUBGATE){SUBGATE.recheck();return}GS.ch=2;gSave();gAdd(R.channel,'подписка на канал')};
  box.querySelectorAll('[data-buy]').forEach(btn=>btn.onclick=()=>{const it=SHOP.find(x=>x[0]===btn.dataset.buy);if(GS.bal<it[4]){toast(`Не хватает ${it[4]-GS.bal} Σ. Решай задачи и выполняй задания!`);return}
-  const id=it[0],day=new Date().toISOString().slice(0,10);
+  const id=it[0],day=dayStr();
   if(id==='var'){const v=typeof BANK!=='undefined'&&BANK&&BANK.variants.find(v=>!varOpen(v));if(!v){toast('Все пробники уже открыты');return}GS.vars=(GS.vars||[]).concat(v.id);GS.bal-=it[4];gSave();chipUpd();toast(`📝 Открыт ${v.title}. Он в разделе «Пробники»`);renderGame();return}
   if(id==='pro1'||id==='pro7'){GS.proUntil=Math.max(Date.now(),GS.proUntil||0)+(id==='pro1'?1:7)*864e5;GS.bal-=it[4];gSave();chipUpd();toast('💎 PRO включён. Весь банк и пробники открыты');renderGame();if(typeof renderExamTab==='function')try{renderExamTab()}catch(e){}return}
   if(id==='ana5'){GS.ana={d:day,n:(GS.ana&&GS.ana.d===day?GS.ana.n:0)+5};GS.bal-=it[4];gSave();chipUpd();toast('🔁 +5 аналогов на сегодня');renderGame();return}

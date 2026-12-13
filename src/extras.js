@@ -11,7 +11,9 @@ function countToday(n){const d=dayStr();let c=store.get('ars-today',null);if(!c|
 function todayCnt(n){const c=store.get('ars-today',null);return c&&c.d===dayStr()?(c.n[n]||0):0}
 
 /* =================== ПЛАН ДО ЭКЗАМЕНА =================== */
-const PLAN_ON={40:[1,2,3,4,6,7,8,10],70:[1,2,3,4,5,6,7,8,9,10,11,12,13,15],80:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],90:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]};
+/* наборы номеров совпадают с блоком «Цели» на главной (B15): 90+ — вариант без параметра */
+const P1A=[1,2,3,4,5,6,7,8,9,10,11,12];
+const PLAN_ON={40:[1,2,3,4,6,7,8,10],70:[...P1A,13],80:[...P1A,13,15,16,19],90:[...P1A,13,14,15,16,17]};
 function planCalc(p){const days=Math.max(0,Math.ceil((new Date(p.date+'T09:00:00')-new Date())/864e5));
  const on=PLAN_ON[p.goal]||PLAN_ON[70];const acc=n=>{const s=stats[n];return s&&s.all>=3?s.ok/s.all:null};
  const need=on.filter(n=>n<=12).map(n=>{const a=acc(n);return{n,a,w:a===null?.7:1-a}}).sort((x,y)=>y.w-x.w);
