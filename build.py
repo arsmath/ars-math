@@ -95,6 +95,7 @@ if not re.match(r'^https://[A-Za-z0-9.-]+(/[A-Za-z0-9._/-]*)?$', TG_CHECK): TG_C
 _af = os.path.join(D, 'author.json')
 AUTHOR = json.load(open(_af, encoding='utf-8')) if os.path.exists(_af) else {}
 _ph = AUTHOR.get('photo') or ''  # фото: файл рядом с author.json (копируется в docs/) или https-ссылка
+if AUTHOR.get('ava') and not os.path.exists(os.path.join(D, AUTHOR['ava'])): AUTHOR['ava'] = ''
 if _ph and not _ph.startswith('http'): AUTHOR['photo'] = os.path.basename(_ph) if os.path.exists(os.path.join(D, _ph)) else ''
 DOCS = os.path.join(D, 'docs')
 head = re.sub(r'<link rel="(manifest|apple-touch-icon|apple-touch-startup-image)"[^>]*>\n', '', HEAD)
@@ -108,5 +109,7 @@ shutil.copytree(os.path.join(D, 'public', 'vendor'), os.path.join(DOCS, 'vendor'
 open(os.path.join(DOCS, '.nojekyll'), 'w').close()
 if os.path.isdir(os.path.join(D, 'public', 'theory')): shutil.copytree(os.path.join(D, 'public', 'theory'), os.path.join(DOCS, 'theory'))
 if _ph and not _ph.startswith('http') and os.path.exists(os.path.join(D, _ph)): shutil.copy(os.path.join(D, _ph), os.path.join(DOCS, os.path.basename(_ph)))
+_av = AUTHOR.get('ava') or ''  # квадратная аватарка для кружков
+if _av and os.path.exists(os.path.join(D, _av)): shutil.copy(os.path.join(D, _av), os.path.join(DOCS, os.path.basename(_av)))
 open(os.path.join(DOCS, 'index.html'), 'w', encoding='utf-8').write(full(page.replace('%%BANK%%', embed).replace(MJ_CDN, 'vendor/mathjax/tex-svg.js'), head))
 print('собрано: public/index.html, preview.html и docs/ (Telegram Mini App, бот: %s)' % (('@' + TG_BOT) if TG_BOT else 'не указан'))

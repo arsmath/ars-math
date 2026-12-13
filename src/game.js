@@ -77,7 +77,7 @@ async function gShare(text,url){if(TGW){TGW.openTelegramLink('https://t.me/share
 function gOpen(u){if(TGW)TGW.openTelegramLink(u);else window.open(u,'_blank','noopener')}
 const authorUrl=t=>'https://t.me/'+GAME_CFG.author+(t?'?text='+encodeURIComponent(t):'');
 /* реклама автора */
-function authorAva(){return AUTH.photo?`<img src="${esc(AUTH.photo)}" alt="" loading="lazy" style="object-position:${esc(AUTH.photoFocus||'50% 30%')};transform-origin:${esc(AUTH.photoFocus||'50% 30%')}">`:`<span>${esc(AUTH.name[0]||'А')}</span>`}
+function authorAva(){if(AUTH.ava)return`<img src="${esc(AUTH.ava)}" alt="" loading="lazy" style="transform:none;object-position:50% 50%">`;return AUTH.photo?`<img src="${esc(AUTH.photo)}" alt="" loading="lazy" style="object-position:${esc(AUTH.photoFocus||'50% 30%')};transform-origin:${esc(AUTH.photoFocus||'50% 30%')}">`:`<span>${esc(AUTH.name[0]||'А')}</span>`}
 /* карточка автора: короткая (под тренажёром, в наградах, на экране подписки) и окно-приглашение */
 function authorAd(){return`<div class="acard"><div class="ac-ph">${authorAva()}</div><div class="ac-tx"><b>${esc(AUTH.name)}, автор тренажёра</b><span>${esc(AUTH.card||AUTH.role)}</span></div>
  <div class="ac-acts"><button class="btn sm" type="button" data-author>${esc(AUTH.cta)}</button>${$('authorBox')?'<a href="#author" data-more>Подробнее</a>':''}</div></div>`}
