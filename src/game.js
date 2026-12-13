@@ -39,7 +39,7 @@ function gLoad(){GS=store.get('ars-game',null);const fresh=!GS;
 const gSave=()=>store.set('ars-game',GS);
 const gLevel=xp=>Math.floor(Math.sqrt((xp||0)/40))+1;
 const gNeed=l=>40*l*l; // xp до следующего уровня
-function gLink(p){return TGM&&TGM.bot?'https://t.me/'+TGM.bot+'?startapp='+p:HOME+'?s='+p}
+function gLink(p){return TGM&&TGM.bot?'https://t.me/'+TGM.bot+'?start='+p:HOME+'?s='+p}
 function gSeed(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^(h>>>15),2246822507);h=Math.imul(h^(h>>>13),3266489909);return((h^=h>>>16)>>>0)/4294967296}}
 function gDay(){const d=dayStr();if(GS.day&&GS.day.d===d)return GS.day;
  const r=gSeed(d+GS.id),pool=QPOOL.slice(),q=[];while(q.length<3){const it=pool.splice(Math.floor(r()*pool.length),1)[0];q.push({id:it[0],n:it[0]==='num'?1+Math.floor(r()*12):0})}
@@ -112,16 +112,15 @@ function renderGame(){const box=$('gameHub');if(!box||!GS)return;const D=gDay(),
   <div class="pcard"><h3>Задания на сегодня</h3><p class="muted">Каждый день новые. Выполни все три — откроешь сундук.</p>${qs}
    <div class="gchest${allDone?' open':''}">${D.chest?'🎁 Сундук открыт — приходи завтра за новыми заданиями':allDone?`<button class="btn red" type="button" id="gChest">🎁 Открыть сундук · +${R.chest} Σ</button>`:'🔒 Сундук: выполни все 3 задания'}</div></div>
   <div class="pcard"><h3>Магазин</h3><p class="muted">Сигмы можно потратить на PRO, закрытые пробники и бонусы в тренажёре.</p><div class="gshop">${shop}</div></div>
-  <div class="pcard"><h3>Позови друзей — получи Σ</h3><p class="muted">Друг заходит по твоей ссылке и сразу получает <b>+${R.invited} Σ</b>. Когда он решит 5 задач и нажмёт «Поблагодарить», тебе придёт <b>+${R.inviter} Σ</b>.</p>
+  <div class="pcard"><h3>Позови друзей — получи Σ</h3><p class="muted">Отправь другу ссылку. Он получит <b>+${R.invited} Σ</b>, а тебе бот пришлёт <b>+${R.inviter} Σ</b>, как только друг зайдёт.</p>
    <div class="gref"><div><b>${GS.refs.length}</b><span>${plural(GS.refs.length,'друг','друга','друзей')} пришло</span></div><button class="btn red" type="button" id="gInv">Пригласить друга</button></div>
-   ${GS.inv&&!GS.thanked?(GS.ok5?`<div class="gthx"><span>Тебя пригласил друг. Поблагодари его — вам обоим по сигмам!</span><button class="btn sm red" type="button" id="gThx">Поблагодарить · +${R.thanks} Σ</button></div>`:`<div class="gthx"><span>Тебя пригласил друг. Реши ещё ${5-(GS.okN||0)} ${plural(5-(GS.okN||0),'задачу','задачи','задач')} — и сможешь его поблагодарить (+${R.thanks} Σ тебе и +${R.inviter} Σ ему).</span></div>`):''}</div>
+   ${GS.inv?'<div class="gthx"><span>🎁 Ты пришёл по приглашению друга: бонус +'+R.invited+' Σ уже у тебя.</span></div>':''}</div>
   ${GAME_CFG.channel?`<div class="pcard gch"><h3>Канал @${esc(GAME_CFG.channel)}</h3><p class="muted">${esc(AUTH.channelNote||'Разборы задач и новости тренажёра')}.</p>${GS.ch===2?'<b class="ok">✓ Ты подписан, +'+R.channel+' Σ получено</b>':GS.ch===1?`<button class="btn red" type="button" id="gChOk">Я подписался · +${R.channel} Σ</button>`:`<button class="btn red" type="button" id="gCh">Подписаться · +${R.channel} Σ</button>`}</div>`:''}
  </div><div id="achBoxG"></div>${typeof CLOUD!=='undefined'&&CLOUD?'<p class="gsync">☁️ Прогресс и сигмы сохраняются в твоём Telegram: открой бота на телефоне, планшете или компьютере, и всё будет на месте.</p>':'<p class="gsync">💡 Открывай тренажёр через Telegram-бота: тогда прогресс и сигмы сохранятся на всех твоих устройствах.</p>'}${authorAd()}`;
  if(typeof renderAch==='function')renderAch();
  box.querySelectorAll('[data-q]').forEach(btn=>btn.onclick=()=>{const q=D.q[+btn.dataset.q];if(q.c)return;q.c=1;gSave();gAdd(QPOOL.find(x=>x[0]===q.id)[3],'задание выполнено')});
  if($('gChest'))$('gChest').onclick=()=>{D.chest=1;gSave();celebrate(160);gAdd(R.chest,'сундук открыт')};
- $('gInv').onclick=()=>{gameEv('invite');gShare('Готовлюсь к ЕГЭ по профильной математике в Arsinus: задачи, дуэли и 3D. Заходи — получишь бонус 🎁',gLink('i'+GS.id))};
- if($('gThx'))$('gThx').onclick=()=>{GS.thanked=1;gSave();gAdd(R.thanks,'спасибо другу');gShare('Спасибо, что позвал в Arsinus! Нажми — тебе придут сигмы 🎁',gLink('t'+GS.inv+'_'+GS.id+'_'+gchk(GS.inv+GS.id)))};
+ $('gInv').onclick=()=>{gameEv('invite');gShare('Готовлюсь к ЕГЭ по профильной математике в Arsinus: задачи, дуэли и 3D. Заходи — получишь бонус 🎁',gLink('i'+(window.TG_UID||GS.id)))};
  if($('gCh'))$('gCh').onclick=()=>{gOpen('https://t.me/'+GAME_CFG.channel);GS.ch=1;gSave();setTimeout(renderGame,600)};
  if($('gChOk'))$('gChOk').onclick=()=>{if(SUBGATE){SUBGATE.recheck();return}GS.ch=2;gSave();gAdd(R.channel,'подписка на канал')};
  box.querySelectorAll('[data-buy]').forEach(btn=>btn.onclick=()=>{const it=SHOP.find(x=>x[0]===btn.dataset.buy);if(GS.bal<it[4]){toast(`Не хватает ${it[4]-GS.bal} Σ. Решай задачи и выполняй задания!`);return}
@@ -164,13 +163,13 @@ const SUBGATE=(function(){const url=TGM&&TGM.check,ch=GAME_CFG.channel;if(!TGW||
 if(TGM){const fresh=gLoad();gFreeze();
  const sp=window.ARS_START||new URLSearchParams(location.search).get('s')||'';
  // пришёл по приглашению
- if(/^i[a-z0-9]{6}$/.test(sp)&&sp.slice(1)!==GS.id&&!GS.inv&&fresh){GS.inv=sp.slice(1);gSave();setTimeout(()=>gAdd(GAME_CFG.reward.invited,'бонус за приглашение'),1200)}
+ if(/^i(\d{3,15}|[a-z0-9]{6})$/.test(sp)&&sp.slice(1)!==GS.id&&sp.slice(1)!==window.TG_UID&&!GS.inv){GS.inv=sp.slice(1);gSave();setTimeout(()=>gAdd(GAME_CFG.reward.invited,'бонус за приглашение'),1200)}
  // друг поблагодарил
  const m=/^t([a-z0-9]{6})_([a-z0-9]{6})_([a-z0-9]{1,4})$/.exec(sp);
+ // бот прислал «друг пришёл»: r<id друга>
+ const rr=/^r(\d{3,15})$/.exec(sp);if(rr&&rr[1]!==window.TG_UID&&!GS.refs.includes(rr[1])){GS.refs.push(rr[1]);gSave();setTimeout(()=>{celebrate(160);gAdd(GAME_CFG.reward.inviter,'друг пришёл по твоей ссылке');if(typeof checkAch==='function')checkAch()},1200)}
  if(m&&m[1]===GS.id&&m[2]!==GS.id&&gchk(m[1]+m[2])===m[3]&&!GS.refs.includes(m[2])){GS.refs.push(m[2]);gSave();setTimeout(()=>{celebrate(160);gAdd(GAME_CFG.reward.inviter,'друг пришёл по твоей ссылке')},1200)}
  if(/[?&]s=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);
- // счётчик для «поблагодарить»: 5 верных ответов
- addEventListener('ars-engaged',()=>{if(GS.inv&&!GS.ok5){const n=Object.values(stats).reduce((s,x)=>s+(x.ok||0),0);GS.okN=Math.min(5,n);if(n>=5)GS.ok5=1;gSave();renderGame()}});
  chipUpd();
  $('coinChip').onclick=()=>$('game').scrollIntoView({behavior:reduce?'auto':'smooth'});
  // реклама автора под тренажёром

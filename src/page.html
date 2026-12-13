@@ -535,8 +535,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <button type="button" data-tab="num" aria-pressed="true">По номерам</button>
       <button type="button" data-tab="run" aria-pressed="false">Марафон 🔥</button>
       <button type="button" data-tab="duel" aria-pressed="false">Дуэль ⚔️</button>
-      <button type="button" data-tab="exam" aria-pressed="false">Пробники</button>
-      <button type="button" data-tab="prog" aria-pressed="false">Мой прогресс</button>
+      <button type="button" data-tab="exam" aria-pressed="false" hidden>Пробники</button>
+      <button type="button" data-tab="prog" aria-pressed="false" hidden>Мой прогресс</button>
     </div>
   </div>
   <div id="tab-num">
@@ -661,7 +661,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="eyebrow">Справочник</div>
   <h2 style="margin-top:8px">Формулы, которые нужны на экзамене</h2>
   <div class="thlist" id="theoryList"></div>
-  <input class="fsearch" id="fsearch" type="search" placeholder="Поиск: синус, сечение, матожидание…" aria-label="Поиск по формулам">
+  <input class="fsearch" id="fsearch" type="search" placeholder="Поиск: синус, сечение, логарифм…" aria-label="Поиск по формулам">
   <div class="fgroups" id="fgroups"></div>
 </div></section>
 
@@ -706,7 +706,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <p class="limit" id="premState" style="margin:12px 0 0"></p>
     </div>
     <div class="plan">
-      <div class="eyebrow">Мини-группа с автором</div>
+      <div class="eyebrow">Занятия с автором</div>
       <div class="sum"><small>пробное занятие</small></div>
       <ul><li>2 занятия в неделю по 1,5 часа</li><li>Домашка на платформе</li><li>Пробник раз в месяц, проверяет эксперт ЕГЭ</li><li>Средний балл учеников — 80</li></ul>
       <a class="btn ghost" href="https://t.me/snmbound" target="_blank" rel="noopener">Записаться на пробное</a>
@@ -733,7 +733,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <li data-ai-only="mentor"><span class="pill done">ГОТОВО</span>ИИ-ментор с наводящими вопросами</li>
       <li><span class="pill done">ГОТОВО</span>Вход через VK ID и подписка PRO</li>
       <li><span class="pill done">ГОТОВО</span>Работа над ошибками и прогноз балла</li><li><span class="pill done">ГОТОВО</span>Конструктор своего варианта и перевод в тестовые баллы</li>
-      <li><span class="pill done">ГОТОВО</span>Дуэли, блиц, ачивки и битва школ</li><li><span class="pill done">ГОТОВО</span>Вторая часть по шагам и умное повторение ошибок</li>
+      <li><span class="pill done">ГОТОВО</span>Дуэли, блиц и ачивки</li><li><span class="pill done">ГОТОВО</span>Вторая часть по шагам и умное повторение ошибок</li>
     </ul>
   </div>
   <div id="faq">
@@ -751,7 +751,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section id="signup"><div class="wrap">
   <div class="tg">
-    <div><div class="eyebrow">Мини-группы и вопросы</div><div class="handle" id="handle">@snmbound</div></div>
+    <div><div class="eyebrow">По вопросам пиши сюда</div><div class="handle" id="handle">@snmbound</div></div>
     <div class="ctas"><a class="btn" href="https://t.me/snmbound" target="_blank" rel="noopener">Написать в Телеграм</a><button class="btn ghost" id="copy" type="button">Скопировать ник</button></div>
   </div>
 </div></section>
@@ -760,7 +760,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <footer><div class="wrap"><span>© 2026 Arsinus · arsmath.ru<br><span id="sellerLine"></span></span><span class="legal"><a href="/oferta">Публичная оферта</a> · <a href="/privacy">Политика конфиденциальности</a></span></div></footer>
 
 <nav class="tabbar" aria-label="Разделы">
-  <a href="#sections"><span>🧊</span>3D</a><a href="#trainer"><span>📚</span>Тренажёр</a><a href="#mentor" data-ai-only="mentor"><span>🤖</span>Ментор</a><a href="#trainer" data-ai-off="mentor" data-tab-go="exam"><span>⏱️</span>Пробники</a><a href="#formulas"><span>📐</span>Формулы</a><a href="#game" class="gtab"><span>🎁</span>Награды</a><a href="#author" class="gtab"><span>👨‍🏫</span>Автор</a><a href="#price"><span>⭐</span>Тарифы</a>
+  <a href="#sections"><span>🧊</span>3D</a><a href="#trainer" data-tab-go="num"><span>📚</span>Тренажёр</a><a href="#mentor" data-ai-only="mentor"><span>🤖</span>Ментор</a><a href="#trainer" data-ai-off="mentor" data-tab-go="exam"><span>⏱️</span>Пробники</a><a href="#formulas"><span>📐</span>Формулы</a><a href="#game" class="gtab"><span>🎁</span>Награды</a><a href="#author" class="gtab"><span>👨‍🏫</span>Автор</a><a href="#price"><span>⭐</span>Тарифы</a>
 </nav>
 <button class="fab" id="fab" type="button"><span class="bot">∑</span><span class="t">ИИ-ментор</span></button>
 <div id="toast" class="toast" role="status" hidden></div>
@@ -953,8 +953,7 @@ const SEC=(function(){
 const FM={'Тригонометрия':[['Основное тождество',T`\sin^2\alpha+\cos^2\alpha=1`],['Тангенс',T`\operatorname{tg}\alpha=\dfrac{\sin\alpha}{\cos\alpha}`],['Синус двойного угла',T`\sin2\alpha=2\sin\alpha\cos\alpha`],['Косинус двойного угла',T`\cos2\alpha=\cos^2\alpha-\sin^2\alpha`],['Связь с тангенсом',T`1+\operatorname{tg}^2\alpha=\dfrac{1}{\cos^2\alpha}`],['sin x = 0',T`x=\pi k`],['cos x = 0',T`x=\dfrac{\pi}{2}+\pi k`],['sin x = a',T`x=(-1)^k\arcsin a+\pi k`],['cos x = a',T`x=\pm\arccos a+2\pi k`]],
 'Степени и логарифмы':[['Произведение степеней',T`a^m\cdot a^n=a^{m+n}`],['Степень степени',T`(a^m)^n=a^{mn}`],['Определение логарифма',T`\log_a b=c\iff a^c=b`],['Логарифм произведения',T`\log_a(xy)=\log_a x+\log_a y`],['Логарифм степени',T`\log_a x^n=n\log_a x`],['Основное тождество',T`a^{\log_a b}=b`],['Переход к основанию',T`\log_a b=\dfrac{\log_c b}{\log_c a}`]],
 'Производная':[['Степенная функция',T`(x^n)'=nx^{n-1}`],['Синус',T`(\sin x)'=\cos x`],['Косинус',T`(\cos x)'=-\sin x`],['Экспонента',T`(e^x)'=e^x`],['Логарифм',T`(\ln x)'=\dfrac1x`],['Произведение',T`(uv)'=u'v+uv'`],['Частное',T`\left(\dfrac uv\right)'=\dfrac{u'v-uv'}{v^2}`],['Касательная',T`y=f(x_0)+f'(x_0)(x-x_0)`]],
-'Случайные величины':[['Матожидание',T`M(X)=x_1p_1+\dots+x_np_n`],['Сумма вероятностей',T`p_1+\dots+p_n=1`],['Дисперсия',T`D(X)=M(X^2)-\big(M(X)\big)^2`],['Стандартное отклонение',T`\sigma=\sqrt{D(X)}`],['Линейность',T`M(aX+b)=aM(X)+b`],['Биномиальное',T`M=np,\ \ D=np(1-p)`]],
-'Вероятность и проценты':[['Классическая',T`P=\dfrac mn`],['Противоположное событие',T`P(\bar A)=1-P(A)`],['Независимые события',T`P(AB)=P(A)\,P(B)`],['Объединение',T`P(A\cup B)=P(A)+P(B)-P(AB)`],['Полная вероятность',T`P(A)=\sum P(H_i)\,P(A\mid H_i)`],['Сложные проценты',T`S=S_0\left(1+\dfrac{p}{100}\right)^n`]],
+'Вероятность и проценты':[['Классическая',T`P=\dfrac mn`],['Сумма вероятностей всех исходов',T`p_1+\dots+p_n=1`],['Противоположное событие',T`P(\bar A)=1-P(A)`],['Независимые события',T`P(AB)=P(A)\,P(B)`],['Объединение',T`P(A\cup B)=P(A)+P(B)-P(AB)`],['Полная вероятность',T`P(A)=\sum P(H_i)\,P(A\mid H_i)`],['Сложные проценты',T`S=S_0\left(1+\dfrac{p}{100}\right)^n`]],
 'Планиметрия':[['Площадь треугольника',T`S=\tfrac12ah`],['Через угол',T`S=\tfrac12ab\sin\gamma`],['Формула Герона',T`S=\sqrt{p(p-a)(p-b)(p-c)}`],['Теорема косинусов',T`c^2=a^2+b^2-2ab\cos\gamma`],['Теорема синусов',T`\dfrac{a}{\sin\alpha}=2R`],['Радиус вписанной',T`r=\dfrac Sp`],['Площадь трапеции',T`S=\dfrac{a+b}2\,h`]],
 'Стереометрия и сечения':[['Призма',T`V=S_{\text{осн}}h`],['Пирамида',T`V=\tfrac13S_{\text{осн}}h`],['Цилиндр',T`V=\pi R^2h`],['Конус',T`V=\tfrac13\pi R^2h`],['Шар',T`V=\tfrac43\pi R^3`],['Площадь сферы',T`S=4\pi R^2`],['Площадь сечения через проекцию',T`S=\dfrac{S_{\text{пр}}}{\cos\varphi}`],['Угол между прямыми',T`\cos\varphi=\dfrac{|\vec a\cdot\vec b|}{|\vec a||\vec b|}`]]};
 let fc=0;Object.values(FM).forEach(a=>fc+=a.length);
@@ -966,7 +965,7 @@ let fT;$('fsearch').addEventListener('input',e=>{clearTimeout(fT);fT=setTimeout(
 const C=[['Тригонометрия',T`$\sin30^\circ$`,T`$\tfrac12$`],['Тригонометрия',T`$\cos30^\circ$`,T`$\tfrac{\sqrt3}{2}$`],['Тригонометрия',T`$\sin45^\circ$`,T`$\tfrac{\sqrt2}{2}$`],['Тригонометрия',T`$\operatorname{tg}60^\circ$`,T`$\sqrt3$`],['Тригонометрия',T`$\cos\pi$`,T`$-1$`],['Тригонометрия',T`$150^\circ$ в радианах`,T`$\tfrac{5\pi}{6}$`],['Тригонометрия',T`$\tfrac{2\pi}{3}$ в градусах`,T`$120^\circ$`],
 ['Производная',T`$(x^3)'$`,T`$3x^2$`],['Производная',T`$(\sqrt x)'$`,T`$\dfrac{1}{2\sqrt x}$`],['Производная',T`$(\cos x)'$`,T`$-\sin x$`],['Производная',T`$(\ln x)'$`,T`$\tfrac1x$`],
 ['Степени',T`$2^{10}$`,T`$1024$`],['Степени',T`$3^5$`,T`$243$`],['Логарифмы',T`$\log_2 64$`,T`$6$`],['Логарифмы',T`$\lg 0{,}001$`,T`$-3$`],
-['Случайные величины',T`$M(X)$ числа орлов при $10$ бросках`,T`$5$`],['Случайные величины',T`$D(X)$, $X\in\{0;1\}$, $p=0{,}5$`,T`$0{,}25$`],['Случайные величины',T`$\sigma$, если $D(X)=9$`,T`$3$`],
+
 ['Стереометрия','Сколько сторон может быть у сечения куба','3, 4, 5 или 6'],['Стереометрия','Сечение куба через середины 6 рёбер','правильный шестиугольник'],['Стереометрия','Объём шара',T`$\tfrac43\pi R^3$`]];
 $('cTotal').textContent=C.length;
 let known=store.get('ars-known',[])||[];let queue;

@@ -51,17 +51,22 @@ let DUEL=null;
 function duelTasks(seed){return seeded(seed,()=>{const all=[1,2,3,4,5,6,7,8,9,10,11,12];const nums=[];while(nums.length<5){const n=all.splice(Math.floor(Math.random()*all.length),1)[0];nums.push(n)}nums.sort((a,b)=>a-b);
  return nums.map((n,i)=>{const g=G[n]();return{id:'du'+seed+'_'+i,n,gen:1,type:g.type,q:g.q,a:g.a,sol:g.s,svg:g.svg}})})}
 const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
-function duelFromHash(){const m=/^#duel=(\d+)\.(\d)\.(\d+)\.?(.*)$/.exec(location.hash);if(!m)return null;let name='Друг';try{name=decodeURIComponent(m[4]).slice(0,30)||'Друг'}catch(e){}return{seed:+m[1]>>>0,score:+m[2],time:+m[3],name}}
+function duelFromHash(){const m=/^#duel=(\d+)\.(\d)\.(\d+)(?:\.u(\d+))?\.?(.*)$/.exec(location.hash);if(!m)return null;let name='Друг';try{name=decodeURIComponent(m[5]).slice(0,30)||'Друг'}catch(e){}return{seed:+m[1]>>>0,score:+m[2],time:+m[3],uid:m[4]||'',name}}
+/* свои результаты дуэлей по зерну: открыл ссылку на уже сыгранную дуэль — сразу видишь сравнение */
+const duelMine=seed=>(store.get('ars-duels',{})||{})[seed]||null;
+function duelOpen(ch){const mine=duelMine(ch.seed),me=window.TG_UID||'',base={seed:ch.seed,tasks:duelTasks(ch.seed),res:mine,play:false};
+ if(mine&&(ch.uid&&ch.uid===me||!ch.uid&&ch.score===mine.score&&ch.time===mine.time))DUEL=base; // своя ссылка
+ else DUEL=mine?{...base,challenge:ch}:{challenge:ch}}
 function renderDuel(){const box=$('tab-duel');if(!box)return;const ch=DUEL&&DUEL.challenge;
  if(DUEL&&DUEL.play)return;
  if(DUEL&&DUEL.res)return duelResult();
  const nm=esc(store.get('ars-name','')||'');
  box.innerHTML=`<div class="runlobby"><div class="big-emoji">⚔️</div><h3>${ch?`${esc(ch.name)} вызывает тебя на дуэль`:'Дуэль с другом'}</h3>
-  <p class="muted">${ch?`Результат соперника: <b>${ch.score} из 5</b> за <b>${mmss(ch.time)}</b>. У тебя будут те же 5 задач. Больше верных — победа, при равенстве решает время.`:'5 задач первой части, одинаковых для обоих. Решаешь, отправляешь ссылку другу — он решает те же задачи и видит, кто победил. Можно скинуть в беседу класса.'}</p>
+  <p class="muted">${ch?`Результат соперника: <b>${ch.score} из 5</b> за <b>${mmss(ch.time)}</b>. У тебя будут те же 5 задач. Больше верных — победа, при равенстве решает время.`:'5 задач первой части, одинаковых для обоих. Решаешь и отправляешь ссылку другу. Он решает те же задачи, а бот пришлёт тебе, кто победил. Можно скинуть в беседу класса.'}</p>
   <label class="plrow" style="justify-content:center">Твоё имя <input id="duelName" maxlength="20" value="${nm}" placeholder="например, Арсений"></label>
   <button class="btn red" type="button" id="duelGo">${ch?'Принять вызов':'Начать дуэль'}</button>${ch?'<div style="margin-top:10px"><button class="linkbtn" type="button" id="duelNew">или начать свою дуэль</button></div>':''}</div>`;
  $('duelGo').onclick=()=>{const name=$('duelName').value.trim().slice(0,20);if(!name){$('duelName').focus();toast('Напиши имя — его увидит соперник');return}store.set('ars-name',name);
-  const seed=ch?ch.seed:(crypto.getRandomValues(new Uint32Array(1))[0]%2e9);duelPlay(seed)};
+  const seed=ch?ch.seed:(crypto.getRandomValues(new Uint32Array(1))[0]%1e6);duelPlay(seed)};
  if($('duelNew'))$('duelNew').onclick=()=>{DUEL=null;history.replaceState(null,'',location.pathname+location.search);renderDuel()}}
 function duelPlay(seed){const box=$('tab-duel');const tasks=duelTasks(seed);DUEL={...(DUEL||{}),seed,tasks,play:true,t0:Date.now()};
  box.innerHTML=`<div class="runbar"><div><span class="eyebrow">Дуэль</span><b>5 задач</b></div><div><span class="eyebrow">Время</span><b id="duelClock">0:00</b></div>${DUEL.challenge?`<div><span class="eyebrow">${esc(DUEL.challenge.name)}</span><b>${DUEL.challenge.score}/5 · ${mmss(DUEL.challenge.time)}</b></div>`:''}</div><div class="tasks" id="duelTasks"></div><div class="tfoot"><button class="btn red" type="button" id="duelDone">Завершить и сравнить</button></div>`;
@@ -72,10 +77,15 @@ function duelPlay(seed){const box=$('tab-duel');const tasks=duelTasks(seed);DUEL
   clearInterval(duelPlay.t);const time=Math.round((Date.now()-DUEL.t0)/1000);
   const ans=cards.map(c=>c.querySelector('input').value.trim());const ok=tasks.map((t,i)=>{const v=parse(ans[i]);return v!==null&&near(v,t.a)});
   tasks.forEach((t,i)=>{const st=stats[t.n]||(stats[t.n]={ok:0,all:0});st.all++;if(ok[i])st.ok++;else srsAdd(t);countToday(t.n)});save();
-  DUEL={...DUEL,play:false,res:{score:ok.filter(Boolean).length,time,ans,ok}};gameEv('duel');duelResult();$('trainer').scrollIntoView({behavior:reduce?'auto':'smooth'})}}
+  DUEL={...DUEL,play:false,res:{score:ok.filter(Boolean).length,time,ans,ok}};{const all=store.get('ars-duels',{})||{};all[DUEL.seed]=DUEL.res;const ks=Object.keys(all);if(ks.length>30)delete all[ks[0]];store.set('ars-duels',all)}duelNotify();gameEv('duel');duelResult();$('trainer').scrollIntoView({behavior:reduce?'auto':'smooth'})}}
+function duelLink(){const r=DUEL.res,name=store.get('ars-name','')||'Я';return HOME+'#duel='+DUEL.seed+'.'+r.score+'.'+r.time+(window.TG_UID?'.u'+window.TG_UID:'')+'.'+encodeURIComponent(name)}
+/* сыграл чужой вызов в Телеграме — бот сам напишет автору вызова результат */
+function duelNotify(){const ch=DUEL&&DUEL.challenge,r=DUEL&&DUEL.res;if(!ch||!ch.uid||!r||ch.uid===window.TG_UID||!TGM||!TGM.check)return;
+ const W=window.Telegram&&Telegram.WebApp;if(!W||!W.initData)return;const p=/start=([^&]+)/.exec(shareUrl(duelLink()));if(!p)return;
+ try{fetch(new URL('duel',TGM.check.replace(/\/?$/,'/')).href,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:W.initData,to:ch.uid,score:r.score,time:r.time,chScore:ch.score,chTime:ch.time,name:store.get('ars-name','')||'',link:p[1]})}).then(x=>x.json()).then(j=>{if(j&&j.ok)toast(`${ch.name} получит твой результат в боте ⚔️`)}).catch(()=>{})}catch(e){}}
 function duelResult(){const box=$('tab-duel');const r=DUEL.res,ch=DUEL.challenge,name=store.get('ars-name','')||'Я';
- let verdict='',emo='⚔️';if(ch){const win=r.score>ch.score||(r.score===ch.score&&r.time<ch.time),draw=r.score===ch.score&&r.time===ch.time;emo=draw?'🤝':win?'🏆':'💪';verdict=draw?'Ничья!':win?`Ты победил ${esc(ch.name)}!`:`Победа за ${esc(ch.name)}. Реванш?`;if(win){celebrate();if(!DUEL.counted){DUEL.counted=1;store.set('ars-duel-wins',(store.get('ars-duel-wins',0)||0)+1);checkAch();gameEv('duelwin')}}}
- const link0=HOME+'#duel='+DUEL.seed+'.'+r.score+'.'+r.time+'.'+encodeURIComponent(name),link=shareUrl(link0);
+ let verdict='',emo='⚔️';if(ch){const win=r.score>ch.score||(r.score===ch.score&&r.time<ch.time),draw=r.score===ch.score&&r.time===ch.time;emo=draw?'🤝':win?'🏆':'💪';verdict=draw?'Ничья!':win?`Ты победил ${esc(ch.name)}!`:`Победа за ${esc(ch.name)}. Реванш?`;if(win){const key=DUEL.seed+':'+ch.name+':'+ch.score+':'+ch.time,done=store.get('ars-duel-won',[])||[];if(!done.includes(key)){done.push(key);store.set('ars-duel-won',done.slice(-50));celebrate();store.set('ars-duel-wins',(store.get('ars-duel-wins',0)||0)+1);checkAch();gameEv('duelwin')}}}
+ const link0=duelLink(),link=shareUrl(link0);
  box.innerHTML=`<div class="runlobby"><div class="big-emoji">${emo}</div><h3>${verdict||`${r.score} из 5 за ${mmss(r.time)}`}</h3>
   ${ch?`<div class="duelvs"><div class="${r.score>ch.score||(r.score===ch.score&&r.time<ch.time)?'w':''}"><span>${esc(name)}</span><b>${r.score}/5</b><em>${mmss(r.time)}</em></div><i>vs</i><div class="${ch.score>r.score||(r.score===ch.score&&ch.time<r.time)?'w':''}"><span>${esc(ch.name)}</span><b>${ch.score}/5</b><em>${mmss(ch.time)}</em></div></div>`:'<p class="muted">Теперь отправь ссылку другу: у него будут те же задачи, а твой результат он увидит до старта.</p>'}
   <div class="ctas" style="justify-content:center"><button class="btn red" type="button" id="duelShare">${ch?'Отправить результат':'Вызвать друга'}</button><button class="btn ghost" type="button" id="duelAgain">Новая дуэль</button></div></div>
@@ -132,5 +142,5 @@ function extrasInit(){renderPlan();renderSrs();checkAch(true);adsInit();
  const sp=new URLSearchParams(location.search);const hw=sp.get('hw');
  if(sp.has('quiz')||location.hash==='#quiz'){setTab('quiz');setTimeout(()=>$('trainer').scrollIntoView({behavior:'instant'}),50);return}
  if(hw&&/^[A-Za-z0-9]{4,12}$/.test(hw)){openHW(hw.toUpperCase(),sp.has('print'),sp.get('key')||'');return}
- const ch=duelFromHash();if(ch){DUEL={challenge:ch};setTab('duel');setTimeout(()=>$('trainer').scrollIntoView({behavior:'instant'}),50)}}
-addEventListener('hashchange',()=>{const ch=duelFromHash();if(ch&&!(DUEL&&DUEL.play)){DUEL={challenge:ch};setTab('duel');$('trainer').scrollIntoView({behavior:reduce?'auto':'smooth'})}});
+ const ch=duelFromHash();if(ch){duelOpen(ch);setTab('duel');setTimeout(()=>$('trainer').scrollIntoView({behavior:'instant'}),50)}}
+addEventListener('hashchange',()=>{const ch=duelFromHash();if(ch&&!(DUEL&&DUEL.play)){duelOpen(ch);setTab('duel');$('trainer').scrollIntoView({behavior:reduce?'auto':'smooth'})}});

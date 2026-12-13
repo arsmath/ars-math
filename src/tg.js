@@ -11,12 +11,17 @@ const unb64u=s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,
 /* ссылка сайта → ссылка, которая открывает мини-приложение в Телеграме с тем же местом (дуэль, тест) */
 function shareUrl(url){if(!TGM||!TGM.bot||/^https:\/\/t\.me\//.test(url))return url;
  let p='go';try{const u=new URL(url,location.href);const m=/^#duel=(.+)$/.exec(u.hash);
-  if(m)p='d'+b64u(decodeURIComponent(m[1]));else if(u.searchParams.has('quiz'))p='quiz';else if(/#trainer/.test(u.hash))p='trainer'}catch(e){}
- return'https://t.me/'+TGM.bot+'?startapp='+p}
+  if(m){let raw=decodeURIComponent(m[1]);p='d'+b64u(raw);while(p.length>64&&/\.[^.]*$/.test(raw)){raw=raw.slice(0,-1);p='d'+b64u(raw)}}
+  else if(u.searchParams.has('quiz'))p='quiz';else if(/#trainer/.test(u.hash))p='trainer'}catch(e){}
+ return tgLink(p)}
+/* ссылка через /start: бот отвечает кнопкой, которая открывает тренажёр с этим параметром (работает без «основного» мини-приложения) */
+function tgLink(p){return'https://t.me/'+TGM.bot+'?start='+p}
+window.TG_UID=(()=>{try{const u=TGW&&TGW.initDataUnsafe&&TGW.initDataUnsafe.user;return u&&u.id?String(u.id):''}catch(e){return''}})();
 /* отправить ссылку в чат Телеграма; false — если мы не в Телеграме */
 function tgShare(text,url){if(!TGW)return false;
  TGW.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(shareUrl(url))+'&text='+encodeURIComponent(text));return true}
-if(TGM){const html=document.documentElement;html.classList.add('static');DEMO_PRO=true; // в этой версии всё открыто
+if(TGM){const html=document.documentElement;html.classList.add('static'); // PRO здесь покупается за сигмы в «Наградах»
+ {const g=document.getElementById('pwGo');if(g){g.href='#game';g.textContent='PRO за сигмы Σ'}}
  {const f=document.querySelector('footer .wrap>span');if(f)f.firstChild.textContent='© 2026 Arsinus · тренажёр ЕГЭ по профильной математике'}
  // параметр запуска из ссылки t.me/бот?startapp=… превращаем в обычный адрес сайта до старта тренажёра
  let sp=new URLSearchParams(location.search).get('tgWebAppStartParam');

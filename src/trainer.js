@@ -27,7 +27,7 @@ function tex(el){if(window.MathJax&&MathJax.typesetPromise){(MathJax.startup&&Ma
 function parse(v){v=v.trim().replace(',','.').replace('−','-');if(!/^-?\d+(\.\d+)?$/.test(v))return null;return+v}
 const plain=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent};
 const hms=ms=>{ms=Math.max(0,ms);const s=Math.floor(ms/1000);return Math.floor(s/3600)+':'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
-const toPrice=()=>{document.getElementById('price').scrollIntoView({behavior:reduce?'auto':'smooth'})};
+const toPrice=()=>{document.getElementById(window.ARS_TG?'game':'price').scrollIntoView({behavior:reduce?'auto':'smooth'})};
 
 async function loadBank(){
  if(window.BANK_EMBED)BANK=window.BANK_EMBED;
@@ -244,7 +244,8 @@ function renderProgress(){const box=$('tab-prog');if(!box)return;
  if(pro)box.querySelectorAll('.erow').forEach(b=>b.onclick=()=>{const t=BANK.tasks.find(x=>x.id===b.dataset.id);setTab('num');openNum(t.n,t.idx);$('numHead').scrollIntoView({behavior:reduce?'auto':'smooth'})})}
 
 /* ---------- вкладки ---------- */
-function setTab(k){document.querySelectorAll('#ttabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===k));['num','run','duel','exam','prog','hw','quiz'].forEach(x=>$('tab-'+x).hidden=x!==k);
+function setTab(k){document.querySelectorAll('#ttabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===k));
+ {const ex=k==='exam'||k==='prog';document.querySelectorAll('#ttabs button').forEach(b=>b.hidden=ex!==(b.dataset.tab==='exam'||b.dataset.tab==='prog'));const h=document.querySelector('#trainer .thead h2'),e=document.querySelector('#trainer .thead .eyebrow');if(h)h.textContent=ex?'Пробники и прогресс':'Решай по номерам';if(e)e.textContent=ex?'Пробники ЕГЭ':'Тренажёр ЕГЭ'}if(window.ARS_MARK)setTimeout(window.ARS_MARK,0);['num','run','duel','exam','prog','hw','quiz'].forEach(x=>$('tab-'+x).hidden=x!==k);
  if(k==='duel')renderDuel();if(k==='quiz')renderQuiz();
  if(k==='run')renderRun();
  if(k==='exam'){const box=$('tab-exam');const active=BANK&&activeExam();if(active&&box.dataset.view!=='run')runExam(active);else if(box.dataset.view!=='run'&&box.dataset.view!=='res')renderExamTab()}

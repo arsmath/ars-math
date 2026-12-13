@@ -124,7 +124,7 @@ const ACH=[
  ['plan','📅','По плану','Выполни дневной план',()=>store.get('ars-plan-days',0)>=1],
  ['plan7','🗓️','Режим','7 дней по плану',()=>store.get('ars-plan-days',0)>=7],
  ['lab','🔬','Исследователь','Открой все тренажёры лаборатории',()=>(store.get('ars-labs',[])||[]).length>=4],
- ['school','🏫','За свою школу','Вступи в битву школ',()=>!!(ME&&ME.school)],
+ ['owl','🦉','Сова','Реши задачу между полуночью и 5 утра',()=>{const h=new Date().getHours();if(h<5&&okSum()>0)store.set('ars-owl',1);return !!store.get('ars-owl',0)}],
  ['ok1000','🚀','Тысяча','1000 верных ответов',()=>okSum()>=1000],
  ['run50','🏅','Ультрамарафон','50 подряд в марафоне',()=>store.get('ars-run-best',0)>=50],
  ['blitz15','🌩️','Гроза блица','15 верных в блице',()=>store.get('ars-blitz-best',0)>=15],
@@ -149,7 +149,7 @@ addEventListener('ars-engaged',()=>checkAch());
 
 /* =================== БИТВА ШКОЛ =================== */
 async function renderSchools(){const box=$('schoolBox');if(!box)return;
- if(!ONLINE){box.innerHTML=`<div class="pcard"><h3>🏫 Битва школ</h3><p class="muted">Рейтинг школ по верным ответам учеников. Работает на сайте arsmath.ru после входа через VK.</p></div>`;return}
+ if(!ONLINE){box.innerHTML='';return}
  box.innerHTML=`<div class="pcard"><h3>🏫 Битва школ</h3><p class="muted">Загружаю рейтинг…</p></div>`;
  const r=await api('/api/schools').catch(()=>null);const d=r&&r.ok?r.data:{top:[],mine:null,total:0};const my=ME&&ME.school;
  box.innerHTML=`<div class="pcard"><h3>🏫 Битва школ</h3><p class="muted">Очки школы — верные ответы всех её учеников в тренажёре. Позови одноклассников и поднимите школу в топ.</p>
