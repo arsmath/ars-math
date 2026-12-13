@@ -1,0 +1,18 @@
+const {chromium,open,ok,done}=require('./h.js');
+(async()=>{const b=await chromium.launch();const p=await open(b,{wait:2500});await p.evaluate(()=>ARS_PAGE('formulas'));await p.waitForTimeout(300);
+ const q=async s=>{await p.fill('#fsearch',s);await p.waitForTimeout(350);return p.$$eval('#fgroups .frow>span:first-child',a=>a.map(x=>x.textContent))};
+ const has=(r,names)=>names.every(n=>r.includes(n));
+ let r;
+ r=await q('сечение');ok(r.includes('Площадь сечения через проекцию'),'«сечение» (пример из подсказки): '+r.length+' — '+r.slice(0,4));
+ r=await q('объём');ok(has(r,['Призма','Пирамида','Цилиндр','Конус','Шар'])&&!r.includes('Теорема синусов'),'«объём»: '+r);
+ r=await q('объем');ok(has(r,['Призма','Пирамида','Конус','Шар']),'«объем» без ё: '+r.length);
+ r=await q('синус');ok(has(r,['Теорема синусов','Синус двойного угла','sin x = a']),'«синус»: '+r);
+ r=await q('логарифм');ok(has(r,['Определение логарифма','Логарифм произведения']),'«логарифм»: '+r.length);
+ r=await q('пирамиды');ok(r.includes('Пирамида'),'«пирамиды» (другая форма): '+r);
+ r=await q('площадь треугольника');ok(r.includes('Площадь треугольника')&&!r.includes('Призма'),'два слова: '+r);
+ r=await q('касательной');ok(r.includes('Касательная'),'«касательной»: '+r);
+ r=await q('вероятность');ok(has(r,['Классическая','Полная вероятность']),'«вероятность»: '+r.length);
+ r=await q('sin');ok(r.length>0,'латиница «sin»: '+r.length);
+ r=await q('абракадабра');const empty=await p.textContent('#fgroups');ok(!r.length&&/Ничего не нашлось/.test(empty),'нет совпадений → сообщение');
+ r=await q('');ok(r.length===46,'пустой запрос → все 46 формул');
+ ok(!p.errs.length,'нет ошибок JS '+p.errs.join(';'));await b.close();process.exit(done()?1:0)})();
