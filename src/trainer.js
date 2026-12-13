@@ -63,11 +63,25 @@ function taskCard(t,o={}){const n=t.n,p2=n>12;const d=document.createElement('ar
  btn('Разобрать с ментором','linkbtn mentor-link',()=>{const ans=d.querySelector('input')?d.querySelector('input').value.trim():'';MENTOR.open(`Задание ${n} (${TOP[n]}): ${plain(t.q)}${ans?' Мой ответ: '+ans+'.':''}`,ans?'Проверь мой ответ и помоги найти ошибку, не говоря сразу правильный ответ.':'С чего начать решение этой задачи?')});
  if(p2&&o.photo!==false&&(!o.exam||o.photo)&&!aiOff('photo'))btn('📷 Проверить фото (ИИ)','btn sm ai-btn',()=>aiPanel(d,t,o.onScore||(sc=>{revealP2(d,t,true);const c=d.querySelector('.selfscore [data-p="'+sc+'"]');if(c&&c.getAttribute('aria-pressed')!=='true')c.click()})));
  if(t.sec3d)btn('Открыть в 3D','linkbtn',()=>{SEC.load(t.sec3d.fig,t.sec3d.pts);document.getElementById('sections').scrollIntoView({behavior:reduce?'auto':'smooth'})});
+ if(o.track&&!p2){d.dataset.track=1;const r=doneGet(t.id);if(r)showDone(d,t,r)}
  tex(d);return d}
 
+/* B2/B14: результат задачи банка и задачи дня запоминается; повторное открытие показывает его, повторная попытка — без зачёта */
+const doneAll=()=>store.get('ars-done',{})||{};
+const doneGet=id=>doneAll()[id]||null;
+function doneSet(id,ok,v){const m=doneAll(),td='day'+dayStr();for(const k in m)if(k.startsWith('day')&&k!==td)delete m[k];m[id]=[ok?1:0,String(v).slice(0,12)];store.set('ars-done',m)}
+function showDone(d,t,r){const inp=d.querySelector('input'),sol=d.querySelector('.sol'),vd=d.querySelector('.verdict');if(!inp)return;
+ inp.value=r[1];inp.disabled=true;d.dataset.done=1;d.classList.add(r[0]?'ok':'bad');vd.textContent=(r[0]?'верно':'ответ: '+fmt(t.a))+' · уже решал';
+ sol.hidden=false;sol.innerHTML='<b>Решение.</b> '+t.sol;tex(sol);
+ const b=document.createElement('button');b.type='button';b.className='btn sm ghost';b.textContent='Решить ещё раз';b.title='Тренировка: без зачёта в статистику и без Σ';
+ b.onclick=()=>{d.dataset.retry=1;delete d.dataset.done;d.classList.remove('ok','bad');inp.disabled=false;inp.value='';vd.textContent='тренировка, без зачёта';sol.hidden=true;sol.innerHTML='';b.remove();inp.focus()};
+ d.querySelector('.tools').prepend(b)}
 function checkCard(d,t){const inp=d.querySelector('input');const v=parse(inp.value);if(v===null){inp.focus();toast('Впиши ответ числом, например 2,5');return null}
+ if(d.dataset.track&&!d.dataset.retry&&doneGet(t.id))return null;
  const ok=Math.abs(v-t.a)<1e-6;d.dataset.done=1;d.classList.add(ok?'ok':'bad');inp.disabled=true;d.querySelector('.verdict').textContent=ok?'верно!':'ответ: '+fmt(t.a);
  const sol=d.querySelector('.sol');sol.hidden=false;sol.innerHTML=(ok?'':mistakeHint(v,t))+'<b>Решение.</b> '+t.sol;tex(sol);countToday(t.n);if(!ok&&!t.srs)srsAdd(t);
+ if(d.dataset.track)doneSet(t.id,ok,inp.value.trim());
+ if(d.dataset.retry){if(!t.gen){errs=errs.filter(x=>x!==t.id);if(!ok)errs.push(t.id)}save();renderProgress();return ok}
  const st=stats[t.n]||(stats[t.n]={ok:0,all:0});st.all++;if(ok)st.ok++;
  if(!t.gen){errs=errs.filter(x=>x!==t.id);if(!ok)errs.push(t.id)}
  if(window.ARS_HAPTIC)ARS_HAPTIC(ok);gameEv(ok?'ok':'bad',{n:t.n});
@@ -92,7 +106,7 @@ function openNum(n,i){if(!BANK)return;cur={n,i};const list=BY[n]||[];const fr=li
   <div class="dots" role="group" aria-label="Задачи банка">${list.map((t,k)=>`<button type="button" class="dot${locked(t)?' lk':''}" aria-pressed="${k===i}" aria-label="Задача ${k+1}${locked(t)?', PRO':''}">${locked(t)?'🔒':k+1}</button>`).join('')}</div>
   <div class="bankinfo">В банке ${list.length} · доступно тебе ${fr}${isPro()?'':' · остальное в PRO'}</div>`;
  $('numHead').querySelectorAll('.dot').forEach((b,k)=>b.onclick=()=>openNum(n,k));
- const t=list[i];$('numTask').innerHTML='';$('numTask').appendChild(locked(t)?lockedCard(n):taskCard(t));
+ const t=list[i];$('numTask').innerHTML='';$('numTask').appendChild(locked(t)?lockedCard(n):taskCard(t,{track:1}));
  const an=n<=12;const left=isPro()?'∞':Math.max(0,anaLim()-analogsToday());
  $('numFoot').innerHTML=`<button class="btn ghost sm" id="prevT" type="button" ${i===0?'disabled':''}>← Назад</button><button class="btn sm" id="nextT" type="button" ${i>=list.length-1?'disabled':''}>Следующая →</button>${an?`<button class="btn sm red" id="anT" type="button">Аналог · ${left}</button>`:''}${n===13||n===15?'<button class="btn sm red" id="stepT" type="button">🪜 Решить по шагам</button>':''}`;
  if($('stepT'))$('stepT').onclick=()=>{$('numHead').querySelectorAll('.dot').forEach(b=>b.setAttribute('aria-pressed','false'));stepTrainer(n,$('numTask'));$('numTask').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})};
@@ -241,7 +255,7 @@ function renderProgress(){const box=$('tab-prog');if(!box)return;
  box.querySelectorAll('[data-topro]').forEach(b=>b.onclick=toPrice);
  if($('delAcc'))$('delAcc').onclick=async e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Точно удалить? Нажми ещё раз';b.classList.add('red');setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Удалить аккаунт';b.classList.remove('red')}},5000);return}
   b.disabled=true;const r=await api('/api/account',{method:'DELETE'}).catch(()=>null);
-  if(r&&r.ok){['ars-stats','ars-p2','ars-errs','ars-exams','ars-known','ars-daily','ars-push','ars-run-best','ars-ach','ars-quiz','ars-blitz-best','ars-dmax','ars-plan','ars-plan-days','ars-duel-wins','ars-mist','ars-today','ars-srs','ars-srs-done'].forEach(k=>store.set(k,null));stats={};p2s={};errs=[];exams={};ME=null;renderAcct();MENTOR.refresh();await loadBank();toast('Аккаунт удалён')}else{b.disabled=false;toast('Не получилось удалить аккаунт. Попробуй ещё раз.')}};
+  if(r&&r.ok){['ars-stats','ars-p2','ars-errs','ars-exams','ars-known','ars-daily','ars-push','ars-run-best','ars-ach','ars-quiz','ars-blitz-best','ars-dmax','ars-plan','ars-plan-days','ars-duel-wins','ars-mist','ars-today','ars-srs','ars-srs-done','ars-done'].forEach(k=>store.set(k,null));stats={};p2s={};errs=[];exams={};ME=null;renderAcct();MENTOR.refresh();await loadBank();toast('Аккаунт удалён')}else{b.disabled=false;toast('Не получилось удалить аккаунт. Попробуй ещё раз.')}};
  box.querySelectorAll('[data-toduel]').forEach(b=>b.onclick=()=>{setTab('duel');$('trainer').scrollIntoView({behavior:reduce?'auto':'smooth'})});
  box.querySelectorAll('[data-toref]').forEach(b=>b.onclick=()=>$('refBox').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}));
  if(pro)box.querySelectorAll('.erow').forEach(b=>b.onclick=()=>{const t=BANK.tasks.find(x=>x.id===b.dataset.id);setTab('num');openNum(t.n,t.idx);$('numHead').scrollIntoView({behavior:reduce?'auto':'smooth'})})}
@@ -313,7 +327,7 @@ function renderDaily(){const box=$('daily');if(!box||!BANK)return;const st=store
  renderPushRow();
  if(done&&streakD>=2){const sb=shareBtn('📸',{kicker:'Задача дня · серия',emoji:'🔥',big:streakD+' '+plural(streakD,'день','дня','дней'),sub:'Каждый день решаю задачу ЕГЭ по профильной математике. Присоединяйся!',cta:'Начни свою серию',text:`${streakD} ${plural(streakD,'день','дня','дней')} подряд решаю задачу дня ЕГЭ 🔥`,url:HOME+'?utm_source=streak#trainer'});sb.className='btn sm ghost';sb.title='Поделиться серией';box.querySelector('.dr').insertBefore(sb,$('dailyGo'))}
  $('dailyGo').onclick=()=>{const w=$('dailyTask');if(w.childElementCount){w.innerHTML='';return}
-  const c=taskCard(t,{onCheck:ok=>{const s2=store.get('ars-daily',{})||{};if(s2.last===today||s2.tried===today)return;
+  const c=taskCard(t,{track:1,onCheck:ok=>{const s2=store.get('ars-daily',{})||{};if(s2.last===today||s2.tried===today)return;
    if(ok){s2.streak=(s2.last===dayStr(y)?(s2.streak||0):0)+1;s2.last=today;s2.best=Math.max(s2.best||0,s2.streak);store.set('ars-daily',s2);PUSH.sync();celebrate();toast(`Задача дня решена! Серия: ${s2.streak} 🔥`);gameEv('daily',{streak:s2.streak})}
    else{s2.tried=today;store.set('ars-daily',s2);toast('Не беда: разбери решение, завтра будет новая задача')}
    const keep=$('dailyTask').firstChild;renderDaily();$('dailyTask').appendChild(keep)}});
