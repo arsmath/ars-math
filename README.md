@@ -235,7 +235,7 @@ npm run dev        # тестовый режим
 2. Зайди на dash.cloudflare.com и открой Workers & Pages → Create → Worker. Назови его, например, `arsinus`, нажми Deploy, затем Edit code. Вставь код из `cloudflare/worker.js` и снова нажми Deploy.
 3. В Settings → Variables and Secrets добавь `BOT_TOKEN` (Secret), `CHANNEL` (без @), `APP_URL` (адрес сайта) и `WEBHOOK_SECRET` (Secret, любая строка из латиницы и цифр).
 4. Адрес воркера (`https://arsinus.<имя>.workers.dev/`) впиши в `tg-check.txt` и пересобери сайт: `python3 build.py`.
-5. Чтобы бот отвечал на /start кнопкой «Открыть тренажёр», открой в браузере `https://api.telegram.org/bot<ТОКЕН>/setWebhook?url=https://arsinus.<имя>.workers.dev/tg&secret_token=<WEBHOOK_SECRET>`.
+5. Открой в браузере `https://arsinus.<имя>.workers.dev/setup?key=<WEBHOOK_SECRET>`. Воркер сам проверит токен, включит ответ на /start кнопкой «Открыть тренажёр», поставит кнопку меню «Тренажёр» и проверит, что бот — админ канала.
 
 Если воркер недоступен (нет сети, блокировка), приложение пускает ученика без проверки, чтобы не запереть его.
 
