@@ -16,7 +16,12 @@ let stats=store.get('ars-stats',{})||{},p2s=store.get('ars-p2',{})||{},errs=stor
 if(store.get('ars-fmt',0)!==19){stats=to19(stats);p2s=to19(p2s);Object.values(exams).forEach(e=>{if(e&&e.p2map)e.p2map=to19(e.p2map)});errs=[];
  store.set('ars-stats',stats);store.set('ars-p2',p2s);store.set('ars-exams',exams);store.set('ars-errs',errs);store.set('ars-srs',[]);store.set('ars-fmt',19)}
 function save(){store.set('ars-stats',stats);store.set('ars-p2',p2s);store.set('ars-errs',errs);store.set('ars-exams',exams);sync()}
-const isPro=()=>!!((typeof ME!=='undefined'&&ME&&ME.premium)||DEMO_PRO);
+/* покупки за сигмы лежат в ars-game (game.js): PRO на время, открытые пробники, доп. аналоги */
+const gBuy=()=>store.get('ars-game',{})||{};
+const gPro=()=>(gBuy().proUntil||0)>Date.now();
+const varOpen=v=>!!(v.free||(gBuy().vars||[]).includes(v.id));
+const anaLim=()=>{const a=gBuy().ana;return 3+(a&&a.d===new Date().toISOString().slice(0,10)?a.n:0)};
+const isPro=()=>!!((typeof ME!=='undefined'&&ME&&ME.premium)||DEMO_PRO||gPro());
 const locked=t=>!t||t.locked||(!t.free&&!t.gen&&!isPro());
 function tex(el){if(window.MathJax&&MathJax.typesetPromise){(MathJax.startup&&MathJax.startup.promise||Promise.resolve()).then(()=>MathJax.typesetPromise([el])).catch(()=>{})}}
 function parse(v){v=v.trim().replace(',','.').replace('−','-');if(!/^-?\d+(\.\d+)?$/.test(v))return null;return+v}
@@ -85,13 +90,13 @@ function openNum(n,i){if(!BANK)return;cur={n,i};const list=BY[n]||[];const fr=li
   <div class="bankinfo">В банке ${list.length} · доступно тебе ${fr}${isPro()?'':' · остальное в PRO'}</div>`;
  $('numHead').querySelectorAll('.dot').forEach((b,k)=>b.onclick=()=>openNum(n,k));
  const t=list[i];$('numTask').innerHTML='';$('numTask').appendChild(locked(t)?lockedCard(n):taskCard(t));
- const an=n<=12;const left=isPro()?'∞':Math.max(0,3-analogsToday());
+ const an=n<=12;const left=isPro()?'∞':Math.max(0,anaLim()-analogsToday());
  $('numFoot').innerHTML=`<button class="btn ghost sm" id="prevT" type="button" ${i===0?'disabled':''}>← Назад</button><button class="btn sm" id="nextT" type="button" ${i>=list.length-1?'disabled':''}>Следующая →</button>${an?`<button class="btn sm red" id="anT" type="button">Аналог · ${left}</button>`:''}${n===13||n===15?'<button class="btn sm red" id="stepT" type="button">🪜 Решить по шагам</button>':''}`;
  if($('stepT'))$('stepT').onclick=()=>{$('numHead').querySelectorAll('.dot').forEach(b=>b.setAttribute('aria-pressed','false'));stepTrainer(n,$('numTask'));$('numTask').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})};
  $('prevT').onclick=()=>openNum(n,i-1);$('nextT').onclick=()=>openNum(n,i+1);
- if(an)$('anT').onclick=()=>{if(!isPro()){const u=analogsToday();if(u>=3){paywall('Бесплатно — 3 аналога в день. В PRO аналогов сколько угодно: каждый раз новые числа к любому номеру.');return}store.set('ars-an-'+new Date().toISOString().slice(0,10),u+1)}
+ if(an)$('anT').onclick=()=>{if(!isPro()){const u=analogsToday();if(u>=anaLim()){paywall('Аналоги на сегодня закончились. В «Наградах» можно купить ещё 5 за сигмы, а в PRO аналогов сколько угодно.');return}store.set('ars-an-'+new Date().toISOString().slice(0,10),u+1)}
   const g=G[n]();const t2={id:'g'+Date.now(),n,gen:1,type:g.type,q:g.q,a:g.a,sol:g.s,svg:g.svg};$('numTask').innerHTML='';$('numTask').appendChild(taskCard(t2));$('numHead').querySelectorAll('.dot').forEach(b=>b.setAttribute('aria-pressed','false'));
-  $('anT').textContent='Аналог · '+(isPro()?'∞':Math.max(0,3-analogsToday()))};
+  $('anT').textContent='Аналог · '+(isPro()?'∞':Math.max(0,anaLim()-analogsToday()))};
  updStat()}
 function updStat(){const tot=Object.values(stats).reduce((a,s)=>[a[0]+s.ok,a[1]+s.all],[0,0]);
  $('statline').innerHTML=`<span>Решено: <b>${tot[1]}</b></span><span>Верно: <b>${tot[1]?Math.round(tot[0]/tot[1]*100):0}%</b></span><span>Серия: <b>${streak}</b></span><span>На разбор: <b>${errs.length}</b></span>`}
@@ -116,7 +121,7 @@ function renderExamTab(){if(!BANK)return;const box=$('tab-exam');
  if(!cons.init){cons.nums=new Set(Array.from({length:pro?12:6},(_,k)=>k+1));cons.init=1}
  const cs=examState('custom'),cr=exams.custom;
  const vinfo=v=>{const s=examState(v.id),r=exams[v.id];return s&&!s.done?`идёт, осталось ${hms(s.start+EXAM_MS-Date.now())}`:r?`${r.score} из 32 · ≈${toTest(r.score)} тестовых`:'не начат'};
- if(!BANK.variants.some(v=>v.id===cons.vsel))cons.vsel=(BANK.variants.find(v=>{const s=examState(v.id);return s&&!s.done})||BANK.variants.find(v=>!exams[v.id]&&(v.free||pro))||BANK.variants[0]).id;
+ if(!BANK.variants.some(v=>v.id===cons.vsel))cons.vsel=(BANK.variants.find(v=>{const s=examState(v.id);return s&&!s.done})||BANK.variants.find(v=>!exams[v.id]&&(varOpen(v)||pro))||BANK.variants[0]).id;
  box.innerHTML=`<div class="cons">
   <div class="cons-h"><div><div class="eyebrow">Конструктор</div><h3>Собери свой вариант</h3></div>${pro?'':'<span class="pill pro">до 6 задач бесплатно · в PRO без ограничений</span>'}</div>
   <div class="prow"><span class="eyebrow">Номера · часть 1</span><div class="cchips">${Array.from({length:12},(_,k)=>k+1).map(n=>`<button type="button" class="chip" data-cn="${n}" aria-pressed="${cons.nums.has(n)}" title="${TOP[n]}">${n}</button>`).join('')}</div></div>
@@ -130,13 +135,13 @@ function renderExamTab(){if(!BANK)return;const box=$('tab-exam');
  </div>
  <div class="vpick"><div class="cons-h"><div><div class="eyebrow">Пробники в формате ЕГЭ</div><h3>Готовые варианты</h3></div></div>
   <p class="muted vmeta">В каждом 19 заданий, таймер 3:55, максимум 32 первичных балла. Часть 1 проверяется автоматически, часть 2 ты оцениваешь сам по критериям ФИПИ. Можно закрыть страницу: таймер и ответы сохранятся.</p>
-  <label class="sel vsel">Вариант<select id="vSel">${BANK.variants.map(v=>`<option value="${v.id}"${v.id===cons.vsel?' selected':''}>${v.title}${!v.free&&!pro?' 🔒':''} — ${vinfo(v)}</option>`).join('')}</select></label>
+  <label class="sel vsel">Вариант<select id="vSel">${BANK.variants.map(v=>`<option value="${v.id}"${v.id===cons.vsel?' selected':''}>${v.title}${!varOpen(v)&&!pro?' 🔒':''} — ${vinfo(v)}</option>`).join('')}</select></label>
   <div id="vCard"></div></div>`;
- const vcard=()=>{const v=BANK.variants.find(x=>x.id===cons.vsel),s=examState(v.id),r=exams[v.id],lk=!v.free&&!pro;
+ const vcard=()=>{const v=BANK.variants.find(x=>x.id===cons.vsel),s=examState(v.id),r=exams[v.id],lk=!varOpen(v)&&!pro;
   const act=s&&!s.done?'Продолжить':r?'Решить заново':'Начать';
-  $('vCard').innerHTML=`<div class="vcard${lk?' lk':''}"><div class="vt"><b>${v.title}</b>${v.free?'<span class="pill done">бесплатно</span>':pro?'':'<span class="pill pro">PRO</span>'}</div><div class="vs">${r?`Результат: <b>${r.score} из 32</b> · ≈${toTest(r.score)} тестовых`:s&&!s.done?`Идёт · осталось ${hms(s.start+EXAM_MS-Date.now())}`:'Не начат'}</div>
+  $('vCard').innerHTML=`<div class="vcard${lk?' lk':''}"><div class="vt"><b>${v.title}</b>${v.free?'<span class="pill done">бесплатно</span>':varOpen(v)?'<span class="pill done">открыт за Σ</span>':pro?'':'<span class="pill pro">PRO</span>'}</div><div class="vs">${r?`Результат: <b>${r.score} из 32</b> · ≈${toTest(r.score)} тестовых`:s&&!s.done?`Идёт · осталось ${hms(s.start+EXAM_MS-Date.now())}`:'Не начат'}</div>
   <div class="ctas">${lk?'<button class="btn sm red" data-pro>Открыть в PRO</button>':`<button class="btn sm${s&&!s.done?' red':''}" data-start="${v.id}">${act}</button>${r?`<button class="btn sm ghost" data-res="${v.id}">Разбор</button>`:''}`}</div></div>`;
-  $('vCard').querySelectorAll('[data-pro]').forEach(b=>b.onclick=()=>paywall('Пробники №2 и дальше доступны в PRO. Пробник №1 — бесплатно, попробуй его.'));
+  $('vCard').querySelectorAll('[data-pro]').forEach(b=>b.onclick=()=>paywall('Пробники №2 и дальше доступны в PRO. Пробник №1 бесплатный, а любой другой можно открыть за сигмы в «Наградах».'));
   $('vCard').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{const id=b.dataset.start,s=examState(id);if(!s||s.done)store.set(exKey(id),{start:Date.now(),ans:{},done:false});runExam(id)});
   $('vCard').querySelectorAll('[data-res]').forEach(b=>b.onclick=()=>showResults(b.dataset.res))};
  vcard();$('vSel').onchange=e=>{cons.vsel=e.target.value;vcard()};

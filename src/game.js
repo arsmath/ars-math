@@ -15,6 +15,10 @@ const QPOOL=[ // [id, текст, цель, награда]
  ['daily','Реши задачу дня',1,20],['run5','Набери 5+ в марафоне',5,30],['blitz6','Блиц: 6+ верных за 2 минуты',6,35],
  ['duel','Сыграй дуэль с другом',1,25],['srs3','Повтори 3 старые ошибки',3,30],['exam','Напиши пробник целиком',1,60],['invite','Отправь другу приглашение',1,20]];
 const SHOP=[ // [id, эмодзи, название, описание, цена]
+ ['pro1','💎','PRO на сутки','24 часа весь банк задач, все пробники и аналоги без лимита.',300],
+ ['pro7','💎','PRO на неделю','7 дней всего PRO: банк, пробники, аналоги без лимита.',1500],
+ ['var','📝','Открыть пробник','Следующий закрытый пробник откроется навсегда.',400],
+ ['ana5','🔁','+5 аналогов сегодня','Ещё 5 задач-аналогов с новыми числами до конца дня.',30],
  ['freeze','❄️','Заморозка серии','Пропустил день — серия задачи дня не сгорит. Срабатывает сама.',60],
  ['life','❤️','Доп. жизнь','Следующий марафон начнёшь с 4 жизнями вместо 3.',25],
  ['time','⏱️','+30 секунд к блицу','Следующий блиц будет длиться 2:30.',20],
@@ -99,20 +103,21 @@ function renderGame(){const box=$('gameHub');if(!box||!GS)return;const D=gDay(),
   return`<div class="gq${q.c?' got':''}"><div class="gq-t"><b>${P[1].replace('{n}',q.n)}</b><span>${q.c?'получено':`${q.p} / ${goal}`}</span></div><div class="gbar"><i style="width:${Math.round(q.p/goal*100)}%"></i></div>
    ${q.c?'<span class="gq-r">✓</span>':done?`<button class="btn sm red" type="button" data-q="${i}">+${P[3]} Σ</button>`:`<span class="gq-r">+${P[3]} Σ</span>`}</div>`}).join('');
  const allDone=D.q.every(q=>q.c);
- const shop=SHOP.map(([id,e,name,desc,cost])=>{const skin=id.startsWith('skin_'),sk=id.slice(5),own=skin&&GS.skins.includes(sk),on=skin&&GS.skin===sk,cnt=!skin&&GS.items[id]||0,lock=id==='skin_gold'&&lv<5&&!own;
+ const shop=SHOP.map(([id,e,name,desc,cost])=>{if(id.startsWith('pro')&&(GS.proUntil||0)>Date.now())desc+=` Сейчас активно до ${new Date(GS.proUntil).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}.`;
+  if(id==='var'&&typeof BANK!=='undefined'&&BANK&&!BANK.variants.some(v=>!varOpen(v)))desc='Все пробники уже открыты.';const skin=id.startsWith('skin_'),sk=id.slice(5),own=skin&&GS.skins.includes(sk),on=skin&&GS.skin===sk,cnt=!skin&&GS.items[id]||0,lock=id==='skin_gold'&&lv<5&&!own;
   return`<div class="gitem"><div class="gi-e">${e}</div><div class="gi-t"><b>${name}${cnt?` <em>×${cnt}</em>`:''}</b><span>${desc}</span></div>${own?`<button class="btn sm ${on?'':'ghost'}" type="button" data-skin="${on?'def':sk}">${on?'Снять':'Надеть'}</button>`:`<button class="btn sm${GS.bal>=cost&&!lock?' red':' ghost'}" type="button" data-buy="${id}" ${lock?'disabled':''}>${lock?'с 5 ур.':cost+' Σ'}</button>`}</div>`}).join('');
  box.innerHTML=`<div class="ghead"><div class="glv"><div class="glv-n">${lv}</div><div><div class="eyebrow">Уровень ${lv}</div><b>${GLVL[Math.min(lv-1,GLVL.length-1)]}</b><div class="gbar xp"><i style="width:${pct}%"></i></div><small>${GS.xp-a} / ${b-a} опыта до ${lv+1} уровня</small></div></div>
   <div class="gbal"><span>Σ</span><b>${GS.bal}</b><small>сигм на счету</small></div></div>
  <div class="ggrid">
   <div class="pcard"><h3>Задания на сегодня</h3><p class="muted">Каждый день новые. Выполни все три — откроешь сундук.</p>${qs}
    <div class="gchest${allDone?' open':''}">${D.chest?'🎁 Сундук открыт — приходи завтра за новыми заданиями':allDone?`<button class="btn red" type="button" id="gChest">🎁 Открыть сундук · +${R.chest} Σ</button>`:'🔒 Сундук: выполни все 3 задания'}</div></div>
+  <div class="pcard"><h3>Магазин</h3><p class="muted">Сигмы можно потратить на PRO, закрытые пробники и бонусы в тренажёре.</p><div class="gshop">${shop}</div></div>
   <div class="pcard"><h3>Позови друзей — получи Σ</h3><p class="muted">Друг заходит по твоей ссылке и сразу получает <b>+${R.invited} Σ</b>. Когда он решит 5 задач и нажмёт «Поблагодарить», тебе придёт <b>+${R.inviter} Σ</b>.</p>
    <div class="gref"><div><b>${GS.refs.length}</b><span>${plural(GS.refs.length,'друг','друга','друзей')} пришло</span></div><button class="btn red" type="button" id="gInv">Пригласить друга</button></div>
    ${GS.inv&&!GS.thanked?(GS.ok5?`<div class="gthx"><span>Тебя пригласил друг. Поблагодари его — вам обоим по сигмам!</span><button class="btn sm red" type="button" id="gThx">Поблагодарить · +${R.thanks} Σ</button></div>`:`<div class="gthx"><span>Тебя пригласил друг. Реши ещё ${5-(GS.okN||0)} ${plural(5-(GS.okN||0),'задачу','задачи','задач')} — и сможешь его поблагодарить (+${R.thanks} Σ тебе и +${R.inviter} Σ ему).</span></div>`):''}</div>
   ${GAME_CFG.channel?`<div class="pcard gch"><h3>Канал @${esc(GAME_CFG.channel)}</h3><p class="muted">${esc(AUTH.channelNote||'Разборы задач и новости тренажёра')}.</p>${GS.ch===2?'<b class="ok">✓ Ты подписан, +'+R.channel+' Σ получено</b>':GS.ch===1?`<button class="btn red" type="button" id="gChOk">Я подписался · +${R.channel} Σ</button>`:`<button class="btn red" type="button" id="gCh">Подписаться · +${R.channel} Σ</button>`}</div>`:''}
-  <div class="pcard"><h3>Магазин</h3><p class="muted">Трать сигмы на то, что помогает готовиться.</p><div class="gshop">${shop}</div>
-</div></div>
- </div>${typeof CLOUD!=='undefined'&&CLOUD?'<p class="gsync">☁️ Прогресс и сигмы сохраняются в твоём Telegram: открой бота на телефоне, планшете или компьютере, и всё будет на месте.</p>':'<p class="gsync">💡 Открывай тренажёр через Telegram-бота: тогда прогресс и сигмы сохранятся на всех твоих устройствах.</p>'}${authorAd()}`;
+ </div><div id="achBoxG"></div>${typeof CLOUD!=='undefined'&&CLOUD?'<p class="gsync">☁️ Прогресс и сигмы сохраняются в твоём Telegram: открой бота на телефоне, планшете или компьютере, и всё будет на месте.</p>':'<p class="gsync">💡 Открывай тренажёр через Telegram-бота: тогда прогресс и сигмы сохранятся на всех твоих устройствах.</p>'}${authorAd()}`;
+ if(typeof renderAch==='function')renderAch();
  box.querySelectorAll('[data-q]').forEach(btn=>btn.onclick=()=>{const q=D.q[+btn.dataset.q];if(q.c)return;q.c=1;gSave();gAdd(QPOOL.find(x=>x[0]===q.id)[3],'задание выполнено')});
  if($('gChest'))$('gChest').onclick=()=>{D.chest=1;gSave();celebrate(160);gAdd(R.chest,'сундук открыт')};
  $('gInv').onclick=()=>{gameEv('invite');gShare('Готовлюсь к ЕГЭ по профильной математике в Arsinus: задачи, дуэли и 3D. Заходи — получишь бонус 🎁',gLink('i'+GS.id))};
@@ -120,6 +125,10 @@ function renderGame(){const box=$('gameHub');if(!box||!GS)return;const D=gDay(),
  if($('gCh'))$('gCh').onclick=()=>{gOpen('https://t.me/'+GAME_CFG.channel);GS.ch=1;gSave();setTimeout(renderGame,600)};
  if($('gChOk'))$('gChOk').onclick=()=>{if(SUBGATE){SUBGATE.recheck();return}GS.ch=2;gSave();gAdd(R.channel,'подписка на канал')};
  box.querySelectorAll('[data-buy]').forEach(btn=>btn.onclick=()=>{const it=SHOP.find(x=>x[0]===btn.dataset.buy);if(GS.bal<it[4]){toast(`Не хватает ${it[4]-GS.bal} Σ. Решай задачи и выполняй задания!`);return}
+  const id=it[0],day=new Date().toISOString().slice(0,10);
+  if(id==='var'){const v=typeof BANK!=='undefined'&&BANK&&BANK.variants.find(v=>!varOpen(v));if(!v){toast('Все пробники уже открыты');return}GS.vars=(GS.vars||[]).concat(v.id);GS.bal-=it[4];gSave();chipUpd();toast(`📝 Открыт ${v.title}. Он в разделе «Пробники»`);renderGame();return}
+  if(id==='pro1'||id==='pro7'){GS.proUntil=Math.max(Date.now(),GS.proUntil||0)+(id==='pro1'?1:7)*864e5;GS.bal-=it[4];gSave();chipUpd();toast('💎 PRO включён. Весь банк и пробники открыты');renderGame();if(typeof renderExamTab==='function')try{renderExamTab()}catch(e){}return}
+  if(id==='ana5'){GS.ana={d:day,n:(GS.ana&&GS.ana.d===day?GS.ana.n:0)+5};GS.bal-=it[4];gSave();chipUpd();toast('🔁 +5 аналогов на сегодня');renderGame();return}
   GS.bal-=it[4];if(it[0].startsWith('skin_')){const sk=it[0].slice(5);GS.skins.push(sk);GS.skin=sk}else GS.items[it[0]]=(GS.items[it[0]]||0)+1;gSave();chipUpd();toast(`${it[1]} Куплено: ${it[2]}`);renderGame()});
  box.querySelectorAll('[data-skin]').forEach(btn=>btn.onclick=()=>{GS.skin=btn.dataset.skin;gSave();renderGame();if(GS.skin!=='def')shareCard({kicker:'Новый стиль карточек',emoji:'🎨',big:'Ур. '+lv,sub:'Так теперь выглядят мои карточки в Arsinus',text:'Мой уровень в Arsinus — '+lv,url:gLink('i'+GS.id)})});
 

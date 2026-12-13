@@ -124,11 +124,25 @@ const ACH=[
  ['plan','📅','По плану','Выполни дневной план',()=>store.get('ars-plan-days',0)>=1],
  ['plan7','🗓️','Режим','7 дней по плану',()=>store.get('ars-plan-days',0)>=7],
  ['lab','🔬','Исследователь','Открой все тренажёры лаборатории',()=>(store.get('ars-labs',[])||[]).length>=4],
- ['school','🏫','За свою школу','Вступи в битву школ',()=>!!(ME&&ME.school)]];
+ ['school','🏫','За свою школу','Вступи в битву школ',()=>!!(ME&&ME.school)],
+ ['ok1000','🚀','Тысяча','1000 верных ответов',()=>okSum()>=1000],
+ ['run50','🏅','Ультрамарафон','50 подряд в марафоне',()=>store.get('ars-run-best',0)>=50],
+ ['blitz15','🌩️','Гроза блица','15 верных в блице',()=>store.get('ars-blitz-best',0)>=15],
+ ['duel5','🥇','Чемпион дуэлей','5 побед в дуэлях',()=>store.get('ars-duel-wins',0)>=5],
+ ['exam3','📚','Три пробника','Напиши 3 пробника',()=>Object.keys(exams).length>=3],
+ ['exam80','👑','80+','80+ тестовых в пробнике',()=>Object.values(exams).some(e=>e&&e.score!=null&&!e.max&&toTest(e.score)>=80)],
+ ['p2','✍️','Вторая часть','Баллы за задание второй части',()=>Object.values(p2s).some(x=>x&&x.sum>0)],
+ ['all19','🌍','Весь ЕГЭ','Баллы в каждом номере с 1 по 19',()=>Array.from({length:12},(_,i)=>i+1).every(n=>(stats[n]||{}).ok>0)&&Array.from({length:7},(_,i)=>i+13).every(n=>(p2s[n]||{}).sum>0)],
+ ['lvl5','⭐','Хорошист','Дойди до 5 уровня',()=>gLevel((store.get('ars-game',{})||{}).xp)>=5],
+ ['lvl10','🌟','Легенда ЕГЭ','Дойди до 10 уровня',()=>gLevel((store.get('ars-game',{})||{}).xp)>=10],
+ ['rich','💰','Копилка','Накопи 1000 Σ',()=>((store.get('ars-game',{})||{}).bal||0)>=1000],
+ ['buy','🛒','Первая покупка','Купи что-нибудь в магазине наград',()=>{const g=store.get('ars-game',{})||{};return Object.values(g.items||{}).some(x=>x>0)||(g.skins||[]).length>0||(g.vars||[]).length>0||!!g.proUntil||!!g.ana}],
+ ['friend','🤝','Командный игрок','Друг пришёл по твоей ссылке',()=>((store.get('ars-game',{})||{}).refs||[]).length>=1]];
 function checkAch(silent){const un=store.get('ars-ach',{})||{};const fresh=[];
  ACH.forEach(([id,,name,,test])=>{if(!un[id]){let ok=false;try{ok=test()}catch(e){}if(ok){un[id]=Date.now();fresh.push(name)}}});
- if(fresh.length){store.set('ars-ach',un);if(!silent){toast('🏅 Новая ачивка: '+fresh.join(', '));celebrate(70);gameEv('ach',{n:fresh.length})}if(!$('tab-prog').hidden)renderAch()}}
-function renderAch(){const box=$('achBox');if(!box)return;const un=store.get('ars-ach',{})||{};const n=ACH.filter(a=>un[a[0]]).length;
+ if(fresh.length){store.set('ars-ach',un);if(!silent){toast('🏅 Новая ачивка: '+fresh.join(', '));celebrate(70);gameEv('ach',{n:fresh.length})}renderAch()}}
+function renderAch(){['achBox','achBoxG'].forEach(i=>{const b=$(i);if(b)renderAchIn(b)})}
+function renderAchIn(box){const un=store.get('ars-ach',{})||{};const n=ACH.filter(a=>un[a[0]]).length;
  box.innerHTML=`<div class="pcard"><h3>Ачивки · ${n} из ${ACH.length}</h3><p class="muted">Нажми на открытую — получишь карточку для сторис.</p><div class="achs">${ACH.map(([id,e,name,desc])=>`<button type="button" class="ach${un[id]?' on':''}" data-a="${id}" ${un[id]?'':'disabled'} title="${desc}"><span>${e}</span><b>${name}</b><small>${desc}</small></button>`).join('')}</div></div>`;
  box.querySelectorAll('.ach.on').forEach(b=>b.onclick=()=>{const a=ACH.find(x=>x[0]===b.dataset.a);shareCard({kicker:'Ачивка в Arsinus',emoji:a[1],big:a[2],sub:a[3],text:`Новая ачивка в подготовке к ЕГЭ: «${a[2]}»`,url:HOME+'?utm_source=ach'})})}
 addEventListener('ars-engaged',()=>checkAch());
