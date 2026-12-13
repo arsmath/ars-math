@@ -1,0 +1,104 @@
+<!-- n: 17 -->
+<!-- title: Планиметрия -->
+<!-- kind: full -->
+<!-- file: ege-17-planimetriya-polnyi.pdf -->
+<style>
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.5mm}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3.5mm}
+.r{border:2px solid var(--ink);border-radius:10px;padding:2.5mm 3mm;background:#fff;box-shadow:3px 3px 0 var(--ink)}
+.r h4{font-size:9.5pt;font-weight:800;text-transform:uppercase;letter-spacing:.02em;margin:0 0 1.5mm}
+.r svg.pic{display:block;width:100%;height:24mm;margin:0 0 1.5mm}
+.r p{font-size:9.5pt;line-height:1.35;margin:0}
+.r .f{font-size:10.5pt;margin-top:1mm}
+.sec{margin:5mm 0 3mm}
+svg.pic text{font-family:Manrope;font-weight:700;font-size:10px;fill:#1b1a3a}
+</style>
+
+
+<section class="page">
+ <h1>Планиметрия:<br><mark>полная теория</mark></h1>
+ <p class="lead">17 задание стоит 3 балла: а) — доказательство, б) — вычисление. Миф о сложности возник из-за теорем со страшными названиями, но они не обязательны. Ниже — рейтинг фактов по тому, как часто они нужны в решениях.</p>
+
+ <h2 class="sec">Рейтинг <mark>фактов</mark></h2>
+ <div class="g3">
+  <div class="r"><h4>Чаще всего</h4><p>Отрезки касательных — 23<br>Соответственные углы — 22<br>Накрест лежащие углы — 21<br>Площадь трапеции — 15<br>Хорды — 13<br>Смежные углы — 12</p></div>
+  <div class="r"><h4>Часто</h4><p>Теорема о биссектрисе — 10<br>Прямоугольный треугольник — 9<br>Формулы приведения — 9<br>Первый признак равенства — 8<br>Высота в прямоугольном — 8<br>Касательная и секущая — 6</p></div>
+  <div class="r"><h4>Редко</h4><p>Теорема Менелая — 3<br>Подобие \(ABC\) и \(HBC\) — 3<br>Свойство медианы — 2<br>Теорема Птолемея — 2<br>Неравенство треугольника — 1</p></div>
+ </div>
+
+ <h2 class="sec">Как искать <mark>идею</mark></h2>
+ <div class="g2">
+  <div class="r"><h4>Равенство углов</h4><p>Один угол обозначаем \(\alpha\), идём по цепочке (вписанные, накрест лежащие, сумма углов треугольника) и приходим к тому, что второй тоже \(\alpha\).</p></div>
+  <div class="r"><h4>Окружность вписана в угол</h4><p>Сразу отмечаем равные отрезки касательных и центр на биссектрисе угла.</p></div>
+  <div class="r"><h4>Можно описать окружность</h4><p>Сумма противоположных углов \(180^\circ\) или отрезок виден из двух точек под равными углами (например, под прямым).</p></div>
+  <div class="r"><h4>Пункт б)</h4><p>Пользуемся а), даже если не доказали. Ищем прямоугольные и подобные треугольники, теоремы синусов и косинусов.</p></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Окружность</h2>
+ <div class="g3" style="margin-top:4mm">
+  <div class="r"><h4>Углы</h4><p>Вписанный \(=\frac12\) дуги, центральный \(=\) дуге. Угол между хордами — полусумма дуг, между секущими — полуразность.</p></div>
+  <div class="r"><h4>Хорды</h4><p class="f">\(AM\cdot MB=CM\cdot MD\)</p><p class="f">\(AB=2R\sin\angle ACB\)</p><p>Равные хорды стягивают равные дуги.</p></div>
+  <div class="r"><h4>Касательная</h4><p>Перпендикулярна радиусу. Отрезки касательных из одной точки равны.</p><p class="f">\(t^2=a\cdot b\)</p></div>
+ </div>
+ <div class="g3" style="margin-top:3.5mm">
+  <div class="r"><h4>Вписанный 4-угольник</h4><p>\(\angle A+\angle C=180^\circ\). Птолемей:</p><p class="f">\(AC\cdot BD=\)<br>\(=AB\cdot CD+BC\cdot AD\)</p></div>
+  <div class="r"><h4>Описанный 4-угольник</h4><p>Суммы противоположных сторон равны: \(a+c=b+d\).</p></div>
+  <div class="r"><h4>Лемма о трилистнике</h4><p>\(P\) — середина дуги \(AC\), \(O\) — центр вписанной: \(PA=PC=PO\) (17.17).</p></div>
+ </div>
+
+ <h2 class="sec">Треугольник</h2>
+ <div class="g3">
+  <div class="r"><h4>Теорема синусов</h4><p class="f">\(\frac a{\sin A}=\frac b{\sin B}=2R\)</p></div>
+  <div class="r"><h4>Теорема косинусов</h4><p class="f">\(a^2=b^2+c^2-2bc\cos A\)</p><p>Знак косинуса — тупой или острый угол.</p></div>
+  <div class="r"><h4>Площадь</h4><p class="f">\(S=\frac12ab\sin C=pr\)</p><p class="f">\(S=\frac{abc}{4R}\)</p></div>
+  <div class="r"><h4>Биссектриса</h4><p class="f">\(\frac{BL}{LC}=\frac{AB}{AC}\)</p><p>Биссектриса и высота одновременно — треугольник равнобедренный.</p></div>
+  <div class="r"><h4>Прямоугольный</h4><p>Медиана к гипотенузе \(=\frac c2\). \(h=\frac{ab}c\), \(h^2=a_cb_c\), \(a^2=c\,a_c\).</p></div>
+  <div class="r"><h4>Высоты</h4><p>\(AH=2R\cos A\). Основания высот и вершины лежат на окружностях с диаметрами-сторонами.</p></div>
+ </div>
+ <div class="card tape" style="margin-top:4mm"><p><b>Подобие.</b> Два угла равны — треугольники подобны. Отношение сторон \(k\), площадей \(k^2\), радиусов и периметров \(k\).</p></div>
+</section>
+
+<section class="page">
+ <h2>Разборы <mark>из курса</mark></h2>
+ <div class="g2" style="margin-top:4mm;gap:4.5mm">
+  <div class="card"><h3>17.2. Описанная окружность</h3><p>\(BC=\sqrt{37}\), \(AB=4\), \(AC=3\), на \(BC\) снаружи — равносторонний \(BDC\).</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(\cos A=-\frac12\), \(\angle A=120^\circ\), \(\angle A+\angle D=180^\circ\).</span></li><li><b>2.</b><span>\(BD=DC\) — \(AD\) биссектриса, \(BX:XC=4:3\).</span></li><li><b>3.</b><span>\(R^2-OX^2=BX\cdot XC\), \(OX^2=\frac{481}{147}\).</span></li></ol><span class="ans">\(\frac{\sqrt{1443}}{21}\)</span></div>
+  <div class="card"><h3>17.11. Подобие</h3><p>\(\angle A=2\angle B\), окружность \(AOC\) пересекает \(BC\) в \(P\); \(BC=6\), \(AC=4\).</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(\angle APC=\angle AOC=2\alpha=\angle A\) — подобие.</span></li><li><b>2.</b><span>\(CP=\frac{16}6\), \(BP=\frac{10}3=PA\).</span></li><li><b>3.</b><span>\(\frac{AB}{BC}=\frac{PA}{AC}\).</span></li></ol><span class="ans">\(AB=5\)</span></div>
+  <div class="card"><h3>17.17. Трилистник</h3><p>\(O\) — центр вписанной, \(BO\) пересекает описанную в \(P\); \(R=6\), \(A=75^\circ\), \(B=60^\circ\).</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(\angle PAO=\frac A2+\frac B2=\angle POA\).</span></li><li><b>2.</b><span>\(PA=PO=2R\sin30^\circ=6\), \(\angle APO=\angle C=45^\circ\).</span></li></ol><span class="ans">\(S=9\sqrt2\)</span></div>
+  <div class="card"><h3>17.18. Периметры</h3><p>Равносторонний \(ABC\), серединный перпендикуляр к \(BM\); \(S_{AEM}:S_{CMK}=9:4\).</p>
+   <ol class="steps" style="margin-top:2mm;gap:1.5mm"><li><b>1.</b><span>\(\angle EMK=60^\circ\), треугольники подобны, \(k=\frac32\).</span></li><li><b>2.</b><span>\(EM=EB\), \(MK=KB\): периметры \(a+AM\) и \(a+CM\).</span></li></ol><span class="ans">\(AM:CM=4:1\)</span></div>
+ </div>
+</section>
+
+<section class="page">
+ <h2>Как <mark>оформлять</mark></h2>
+ <ol class="steps" style="margin-top:3mm;gap:1.5mm">
+  <li><b>1.</b><span>Рисунок крупный, с отмеченными равными углами и отрезками.</span></li>
+  <li><b>2.</b><span>Каждый переход с причиной: «как вписанные, опирающиеся на одну дугу», «накрест лежащие при \(AB\parallel CD\)».</span></li>
+  <li><b>3.</b><span>В б) можно ссылаться на а), даже если а) не доказан.</span></li>
+  <li><b>4.</b><span>Ответ — точное число, без округления: \(\frac{9\sqrt7}8\), а не \(2{,}98\).</span></li>
+ </ol>
+
+ <h2 class="sec">Проверь <mark>себя</mark></h2>
+ <ol class="steps tasks" style="gap:2.5mm">
+  <li><b>1.</b><span>Стороны треугольника \(5,6,7\). Косинус наибольшего угла?</span></li>
+  <li><b>2.</b><span>Хорды пересекаются: \(AM=4\), \(MB=6\), \(CM=3\). Найдите \(MD\).</span></li>
+  <li><b>3.</b><span>Касательная \(6\), внешняя часть секущей \(4\). Длина секущей?</span></li>
+  <li><b>4.</b><span>Катеты \(6\) и \(8\). Высота к гипотенузе?</span></li>
+  <li><b>5.</b><span>Сторона \(6\) против угла \(30^\circ\). Радиус описанной окружности?</span></li>
+ </ol>
+ <p style="margin-top:3mm;font-size:9pt;color:var(--muted)"><b style="color:var(--ink)">Ответы:</b> 1) \(0{,}2\) &nbsp; 2) \(8\) &nbsp; 3) \(9\) &nbsp; 4) \(4{,}8\) &nbsp; 5) \(6\)</p>
+
+  <div class="card yel" style="margin-top:6mm;display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center">
+  <div>
+   <h3 style="font-size:14pt">Подпишись на мой Telegram-канал</h3>
+   <p>Там выходят разборы заданий ЕГЭ, новые конспекты и много полезных материалов. А если хочешь заниматься со мной, записывайся на пробное занятие.</p>
+  </div>
+  <div style="text-align:right;line-height:1.25"><p class="hand" style="color:var(--ink);font-size:15pt">канал</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/arsmath" style="color:inherit;text-decoration:none">t.me/arsmath</a></p><p class="hand" style="color:var(--ink);font-size:15pt;margin-top:1.5mm">запись на занятия</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/snmbound" style="color:inherit;text-decoration:none">t.me/snmbound</a></p></div>
+ </div>
+
+</section>

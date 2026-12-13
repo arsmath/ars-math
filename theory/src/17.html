@@ -1,0 +1,68 @@
+<!-- n: 17 -->
+<!-- title: Планиметрия -->
+<!-- file: ege-17-planimetriya.pdf -->
+
+<section class="page">
+ <h1>Задание 17:<br><mark>планиметрия</mark></h1>
+ <p class="hand" style="position:absolute;right:20mm;top:31mm;transform:rotate(-4deg);text-align:right">3 балла,<br>не так страшно ↘</p>
+ <p class="lead">Самая переоценённая по сложности задача ЕГЭ. Теоремы со страшными названиями не обязательны: я посчитал, какие факты чаще всего нужны в решениях, — это простые правила из 7–9 класса.</p>
+
+ <h2 style="margin-top:4mm">Топ <mark>по частоте</mark></h2>
+ <div class="card"><table class="cheat tight">
+  <tr><td>Отрезки касательных из одной точки равны</td><td>23 раза</td></tr>
+  <tr><td>Соответственные и накрест лежащие углы</td><td>22 и 21</td></tr>
+  <tr><td>Площадь трапеции, хорды, смежные углы</td><td>15, 13, 12</td></tr>
+  <tr><td>Теорема о биссектрисе, прямоугольный треугольник</td><td>10, 9</td></tr>
+  <tr><td>Признаки равенства, высота в прямоугольном</td><td>8</td></tr>
+  <tr><td>Касательная и секущая, угол касательной и хорды</td><td>6</td></tr>
+ </table></div>
+
+ <h2 style="margin-top:4mm">Идеи <mark>для пункта а)</mark></h2>
+ <ol class="steps" style="gap:1.5mm">
+  <li><b>1.</b><span>Доказать равенство углов: один угол обозначаем \(\alpha\), идём по другим углам и приходим к тому, что второй тоже \(\alpha\). Самый частый сценарий.</span></li>
+  <li><b>2.</b><span>Можно описать окружность: сумма противоположных углов \(180^\circ\) или отрезок виден из двух точек под равными углами.</span></li>
+  <li><b>3.</b><span>Окружность вписана в угол — почти наверняка нужны равные отрезки касательных.</span></li>
+  <li><b>4.</b><span>Отрезки равны — ищем равные треугольники или равнобедренный треугольник.</span></li>
+ </ol>
+</section>
+
+<section class="page">
+ <h2>Окружность</h2>
+ <div class="grid2" style="gap:3.5mm;grid-template-columns:repeat(2,minmax(0,1fr))">
+  <div class="card"><h3>Вписанный угол</h3><p class="small">Равен половине дуги, на которую опирается. На диаметр — \(90^\circ\). Центральный — вдвое больше вписанного.</p></div>
+  <div class="card"><h3>Хорды</h3><p class="small">\(AM\cdot MB=CM\cdot MD\). Равные хорды — равные дуги — равные вписанные углы. Хорда \(=2R\sin\alpha\).</p></div>
+  <div class="card"><h3>Касательная</h3><p class="small">\(\perp\) радиусу. Касательная и секущая: \(t^2=a\cdot b\). Угол между касательной и хордой — половина дуги.</p></div>
+  <div class="card"><h3>Четырёхугольники</h3><p class="small">Вписанный: \(\angle A+\angle C=180^\circ\). Описанный: \(a+c=b+d\). Вписанная трапеция — равнобедренная.</p></div>
+ </div>
+
+ <h2 style="margin-top:4mm">Треугольник</h2>
+ <div class="grid2" style="gap:3.5mm;grid-template-columns:repeat(2,minmax(0,1fr))">
+  <div class="card"><h3>Теоремы</h3><p class="small">Синусов: \(\frac a{\sin A}=2R\). Косинусов: \(a^2=b^2+c^2-2bc\cos A\).</p></div>
+  <div class="card"><h3>Биссектриса</h3><p class="small">Делит сторону пропорционально прилежащим сторонам: \(\frac{BL}{LC}=\frac{AB}{AC}\).</p></div>
+  <div class="card"><h3>Прямоугольный</h3><p class="small">Медиана к гипотенузе = половине. Высота: \(h=\frac{ab}c\), \(h^2=a_cb_c\), \(a^2=c\cdot a_c\).</p></div>
+  <div class="card"><h3>Площади</h3><p class="small">\(S=\frac12ab\sin C=pr=\frac{abc}{4R}\). Подобные: отношение площадей \(=k^2\).</p></div>
+ </div>
+
+  <div class="card yel" style="position:absolute;left:16mm;right:17mm;bottom:22mm;display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center">
+  <div>
+   <h3 style="font-size:14pt">Подпишись на мой Telegram-канал</h3>
+   <p>Там выходят разборы заданий ЕГЭ, новые конспекты и много полезных материалов. А если хочешь заниматься со мной, записывайся на пробное занятие.</p>
+  </div>
+  <div style="text-align:right;line-height:1.25"><p class="hand" style="color:var(--ink);font-size:15pt">канал</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/arsmath" style="color:inherit;text-decoration:none">t.me/arsmath</a></p><p class="hand" style="color:var(--ink);font-size:15pt;margin-top:1.5mm">запись на занятия</p><p style="font-weight:800;font-size:13pt"><a href="https://t.me/snmbound" style="color:inherit;text-decoration:none">t.me/snmbound</a></p></div>
+ </div>
+
+</section>
+
+<section class="page">
+ <h2>Проверь <mark>себя</mark></h2>
+ <ol class="steps tasks" style="gap:5mm">
+  <li><b>1.</b><span>Стороны треугольника \(5\), \(6\), \(7\). Найдите косинус наибольшего угла.</span></li>
+  <li><b>2.</b><span>Хорды \(AB\) и \(CD\) пересекаются в точке \(M\), \(AM=4\), \(MB=6\), \(CM=3\). Найдите \(MD\).</span></li>
+  <li><b>3.</b><span>Из точки проведены касательная длиной \(6\) и секущая, внешняя часть которой равна \(4\). Найдите длину секущей.</span></li>
+  <li><b>4.</b><span>Катеты прямоугольного треугольника \(6\) и \(8\). Найдите высоту, проведённую к гипотенузе.</span></li>
+  <li><b>5.</b><span>Сторона треугольника \(6\), противолежащий угол \(30^\circ\). Найдите радиус описанной окружности.</span></li>
+ </ol>
+ <div style="position:absolute;left:16mm;right:16mm;bottom:17mm;font-size:9pt;color:var(--muted);line-height:1.6">
+  <b style="color:var(--ink)">Ответы:</b> 1) \(0{,}2\) &nbsp; 2) \(8\) &nbsp; 3) \(9\) &nbsp; 4) \(4{,}8\) &nbsp; 5) \(6\)
+ </div>
+</section>

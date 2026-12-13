@@ -254,5 +254,21 @@
   "pages": 3,
   "kb": 474,
   "kind": "konspekt"
+ },
+ {
+  "n": 17,
+  "title": "Планиметрия",
+  "file": "ege-17-planimetriya-polnyi.pdf",
+  "pages": 4,
+  "kb": 577,
+  "kind": "full"
+ },
+ {
+  "n": 17,
+  "title": "Планиметрия",
+  "file": "ege-17-planimetriya.pdf",
+  "pages": 3,
+  "kb": 451,
+  "kind": "konspekt"
  }
 ]
