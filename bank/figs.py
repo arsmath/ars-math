@@ -359,12 +359,12 @@ def prism(S, base, h, names, hidden=(), hide_e=()):
     S.edges(es)
 
 
-def pyramid(S, base, h, names, hidden=(), hide_e=()):
+def pyramid(S, base, h, names, hidden=(), hide_e=(), top='S'):
     cx = sum(p[0] for p in base) / len(base); cy = sum(p[1] for p in base) / len(base)
     for nm, (x, y) in zip(names, base): S.v(nm, (x, y, 0))
-    S.v('S', (cx, cy, h)); S.hid = set(hidden); S.hide_e = set(hide_e)
+    S.v(top, (cx, cy, h)); S.hid = set(hidden); S.hide_e = set(hide_e)
     n = len(names)
-    S.edges([(names[i], names[(i + 1) % n]) for i in range(n)] + [('S', x) for x in names])
+    S.edges([(names[i], names[(i + 1) % n]) for i in range(n)] + [(top, x) for x in names])
     S.V['O'] = (cx, cy, 0)
     return (cx, cy)
 
@@ -381,6 +381,10 @@ def solid(q, grp):
     hexa = 'ABCDEF' in q or 'шестиугольн' in ql
     S = Solid(*((0.0, 0.4) if hexa else (0.25, 0.3) if poly and rot else (0.45, 0.35) if poly else (0.0, 0.32)))
     F = S.F
+    if re.search(r'тетраэдр|[Вв]не плоскости', ql) and '$ABCD$' in q or 'отмечена точка $d$' in ql:
+        pyramid(S, TRI, 2.6, 'ABC', hide_e=[('A', 'C')], top='D')
+        _draw_mentions(F, q, pen=True, dash_if=lambda a, b: {a, b} == {'A', 'C'})
+        return F
     if poly:
         names = re.findall(r'\$((?:[A-Z](?:_1)?){4,})\$', q)
         nm = max(names, key=len) if names else ''
@@ -528,4 +532,135 @@ def fig(n, grp, q):
             return F.svg('Чертёж к задаче') if F else None
     except Exception as e:  # чертёж не обязателен
         print('fig fail', n, grp, e)
+    return None
+
+
+# ---------------------------------------------------------------- №17: чертёж под каждую задачу
+def _dir(deg): return (math.cos(math.radians(deg)), math.sin(math.radians(deg)))
+def _second(P, d, O=(0, 0)):
+    """вторая точка пересечения прямой P + t·d с окружностью центра O, если P на ней"""
+    t = -2 * ((P[0] - O[0]) * d[0] + (P[1] - O[1]) * d[1]) / (d[0] ** 2 + d[1] ** 2)
+    return _add(P, _mul(d, t))
+def _cc(A, B, C):
+    ax, ay = A; bx, by = B; cx, cy = C
+    d = 2 * (ax * (by - cy) + bx * (cy - ay) + cx * (ay - by))
+    ux = ((ax * ax + ay * ay) * (by - cy) + (bx * bx + by * by) * (cy - ay) + (cx * cx + cy * cy) * (ay - by)) / d
+    uy = ((ax * ax + ay * ay) * (cx - bx) + (bx * bx + by * by) * (ax - cx) + (cx * cx + cy * cy) * (bx - ax)) / d
+    return (ux, uy), math.dist((ux, uy), A)
+def _bis(V, A, B):  # направление биссектрисы угла AVB
+    return _add(_unit(_sub(A, V)), _unit(_sub(B, V)))
+
+
+def _f17(q):
+    F = Fig(); P = F.pt; S = F.seg
+    def poly(s, **k): F.poly(list(s) if isinstance(s, str) else s, **k)
+    def circ(c, r, **k): F.circ(c, r)
+    if 'построен равносторонний треугольник $BDC$' in q:
+        A = (0, 0); B = (4, 0); C = (-1.5, 2.598)
+        m = _mid(B, C); n = _unit((-(C[1] - B[1]), C[0] - B[0])); D = _add(m, _mul(n, -math.dist(B, C) * math.sqrt(3) / 2))
+        if (D[0] - m[0]) * (A[0] - m[0]) + (D[1] - m[1]) * (A[1] - m[1]) > 0: D = _add(m, _mul(n, math.dist(B, C) * math.sqrt(3) / 2))
+        for k, p in zip('ABCD', (A, B, C, D)): P(k, p)
+        poly('ABC'); S('B', 'D'); S('C', 'D'); O, r = _cc(A, B, C); circ(O, r)
+    elif 'квадрата $ABCD$' in q:
+        for k, p in zip('ABCDEK', ((0, 0), (0, 2), (2, 2), (2, 0), (2, 1), (1, 0))): P(k, p)
+        poly('ABCD'); S('B', 'E', pen=True); S('C', 'K', pen=True)
+        P('O', _inter(F.P['B'], F.P['E'], F.P['C'], F.P['K'])); c, r = _cc(F.P['A'], F.P['B'], F.P['K']); circ(c, r)
+    elif 'продолжения высоты $CC_1$' in q:
+        A, B, C = _on((0, 0), 1, 140), _on((0, 0), 1, 310), _on((0, 0), 1, 60)
+        for k, p in zip('ABC', (A, B, C)): P(k, p)
+        circ((0, 0), 1); poly('ABC')
+        C1 = _foot(C, A, B); N = _second(C, _sub(C1, C)); B1 = _inter(B, _add(B, _bis(B, A, C)), A, C); M = _second(B, _sub(B1, B))
+        P('C_1', C1); P('N', N); P('B_1', B1); P('M', M); S('C', 'N', pen=True); S('B', 'M', pen=True); F.right('C_1', 'C', 'B', k=.09)
+    elif 'Пятиугольник $ABCDE$' in q:
+        for k, a in zip('ABCDE', (160, 100, 50, -10, -60)): P(k, _on((0, 0), 1, a))
+        circ((0, 0), 1); poly('ABCDE'); S('B', 'E'); S('A', 'D')
+        P('M', _inter(F.P['B'], F.P['E'], F.P['A'], F.P['D'])); S('C', 'M', dash=True)
+    elif 'высоты $BP$ и $BQ$' in q:
+        A = (0, 0); B = _mul(_dir(60), math.sqrt(3)); D = (2, 0); C = _add(B, D)
+        for k, p in zip('ABCD', (A, B, C, D)): P(k, p)
+        poly('ABCD'); P('P', (B[0], 0)); P('Q', _foot(B, C, D)); P('M', (1.5, 0))
+        S('B', 'P', pen=True); S('B', 'Q', pen=True); S('B', 'M'); S('P', 'Q', dash=True); F.right('P', 'B', 'D', k=.12); F.right('Q', 'B', 'D', k=.12)
+    elif 'прямые $AC$ и $BE$ перпендикулярны' in q:
+        for k, a in zip('ABCDE', (0, 80, 210, 260, 310)): P(k, _on((0, 0), 1, a))
+        circ((0, 0), 1); poly('ABCDE'); S('A', 'C'); S('B', 'E'); S('B', 'D')
+        P('T', _inter(F.P['A'], F.P['C'], F.P['B'], F.P['D'])); S('E', 'C', pen=True)
+    elif 'касается сторон угла с вершиной $N$' in q:
+        a = math.degrees(math.acos(1 / 2.4))
+        P('O', (0, 0), d=(-1, -.3)); P('N', (2.4, 0)); P('A', _on((0, 0), 1, a)); P('B', _on((0, 0), 1, -a)); P('C', _on((0, 0), 1, 180 - a))
+        F.dot('O'); circ((0, 0), 1); S('N', 'A'); S('N', 'B'); S('B', 'C'); S('A', 'C', pen=True); S('N', 'O', dash=True)
+    elif 'острых углов $A$ и $B$ прямоугольного треугольника' in q:
+        A, B, C = (-1, 0), (1, 0), _on((0, 0), 1, 115)
+        for k, p in zip('ABC', (A, B, C)): P(k, p)
+        circ((0, 0), 1); poly('ABC'); F.right('C', 'A', 'B', k=.1)
+        A1 = _second(A, _bis(A, B, C)); B1 = _second(B, _bis(B, A, C)); P('A_1', A1); P('B_1', B1)
+        S('A', 'A_1', pen=True); S('B', 'B_1', pen=True); S('B', 'A_1', dash=True)
+    elif 'биссектрисы треугольников $ACH$' in q:
+        A, B, C = (0, 0), (5, 0), (1.8, 2.4); H = (1.8, 0)
+        for k, p in zip('ABCH', (A, B, C, H)): P(k, p)
+        poly('ABC'); S('C', 'H'); F.right('H', 'C', 'B', k=.18); F.right('C', 'A', 'B', k=.18)
+        M = _inter(A, _add(A, _bis(A, H, C)), C, H); N = _inter(C, _add(C, _bis(C, H, B)), A, B)
+        P('M', M); P('N', N); S('A', 'M', pen=True); S('C', 'N', pen=True)
+    elif '$\\angle BAC=2\\angle ABC$' in q:
+        A, B, C = _on((0, 0), 1, 210), _on((0, 0), 1, 330), _on((0, 0), 1, 130)
+        for k, p in zip('ABC', (A, B, C)): P(k, p)
+        P('O', (0, 0)); F.dot('O'); circ((0, 0), 1); poly('ABC'); S('A', 'O'); S('O', 'C')
+        c, r = _cc(A, (0, 0), C); F.circ(c, r)
+        Pp = _second(C, _sub(B, C), c); P('P', Pp); S('A', 'P', pen=True)
+    elif 'ромба $ABCD$' in q:
+        A = (0, 0); B = (1, math.sqrt(24)); D = (5, 0); C = _add(B, D)
+        for k, p in zip('ABCD', (A, B, C, D)): P(k, p)
+        poly('ABCD'); S('A', 'C'); S('B', 'D')
+        M = _add(A, _mul(C, 1 / 3)); N = _inter(B, D, (2, 0), (2, 1)); P('M', M); P('N', N)
+        S((2, 0), (2, B[1] * .75), pen=True); F.right((2, 0), (2, 1), D, k=.35)
+    elif 'угол $BAC$ вдвое больше угла $CAD$' in q:
+        t = 3 * math.tan(math.radians(25)) / (math.sin(math.radians(75)) - math.tan(math.radians(25)) * math.cos(math.radians(75)))
+        A = (0, 0); B = _mul(_dir(75), t); D = (3, 0); C = _add(B, D)
+        for k, p in zip('ABCD', (A, B, C, D)): P(k, p)
+        poly('ABCD'); S('A', 'C'); L = _inter(A, _dir(50), B, C); P('L', L); S('A', 'L', pen=True)
+        m = _mid(A, C); n = (-(C[1]), C[0]); E = _inter(m, _add(m, n), C, D); P('E', E); S('D', 'E', dash=True); S('A', 'E'); S('C', 'E')
+    elif 'Точки $E$ и $F$ — середины сторон $AB$ и $BC$' in q:
+        A, C, B = (0, 0), (6, 0), (3, math.sqrt(72))
+        for k, p in zip('ABC', (A, B, C)): P(k, p)
+        poly('ABC'); r = 6 * B[1] / 2 / 12; F.circ((3, r), r)
+        P('E', _mid(A, B)); P('F', _mid(B, C)); S('E', 'F', pen=True)
+    elif 'высоты $AA_1$, $BB_1$ и $CC_1$' in q:
+        A, B, C = (0, 0), (5, 0), (2, 3.6)
+        for k, p in zip('ABC', (A, B, C)): P(k, p)
+        poly('ABC'); A1 = _foot(A, B, C); B1 = _foot(B, A, C); C1 = _foot(C, A, B)
+        P('A_1', A1); P('B_1', B1); P('C_1', C1); S('A', 'A_1'); S('B', 'B_1'); S('C', 'C_1')
+        H = _inter(A, A1, B, B1); P('H', H, d=(.3, 1)); K = _inter(C1, _add(C1, _sub(B1, B)), A, A1); P('K', K, d=(-1, .4)); S('C_1', 'K', pen=True)
+    elif 'Серединный перпендикуляр к гипотенузе' in q:
+        C, A, B = (0, 0), (0, 3), (5, 0)
+        for k, p in zip('ABC', (A, B, C)): P(k, p)
+        poly('ABC'); F.right('C', 'A', 'B', k=.25); M = _mid(A, B); P('M', M)
+        N = _inter(M, _add(M, (3, 5)), C, B); P('N', N); S('M', 'N', pen=True); F.right('M', 'N', 'B', k=.25)
+        S('A', 'N'); S('C', 'M', dash=True)
+    elif 'центр вписанной в треугольник $ABC$' in q:
+        A, B, C = (0, 0), (2, 4), (6, 0)
+        for k, p in zip('ABC', (A, B, C)): P(k, p)
+        a, b, c = math.dist(B, C), math.dist(A, C), math.dist(A, B)
+        I = ((a * A[0] + b * B[0] + c * C[0]) / (a + b + c), (a * A[1] + b * B[1] + c * C[1]) / (a + b + c))
+        O, r = _cc(A, B, C); F.circ(O, r); poly('ABC'); P('O', I, d=(1, .2)); F.dot('O')
+        Pp = _second(B, _sub(I, B), O); P('P', Pp); S('B', 'P', pen=True); S('A', 'P'); S('A', 'O')
+    elif 'серединный перпендикуляр к отрезку $BM$' in q:
+        A, C, B = (0, 0), (4, 0), (2, 2 * math.sqrt(3)); M = (1.3, 0)
+        for k, p in zip('ABCM', (A, B, C, M)): P(k, p)
+        poly('ABC'); m = _mid(B, M); n = (-(M[1] - B[1]), M[0] - B[0])
+        E = _inter(m, _add(m, n), A, B); K = _inter(m, _add(m, n), B, C); P('E', E); P('K', K)
+        S('E', 'K', pen=True); S('B', 'M', dash=True); S('E', 'M'); S('K', 'M')
+    else:
+        return None
+    return F
+
+
+def fig2(n, q):
+    try:
+        if n == 17:
+            F = _f17(q)
+            return F.svg('Чертёж к задаче') if F else None
+        if n == 14:
+            F = solid(q, '')
+            return F.svg('Чертёж к задаче') if F else None
+    except Exception as e:
+        print('fig2 fail', n, e)
     return None

@@ -494,10 +494,10 @@ for fn in sorted(os.listdir(CD)) if os.path.isdir(CD) else []:
         if svg: t['svg'] = svg[0]
         T.append(t)
 # схематичные чертежи к №1 и №3 (bank/figs.py), если своего нет
-import sys; sys.path.insert(0, HERE); from figs import fig as _fig
+import sys; sys.path.insert(0, HERE); from figs import fig as _fig, fig2 as _fig2
 for t in T:
-    if t['n'] in (1, 3) and not t.get('svg'):
-        _s = _fig(t['n'], t['grp'], t['q'])
+    if t['n'] in (1, 3, 14, 17) and not t.get('svg'):
+        _s = _fig(t['n'], t['grp'], t['q']) if t['n'] < 4 else _fig2(t['n'], t['q'])
         if _s: t['svg'] = _s
 T.sort(key=lambda t: t['n'])   # стабильно: внутри номера порядок сохраняется
 # номера и id заново, по порядку
