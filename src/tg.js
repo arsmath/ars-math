@@ -41,6 +41,13 @@ if(TGM){const html=document.documentElement;html.classList.add('static'); // PRO
   const theme=()=>{if(!store.get('ars-theme',null))html.dataset.theme=TGW.colorScheme==='dark'?'dark':'light';requestAnimationFrame(paint)};
   theme();TGW.onEvent('themeChanged',()=>{theme();if(typeof SEC!=='undefined')SEC.draw()});
   $('theme').addEventListener('click',()=>requestAnimationFrame(paint));
+  // на компьютере — кнопка «во весь экран» (Bot API 8.0)
+  if(/tdesktop|macos|weba|webk|unigram/.test(TGW.platform)&&TGW.requestFullscreen&&TGW.isVersionAtLeast('8.0')){
+   const fb=document.createElement('button');fb.type='button';fb.className='themebtn';fb.id='fsBtn';fb.setAttribute('aria-label','Во весь экран');fb.title='Во весь экран';
+   const ico=()=>{fb.textContent=TGW.isFullscreen?'🗗':'⛶';fb.title=TGW.isFullscreen?'Выйти из полного экрана':'Во весь экран'};ico();
+   fb.onclick=()=>{try{TGW.isFullscreen?TGW.exitFullscreen():TGW.requestFullscreen()}catch(e){}};
+   $('theme').before(fb);TGW.onEvent('fullscreenChanged',ico);
+   TGW.onEvent('fullscreenFailed',e=>toast(e&&e.error==='UNSUPPORTED'?'Обнови Telegram, чтобы открыть во весь экран':'Не получилось открыть во весь экран'))}
   // «Назад»: закрыть открытое окно, иначе вернуться наверх
   const BB=TGW.BackButton;const open=()=>document.querySelector('.shm,.modal:not([hidden])');
   const upd=()=>{try{(open()||scrollY>500)?BB.show():BB.hide()}catch(e){}};

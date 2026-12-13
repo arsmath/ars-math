@@ -559,3 +559,5 @@ html.gated,html.gated body{overflow:hidden}
 .vpick .vmeta{font-size:.85rem;margin:6px 0 12px}
 .vsel{display:flex;flex-direction:column;gap:6px;width:100%}.vsel select{width:100%;min-height:44px;font-size:16px}
 #vCard .vcard{margin-top:12px;box-shadow:none}
+/* Telegram во весь экран: не залезать под кнопки Telegram сверху */
+.tgapp header{padding-top:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px))}
