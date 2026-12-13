@@ -8,7 +8,8 @@
       пользователя. Без подписи бот никому не пишет (B4, B6: нельзя слать сообщения чужим chat_id).
    4) POST /duel        — {initData, to, seed, sig, score, time, chScore, chTime, name, link}: сообщить автору
       вызова, что друг сыграл его дуэль. sig — подпись автора вызова для seed; одно сообщение на пару и дуэль.
-   5) POST /claim       — {initData, p}: проверить, что r<друг>z<подпись> выдан ботом именно этому пользователю.
+   5) POST /claim       — {initData, p}: проверить, что r<друг>z<подпись> выдан ботом именно этому пользователю,
+      а i<id>z<подпись> — приглашение, по которому этот пользователь пришёл новичком (C7).
    Переменные (Settings → Variables and Secrets):
       BOT_TOKEN       — токен бота от @BotFather (тип Secret)
       CHANNEL         — канал без @, например arsinus_ege (бот должен быть админом канала)
@@ -55,6 +56,16 @@ async function over(env, key, max, ttl) {
   for (const c of CNT.keys()) if (c !== k && c.startsWith('n:' + key + ':')) CNT.delete(c); // старые окна
   const n = CNT.get(k) || 0; if (n >= max) return true; CNT.set(k, n + 1); return false;
 }
+/* «уже был в Arsinus»: отметка при первом появлении человека (любое сообщение боту или запрос из приложения).
+   В KV пишем один раз на человека. Бонус за приглашение — только тем, кого воркер видит впервые. */
+const NW = new Map();
+async function known(env, id) {
+  const k = 'u:' + id;
+  if (env.KV) { if (await env.KV.get(k)) return true; await env.KV.put(k, '1'); return false; }
+  if (NW.has(k)) return true; NW.set(k, 1); return false;
+}
+const setInviter = (env, friend, inviter) => env.KV ? env.KV.put('nw:' + friend, inviter, { expirationTtl: 3600 * 24 * 90 }) : NW.set('nw:' + friend, inviter);
+const getInviter = async (env, friend) => (env.KV ? await env.KV.get('nw:' + friend) : NW.get('nw:' + friend)) || '';
 const tg = (env, method, body) => fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/${method}`, {
   method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
 }).then((r) => r.json());
@@ -86,6 +97,9 @@ export default {
       if (req.method !== 'POST' || req.headers.get('X-Telegram-Bot-Api-Secret-Token') !== env.WEBHOOK_SECRET) return new Response('forbidden', { status: 403 });
       const u = await req.json().catch(() => ({}));
       const m = u.message;
+      // новичок ли это: смотрим до того, как отметить (отмечаем при любом сообщении)
+      const fromId = String((m && m.from && m.from.id) || '');
+      const fresh = !!fromId && !(await known(env, fromId));
       if (m && m.chat && typeof m.text === 'string' && m.text.startsWith('/start')) {
         const arg = m.text.split(' ')[1] || '';
         const ok = /^[A-Za-z0-9_-]{1,64}$/.test(arg);
@@ -96,10 +110,12 @@ export default {
         if (ok && arg[0] === 'd') { text = '⚔️ Тебя вызвали на дуэль по ЕГЭ!\n\n5 задач первой части, у вас одинаковые. Больше верных — победа, при равенстве решает время.'; btn = '⚔️ Принять вызов'; }
         const inv = /^i(\d{3,15})(?:z([0-9a-f]{10}))?$/.exec(arg);
         if (inv) {
-          text = '🎁 Тебя позвал друг — при входе получишь +50 Σ.\n\n' + text;
-          const friend = String(m.from && m.from.id || '');
-          // пишем пригласившему только по подписанной ссылке, один раз на каждого друга
-          if (friend && friend !== inv[1] && await eqTag(env, 'i' + inv[1], inv[2]) && !(await seen(env, 'inv:' + friend, 3600 * 24 * 365))) {
+          const friend = fromId;
+          // бонусы только новичку (раньше не писал боту и не открывал приложение) по подписанной ссылке, один раз
+          const good = fresh && friend && friend !== inv[1] && await eqTag(env, 'i' + inv[1], inv[2]) && !(await seen(env, 'inv:' + friend, 3600 * 24 * 365));
+          text = (good ? '🎁 Тебя позвал друг — при входе получишь +50 Σ.\n\n' : '👋 Тебя позвал друг.\n\n') + text;
+          if (good) {
+            await setInviter(env, friend, inv[1]);
             const r = 'r' + friend + 'z' + await tag(env, 'r' + inv[1] + '.' + friend);
             await tg(env, 'sendMessage', {
               chat_id: inv[1],
@@ -118,6 +134,7 @@ export default {
     const user = await verify(String(body.initData || ''), env.BOT_TOKEN);
     if (!user || !user.id) return json({ error: 'bad initData' }, 401);
     const uid = String(user.id);
+    await known(env, uid); // человек уже пользуется приложением — приглашение ему бонусов не даст
     // подпись своей ссылки: приглашение i<uid> или дуэль с зерном seed
     if (url.pathname === '/sign') {
       if (body.kind === 'i') return json({ uid, tag: await tag(env, 'i' + uid) });
@@ -129,7 +146,9 @@ export default {
     // i<id>z<подпись> — настоящая ссылка-приглашение другого человека (+50 пришедшему)
     if (url.pathname === '/claim') {
       const c = /^([ri])(\d{3,15})z([0-9a-f]{10})$/.exec(String(body.p || ''));
-      const okc = !!c && c[2] !== uid && await eqTag(env, c[1] === 'r' ? 'r' + uid + '.' + c[2] : 'i' + c[2], c[3]);
+      let okc = !!c && c[2] !== uid && await eqTag(env, c[1] === 'r' ? 'r' + uid + '.' + c[2] : 'i' + c[2], c[3]);
+      // +50 пришедшему — только если бот записал его новичком именно по этой ссылке
+      if (okc && c[1] === 'i') okc = (await getInviter(env, uid)) === c[2];
       return json({ ok: okc, id: okc ? c[2] : null });
     }
     // друг сыграл дуэль — пишем автору вызова

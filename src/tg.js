@@ -69,29 +69,92 @@ if(TGM){const html=document.documentElement;html.classList.add('static'); // PRO
    if(/^https:\/\/t\.me\//.test(u))TGW.openTelegramLink(u);else TGW.openLink(u)},true);
   // лёгкая вибрация на верный/неверный ответ
   window.ARS_HAPTIC=ok=>{try{TGW.HapticFeedback.notificationOccurred(ok?'success':'error')}catch(e){}}}}
-/* ---- прогресс на всех устройствах: облачное хранилище Telegram (бесплатно, без сервера) ----
-   Все ключи ars-* собираются в один снимок, режутся на куски по 4000 символов и кладутся в CloudStorage бота.
-   При запуске: в облаке свежее — забираем и перезагружаемся; у нас свежее — отправляем. */
+/* ---- прогресс на всех устройствах: облачное хранилище Telegram (C14) ----
+   Снимок = {d: ключ → значение, m: ключ → время правки}. Слияние по ключам, а не «последний затирает всё»:
+   у каждого ключа побеждает более свежая правка, а счётчики задач (ars-stats, ars-p2), пробники, опыт и
+   приглашения сливаются без потерь. Время правки — «гибридные часы»: не меньше любого уже виденного времени + 1,
+   поэтому правка, сделанная после синхронизации, новее пришедшей, даже если часы устройств расходятся.
+   Запись атомарна: каждое устройство пишет куски в свой свободный слот, потом одним setItem переключает указатель sp.
+   Синхронизация: при запуске, при возвращении в приложение, через 2,5 с после правки, при сворачивании и когда
+   возвращается связь. Пришли чужие правки при запуске или возвращении — страница перезагружается с общим прогрессом. */
+const SYNC=(function(){
+ const SKIP=['ars-sync-t','ars-sync-m','ars-sync-c','ars-sync-dev','ars-sync-slot','ars-install-hide'];
+ const own=k=>!!k&&k.startsWith('ars-')&&!SKIP.includes(k);
+ const P=v=>{try{return JSON.parse(v)}catch(e){return undefined}};
+ const isO=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
+ // по каждому номеру берём запись, где решено больше (счётчики только растут)
+ const bigger=f=>(a,b,aNew)=>{if(!isO(a)||!isO(b))return aNew?a:b;const o={};
+  for(const k of new Set([...Object.keys(a),...Object.keys(b)])){const x=a[k],y=b[k];o[k]=x==null?y:y==null?x:(f(x)>f(y)||(f(x)===f(y)&&aNew))?x:y}return o};
+ const newer=(a,b,aNew,fix)=>{if(!isO(a)||!isO(b))return aNew?a:b;const n=aNew?a:b,o=aNew?b:a;return Object.assign({},n,fix(n,o))};
+ const MERGE={
+  'ars-stats':bigger(s=>(s&&s.all)||0),
+  'ars-p2':bigger(s=>(s&&s.max)||0),
+  'ars-exams':(a,b,aNew)=>isO(a)&&isO(b)?Object.assign({},aNew?b:a,aNew?a:b):(aNew?a:b),
+  'ars-game':(a,b,aNew)=>newer(a,b,aNew,(n,o)=>({xp:Math.max(n.xp||0,o.xp||0),refs:[...new Set([...(n.refs||[]),...(o.refs||[])])],inv:n.inv||o.inv||null})),
+  'ars-daily':(a,b,aNew)=>newer(a,b,aNew,(n,o)=>({best:Math.max(n.best||0,o.best||0)}))};
+ // a — снимок устройства, b — облака. Возвращает общий снимок и ключи, которые на устройстве надо заменить
+ function merge(a,b){const d={},m={},loc=[];
+  for(const k of new Set([...Object.keys(a.d),...Object.keys(b.d)])){
+   const ia=k in a.d,ib=k in b.d,ta=a.m[k]||0,tb=b.m[k]||0,aNew=ta>=tb;let v;
+   if(!ib)v=a.d[k];else if(!ia)v=b.d[k];else if(a.d[k]===b.d[k])v=a.d[k];
+   else if(MERGE[k]){const x=P(a.d[k]),y=P(b.d[k]);
+    if(x===undefined||y===undefined)v=aNew?a.d[k]:b.d[k];
+    else{const r=JSON.stringify(MERGE[k](x,y,aNew));v=r===JSON.stringify(x)?a.d[k]:r===JSON.stringify(y)?b.d[k]:r}}
+   else v=aNew?a.d[k]:b.d[k];
+   d[k]=v;m[k]=Math.max(ta,tb);if(v!==a.d[k])loc.push(k)}
+  return{d,m,loc}}
+ const same=(x,y)=>{if(!y)return false;const ks=Object.keys(x.d);return ks.length===Object.keys(y.d).length&&ks.every(k=>x.d[k]===y.d[k]&&x.m[k]===y.m[k])};
+ return{merge,same,own,P}})();
+window.ARS_SYNC=SYNC;
 const CLOUD=(function(){const CS=TGW&&TGW.isVersionAtLeast&&TGW.isVersionAtLeast('6.9')&&TGW.CloudStorage;if(!CS)return null;
- const SKIP=['ars-sync-t','ars-install-hide'],CH=4000;
+ const CH=4000,LS=localStorage;
  const call=(m,...a)=>new Promise((res,rej)=>{try{CS[m](...a,(e,v)=>e?rej(e):res(v))}catch(e){rej(e)}});
- const snap=()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('ars-')&&!SKIP.includes(k))o[k]=localStorage.getItem(k)}return JSON.stringify(o)};
- const lt=()=>+(localStorage.getItem('ars-sync-t')||0);
- let busy=false,dirty=false,timer=null,ready=false; // ready — облако уже ответило
- async function push(){if(busy||!ready){dirty=true;return}busy=true;
-  try{const t=Date.now(),s=snap(),n=Math.ceil(s.length/CH)||1;
-   for(let i=0;i<n;i++)await call('setItem','b'+i,s.slice(i*CH,(i+1)*CH));
-   await call('setItem','bn',String(n));await call('setItem','bt',String(t));localStorage.setItem('ars-sync-t',t)}
-  catch(e){}busy=false;if(dirty){dirty=false;later()}}
- function later(){if(!ready)return;clearTimeout(timer);timer=setTimeout(push,2500)}
- async function pull(){try{const m=await call('getItems',['bn','bt']);const n=+(m.bn||0),t=+(m.bt||0);
-   if(n&&t>lt()){const keys=Array.from({length:n},(_,i)=>'b'+i);const parts=await call('getItems',keys);const o=JSON.parse(keys.map(k=>parts[k]||'').join(''));
-    // в облаке свежее: заменяем локальный прогресс и перезапускаем страницу
-    const old=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('ars-')&&!SKIP.includes(k))old.push(k)}old.forEach(k=>localStorage.removeItem(k));
-    Object.entries(o).forEach(([k,v])=>localStorage.setItem(k,v));localStorage.setItem('ars-sync-t',t);sessionStorage.setItem('ars-synced','1');location.reload();return}
-   ready=true;if(!n||lt()>t||dirty){dirty=false;push()}}catch(e){ready=true}}
- // любое сохранение прогресса → отправка в облако через 2,5 секунды
- const set0=store.set;store.set=(k,v)=>{set0(k,v);if(ready&&k.startsWith('ars-')&&!SKIP.includes(k)){localStorage.setItem('ars-sync-t',Date.now());later()}else if(!ready)dirty=true};
- addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&timer){clearTimeout(timer);push()}});
- pull();if(sessionStorage.getItem('ars-synced')){sessionStorage.removeItem('ars-synced');setTimeout(()=>toast('☁️ Прогресс загружен из Telegram'),1200)}
- return{push}})();
+ const getM=()=>SYNC.P(LS.getItem('ars-sync-m')||'{}')||{};
+ let clock=+(LS.getItem('ars-sync-c')||0);
+ const tick=()=>{clock=Math.max(Date.now(),clock+1);LS.setItem('ars-sync-c',clock);return clock};
+ const seenT=t=>{if(t>clock){clock=t;LS.setItem('ars-sync-c',clock)}};
+ // снимок устройства; ключи без времени (прогресс до этой версии) получают время прошлой синхронизации
+ const local=()=>{const d={},m0=getM(),m={},base=+(LS.getItem('ars-sync-t')||0)||1;
+  for(let i=0;i<LS.length;i++){const k=LS.key(i);if(SYNC.own(k)){d[k]=LS.getItem(k);m[k]=m0[k]||base}}return{d,m}};
+ // у каждого устройства свои ячейки (x<устройство><a|b><номер>), общий только указатель sp — он пишется одним setItem
+ const DEV=LS.getItem('ars-sync-dev')||(()=>{const d=Math.random().toString(36).slice(2,8);LS.setItem('ars-sync-dev',d);return d})();
+ const slotRead=async p=>{const keys=Array.from({length:p.n},(_,i)=>p.k+i);const parts=await call('getItems',keys);
+  const o=JSON.parse(keys.map(k=>parts[k]||'').join(''));if(!o||!o.d||!o.m)throw new Error('bad slot');return{d:o.d,m:o.m}};
+ async function read(){const h=await call('getItems',['sp','sp0','bn','bt']);
+  if(h.sp){for(const raw of [h.sp,h.sp0]){const p=SYNC.P(raw||'');if(p&&p.k)try{return Object.assign(await slotRead(p),{raw:h.sp})}catch(e){}}
+   return{d:{},m:{},raw:h.sp}} // обе версии нечитаемы — запишем свою
+  const n=+(h.bn||0),t=+(h.bt||0);if(!n)return null; // старый формат: один снимок со временем bt
+  const keys=Array.from({length:n},(_,i)=>'b'+i);const parts=await call('getItems',keys);
+  const d=JSON.parse(keys.map(k=>parts[k]||'').join('')),m={};for(const k in d)m[k]=t;return{d,m,raw:''}}
+ async function write(x,r){const s=JSON.stringify({d:x.d,m:x.m}),n=Math.ceil(s.length/CH)||1,ns=LS.getItem('ars-sync-slot')==='a'?'b':'a',k='x'+DEV+ns;
+  const ptr=JSON.stringify({k,n,t:Date.now(),w:DEV+Math.random().toString(36).slice(2,6)});
+  for(let i=0;i<n;i++)await call('setItem',k+i,s.slice(i*CH,(i+1)*CH));
+  if(r&&r.raw)await call('setItem','sp0',r.raw);await call('setItem','sp',ptr);LS.setItem('ars-sync-slot',ns);
+  // другое устройство могло переключить указатель почти одновременно: проверяем и при необходимости сливаем ещё раз
+  await new Promise(res=>setTimeout(res,800+Math.random()*1200));const h=await call('getItems',['sp']);return h.sp===ptr}
+ let busy=false,again=false,againShow=false,timer=null,failed=false,reloadOnShow=false,race=0;const touched=new Set();
+ async function sync(show){if(busy){again=true;againShow=againShow||!!show;return}busy=true;again=false;show=show||againShow;againShow=false;touched.clear();let loc=[];
+  try{const r=await read(),l=local(),x=SYNC.merge(l,r||{d:{},m:{}});
+   // чужие правки — на устройство, кроме ключей, которые поменялись прямо сейчас (их отправим следующим заходом)
+   loc=x.loc.filter(k=>!touched.has(k));loc.forEach(k=>LS.setItem(k,x.d[k]));
+   const m=Object.assign({},x.m),mNow=getM();touched.forEach(k=>{m[k]=mNow[k]||m[k]});LS.setItem('ars-sync-m',JSON.stringify(m));
+   Object.values(x.m).forEach(seenT);
+   if(!SYNC.same(x,r)&&!(await write(x,r))&&race++<3)again=true;else race=0;
+   LS.setItem('ars-sync-t',Date.now());failed=false}
+  catch(e){failed=true;loc=[]}
+  busy=false;if(touched.size)again=true;
+  if(loc.length){if(show&&!sessionStorage.getItem('ars-sync-rl')){sessionStorage.setItem('ars-sync-rl','1');sessionStorage.setItem('ars-synced','1');location.reload();return}reloadOnShow=true}
+  if(again){if(race){busy=true;setTimeout(()=>{busy=false;sync(show)},200)}else later()}}
+ function later(){clearTimeout(timer);timer=setTimeout(()=>{timer=null;sync(false)},2500)}
+ // любое сохранение прогресса: время правки + отправка в облако через 2,5 секунды
+ const set0=store.set;store.set=(k,v)=>{const prev=LS.getItem(k);set0(k,v);if(SYNC.own(k)&&LS.getItem(k)!==prev){/* то же значение — не правка */const m=getM();m[k]=tick();LS.setItem('ars-sync-m',JSON.stringify(m));if(busy)touched.add(k);later()}};
+ const flush=()=>{if(timer||again||failed){clearTimeout(timer);timer=null;sync(false)}};
+ const onShow=()=>{if(reloadOnShow){sessionStorage.setItem('ars-synced','1');location.reload();return}sync(true)};
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush();else onShow()});
+ try{TGW.onEvent('activated',onShow);TGW.onEvent('deactivated',flush)}catch(e){}
+ addEventListener('online',()=>sync(false));
+ if(sessionStorage.getItem('ars-synced')){sessionStorage.removeItem('ars-synced');setTimeout(()=>toast('☁️ Прогресс загружен из Telegram'),1200)}
+ setTimeout(()=>sessionStorage.removeItem('ars-sync-rl'),5000); // защита от цикла перезагрузок
+ SYNC.store=store; // для автотестов синхронизации
+ sync(true);
+ return{push:()=>sync(false),sync}})();

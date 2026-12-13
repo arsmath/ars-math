@@ -571,11 +571,16 @@ html.gated,html.gated body{overflow:hidden}
   .static .tabbar a:hover,.static .tabbar a.on{color:var(--pen);background:var(--blue-soft)}
   .static body{padding-bottom:96px}
 }
-/* B8: на телефоне основные действия не ниже 44 px (рекомендация Apple/Google для пальца) */
-@media (max-width:760px){
+/* B8, C10: на телефоне и планшете основные действия не ниже 44 px (рекомендация Apple/Google для пальца) */
+@media (max-width:1024px){
   .btn.sm,#ttabs button,.cchips .chip,.chips .chip,.plrow input,select{min-height:44px}
   .btn.sm{padding-top:10px;padding-bottom:10px}
+  /* ссылки-кнопки внутри текста: увеличиваем зону нажатия отступами, строка текста при этом не сдвигается */
+  #cReset,.au-link{display:inline;padding:13px 6px;margin:0 -6px}
+  .apop-acts .au-link{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;margin:0}
 }
+/* C9: на узком экране плашка конструктора переносится, а не обрезается */
+.cons-h .pill{white-space:normal;max-width:100%;line-height:1.35}
 /* B12: на телефоне задача видна на первом экране — выбор номера и задача выше «Задачи дня» и «Плана» */
 @media (max-width:760px){
   #tab-num:not([hidden]){display:flex;flex-direction:column}

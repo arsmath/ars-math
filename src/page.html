@@ -1107,7 +1107,7 @@ const PWA=(function(){
  addEventListener('appinstalled',()=>{deferred=null;show();toast('Arsinus установлен — ищи иконку на экране телефона');celebrate()});
  btn.onclick=async()=>{if(deferred){deferred.prompt();const r=await deferred.userChoice.catch(()=>null);deferred=null;show();if(r&&r.outcome==='accepted')toast('Устанавливаю…')}else if(ios){$('iosInstall').hidden=false;$('iosOk').focus()}};
  $('iosOk').onclick=()=>$('iosInstall').hidden=true;$('iosInstall').onclick=e=>{if(e.target.id==='iosInstall')$('iosInstall').hidden=true};
- addEventListener('offline',()=>toast('Нет интернета: тренажёр и задачи работают офлайн, ментор и оплата — когда связь вернётся'));
+ addEventListener('offline',()=>toast(window.ARS_TG?'Нет интернета. Открытые задачи можно решать дальше, прогресс сохранится на телефоне и уйдёт в Telegram, когда связь вернётся':'Нет интернета. Открытые задачи можно решать дальше, прогресс сохранится в этом браузере'));
  addEventListener('online',()=>toast('Связь восстановлена'));
  show();if(standalone())document.documentElement.classList.add('pwa');
  /* плашка «Установи приложение»: после первой решённой задачи или 25 секунд на сайте, не чаще раза в 2 недели */

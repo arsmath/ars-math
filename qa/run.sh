@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# Регресс после исправлений B1–B20. Запуск из корня репозитория: bash qa/run.sh
+# Регресс после исправлений B1–B20 и C2, C4, C7, C9, C10, C14. Запуск из корня репозитория: bash qa/run.sh
 # Нужен Playwright с Chromium (переменная PLAYWRIGHT — путь к модулю, если он не в node_modules).
 cd "$(dirname "$0")/.." && python3 build.py >/dev/null || exit 1
 fail=0
 echo "== worker"; node qa/worker.test.mjs | tail -1 | grep -q " 0 FAIL" && echo PASS || { echo FAIL; fail=1; }
-for f in qa/e2e/f_*.js qa/e2e/q19.js qa/e2e/v8.js qa/e2e/dots.js; do
+echo "== генераторы"; node qa/gens.test.js | tail -1 | grep -q " 0 FAIL" && echo PASS || { echo FAIL; fail=1; }
+for f in qa/e2e/f_*.js qa/e2e/q19.js qa/e2e/v8.js qa/e2e/dots.js qa/e2e/c2_ui.js qa/e2e/c9_c10.js qa/e2e/c14_sync.js; do
   out=$(timeout 300 node "$f" 2>&1); last=$(echo "$out" | tail -1)
   if echo "$last" | grep -q "всё PASS"; then echo "PASS $f"; else echo "FAIL $f"; echo "$out" | grep -E "FAIL|Error" | head -5; fail=1; fi
 done

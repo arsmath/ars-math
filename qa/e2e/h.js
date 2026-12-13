@@ -6,6 +6,7 @@ openTelegramLink(u){__calls.push(['openTelegramLink',u])},openLink(u){__calls.pu
 BackButton:{show(){__bb.vis=true},hide(){__bb.vis=false},onClick(f){__bb.h.push(f)}}${o.cloud?',CloudStorage:'+o.cloud:''}}};`;
 async function open(b,o={}){const ctx=await b.newContext({viewport:o.vp||{width:390,height:844},timezoneId:o.tz||'Europe/Moscow',acceptDownloads:true});
  if(o.init)await ctx.addInitScript(o.init);
+ if(o.prep)await o.prep(ctx);
  const p=await ctx.newPage();const errs=[];p.errs=errs;p.on('pageerror',e=>errs.push(e.message));p.on('dialog',d=>d.dismiss());
  await p.route('**/*',async r=>{const u=new URL(r.request().url());
   if(u.hostname==='telegram.org')return o.noTG?r.abort():r.fulfill({contentType:'text/javascript',body:fakeTG(o)});

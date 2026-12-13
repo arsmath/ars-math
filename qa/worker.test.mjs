@@ -24,8 +24,8 @@ const tagIA = j.tag;
 [s, j] = await post('sign', { initData: initData(A), kind: 'd', seed: 4242 }); ok(s === 200 && j.tag, '/sign d'); const tagD = j.tag;
 
 // приглашение
-await start(B, 'i' + A + 'z0123456789'); ok(!sent.some(x => x[1].chat_id === String(A)), '/start с поддельной подписью: пригласившему не пишем');
-await start(B, 'i' + A); ok(!sent.some(x => x[1].chat_id === String(A)), '/start без подписи: пригласившему не пишем');
+await start(6666661, 'i' + A + 'z0123456789'); ok(!sent.some(x => x[1].chat_id === String(A)), '/start с поддельной подписью: пригласившему не пишем');
+await start(6666662, 'i' + A); ok(!sent.some(x => x[1].chat_id === String(A)), '/start без подписи: пригласившему не пишем');
 await start(B, 'i' + A + 'z' + tagIA); const msg = sent.find(x => x[1].chat_id === String(A)); ok(!!msg, '/start с верной подписью: пригласившему пишем');
 await start(B, 'i' + A + 'z' + tagIA); ok(!sent.some(x => x[1].chat_id === String(A)), 'повторный /start того же друга: второй раз не пишем');
 await start(A, 'i' + A + 'z' + tagIA); ok(!sent.some(x => x[1].chat_id === String(A) && /пришёл/.test(x[1].text)), 'сам себя пригласить нельзя');
@@ -37,6 +37,17 @@ const rp = /tgWebAppStartParam=(r\w+)/.exec(JSON.stringify(msg[1]))[1];
 [s, j] = await post('claim', { initData: initData(B), p: 'i' + A + 'z' + tagIA }); ok(j.ok, '/claim i: настоящее приглашение');
 [s, j] = await post('claim', { initData: initData(B), p: 'i' + C + 'z' + tagIA }); ok(!j.ok, '/claim i: подпись от другого id');
 [s, j] = await post('claim', { initData: initData(A), p: 'i' + A + 'z' + tagIA }); ok(!j.ok, '/claim i: своё приглашение не считается');
+
+// C7: бонус только новичку. C уже пользовался приложением (/sign выше) — приглашение ему ничего не даёт
+await post('sign', { initData: initData(C), kind: 'i' });
+await start(C, 'i' + A + 'z' + tagIA); ok(!sent.some(x => x[1].chat_id === String(A)), 'C7: старый пользователь по приглашению — пригласившему не пишем');
+ok(sent.some(x => x[1].chat_id === C && !/\+50/.test(x[1].text)), 'C7: старому пользователю не обещаем +50');
+[s, j] = await post('claim', { initData: initData(C), p: 'i' + A + 'z' + tagIA }); ok(!j.ok, 'C7: /claim i для старого пользователя → нет бонуса');
+const D = 4444444; await start(D, 'hello'); await start(D, 'i' + A + 'z' + tagIA);
+ok(!sent.some(x => x[1].chat_id === String(A)), 'C7: уже писал боту раньше — не новичок');
+const E = 5555555; await start(E, 'i' + A + 'z' + tagIA); ok(sent.some(x => x[1].chat_id === String(A)) && sent.some(x => x[1].chat_id === E && /\+50/.test(x[1].text)), 'C7: настоящий новичок — пишем пригласившему и обещаем +50');
+[s, j] = await post('claim', { initData: initData(E), p: 'i' + A + 'z' + tagIA }); ok(j.ok && j.id === String(A), 'C7: /claim i новичка → ok');
+[s, j] = await post('claim', { initData: initData(E), p: 'i' + C + 'z' + (await post('sign', { initData: initData(C), kind: 'i' }))[1].tag }); ok(!j.ok, 'C7: новичок не может заявить другого пригласившего');
 
 // дуэль
 const link = 'd' + b64u('4242.3.100.u' + A + '.s' + tagD + '.Ann');

@@ -41,7 +41,8 @@ BackButton:{show:C('b'),hide:C('b'),onClick:C('b')},CloudStorage:null}};`;
  const inv=call&&decodeURIComponent(/url=([^&]+)/.exec(call[1])[1]);const ip=inv&&/start(?:app)?=([\w-]+)/.exec(inv);
  ok(ip&&ip[1]==='i'+A+'z'+s.t,'ссылка-приглашение содержит подпись: '+(ip&&ip[1]));
 
- // 2. Пришедший: +50 только по подписанной ссылке
+ // 2. Пришедший: +50 только по подписанной ссылке. Как в жизни: ссылка t.me/бот?start=… — сначала /start у бота, потом приложение
+ await W.fetch(new Request('https://w.test/tg',{method:'POST',headers:{'X-Telegram-Bot-Api-Secret-Token':'sek'},body:JSON.stringify({message:{chat:{id:B},from:{id:B,first_name:'B'},text:'/start i'+A+'z'+s.t}})}),env);
  let pb=await page(B,'i'+A+'z'+s.t);const g0=await pb.evaluate(()=>JSON.parse(localStorage.getItem('ars-game')||'{}'));
  ok(g0.inv===String(A),'подписанное приглашение: бонус пришедшему засчитан (inv='+g0.inv+')');
  let pc=await page(C,'i'+A+'z0123456789');const gc=await pc.evaluate(()=>JSON.parse(localStorage.getItem('ars-game')||'{}'));
@@ -50,7 +51,6 @@ BackButton:{show:C('b'),hide:C('b'),onClick:C('b')},CloudStorage:null}};`;
  ok(!gc2.inv,'приглашение без подписи: бонуса нет');
 
  // 3. Пригласивший: +150 только по параметру, выданному ботом
- const {tag}=await (async()=>{const res=await W.fetch(new Request('https://w.test/tg',{method:'POST',headers:{'X-Telegram-Bot-Api-Secret-Token':'sek'},body:JSON.stringify({message:{chat:{id:B},from:{id:B,first_name:'B'},text:'/start i'+A+'z'+s.t}})}),env);return{tag:null}})().catch(()=>({}));
  const botMsg=tgSent.find(x=>x[0]==='sendMessage'&&x[1].chat_id===String(A));const rp=botMsg&&/tgWebAppStartParam=(r\w+)/.exec(JSON.stringify(botMsg[1]))[1];
  ok(!!rp,'бот выдал пригласившему параметр r…z…');
  let pr=await page(A,rp);const gr=await pr.evaluate(()=>JSON.parse(localStorage.getItem('ars-game')||'{}'));
