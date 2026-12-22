@@ -1153,7 +1153,7 @@ const PUSH=(function(){
 
 /* =================== СТАРТ =================== */
 (async function init(){
- try{const c=await api('/api/config');if(!c.ok||!c.data||!c.data.plans)throw 0;ONLINE=true;CONF=c.data;
+ if(!window.ARS_TG)try{const c=await api('/api/config');if(!c.ok||!c.data||!c.data.plans)throw 0;ONLINE=true;CONF=c.data;
   const m=await api('/api/me');ME=m.data.user}catch(e){ONLINE=false}
  document.querySelectorAll('.freeN').forEach(e=>e.textContent=CONF.freePerDay);document.querySelectorAll('.mFree').forEach(e=>e.textContent=CONF.mentorFree);document.querySelectorAll('.mPro').forEach(e=>e.textContent=CONF.mentorPro);document.querySelectorAll('.phFree').forEach(e=>e.textContent=CONF.photoFree);document.querySelectorAll('.phPro').forEach(e=>e.textContent=CONF.photoPro);
  showPrices();

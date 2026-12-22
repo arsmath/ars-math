@@ -1,0 +1,28 @@
+const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
+const source=fs.readFileSync(require('node:path').join(__dirname,'../src/tg.js'),'utf8'),ctx={window:{}};vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'../src/state.js'),'utf8'),ctx);
+vm.runInContext(source.slice(source.indexOf('const SYNC='),source.indexOf('window.ARS_SYNC=SYNC;'))+';this.S=SYNC;',ctx);
+const S=ctx.S,clone=x=>JSON.parse(JSON.stringify(x));let pass=0;
+function check(name,fn){fn();pass++;console.log('PASS '+name)}
+const snap=x=>({d:{'ars-stats':JSON.stringify(x)},m:{'ars-stats':1}});
+const join=(a,b)=>JSON.parse(S.merge(snap(a),snap(b)).d['ars-stats']);
+const old={1:{ok:6,all:10}},a={1:{ok:7,all:12}},b={1:{ok:8,all:13}};
+S.countWrite('ars-stats',a,clone(old),clone(old),'A');S.countWrite('ars-stats',b,clone(old),clone(old),'B');
+const merged=join(a,b);
+check('старая история учитывается один раз, независимые попытки складываются',()=>{assert.equal(merged[1].all,15);assert.equal(merged[1].ok,9)});
+check('перестановка устройств не меняет данные и порядок сериализации',()=>assert.equal(JSON.stringify(join(b,a)),JSON.stringify(merged)));
+check('повторная доставка не удваивает результат',()=>assert.equal(join(merged,a)[1].all,15));
+const c={1:{ok:7,all:11}};S.countWrite('ars-stats',c,clone(old),clone(old),'C');
+check('порядок слияния трёх устройств не влияет на итог',()=>{assert.equal(join(join(a,b),c)[1].all,16);assert.equal(join(a,join(b,c))[1].all,16)});
+const stale=clone(a);stale[1].all++;stale[1].ok++;S.countWrite('ars-stats',stale,clone(a),clone(merged),'A');
+check('ответ в открытой задаче поверх пришедшего облака сохраняет чужие попытки',()=>{assert.equal(stale[1].all,16);assert.equal(stale[1].ok,10)});
+const again=clone(stale);S.countWrite('ars-stats',stale,again,clone(stale),'A');
+check('повтор save без нового ответа не добавляет попытку',()=>assert.equal(stale[1].all,16));
+const fresh={1:{ok:1,all:1}};S.countWrite('ars-stats',fresh,{},null,'NEW');
+check('новое устройство офлайн сохраняет попытку при импорте старой истории',()=>assert.equal(join(fresh,old)[1].all,11));
+check('две копии старой истории не удваиваются при миграции',()=>assert.equal(join(old,old)[1].all,10));
+const p2old={14:{sum:2,max:3}},p2a={14:{sum:4,max:6}},p2b={14:{sum:3,max:6}};
+S.countWrite('ars-p2',p2a,p2old,p2old,'A');S.countWrite('ars-p2',p2b,p2old,p2old,'B');
+const ps=x=>({d:{'ars-p2':JSON.stringify(x)},m:{'ars-p2':1}}),p2=JSON.parse(S.merge(ps(p2a),ps(p2b)).d['ars-p2']);
+check('баллы самопроверки второй части тоже суммируются',()=>{assert.equal(p2[14].sum,5);assert.equal(p2[14].max,9)});
+console.log(`ИТОГО ${pass} PASS, 0 FAIL`);

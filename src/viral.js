@@ -28,7 +28,7 @@ async function shareCard(o){const c=await makeCard(o);const blob=await new Promi
  m.innerHTML=`<div class="shbox"><img src="${u}" alt="Карточка с результатом"><div class="ctas"><a class="btn red" href="${u}" download="arsinus.png">Скачать картинку</a>${TGW?'<button class="btn" type="button" data-tg>Отправить ссылку в чат</button>':''}<button class="btn ghost" type="button" data-copy>Скопировать текст со ссылкой</button><button class="btn ghost" type="button" data-x>Закрыть</button></div><p class="muted">${TGW?'Чтобы сохранить картинку, зажми её пальцем. ':''}Выложи в сторис ВК, ТикТок или Телеграм — пусть друзья тоже попробуют.</p></div>`;
  document.body.appendChild(m);const close=()=>{m.remove();URL.revokeObjectURL(u)};
  m.querySelector('[data-x]').onclick=close;if(TGW)m.querySelector('[data-tg]').onclick=()=>tgShare(o.text||'Arsinus — тренажёр ЕГЭ по профилю',o.url||HOME);m.onclick=e=>{if(e.target===m)close()};
- m.querySelector('[data-copy]').onclick=async e=>{try{await navigator.clipboard.writeText(text);e.target.textContent='Скопировано'}catch(err){prompt('Скопируй',text)}}}
+ m.querySelector('[data-copy]').onclick=async e=>{try{await navigator.clipboard.writeText(text);e.target.textContent='Скопировано'}catch(err){arsCopyFallback('Скопируй текст',text)}}}
 function shareBtn(label,o){const b=document.createElement('button');b.type='button';b.className='btn ghost';b.textContent=label||'📸 Поделиться';b.onclick=async()=>{b.disabled=true;try{await shareCard(typeof o==='function'?o():o)}finally{b.disabled=false}};return b}
 
 /* =================== ТЕСТ «КАКОЙ У ТЕБЯ БАЛЛ» =================== */
@@ -138,9 +138,9 @@ const ACH=[
  ['rich','💰','Копилка','Накопи 1000 Σ',()=>((store.get('ars-game',{})||{}).bal||0)>=1000],
  ['buy','🛒','Первая покупка','Купи что-нибудь в магазине наград',()=>{const g=store.get('ars-game',{})||{};return Object.values(g.items||{}).some(x=>x>0)||(g.skins||[]).length>0||(g.vars||[]).length>0||!!g.proUntil||!!g.ana}],
  ['friend','🤝','Командный игрок','Друг пришёл по твоей ссылке',()=>((store.get('ars-game',{})||{}).refs||[]).length>=1]];
-function checkAch(silent){const un=store.get('ars-ach',{})||{};const fresh=[];
- ACH.forEach(([id,,name,,test])=>{if(!un[id]){let ok=false;try{ok=test()}catch(e){}if(ok){un[id]=Date.now();fresh.push(name)}}});
- if(fresh.length){store.set('ars-ach',un);if(!silent){toast('🏅 Новая ачивка: '+fresh.join(', '));celebrate(70);gameEv('ach',{n:fresh.length})}renderAch()}}
+function checkAch(silent){const un=store.get('ars-ach',{})||{};const fresh=[],ids=[];
+ ACH.forEach(([id,,name,,test])=>{if(!un[id]){let ok=false;try{ok=test()}catch(e){}if(ok){un[id]=Date.now();fresh.push(name);ids.push(id)}}});
+ if(fresh.length){store.set('ars-ach',un);if(!silent){toast('🏅 Новая ачивка: '+fresh.join(', '));celebrate(70);gameEv('ach',{n:fresh.length,ids})}renderAch()}}
 function renderAch(){['achBox','achBoxG'].forEach(i=>{const b=$(i);if(b)renderAchIn(b)})}
 function renderAchIn(box){const un=store.get('ars-ach',{})||{};const n=ACH.filter(a=>un[a[0]]).length;
  box.innerHTML=`<div class="pcard"><h3>Ачивки · ${n} из ${ACH.length}</h3><p class="muted">Нажми на открытую — получишь карточку для сторис.</p><div class="achs">${ACH.map(([id,e,name,desc])=>`<button type="button" class="ach${un[id]?' on':''}" data-a="${id}" ${un[id]?'':'disabled'} title="${desc}"><span>${e}</span><b>${name}</b><small>${desc}</small></button>`).join('')}</div></div>`;

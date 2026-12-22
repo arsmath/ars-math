@@ -81,8 +81,8 @@ function duelPlay(seed,run){const box=$('tab-duel');const tasks=duelTasks(seed);
  tasks.forEach((t,i)=>{const c=taskCard(t,{exam:true});if(run&&run.ans&&run.ans[i])c.querySelector('input').value=run.ans[i];$('duelTasks').appendChild(c)});
  $('duelTasks').addEventListener('input',runSave);runSave();if(run)toast('Дуэль продолжается — время идёт с начала');
  clearInterval(duelPlay.t);duelPlay.t=setInterval(()=>{const c=$('duelClock');if(!c||!DUEL||!DUEL.play)return clearInterval(duelPlay.t);c.textContent=mmss(Math.round((Date.now()-DUEL.t0)/1000))},1000);
- $('duelDone').onclick=()=>{const cards=[...$('duelTasks').children];const empty=cards.filter(c=>!c.querySelector('input').value.trim()).length;
-  if(empty&&!confirm(`Без ответа ${empty} ${plural(empty,'задача','задачи','задач')}. Завершить?`))return;
+ $('duelDone').onclick=async()=>{const b=$('duelDone');if(b.disabled)return;const cards=[...$('duelTasks').children];const empty=cards.filter(c=>!c.querySelector('input').value.trim()).length;
+  if(empty){b.disabled=true;const yes=await arsConfirm(`Без ответа ${empty} ${plural(empty,'задача','задачи','задач')}. Завершить?`,'Завершить');b.disabled=false;if(!yes)return}b.disabled=true;
   clearInterval(duelPlay.t);const time=Math.round((Date.now()-DUEL.t0)/1000);
   const ans=cards.map(c=>c.querySelector('input').value.trim());const ok=tasks.map((t,i)=>{const v=parse(ans[i]);return v!==null&&near(v,t.a)});
   tasks.forEach((t,i)=>{const st=stats[t.n]||(stats[t.n]={ok:0,all:0});st.all++;if(ok[i])st.ok++;else srsAdd(t);countToday(t.n)});save();
@@ -104,7 +104,7 @@ function duelResult(){const box=$('tab-duel');const r=DUEL.res,ch=DUEL.challenge
  $('duelShare').onclick=async()=>{const text=`${name}: ${r.score} из 5 за ${mmss(r.time)} в дуэли Arsinus по ЕГЭ. Сможешь лучше? ⚔️`;
   if(tgShare(text,link0))return;
   if(navigator.share){try{await navigator.share({title:'Дуэль Arsinus',text,url:link});return}catch(e){if(e&&e.name==='AbortError')return}}
-  try{await navigator.clipboard.writeText(text+' '+link);toast('Ссылка скопирована — отправь её другу')}catch(e){prompt('Скопируй ссылку и отправь другу',link)}};
+  try{await navigator.clipboard.writeText(text+' '+link);toast('Ссылка скопирована — отправь её другу')}catch(e){arsCopyFallback('Скопируй ссылку и отправь другу',link)}};
  const won=ch&&(r.score>ch.score||(r.score===ch.score&&r.time<ch.time));$('duelShare').parentNode.appendChild(shareBtn('📸 Карточка',{kicker:'Дуэль по ЕГЭ',emoji:won?'🏆':'⚔️',big:ch?`${r.score}:${ch.score}`:`${r.score} из 5`,sub:ch?(won?`Победил ${ch.name} в дуэли по профильной математике`:`Дуэль с ${ch.name}: ${r.score} против ${ch.score}. Реванш!`):`5 задач ЕГЭ за ${mmss(r.time)}. Вызови меня на дуэль`,cta:'Прими вызов',text:`Дуэль по ЕГЭ: ${r.score} из 5 за ${mmss(r.time)}. Сможешь лучше?`,url:link0}));
  $('duelAgain').onclick=()=>{DUEL=null;history.replaceState(null,'',location.pathname+location.search);renderDuel()}}
 
@@ -123,9 +123,9 @@ async function openHW(code,print,key){const box=$('tab-hw');setTab('hw');$('trai
   ${done?`<p class="mhint soft">Ты уже сдавал это задание: <b>${done.score} из ${done.total}</b>. Можно решить ещё раз — преподаватель увидит все попытки.</p>`:''}
   <div class="tasks" id="hwTasks"></div><div class="tfoot"><button class="btn red" type="button" id="hwSend">Сдать работу</button></div>`;
  tasks.forEach(t=>$('hwTasks').appendChild(taskCard(t,{exam:true})));const t0=Date.now();
- $('hwSend').onclick=async()=>{const name=$('hwName').value.trim();if(name.length<2){$('hwName').focus();toast('Напиши имя и фамилию — так преподаватель найдёт твою работу');return}
+ $('hwSend').onclick=async()=>{if($('hwSend').disabled)return;const name=$('hwName').value.trim();if(name.length<2){$('hwName').focus();toast('Напиши имя и фамилию — так преподаватель найдёт твою работу');return}
   const cards=[...$('hwTasks').children],ans=cards.map(c=>c.querySelector('input').value.trim());const empty=ans.filter(a=>!a).length;
-  if(empty&&!confirm(`Без ответа ${empty} ${plural(empty,'задача','задачи','задач')}. Сдать так?`))return;
+  if(empty){const b=$('hwSend');b.disabled=true;const yes=await arsConfirm(`Без ответа ${empty} ${plural(empty,'задача','задачи','задач')}. Сдать так?`,'Сдать работу');b.disabled=false;if(!yes)return}
   const b=$('hwSend');b.disabled=true;store.set('ars-fullname',name);
   const s=await api('/api/hw/'+hw.code+'/submit',{method:'POST',body:{name,answers:ans,timeMs:Date.now()-t0}}).catch(()=>null);
   if(!s||!s.ok){b.disabled=false;toast((s&&s.data&&s.data.error)||'Не получилось отправить. Проверь интернет и попробуй ещё раз.');return}

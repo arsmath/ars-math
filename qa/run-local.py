@@ -1,0 +1,17 @@
+"""Быстрые проверки на Windows/Linux/macOS: python qa/run-local.py."""
+from pathlib import Path
+import subprocess
+import sys
+
+root = Path(__file__).resolve().parent.parent
+commands = [[sys.executable, "build.py"]] + [
+    ["node", name] for name in (
+        "qa/worker.test.mjs", "qa/worker-storage.test.mjs", "qa/gens.test.js",
+        "qa/dialogs.test.js", "qa/sync-runtime.test.js", "qa/counters.test.js", "qa/state.test.js", "qa/drafts.test.js", "qa/cloud-capacity.test.js",
+    )
+]
+for command in commands:
+    result = subprocess.run(command, cwd=root)
+    if result.returncode:
+        sys.exit(result.returncode)
+print("All local checks passed. Real Telegram and browser E2E checks are separate.")

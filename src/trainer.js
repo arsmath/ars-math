@@ -47,7 +47,7 @@ async function loadBank(){
  const total=BANK.tasks.length,free=BANK.tasks.filter(t=>t.free||(t.idx|0)<freeN(t.n)).length;
  document.querySelectorAll('.bankN').forEach(e=>e.textContent=total);document.querySelectorAll('.bankFree').forEach(e=>e.textContent=free);
  document.querySelectorAll('.varN').forEach(e=>e.textContent=BANK.variants.length);document.querySelectorAll('.typeN').forEach(e=>e.textContent=Object.values(GT).reduce((s,x)=>s+x.length,0));
- renderNumPicker();openNum(cur.n,cur.i);renderExamTab();renderProgress();renderDaily();if(!loadBank.once){loadBank.once=1;extrasInit()}}
+ renderNumPicker();openNum(cur.n,cur.i);renderExamTab();renderProgress();renderDaily();if(!loadBank.once){loadBank.once=1;extrasInit();restoreDraft()}}
 
 /* ---------- карточка задачи ---------- */
 function lockedCard(n){const d=document.createElement('article');d.className='task lockcard';
@@ -61,6 +61,8 @@ function taskCard(t,o={}){const n=t.n,p2=n>12;const d=document.createElement('ar
  ${p2?`<div class="answer"><span class="note">Решение пишешь на листке, как на экзамене.</span></div>`:`<div class="answer"><label for="a_${t.id}">Ответ:</label><input class="ans" id="a_${t.id}" inputmode="decimal" autocomplete="off" maxlength="10"><button class="pm" type="button" aria-label="Поставить минус" title="Минус">−</button><span class="verdict" aria-live="polite"></span></div>`}
  <div class="tools"></div><div class="sol" hidden></div>`;
  const tools=d.querySelector('.tools'),sol=d.querySelector('.sol');
+ if(!p2&&!o.exam){const input=d.querySelector('input');input.value=DRAFTS.get(t)||'';
+  input.addEventListener('input',()=>DRAFTS.put(t,input.value,d.closest('#numTask')?{n:cur.n,i:cur.i}:null))}
  const btn=(txt,cls,fn)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=txt;b.onclick=fn;tools.appendChild(b);return b};
  if(!o.exam){
   if(!p2){const chk=btn('Проверить','btn sm red',async()=>{if(d.dataset.done){return}if(!await gate())return;const ok=checkCard(d,t);if(ok!==null&&o.onCheck)o.onCheck(ok,d)});d.querySelector('input').addEventListener('keydown',e=>{if(e.key==='Enter')chk.click()})}
@@ -84,8 +86,8 @@ function showDone(d,t,r){const inp=d.querySelector('input'),sol=d.querySelector(
  b.onclick=()=>{d.dataset.retry=1;delete d.dataset.done;d.classList.remove('ok','bad');inp.disabled=false;inp.value='';vd.textContent='тренировка, без зачёта';sol.hidden=true;sol.innerHTML='';b.remove();inp.focus()};
  d.querySelector('.tools').prepend(b)}
 function checkCard(d,t){const inp=d.querySelector('input');const v=parse(inp.value);if(v===null){inp.focus();toast(ansHint(inp.value));return null}
- if(d.dataset.track&&!d.dataset.retry&&doneGet(t.id))return null;
- const ok=Math.abs(v-t.a)<1e-6;d.dataset.done=1;d.classList.add(ok?'ok':'bad');inp.disabled=true;d.querySelector('.verdict').textContent=ok?'верно!':'ответ: '+fmt(t.a);
+ if(d.dataset.track&&!d.dataset.retry&&doneGet(t.id)){toast('Эта задача уже зачтена на другом устройстве');showDone(d,t,doneGet(t.id));DRAFTS.drop(t);return null}
+ const ok=Math.abs(v-t.a)<1e-6;DRAFTS.drop(t);d.dataset.done=1;d.classList.add(ok?'ok':'bad');inp.disabled=true;d.querySelector('.verdict').textContent=ok?'верно!':'ответ: '+fmt(t.a);
  const sol=d.querySelector('.sol');sol.hidden=false;sol.innerHTML=(ok?'':mistakeHint(v,t))+'<b>Решение.</b> '+t.sol;tex(sol);countToday(t.n);if(!ok&&!t.srs)srsAdd(t);
  if(d.dataset.track)doneSet(t.id,ok,inp.value.trim());
  if(d.dataset.retry){if(!t.gen){errs=errs.filter(x=>x!==t.id);if(!ok)errs.push(t.id)}save();renderProgress();return ok}
@@ -245,7 +247,7 @@ function renderProgress(){const box=$('tab-prog');if(!box)return;
   bars+=`<div class="pbar"><b>${n}</b><span>${TOP[n]}</span><div class="track"><i style="width:${Math.round(pct*100)}%" class="${pct>=.8?'g':pct>=.5?'y':'r'}"></i></div><em>${cnt}</em></div>`}
  const f=forecast(),pro=isPro();
  const errList=errs.slice(-30).reverse().map(id=>{const t=BANK&&BANK.tasks.find(x=>x.id===id);return t?`<button type="button" class="erow" data-id="${id}"><b>${t.n}</b><span>${TOP[t.n]}</span><em>задача ${t.idx+1}</em></button>`:''}).join('');
- const hist=BANK?[...BANK.variants.filter(v=>exams[v.id]).map(v=>{const e=exams[v.id];return`<div class="hrow"><b>${v.title}</b><span>${new Date(e.date).toLocaleDateString('ru-RU')}</span><em>${e.score} / 33 · ≈${toTest(e.score)}</em></div>`}),exams.custom?`<div class="hrow"><b>Свой вариант</b><span>${new Date(exams.custom.date).toLocaleDateString('ru-RU')}</span><em>${exams.custom.score} / ${exams.custom.max?exams.custom.max.p1+exams.custom.max.p2:'—'}</em></div>`:''].join(''):'';
+ const hist=BANK?[...BANK.variants.filter(v=>exams[v.id]).map(v=>{const e=exams[v.id];return`<div class="hrow"><b>${v.title}</b><span>${new Date(e.date).toLocaleDateString('ru-RU')}</span><em>${e.score} / 32 · ≈${toTest(e.score)}</em></div>`}),exams.custom?`<div class="hrow"><b>Свой вариант</b><span>${new Date(exams.custom.date).toLocaleDateString('ru-RU')}</span><em>${exams.custom.score} / ${exams.custom.max?exams.custom.max.p1+exams.custom.max.p2:'—'}</em></div>`:''].join(''):'';
  box.innerHTML=`<div class="pgrid">
   <div class="pcard"><h3>Точность по номерам</h3><p class="muted">Часть 1 — доля верных ответов, часть 2 — баллы по самопроверке.</p><div class="pbars">${bars}</div></div>
   <div class="pside">
@@ -376,3 +378,17 @@ document.querySelectorAll('[data-tab-go]').forEach(a=>a.addEventListener('click'
 // кнопка «−»: на телефонах цифровая клавиатура часто без минуса
 document.addEventListener('click',e=>{const b=e.target.closest('.pm');if(!b)return;const inp=b.parentElement.querySelector('input.ans');if(!inp||inp.disabled)return;
  const v=inp.value.trim();inp.value=v.startsWith('-')||v.startsWith('−')?v.slice(1):'-'+v;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.focus()});
+
+/* Облако обновляет данные и счётчики, не пересоздавая открытую задачу и её поле ответа. */
+window.ARS_APPLY_PROGRESS=()=>{
+ stats=store.get('ars-stats',{})||{};p2s=store.get('ars-p2',{})||{};errs=store.get('ars-errs',[])||[];exams=store.get('ars-exams',{})||{};
+ known=store.get('ars-known',[])||[];rebuild();
+ if(BANK){renderNumPicker();renderProgress();updStat()}
+ if(typeof gLoad==='function'&&typeof GS!=='undefined'&&GS){gLoad();chipUpd();renderGame();gNotices()}
+};
+function restoreDraft(){const v=store.get('ars-draft-view',null);if(!v||!v.task||!DRAFTS.get(v.task)||v.n<1||v.n>12)return;
+ if(location.hash.startsWith('#duel=')||location.hash==='#quiz'||new URLSearchParams(location.search).has('hw')||duelRun())return;
+ const t=v.task;if(!t.gen&&doneGet(t.id)){DRAFTS.drop(t);return}setTab('num');openNum(v.n,v.i||0);
+ if(t.gen){$('numTask').innerHTML='';$('numTask').appendChild(taskCard(t));$('numHead').querySelectorAll('.dot').forEach(b=>b.setAttribute('aria-pressed','false'))}
+ if(typeof window.ARS_PAGE==='function')window.ARS_PAGE('trainer');toast('Черновик ответа восстановлен');
+}

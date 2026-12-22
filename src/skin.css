@@ -361,6 +361,7 @@ html.printing body>*:not(#printv){display:none!important}
 /* ===== карточки, тест балла, блиц, ачивки, школы, реклама ===== */
 .shm{position:fixed;inset:0;z-index:200;background:rgba(5,8,20,.75);display:grid;place-items:center;padding:16px;backdrop-filter:blur(4px)}
 .shbox{background:var(--card);border-radius:var(--r);padding:16px;display:grid;gap:12px;justify-items:center;max-width:420px;width:100%;max-height:calc(100vh - 32px);overflow:auto}
+.ars-dialog{z-index:300}.ars-dialog textarea{width:100%;min-height:110px;resize:vertical;user-select:text;-webkit-user-select:text}.ars-dialog .ctas{justify-content:center;flex-wrap:wrap}.ars-dialog .btn{min-height:44px}
 .shbox img{max-height:58vh;max-width:100%;border-radius:14px;box-shadow:var(--shadow-lg)}.shbox p{margin:0;text-align:center;font-size:.9rem}
 .qzbig{font-size:clamp(3.5rem,14vw,6rem);font-weight:900;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .qzdots{display:flex;gap:5px}.qzdots i{width:12px;height:12px;border-radius:50%;background:var(--bg2);border:1px solid var(--line)}

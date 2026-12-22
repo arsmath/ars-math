@@ -3,6 +3,13 @@
 # Нужен Playwright с Chromium (переменная PLAYWRIGHT — путь к модулю, если он не в node_modules).
 cd "$(dirname "$0")/.." && python3 build.py >/dev/null || exit 1
 fail=0
+node qa/dialogs.test.js || fail=1
+node qa/sync-runtime.test.js || fail=1
+node qa/counters.test.js || fail=1
+node qa/state.test.js || fail=1
+node qa/drafts.test.js || fail=1
+node qa/cloud-capacity.test.js || fail=1
+node qa/worker-storage.test.mjs || fail=1
 echo "== worker"; node qa/worker.test.mjs | tail -1 | grep -q " 0 FAIL" && echo PASS || { echo FAIL; fail=1; }
 echo "== генераторы"; node qa/gens.test.js | tail -1 | grep -q " 0 FAIL" && echo PASS || { echo FAIL; fail=1; }
 for f in qa/e2e/f_*.js qa/e2e/q19.js qa/e2e/v8.js qa/e2e/dots.js qa/e2e/c2_ui.js qa/e2e/c9_c10.js qa/e2e/c14_sync.js; do
