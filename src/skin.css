@@ -548,7 +548,9 @@ html.gated,html.gated body{overflow:hidden}
 .thgrid.sm{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .thcard.sm{padding:10px 12px;gap:10px;border-radius:14px}.thcard.sm .thn{width:32px;height:32px;border-radius:10px;font-size:.88rem}
 .thcard.sm b{font-size:.86rem;line-height:1.2}.thcard.sm small,.thcard.sm svg{display:none}
-.answer .ans{flex:1 1 0;min-width:0;max-width:15em}
+.answer label,.answer .verdict{flex-basis:100%}
+.answer .verdict{overflow-wrap:anywhere}
+.answer .ans{flex:1 1 12ch;width:12ch;min-width:0;max-width:15em;letter-spacing:.08em;padding-inline:12px;background-image:none}
 .pm{flex:none;width:44px;height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:700 1.4rem/1 var(--f-mono,monospace);cursor:pointer;touch-action:manipulation}
 .pm:active{transform:scale(.94)}.ans:disabled~.pm{display:none}
 .qzself{display:grid;gap:8px;margin:14px 0;text-align:left}

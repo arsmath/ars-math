@@ -1016,7 +1016,9 @@ html.gated,html.gated body{overflow:hidden}
 .thgrid.sm{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .thcard.sm{padding:10px 12px;gap:10px;border-radius:14px}.thcard.sm .thn{width:32px;height:32px;border-radius:10px;font-size:.88rem}
 .thcard.sm b{font-size:.86rem;line-height:1.2}.thcard.sm small,.thcard.sm svg{display:none}
-.answer .ans{flex:1 1 0;min-width:0;max-width:15em}
+.answer label,.answer .verdict{flex-basis:100%}
+.answer .verdict{overflow-wrap:anywhere}
+.answer .ans{flex:1 1 12ch;width:12ch;min-width:0;max-width:15em;letter-spacing:.08em;padding-inline:12px;background-image:none}
 .pm{flex:none;width:44px;height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:700 1.4rem/1 var(--f-mono,monospace);cursor:pointer;touch-action:manipulation}
 .pm:active{transform:scale(.94)}.ans:disabled~.pm{display:none}
 .qzself{display:grid;gap:8px;margin:14px 0;text-align:left}
@@ -1126,7 +1128,7 @@ html.gated,html.gated body{overflow:hidden}
     <a href="#mentor" data-ai-only="mentor"><div class="k">ИИ-МЕНТОР</div><h3>Не решает за тебя</h3><p>Задаёт наводящие вопросы и ловит ошибку в рассуждении. Можно скинуть задачу прямо из тренажёра.</p></a>
     <a href="#trainer"><div class="k">ТРЕНАЖЁР ПО НОМЕРАМ</div><h3>Выбрал номер — решаешь его тип</h3><p>Все 19 номеров ЕГЭ: банк задач по прототипам ФИПИ, решения, подсказки и бесконечные аналоги.</p></a>
     <a href="#trainer"><div class="k">ПРОБНИКИ 3:55</div><h3>Как на настоящем экзамене</h3><p>19 заданий, таймер на 3 часа 55 минут, автопроверка первой части и самопроверка второй по критериям ФИПИ.</p></a>
-    <a href="#formulas"><div class="k">ФОРМУЛЫ И КАРТОЧКИ</div><h3>Всё, что знать наизусть</h3><p>Справочник с поиском и карточки «знаю / повторить».</p></a>
+    <a href="#cards"><div class="k">ФОРМУЛЫ И КАРТОЧКИ</div><h3>Всё, что знать наизусть</h3><p>Справочник с поиском и карточки «знаю / повторить».</p></a>
   </div>
 </div></section>
 
@@ -1276,14 +1278,6 @@ html.gated,html.gated body{overflow:hidden}
 </div></section>
 
 <div class="wrap adslot" hidden><div class="adlbl"><span>Реклама</span><a href="#price">Убрать рекламу — PRO</a></div><div class="adin"></div></div>
-<section id="formulas"><div class="wrap">
-  <div class="eyebrow">Справочник</div>
-  <h2 style="margin-top:8px">Формулы, которые нужны на экзамене</h2>
-  <div class="thlist" id="theoryList"></div>
-  <input class="fsearch" id="fsearch" type="search" placeholder="Поиск: синус, сечение, логарифм…" aria-label="Поиск по формулам">
-  <div class="fgroups" id="fgroups"></div>
-</div></section>
-
 <section id="cards" class="band"><div class="wrap">
   <div class="eyebrow">Карточки</div>
   <h2 style="margin-top:8px">5 минут в день, чтобы не забыть базу</h2>
@@ -1300,6 +1294,14 @@ html.gated,html.gated body{overflow:hidden}
       <p style="margin:8px 0 0;font-size:.9rem;color:var(--muted)">Выучено: <b id="cDone" style="color:var(--ink)">0</b> из <b id="cTotal" style="color:var(--ink)">0</b> · <button class="linkbtn" id="cReset" type="button">начать заново</button></p>
     </div>
   </div>
+</div></section>
+
+<section id="formulas"><div class="wrap">
+  <div class="eyebrow">Справочник</div>
+  <h2 style="margin-top:8px">Формулы, которые нужны на экзамене</h2>
+  <div class="thlist" id="theoryList"></div>
+  <input class="fsearch" id="fsearch" type="search" placeholder="Поиск: синус, сечение, логарифм…" aria-label="Поиск по формулам">
+  <div class="fgroups" id="fgroups"></div>
 </div></section>
 
 <section id="price"><div class="wrap">
@@ -1379,7 +1381,7 @@ html.gated,html.gated body{overflow:hidden}
 <footer><div class="wrap"><span>© 2026 Arsinus · arsmath.ru<br><span id="sellerLine"></span></span><span class="legal"><a href="/oferta">Публичная оферта</a> · <a href="/privacy">Политика конфиденциальности</a></span></div></footer>
 
 <nav class="tabbar" aria-label="Разделы">
-  <a href="#sections"><span>🧊</span>3D</a><a href="#trainer" data-tab-go="num"><span>📚</span>Тренажёр</a><a href="#mentor" data-ai-only="mentor"><span>🤖</span>Ментор</a><a href="#trainer" data-ai-off="mentor" data-tab-go="exam"><span>⏱️</span>Пробники</a><a href="#formulas"><span>📐</span>Формулы</a><a href="#game" class="gtab"><span>🎁</span>Награды</a><a href="#author" class="gtab"><span>👨‍🏫</span>Автор</a><a href="#price"><span>⭐</span>Тарифы</a>
+  <a href="#sections"><span>🧊</span>3D</a><a href="#trainer" data-tab-go="num"><span>📚</span>Тренажёр</a><a href="#mentor" data-ai-only="mentor"><span>🤖</span>Ментор</a><a href="#trainer" data-ai-off="mentor" data-tab-go="exam"><span>⏱️</span>Пробники</a><a href="#cards"><span>📐</span>Формулы</a><a href="#game" class="gtab"><span>🎁</span>Награды</a><a href="#author" class="gtab"><span>👨‍🏫</span>Автор</a><a href="#price"><span>⭐</span>Тарифы</a>
 </nav>
 <button class="fab" id="fab" type="button"><span class="bot">∑</span><span class="t">ИИ-ментор</span></button>
 <div id="toast" class="toast" role="status" hidden></div>
@@ -3514,7 +3516,7 @@ function renderGame(){const box=$('gameHub');if(!box||!GS)return;const D=gDay(),
    <div class="gchest${allDone?' open':''}">${D.chest?'🎁 Сундук открыт — приходи завтра за новыми заданиями':allDone?`<button class="btn red" type="button" id="gChest">🎁 Открыть сундук · +${R.chest} Σ</button>`:'🔒 Сундук: выполни все 3 задания'}</div></div>
   <div class="pcard"><h3>Магазин</h3><p class="muted">Сигмы можно потратить на PRO, закрытые пробники и бонусы в тренажёре.</p><div class="gshop">${shop}</div></div>
   <div class="pcard"><h3>Позови друзей — получи Σ</h3><p class="muted">Отправь другу ссылку. Он получит <b>+${R.invited} Σ</b>, а тебе бот пришлёт <b>+${R.inviter} Σ</b>, как только друг зайдёт.</p>
-   <div class="gref"><div><b>${GS.refs.length}</b><span>${plural(GS.refs.length,'друг','друга','друзей')} пришло</span></div><button class="btn red" type="button" id="gInv">Пригласить друга</button></div>
+   <div class="gref"><div><b>${GS.refs.length}</b><span>${GS.refs.length?plural(GS.refs.length,'друг пришёл','друга пришли','друзей пришли'):'друзей пока нет'}</span></div><button class="btn red" type="button" id="gInv">Пригласить друга</button></div>
    ${GS.inv?'<div class="gthx"><span>🎁 Ты пришёл по приглашению друга: бонус +'+R.invited+' Σ уже у тебя.</span></div>':''}</div>
   ${GAME_CFG.channel?`<div class="pcard gch"><h3>Канал @${esc(GAME_CFG.channel)}</h3><p class="muted">${esc(AUTH.channelNote||'Разборы задач и новости тренажёра')}.</p>${GS.ch===2?'<b class="ok">✓ Ты подписан, +'+R.channel+' Σ получено</b>':GS.ch===1?`<button class="btn red" type="button" id="gChOk">Я подписался · +${R.channel} Σ</button>`:`<button class="btn red" type="button" id="gCh">Подписаться · +${R.channel} Σ</button>`}</div>`:''}
  </div><div id="achBoxG"></div>${typeof CLOUD!=='undefined'&&CLOUD?'<p class="gsync">☁️ Прогресс и сигмы сохраняются в твоём Telegram: открой бота на телефоне, планшете или компьютере, и всё будет на месте.</p>':'<p class="gsync">💡 Открывай тренажёр через Telegram-бота: тогда прогресс и сигмы сохранятся на всех твоих устройствах.</p>'}${authorAd()}`;
@@ -3601,7 +3603,7 @@ if(TGM)renderAuthor();
 (function(){const H=document.documentElement;if(!H.classList.contains('static'))return;
  const main=document.getElementById('top');if(!main)return;
  // какие блоки на какой странице; всё, что не перечислено, попадает на «Главную»
- const GROUPS={home:['sections','features','ege','lab'],trainer:['trainer'],formulas:['formulas','cards'],game:['game'],author:['author','signup']};
+ const GROUPS={home:['sections','features','ege','lab'],trainer:['trainer'],formulas:['cards','formulas'],game:['game'],author:['author','signup']};
  const secs=[...main.children].filter(e=>e.tagName==='SECTION');
  secs.forEach(s=>{s.dataset.page=Object.keys(GROUPS).find(k=>GROUPS[k].includes(s.id))||'home'});
  const st=document.createElement('style');st.textContent='.static main>section.pg-off{display:none!important}.static .tabbar{justify-content:stretch;padding-left:2px;padding-right:2px}.static .tabbar a{flex:1 1 0;min-width:0;padding:4px 1px;font-size:10px;white-space:nowrap}.static main>section:not(#sections){padding-top:14px!important}.static #trainer .sec-head,.static #trainer>.wrap>h2{margin-top:0}';document.head.appendChild(st);

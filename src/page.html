@@ -507,7 +507,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <a href="#mentor" data-ai-only="mentor"><div class="k">ИИ-МЕНТОР</div><h3>Не решает за тебя</h3><p>Задаёт наводящие вопросы и ловит ошибку в рассуждении. Можно скинуть задачу прямо из тренажёра.</p></a>
     <a href="#trainer"><div class="k">ТРЕНАЖЁР ПО НОМЕРАМ</div><h3>Выбрал номер — решаешь его тип</h3><p>Все 19 номеров ЕГЭ: банк задач по прототипам ФИПИ, решения, подсказки и бесконечные аналоги.</p></a>
     <a href="#trainer"><div class="k">ПРОБНИКИ 3:55</div><h3>Как на настоящем экзамене</h3><p>19 заданий, таймер на 3 часа 55 минут, автопроверка первой части и самопроверка второй по критериям ФИПИ.</p></a>
-    <a href="#formulas"><div class="k">ФОРМУЛЫ И КАРТОЧКИ</div><h3>Всё, что знать наизусть</h3><p>Справочник с поиском и карточки «знаю / повторить».</p></a>
+    <a href="#cards"><div class="k">ФОРМУЛЫ И КАРТОЧКИ</div><h3>Всё, что знать наизусть</h3><p>Справочник с поиском и карточки «знаю / повторить».</p></a>
   </div>
 </div></section>
 
@@ -657,14 +657,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </div></section>
 
 <div class="wrap adslot" hidden><div class="adlbl"><span>Реклама</span><a href="#price">Убрать рекламу — PRO</a></div><div class="adin"></div></div>
-<section id="formulas"><div class="wrap">
-  <div class="eyebrow">Справочник</div>
-  <h2 style="margin-top:8px">Формулы, которые нужны на экзамене</h2>
-  <div class="thlist" id="theoryList"></div>
-  <input class="fsearch" id="fsearch" type="search" placeholder="Поиск: синус, сечение, логарифм…" aria-label="Поиск по формулам">
-  <div class="fgroups" id="fgroups"></div>
-</div></section>
-
 <section id="cards" class="band"><div class="wrap">
   <div class="eyebrow">Карточки</div>
   <h2 style="margin-top:8px">5 минут в день, чтобы не забыть базу</h2>
@@ -681,6 +673,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <p style="margin:8px 0 0;font-size:.9rem;color:var(--muted)">Выучено: <b id="cDone" style="color:var(--ink)">0</b> из <b id="cTotal" style="color:var(--ink)">0</b> · <button class="linkbtn" id="cReset" type="button">начать заново</button></p>
     </div>
   </div>
+</div></section>
+
+<section id="formulas"><div class="wrap">
+  <div class="eyebrow">Справочник</div>
+  <h2 style="margin-top:8px">Формулы, которые нужны на экзамене</h2>
+  <div class="thlist" id="theoryList"></div>
+  <input class="fsearch" id="fsearch" type="search" placeholder="Поиск: синус, сечение, логарифм…" aria-label="Поиск по формулам">
+  <div class="fgroups" id="fgroups"></div>
 </div></section>
 
 <section id="price"><div class="wrap">
@@ -760,7 +760,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <footer><div class="wrap"><span>© 2026 Arsinus · arsmath.ru<br><span id="sellerLine"></span></span><span class="legal"><a href="/oferta">Публичная оферта</a> · <a href="/privacy">Политика конфиденциальности</a></span></div></footer>
 
 <nav class="tabbar" aria-label="Разделы">
-  <a href="#sections"><span>🧊</span>3D</a><a href="#trainer" data-tab-go="num"><span>📚</span>Тренажёр</a><a href="#mentor" data-ai-only="mentor"><span>🤖</span>Ментор</a><a href="#trainer" data-ai-off="mentor" data-tab-go="exam"><span>⏱️</span>Пробники</a><a href="#formulas"><span>📐</span>Формулы</a><a href="#game" class="gtab"><span>🎁</span>Награды</a><a href="#author" class="gtab"><span>👨‍🏫</span>Автор</a><a href="#price"><span>⭐</span>Тарифы</a>
+  <a href="#sections"><span>🧊</span>3D</a><a href="#trainer" data-tab-go="num"><span>📚</span>Тренажёр</a><a href="#mentor" data-ai-only="mentor"><span>🤖</span>Ментор</a><a href="#trainer" data-ai-off="mentor" data-tab-go="exam"><span>⏱️</span>Пробники</a><a href="#cards"><span>📐</span>Формулы</a><a href="#game" class="gtab"><span>🎁</span>Награды</a><a href="#author" class="gtab"><span>👨‍🏫</span>Автор</a><a href="#price"><span>⭐</span>Тарифы</a>
 </nav>
 <button class="fab" id="fab" type="button"><span class="bot">∑</span><span class="t">ИИ-ментор</span></button>
 <div id="toast" class="toast" role="status" hidden></div>

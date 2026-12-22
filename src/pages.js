@@ -2,7 +2,7 @@
 (function(){const H=document.documentElement;if(!H.classList.contains('static'))return;
  const main=document.getElementById('top');if(!main)return;
  // какие блоки на какой странице; всё, что не перечислено, попадает на «Главную»
- const GROUPS={home:['sections','features','ege','lab'],trainer:['trainer'],formulas:['formulas','cards'],game:['game'],author:['author','signup']};
+ const GROUPS={home:['sections','features','ege','lab'],trainer:['trainer'],formulas:['cards','formulas'],game:['game'],author:['author','signup']};
  const secs=[...main.children].filter(e=>e.tagName==='SECTION');
  secs.forEach(s=>{s.dataset.page=Object.keys(GROUPS).find(k=>GROUPS[k].includes(s.id))||'home'});
  const st=document.createElement('style');st.textContent='.static main>section.pg-off{display:none!important}.static .tabbar{justify-content:stretch;padding-left:2px;padding-right:2px}.static .tabbar a{flex:1 1 0;min-width:0;padding:4px 1px;font-size:10px;white-space:nowrap}.static main>section:not(#sections){padding-top:14px!important}.static #trainer .sec-head,.static #trainer>.wrap>h2{margin-top:0}';document.head.appendChild(st);
