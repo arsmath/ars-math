@@ -8,7 +8,27 @@ n = r',\ n\in\mathbb Z'
 TASKS = [
 (V, Q(r'\sin2x+\sqrt3\sin x=0', r'\frac{5\pi}2;\,\frac{7\pi}2'),
  r'а) $\pi n;\ \pm\frac{5\pi}6+2\pi n' + n + r'$; б) $\frac{17\pi}6;\ 3\pi;\ \frac{19\pi}6$',
- r'$2\sin x\cos x+\sqrt3\sin x=0$, $\sin x(2\cos x+\sqrt3)=0$. $\sin x=0\Rightarrow x=\pi n$; $\cos x=-\frac{\sqrt3}2\Rightarrow x=\pm\frac{5\pi}6+2\pi n$. Не делим на $\sin x$ — выносим за скобку! б) По окружности: $3\pi$, $3\pi-\frac\pi6=\frac{17\pi}6$, $3\pi+\frac\pi6=\frac{19\pi}6$.'),
+ r'''<section class="exam-part"><h4>а) Решение уравнения</h4>
+ <p>По формуле синуса двойного угла получаем равносильное уравнение:</p>
+ <div class="exam-equation">\[2\sin x\cos x+\sqrt3\sin x=0;\]\[\sin x(2\cos x+\sqrt3)=0.\]</div>
+ <p>Произведение равно нулю, если хотя бы один из множителей равен нулю. Поэтому:</p>
+ <div class="exam-equation">\[\sin x=0\quad\text{или}\quad 2\cos x+\sqrt3=0.\]</div>
+ <p>Из первого уравнения:</p>
+ <div class="exam-equation">\[x=\pi n,\quad n\in\mathbb Z.\]</div>
+ <p>Из второго уравнения:</p>
+ <div class="exam-equation">\[\cos x=-\frac{\sqrt3}{2};\]\[x=\pm\frac{5\pi}{6}+2\pi n,\quad n\in\mathbb Z.\]</div>
+ <p>Таким образом, найдены все серии корней исходного уравнения.</p></section>
+ <section class="exam-part"><h4>б) Отбор корней на отрезке</h4>
+ <p>Для серии $x=\pi n$ условие принадлежности отрезку равносильно:</p>
+ <div class="exam-equation">\[\frac{5\pi}{2}\le\pi n\le\frac{7\pi}{2};\]\[\frac52\le n\le\frac72.\]</div>
+ <p>Единственное целое значение — $n=3$. Получаем $x=3\pi$.</p>
+ <p>Для серии $x=\frac{5\pi}{6}+2\pi n$:</p>
+ <div class="exam-equation">\[\frac{5\pi}{2}\le\frac{5\pi}{6}+2\pi n\le\frac{7\pi}{2};\]\[\frac56\le n\le\frac43.\]</div>
+ <p>Отсюда $n=1$, поэтому $x=\frac{17\pi}{6}$.</p>
+ <p>Для серии $x=-\frac{5\pi}{6}+2\pi n$:</p>
+ <div class="exam-equation">\[\frac{5\pi}{2}\le-\frac{5\pi}{6}+2\pi n\le\frac{7\pi}{2};\]\[\frac53\le n\le\frac{13}{6}.\]</div>
+ <p>Отсюда $n=2$, поэтому $x=\frac{19\pi}{6}$.</p>
+ <p>Других целых значений $n$ в полученных промежутках нет. Следовательно, на данном отрезке ровно три корня: $\frac{17\pi}{6}$, $3\pi$, $\frac{19\pi}{6}$.</p></section>'''),
 (V, Q(r'-\sqrt2\sin\left(-\frac{5\pi}2+x\right)\cdot\sin x=\cos x', r'\frac{9\pi}2;\,6\pi'),
  r'а) $\frac\pi2+\pi n;\ \frac\pi4+2\pi n;\ \frac{3\pi}4+2\pi n' + n + r'$; б) $\frac{9\pi}2;\ \frac{19\pi}4;\ \frac{11\pi}2$',
  r'$\sin\left(x-\frac{5\pi}2\right)=\sin\left(x-\frac\pi2\right)=-\cos x$, получаем $\sqrt2\cos x\sin x-\cos x=0$, $\cos x(\sqrt2\sin x-1)=0$. $\cos x=0\Rightarrow x=\frac\pi2+\pi n$; $\sin x=\frac{\sqrt2}2\Rightarrow x=\frac\pi4+2\pi n,\ \frac{3\pi}4+2\pi n$. б) $\frac{9\pi}2$, $4\pi+\frac{3\pi}4=\frac{19\pi}4$, $\frac{11\pi}2$.'),

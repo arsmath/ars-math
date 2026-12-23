@@ -1,7 +1,8 @@
 # Регресс-тесты
 
 Быстрый прогон без дополнительных npm-пакетов: `python qa/run-local.py`.
-Он собирает проект и выполняет worker, worker-storage, gens, dialogs, sync-runtime, counters, state, drafts и cloud-capacity.
+Он собирает проект и выполняет worker, worker-storage, gens, dialogs, sync-runtime, counters, state, drafts, cloud-capacity, solutions и bank-extension.
+Последние две проверки сохраняют формулы всех 184 решений второй части, проверяют ответы 19 новых авторских задач, идентичность 622 прежних задач и состав восьми опубликованных пробников.
 Текущий результат и границы проверки см. в `../LAUNCH_CHECK.md`.
 
 Ручная проверка нескольких устройств: `python qa/manual-cloud-server.py`.

@@ -46,6 +46,8 @@ async function loadBank(){
  BY={};BANK.tasks.forEach(t=>(BY[t.n]=BY[t.n]||[]).push(t));
  const total=BANK.tasks.length,free=BANK.tasks.filter(t=>t.free||(t.idx|0)<freeN(t.n)).length;
  document.querySelectorAll('.bankN').forEach(e=>e.textContent=total);document.querySelectorAll('.bankFree').forEach(e=>e.textContent=free);
+ document.querySelectorAll('.bankWord').forEach(e=>e.textContent=plural(total,'задача','задачи','задач'));
+ document.querySelectorAll('.bankDesc').forEach(e=>e.textContent=plural(total,'задача','задачи','задач')+' в банке по прототипам ФИПИ');
  document.querySelectorAll('.varN').forEach(e=>e.textContent=BANK.variants.length);document.querySelectorAll('.typeN').forEach(e=>e.textContent=Object.values(GT).reduce((s,x)=>s+x.length,0));
  renderNumPicker();openNum(cur.n,cur.i);renderExamTab();renderProgress();renderDaily();if(!loadBank.once){loadBank.once=1;extrasInit();restoreDraft()}}
 
@@ -63,7 +65,7 @@ function taskCard(t,o={}){const n=t.n,p2=n>12;const d=document.createElement('ar
  const tools=d.querySelector('.tools'),sol=d.querySelector('.sol');
  if(!p2&&!o.exam){const input=d.querySelector('input');input.value=DRAFTS.get(t)||'';
   input.addEventListener('input',()=>DRAFTS.put(t,input.value,d.closest('#numTask')?{n:cur.n,i:cur.i}:null))}
- const btn=(txt,cls,fn)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=txt;b.onclick=fn;tools.appendChild(b);return b};
+ const btn=(txt,cls,fn)=>{const b=document.createElement('button');b.type='button';b.className=cls;const ic={'Проверить':'check','Сверить решение':'cards','Подсказка':'hint'}[txt];if(ic)b.innerHTML=arsIcon(ic)+'<span>'+esc(txt)+'</span>';else b.textContent=txt;b.onclick=fn;tools.appendChild(b);return b};
  if(!o.exam){
   if(!p2){const chk=btn('Проверить','btn sm red',async()=>{if(d.dataset.done){return}if(!await gate())return;const ok=checkCard(d,t);if(ok!==null&&o.onCheck)o.onCheck(ok,d)});d.querySelector('input').addEventListener('keydown',e=>{if(e.key==='Enter')chk.click()})}
   else btn('Сверить решение','btn sm red',()=>{revealP2(d,t,true)});
@@ -97,7 +99,7 @@ function checkCard(d,t){const inp=d.querySelector('input');const v=parse(inp.val
  if(ok){streak++;if(streak%5===0){celebrate();toast(`${streak} верных подряд! 🔥`)}}else streak=0;save();renderNumPicker();renderProgress();renderPlan();updStat();dispatchEvent(new Event('ars-engaged'));return ok}
 
 function revealP2(d,t,record){if(d.dataset.done)return;d.dataset.done=1;const mx=t.max||MAXP[t.n];const sol=d.querySelector('.sol');sol.hidden=false;
- sol.innerHTML=`<div class="ref"><b>Ответ.</b> ${t.ans}</div><div><b>Решение.</b> ${t.sol}</div><div class="crit"><b>Критерии ФИПИ</b>${t.crit.map(c=>`<div>${c}</div>`).join('')}</div>${record?`<div class="selfscore"><span>Сколько баллов ты бы себе поставил?</span><div class="chips">${Array.from({length:mx+1},(_,i)=>`<button type="button" class="chip" data-p="${i}">${i}</button>`).join('')}</div></div>`:''}`;
+ sol.innerHTML=`<div class="exam-sheet"><div class="exam-caption">${arsIcon('cards')} Развёрнутое решение · задание ${t.n}</div><div class="exam-work">${examSolution(t)}</div><div class="exam-answer"><b>Ответ</b><div>${t.ans}</div></div></div><div class="crit"><b class="crit-title">Ориентиры для самопроверки</b><p>Оцени полноту записи и обоснований. Это учебная памятка; точные критерии зависят от задания.</p>${(t.crit||[]).map(c=>`<div>${c}</div>`).join('')}</div>${record?`<div class="selfscore"><span>Сколько баллов ты бы себе поставил?</span><div class="chips">${Array.from({length:mx+1},(_,i)=>`<button type="button" class="chip" data-p="${i}">${i}</button>`).join('')}</div></div>`:''}`;
  if(record)sol.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=+b.dataset.p;sol.querySelectorAll('[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));
   const s=p2s[t.n]||(p2s[t.n]={sum:0,max:0});if(!b.closest('.selfscore').dataset.saved){s.sum+=p;s.max+=mx;b.closest('.selfscore').dataset.saved=1}
   errs=errs.filter(x=>x!==t.id);if(p<mx)errs.push(t.id);save();renderProgress();toast(p===mx?'Полный балл, красиво!':`Записал ${p} из ${mx}. Задача добавлена в работу над ошибками.`)});
@@ -112,13 +114,13 @@ function renderNumPicker(){const mk=(a,b)=>{let h='';for(let n=a;n<=b;n++){const
 function openNum(n,i){if(!BANK)return;cur={n,i};const list=BY[n]||[];const fr=list.filter(t=>!locked(t)).length;
  $('numPick').querySelectorAll('.nb').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));
  $('numHead').innerHTML=`<div><div class="eyebrow">Задание ${n}${n>12?` · часть 2 · до ${MAXP[n]} баллов`:' · часть 1'}</div><h3>${TOP[n]}${NEW[n]?' <span class="pill wip">новое в 2027</span>':''}</h3>${theoryBtn(n)}</div>
-  <div class="dots" role="group" aria-label="Задачи банка">${list.map((t,k)=>`<button type="button" class="dot${locked(t)?' lk':''}" aria-pressed="${k===i}" aria-label="Задача ${k+1}${locked(t)?', PRO':''}">${locked(t)?'🔒':k+1}</button>`).join('')}</div>
+  <div class="dots" role="group" aria-label="Задачи банка">${list.map((t,k)=>`<button type="button" class="dot${locked(t)?' lk':''}" aria-pressed="${k===i}" aria-label="Задача ${k+1}${locked(t)?', PRO':''}">${locked(t)?arsIcon('lock'):k+1}</button>`).join('')}</div>
   <div class="bankinfo">В банке ${list.length} · доступно тебе ${fr}${isPro()?'':' · остальное в PRO'}</div>`;
  $('numHead').querySelectorAll('.dot').forEach((b,k)=>b.onclick=()=>openNum(n,k));
  {const ds=$('numHead').querySelector('.dots'),a=ds&&ds.children[i];if(a&&ds.scrollWidth>ds.clientWidth)ds.scrollLeft=a.offsetLeft-ds.clientWidth/2+a.offsetWidth/2}
  const t=list[i];$('numTask').innerHTML='';$('numTask').appendChild(locked(t)?lockedCard(n):taskCard(t,{track:1}));
  const an=n<=12;const left=isPro()?'∞':Math.max(0,anaLim()-analogsToday());
- $('numFoot').innerHTML=`<button class="btn ghost sm" id="prevT" type="button" ${i===0?'disabled':''}>← Назад</button><button class="btn sm" id="nextT" type="button" ${i>=list.length-1?'disabled':''}>Следующая →</button>${an?`<button class="btn sm red" id="anT" type="button">Аналог · ${left}</button>`:''}${n===13||n===15?'<button class="btn sm red" id="stepT" type="button">🪜 Решить по шагам</button>':''}`;
+ $('numFoot').innerHTML=`<button class="btn ghost sm" id="prevT" type="button" ${i===0?'disabled':''}>← Назад</button><button class="btn sm" id="nextT" type="button" ${i>=list.length-1?'disabled':''}>Следующая →</button>${an?`<button class="btn sm red" id="anT" type="button">Аналог · ${left}</button>`:''}${n===13||n===15?'<button class="btn sm red" id="stepT" type="button">'+arsIcon('steps')+' Решить по шагам</button>':''}`;
  if($('stepT'))$('stepT').onclick=()=>{$('numHead').querySelectorAll('.dot').forEach(b=>b.setAttribute('aria-pressed','false'));stepTrainer(n,$('numTask'));$('numTask').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})};
  $('prevT').onclick=()=>openNum(n,i-1);$('nextT').onclick=()=>openNum(n,i+1);
  if(an)$('anT').onclick=()=>{if(!isPro()){const u=analogsToday();if(u>=anaLim()){paywall('Аналоги на сегодня закончились. В «Наградах» можно купить ещё 5 за арсики, а в PRO аналогов сколько угодно.');return}store.set('ars-an-'+dayStr(),u+1)}
@@ -161,7 +163,7 @@ function renderExamTab(){if(!BANK)return;const box=$('tab-exam');
   <div class="cons-f"><span class="muted" id="cSum"></span><div class="ctas">${cs&&!cs.done?'<button class="btn sm red" id="cCont" type="button">Продолжить свой вариант</button>':''}${cr?'<button class="btn sm ghost" id="cRes" type="button">Разбор прошлого</button>':''}<button class="btn sm red" id="cGo" type="button">Собрать и начать</button></div></div>
  </div>
  <div class="vpick"><div class="cons-h"><div><div class="eyebrow">Пробники в формате ЕГЭ</div><h3>Готовые варианты</h3></div></div>
-  <p class="muted vmeta">В каждом 19 заданий, таймер 3:55, максимум 32 первичных балла. Часть 1 проверяется автоматически, часть 2 ты оцениваешь сам по критериям ФИПИ. Можно закрыть страницу: таймер и ответы сохранятся.</p>
+  <p class="muted vmeta">В каждом 19 заданий, таймер 3:55, максимум 32 первичных балла. Часть 1 проверяется автоматически, часть 2 ты оцениваешь сам по обоснованиям и ориентирам в разборе. Можно закрыть страницу: таймер и ответы сохранятся.</p>
   <label class="sel vsel">Вариант<select id="vSel">${BANK.variants.map(v=>`<option value="${v.id}"${v.id===cons.vsel?' selected':''}>${v.title}${!varOpen(v)&&!pro?' 🔒':''} — ${vinfo(v)}</option>`).join('')}</select></label>
   <div id="vCard"></div></div>`;
  const vcard=()=>{const v=BANK.variants.find(x=>x.id===cons.vsel),s=examState(v.id),r=exams[v.id],lk=!varOpen(v)&&!pro;
@@ -332,7 +334,7 @@ function dailyTask(){const d=dayStr();let h=2166136261;for(const c of d)h=Math.i
 function renderDaily(){const box=$('daily');if(!box||!BANK)return;const st=store.get('ars-daily',{})||{},today=dayStr();
  const y=new Date();y.setDate(y.getDate()-1);const alive=st.last===today||st.last===dayStr(y);const streakD=alive?(st.streak||0):0;
  const done=st.last===today,tried=st.tried===today,t=dailyTask();
- box.innerHTML=`<div class="daily${done?' done':''}"><div class="dl"><span class="dic">${done?'✅':'🎯'}</span><div><div class="eyebrow">Задача дня · задание ${t.n}</div><b>${done?'Решена! Новая — завтра':tried?'Сегодня не получилось — разбери решение':'Одна задача для всех. Решишь — серия растёт'}</b></div></div>
+ box.innerHTML=`<div class="daily${done?' done':''}"><div class="dl"><span class="dic" aria-hidden="true">${arsIcon(done?'check':'target')}</span><div><div class="eyebrow">Задача дня · задание ${t.n}</div><b>${done?'Решена! Новая — завтра':tried?'Сегодня не получилось — разбери решение':'Одна задача для всех. Решишь — серия растёт'}</b></div></div>
   <div class="dr"><div class="dstreak" title="Дней подряд"><b>${streakD}</b><span>${streakD%10===1&&streakD%100!==11?'день':[2,3,4].includes(streakD%10)&&![12,13,14].includes(streakD%100)?'дня':'дней'} подряд</span></div>${st.best?`<div class="dstreak"><b>${st.best}</b><span>рекорд</span></div>`:''}<button class="btn sm red" type="button" id="dailyGo">${done||tried?'Открыть':'Решить'}</button></div></div><div class="dpush" id="dpush"></div><div id="dailyTask"></div>`;
  renderPushRow();
  if(done&&streakD>=2){const sb=shareBtn('📸',{kicker:'Задача дня · серия',emoji:'🔥',big:streakD+' '+plural(streakD,'день','дня','дней'),sub:'Каждый день решаю задачу ЕГЭ по профильной математике. Присоединяйся!',cta:'Начни свою серию',text:`${streakD} ${plural(streakD,'день','дня','дней')} подряд решаю задачу дня ЕГЭ 🔥`,url:HOME+'?utm_source=streak#trainer'});sb.className='btn sm ghost';sb.title='Поделиться серией';box.querySelector('.dr').insertBefore(sb,$('dailyGo'))}

@@ -495,6 +495,12 @@ for fn in sorted(os.listdir(CD)) if os.path.isdir(CD) else []:
         T.append(t)
 # схематичные чертежи к №1 и №3 (bank/figs.py), если своего нет
 import sys; sys.path.insert(0, HERE); from figs import fig as _fig, fig2 as _fig2
+from launch_extension import tasks as _launch_tasks
+for t in _launch_tasks():
+    if t['n'] >= 13:
+        template = next(x for x in T if x['n'] == t['n'])
+        t['crit'], t['max'] = template['crit'], template['max']
+    T.append(t)
 for t in T:
     if t['n'] in (1, 3, 14, 17) and not t.get('svg'):
         _s = _fig(t['n'], t['grp'], t['q']) if t['n'] < 4 else _fig2(t['n'], t['q'])
@@ -507,16 +513,23 @@ for t in T:
     k = _cnt[t['n']] = _cnt.get(t['n'], 0) + 1
     t['id'], t['idx'] = f"{t['n']}-{k}", k - 1
     t['free'] = (k - 1) < (2 if t['n'] <= 12 else 1)
+    if t.get('svg'):
+        from svg_layout import polish_svg
+        t['svg'] = polish_svg(t['n'], t['svg'])
 
 # ---------- пробники ----------
 by = {}
 for t in T:
     by.setdefault(t['n'], []).append(t['id'])
-variants = []
-NV = min(len(by[n]) for n in range(1, 20))
-for k in range(NV):
-    variants.append({'id': f'v{k+1}', 'title': f'Пробник №{k+1}', 'free': k == 0,
-                     'tasks': [by[n][k * len(by[n]) // NV] for n in range(1, 20)]})   # берём из разных прототипов
+variants = json.load(open(os.path.join(HERE, 'variants.json'), encoding='utf-8'))
+# Состав уже опубликованных пробников неизменен: ответы и таймер могут быть сохранены.
+existing_ids = {t['id'] for t in T}
+assert all(len(v['tasks']) == 19 and set(v['tasks']) <= existing_ids for v in variants)
+new_variant = {t['n']: t['id'] for t in T if t.get('extension') == 'launch2026'}
+assert set(new_variant) == set(range(1, 20))
+variants.append({'id': 'v9', 'title': 'Пробник №9 · авторский', 'free': False,
+                 'tasks': [new_variant[n] for n in range(1, 20)]})
+NV = len(variants)
 
 # проверки
 for t in T:

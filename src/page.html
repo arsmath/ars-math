@@ -471,7 +471,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
     <div class="nums4">
       <div><b>19</b><span>заданий ЕГЭ, все в тренажёре</span></div>
-      <div><b class="bankN">99</b><span>задач в банке по прототипам ФИПИ</span></div>
+      <div><b class="bankN">99</b><span class="bankDesc">задач в банке по прототипам ФИПИ</span></div>
       <div><b>3:55</b><span>пробники с таймером</span></div>
       <div><b class="typeN">144</b><span>тип задач-аналогов с новыми числами</span></div>
     </div>
@@ -527,16 +527,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section id="trainer" class="band"><div class="wrap">
   <div class="thead">
+    <svg class="trainer-art" viewBox="0 0 300 145" aria-hidden="true" focusable="false"><path class="art-grid" d="M30 15v115M90 15v115M150 15v115M210 15v115M270 15v115M15 25h270M15 70h270M15 115h270"/><path class="art-axis" d="M15 70h270m-7-5 7 5-7 5M150 130V10m-5 7 5-7 5 7"/><path class="art-wave" d="M30 70C50 70 60 25 90 25S130 70 150 70 180 115 210 115 250 70 270 70"/><circle cx="90" cy="25" r="4"/><circle cx="210" cy="115" r="4"/></svg>
     <div>
-      <div class="eyebrow">Тренажёр ЕГЭ</div>
+      <div class="eyebrow trainer-kicker">%%ICON:graph%% Тренажёр ЕГЭ · профильная математика</div>
       <h2 style="margin-top:8px">Решай по номерам или пиши пробник</h2>
+      <div class="trainer-facts"><span>19 номеров</span><span><b class="bankN">…</b> <span class="bankWord">задач</span></span><span><b class="varN">…</b> пробников</span></div>
     </div>
     <div class="modes" id="ttabs" role="group" aria-label="Режим тренажёра">
-      <button type="button" data-tab="num" aria-pressed="true">По номерам</button>
-      <button type="button" data-tab="run" aria-pressed="false">Марафон 🔥</button>
-      <button type="button" data-tab="duel" aria-pressed="false">Дуэль ⚔️</button>
-      <button type="button" data-tab="exam" aria-pressed="false" hidden>Пробники</button>
-      <button type="button" data-tab="prog" aria-pressed="false" hidden>Мой прогресс</button>
+      <button type="button" data-tab="num" aria-pressed="true">%%ICON:graph%% По номерам</button>
+      <button type="button" data-tab="run" aria-pressed="false">%%ICON:bolt%% Марафон</button>
+      <button type="button" data-tab="duel" aria-pressed="false">%%ICON:duel%% Дуэль</button>
+      <button type="button" data-tab="exam" aria-pressed="false" hidden>%%ICON:clock%% Пробники</button>
+      <button type="button" data-tab="prog" aria-pressed="false" hidden>%%ICON:graph%% Мой прогресс</button>
     </div>
   </div>
   <div id="tab-num">
@@ -697,7 +699,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <span class="badge">PRO</span>
       <div class="eyebrow">Расширенный</div>
       <div class="sum"><span class="pS">690</span> ₽ <small>за 90 дней</small></div>
-      <ul><li><b>Весь банк: <span class="bankN">99</span> задач</b> и бесконечные аналоги</li><li><b>Все пробники</b> (<span class="varN">3</span>, новые добавляются)</li><li><b>Конструктор вариантов</b> любого размера</li><li><b>Работа над ошибками</b>: все промахи в одном списке</li><li><b>Прогноз балла</b> по твоей статистике</li><li>ИИ-ментор: <b><span class="mPro">100</span> сообщений в день</b></li><li>Проверки без лимита</li><li>Прогресс в аккаунте VK на всех устройствах</li><li class="ads-only"><b>Без рекламы</b></li><li>Без автопродления</li></ul>
+      <ul><li><b>Весь банк: <span class="bankN">99</span> <span class="bankWord">задач</span></b> и бесконечные аналоги</li><li><b>Все пробники</b> (<span class="varN">3</span>, новые добавляются)</li><li><b>Конструктор вариантов</b> любого размера</li><li><b>Работа над ошибками</b>: все промахи в одном списке</li><li><b>Прогноз балла</b> по твоей статистике</li><li>ИИ-ментор: <b><span class="mPro">100</span> сообщений в день</b></li><li>Проверки без лимита</li><li>Прогресс в аккаунте VK на всех устройствах</li><li class="ads-only"><b>Без рекламы</b></li><li>Без автопродления</li></ul>
       <div class="soonlist"><b>СКОРО В PRO</b><br>Дуэли с друзьями · интерактивы по параметру</div>
       <div class="row2">
         <button class="btn red" type="button" data-plan="season">90 дней · <span class="pS">690</span> ₽</button>
@@ -760,7 +762,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <footer><div class="wrap"><span>© 2026 Arsinus · arsmath.ru<br><span id="sellerLine"></span></span><span class="legal"><a href="/oferta">Публичная оферта</a> · <a href="/privacy">Политика конфиденциальности</a></span></div></footer>
 
 <nav class="tabbar" aria-label="Разделы">
-  <a href="#sections"><span>🧊</span>3D</a><a href="#trainer" data-tab-go="num"><span>📚</span>Тренажёр</a><a href="#mentor" data-ai-only="mentor"><span>🤖</span>Ментор</a><a href="#trainer" data-ai-off="mentor" data-tab-go="exam"><span>⏱️</span>Пробники</a><a href="#cards"><span>📐</span>Формулы</a><a href="#game" class="gtab"><span>🎁</span>Награды</a><a href="#author" class="gtab"><span>👨‍🏫</span>Автор</a><a href="#price"><span>⭐</span>Тарифы</a>
+  <a href="#sections">%%ICON:cube%%3D</a><a href="#trainer" data-tab-go="num">%%ICON:graph%%Тренажёр</a><a href="#mentor" data-ai-only="mentor">%%ICON:spark%%Ментор</a><a href="#trainer" data-ai-off="mentor" data-tab-go="exam">%%ICON:clock%%Пробники</a><a href="#cards">%%ICON:cards%%Формулы</a><a href="#game" class="gtab">%%ICON:trophy%%Награды</a><a href="#author" class="gtab">%%ICON:person%%Автор</a><a href="#price">%%ICON:spark%%Тарифы</a>
 </nav>
 <button class="fab" id="fab" type="button"><span class="bot">∑</span><span class="t">ИИ-ментор</span></button>
 <div id="toast" class="toast" role="status" hidden></div>
@@ -774,7 +776,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <div class="modal" id="paywall" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="pwT"><h3 id="pwT">Лимит на сегодня закончился</h3><p id="pwText"></p><div class="ctas"><a class="btn red" href="#price" id="pwGo">Смотреть PRO</a><button class="btn ghost" type="button" id="pwClose">Позже</button></div></div></div>
 
 <script>
-window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},options:{enableMenu:false},
+window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$'],['\\[','\\]']]},svg:{fontCache:'global'},options:{enableMenu:false},
  startup:{typeset:false,ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>MathJax.typesetPromise([document.body])).catch(()=>{})}}};
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>

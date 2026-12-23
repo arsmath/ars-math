@@ -10,7 +10,9 @@ gens = open(os.path.join(D, 'src', 'gens.js'), encoding='utf-8').read()
 gens += '\n' + open(os.path.join(D, 'src', 'gens8.js'), encoding='utf-8').read()
 gens += '\n' + open(os.path.join(D, 'src', 'figlib.js'), encoding='utf-8').read()
 gens += '\n' + open(os.path.join(D, 'src', 'gens2.js'), encoding='utf-8').read()
-trainer = '\n'.join(open(os.path.join(D, 'src', f), encoding='utf-8').read() for f in ('state.js', 'dialogs.js', 'drafts.js', 'trainer.js', 'hints.js', 'extras.js', 'srs.js', 'steps.js', 'labs.js', 'viral.js', 'tg.js', 'theory.js', 'game.js', 'author.js', 'pages.js'))
+icons = json.load(open(os.path.join(D, 'assets', 'icons.json'), encoding='utf-8'))
+trainer = 'const ARS_ICONS=' + json.dumps(icons, ensure_ascii=False) + ';\n'
+trainer += '\n'.join(open(os.path.join(D, 'src', f), encoding='utf-8').read() for f in ('icons.js', 'solutions.js', 'state.js', 'dialogs.js', 'drafts.js', 'trainer.js', 'hints.js', 'extras.js', 'srs.js', 'steps.js', 'labs.js', 'viral.js', 'tg.js', 'theory.js', 'game.js', 'author.js', 'pages.js'))
 # конспекты PDF (собираются отдельно: node theory/make.js)
 _tf = os.path.join(D, 'public', 'theory', 'index.json')
 THEORY = json.load(open(_tf, encoding='utf-8')) if os.path.exists(_tf) else []
@@ -19,8 +21,13 @@ THEORY += json.load(open(_sf, encoding='utf-8')) if os.path.exists(_sf) else []
 trainer = 'window.ARS_THEORY=' + json.dumps(THEORY, ensure_ascii=False) + ';\n' + trainer
 bank = json.load(open(os.path.join(D, 'bank', 'bank.json'), encoding='utf-8'))
 skin = open(os.path.join(D, 'src', 'skin.css'), encoding='utf-8').read()
+skin += '\n' + open(os.path.join(D, 'src', 'brand.css'), encoding='utf-8').read()
 coin = open(os.path.join(D, 'assets', 'arsik.svg'), encoding='utf-8').read()
 skin = skin.replace('%%ARSIK_COIN%%', quote(coin, safe=''))
+mark = open(os.path.join(D, 'assets', 'brand-mark.svg'), encoding='utf-8').read()
+skin = skin.replace('%%BRAND_MARK%%', quote(mark, safe=''))
+for name, path in icons.items():
+    page = page.replace('%%ICON:' + name + '%%', '<svg class="ars-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + path + '</svg>')
 page = page.replace('%%GENS%%', gens).replace('%%TRAINER%%', trainer).replace('%%SKIN%%', skin)
 
 embed = '<script>window.BANK_EMBED=' + json.dumps(bank, ensure_ascii=False).replace('</', '<\\/') + ';</script>'
@@ -63,8 +70,9 @@ HEAD = '''<!doctype html>
 <meta property="og:title" content="Arsinus — профильная математика, которую можно покрутить">
 <meta property="og:description" content="Тренажёр ЕГЭ по номерам, пробники 3:55, 3D-сечения и бесконечные аналоги. Бесплатно.">
 <meta property="og:url" content="https://arsmath.ru/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236d4dff'/%3E%3Ctext x='32' y='46' font-family='Arial' font-weight='900' font-size='40' text-anchor='middle' fill='white'%3E%E2%88%91%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%%FAVICON%%">
 '''
+HEAD = HEAD.replace('%%FAVICON%%', quote(mark, safe=''))
 def full(body, head=None):
     i = body.index('<header>')
     return (head or HEAD) + body[:i] + '</head>\n<body>\n' + body[i:] + '\n</body>\n</html>\n'

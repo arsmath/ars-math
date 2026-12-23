@@ -3,6 +3,7 @@ fig(n, grp, q) -> svg-строка или None. Чертёж строится п
 буквы вершин, биссектрисы/высоты/медианы, средние линии, касательные и т. п.
 Цвета через currentColor и var(--pen), чтобы работало в тёмной теме."""
 import math, re
+from svg_layout import polish_svg
 
 PEN = 'var(--pen,#7c5cff)'
 
@@ -123,8 +124,8 @@ class Fig:
             base, sub = (nm[0], nm[2:]) if '_' in nm else (nm, '')
             t = base + (f'<tspan font-size="9" dy="3">{sub}</tspan>' if sub else '')
             g.append(f'<text x="{f(x)}" y="{f(y)}" text-anchor="middle" font-size="14" font-style="italic" font-family="KaTeX_Math,Times New Roman,serif" fill="currentColor">{t}</text>')
-        return (f'<svg class="fig" viewBox="0 0 {W} {H}" style="max-width:{min(W, 260)}px;width:100%;display:block;margin:10px auto" '
-                f'role="img" aria-label="{label}">' + ''.join(g) + '</svg>')
+        return polish_svg(1, (f'<svg class="fig" viewBox="0 0 {W} {H}" style="max-width:{min(W, 260)}px;width:100%;display:block;margin:10px auto" '
+                f'role="img" aria-label="{label}">' + ''.join(g) + '</svg>'))
 
 
 def _sub(a, b): return (a[0] - b[0], a[1] - b[1])

@@ -18,7 +18,7 @@ function renderSrs(){const box=$('srs');if(!box)return;const L=srsList(),due=srs
  if(SRS)return;
  if(!due.length){box.innerHTML=L.length?`<div class="srsline">🔁 Умное повторение: в очереди ${L.length} ${plural(L.length,'тема','темы','тем')}, следующие задачи — ${fmtDay(L.reduce((m,x)=>x.due<m?x.due:m,L[0].due))}</div>`:'';return}
  const done=store.get('ars-srs-done',0)||0;
- box.innerHTML=`<div class="plancard srs"><div class="plhead"><div><div class="eyebrow">Умное повторение · ${due.length} ${plural(due.length,'задача','задачи','задач')} на сегодня</div><b>Вернулись темы, где ты ошибался</b></div><button class="btn sm red" type="button" id="srsGo">Повторить</button></div>
+ box.innerHTML=`<div class="plancard srs"><div class="plhead"><div><div class="eyebrow">${arsIcon('repeat')} Умное повторение · ${due.length} ${plural(due.length,'задача','задачи','задач')} на сегодня</div><b>Вернулись темы, где ты ошибался</b></div><button class="btn sm red" type="button" id="srsGo">Повторить</button></div>
   <p class="muted" style="margin:0">Те же типы задач с новыми числами. Решишь тему верно 3 раза в разные дни (через 1, 3 и 7 дней) — она закрыта.${done?` Закрыто тем: <b>${done}</b>.`:''}</p>
   <div class="chips">${due.slice(0,8).map(x=>`<span class="chip">№${x.n}${x.type?' · '+esc(x.type.toLowerCase()):''} <small>${'●'.repeat(x.step)}${'○'.repeat(SRS_STEPS.length-x.step)}</small></span>`).join('')}${due.length>8?`<span class="chip">+${due.length-8}</span>`:''}</div></div>`;
  $('srsGo').onclick=()=>{SRS={q:due.map(x=>x.k),i:0,ok:0};srsNext()}}
