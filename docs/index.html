@@ -751,7 +751,9 @@ html:not(.no-mentor) [data-ai-off~="mentor"]{display:none!important}
 .plancard{margin-top:14px;padding:16px 20px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);display:grid;gap:12px}
 .plancard.intro{grid-template-columns:1fr auto;align-items:center}.plancard.intro p{margin:4px 0 0;font-size:.92rem}
 .plancard.done{border-color:var(--ok)}
-.plhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.plhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px}
+.plhead>div{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}
+.plhead>button{flex:0 0 auto;max-width:100%;white-space:normal}
 .plitems{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
 .plit{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;text-align:left;padding:10px 12px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit;cursor:pointer}
 .plit span{font-size:.85rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
