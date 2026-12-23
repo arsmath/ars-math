@@ -152,5 +152,6 @@ function extrasInit(){renderPlan();renderSrs();checkAch(true);adsInit();
  if(sp.has('quiz')||location.hash==='#quiz'){setTab('quiz');setTimeout(()=>$('trainer').scrollIntoView({behavior:'instant'}),50);return}
  if(hw&&/^[A-Za-z0-9]{4,12}$/.test(hw)){openHW(hw.toUpperCase(),sp.has('print'),sp.get('key')||'');return}
  const ch=duelFromHash();if(ch){duelOpen(ch);setTab('duel');setTimeout(()=>$('trainer').scrollIntoView({behavior:'instant'}),50);return}
+ if(DISC.entry())return;
  if(duelRun()){setTab('duel');setTimeout(()=>{if(typeof window.ARS_PAGE==='function')window.ARS_PAGE('trainer');$('trainer').scrollIntoView({behavior:'instant'})},50)}}
 addEventListener('hashchange',()=>{const ch=duelFromHash();if(ch&&!(DUEL&&DUEL.play)){duelOpen(ch);setTab('duel');$('trainer').scrollIntoView({behavior:reduce?'auto':'smooth'})}});

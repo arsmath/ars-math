@@ -65,11 +65,12 @@ function taskCard(t,o={}){const n=t.n,p2=n>12;const d=document.createElement('ar
  const tools=d.querySelector('.tools'),sol=d.querySelector('.sol');
  if(!p2&&!o.exam){const input=d.querySelector('input');input.value=DRAFTS.get(t)||'';
   input.addEventListener('input',()=>DRAFTS.put(t,input.value,d.closest('#numTask')?{n:cur.n,i:cur.i}:null))}
- const btn=(txt,cls,fn)=>{const b=document.createElement('button');b.type='button';b.className=cls;const ic={'Проверить':'check','Сверить решение':'cards','Подсказка':'hint'}[txt];if(ic)b.innerHTML=arsIcon(ic)+'<span>'+esc(txt)+'</span>';else b.textContent=txt;b.onclick=fn;tools.appendChild(b);return b};
+ const btn=(txt,cls,fn)=>{const b=document.createElement('button');b.type='button';b.className=cls;const ic={'Проверить':'check','Сверить решение':'cards','Подсказка':'hint','Живое решение':'spark'}[txt];if(ic)b.innerHTML=arsIcon(ic)+'<span>'+esc(txt)+'</span>';else b.textContent=txt;b.onclick=fn;tools.appendChild(b);return b};
  if(!o.exam){
   if(!p2){const chk=btn('Проверить','btn sm red',async()=>{if(d.dataset.done){return}if(!await gate())return;const ok=checkCard(d,t);if(ok!==null&&o.onCheck)o.onCheck(ok,d)});d.querySelector('input').addEventListener('keydown',e=>{if(e.key==='Enter')chk.click()})}
   else btn('Сверить решение','btn sm red',()=>{revealP2(d,t,true)});
   const hb=btn('Подсказка','btn sm ghost',()=>{if(sol.hidden||!sol.innerHTML){sol.hidden=false;sol.innerHTML='<b>Подсказка.</b> '+HINT[n];tex(sol)}hb.remove()});
+  const live=typeof DISC!=='undefined'&&DISC.forTask(t.id);if(live)btn('Живое решение','btn sm ghost',()=>DISC.openLive(live));
  }
  btn('Разобрать с ментором','linkbtn mentor-link',()=>{const ans=d.querySelector('input')?d.querySelector('input').value.trim():'';MENTOR.open(`Задание ${n} (${TOP[n]}): ${plain(t.q)}${ans?' Мой ответ: '+ans+'.':''}`,ans?'Проверь мой ответ и помоги найти ошибку, не говоря сразу правильный ответ.':'С чего начать решение этой задачи?')});
  if(p2&&o.photo!==false&&(!o.exam||o.photo)&&!aiOff('photo'))btn('📷 Проверить фото (ИИ)','btn sm ai-btn',()=>aiPanel(d,t,o.onScore||(sc=>{revealP2(d,t,true);const c=d.querySelector('.selfscore [data-p="'+sc+'"]');if(c&&c.getAttribute('aria-pressed')!=='true')c.click()})));
@@ -274,7 +275,8 @@ function renderProgress(){const box=$('tab-prog');if(!box)return;
 
 /* ---------- вкладки ---------- */
 function setTab(k){document.querySelectorAll('#ttabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===k));
- {const ex=k==='exam'||k==='prog';document.querySelectorAll('#ttabs button').forEach(b=>b.hidden=ex!==(b.dataset.tab==='exam'||b.dataset.tab==='prog'));const h=document.querySelector('#trainer .thead h2'),e=document.querySelector('#trainer .thead .eyebrow');if(h)h.textContent=ex?'Пробники и прогресс':'Решай по номерам';if(e)e.textContent=ex?'Пробники ЕГЭ':'Тренажёр ЕГЭ'}if(window.ARS_MARK)setTimeout(window.ARS_MARK,0);['num','run','duel','exam','prog','hw','quiz'].forEach(x=>$('tab-'+x).hidden=x!==k);
+ {const ex=k==='exam'||k==='prog';document.querySelectorAll('#ttabs button').forEach(b=>b.hidden=ex!==(b.dataset.tab==='exam'||b.dataset.tab==='prog'));const h=document.querySelector('#trainer .thead h2'),e=document.querySelector('#trainer .thead .eyebrow');if(h)h.textContent=ex?'Пробники и прогресс':k==='discovery'?'Разберись. Попробуй. Пойми.':'Решай по номерам';if(e)e.textContent=ex?'Пробники ЕГЭ':k==='discovery'?'Открытия Arsinus':'Тренажёр ЕГЭ'}if(window.ARS_MARK)setTimeout(window.ARS_MARK,0);['num','run','duel','exam','prog','hw','quiz','discovery'].forEach(x=>{const el=$('tab-'+x);if(el)el.hidden=x!==k});
+ if(typeof DISC!=='undefined'){if(k==='discovery')DISC.render();else{DISC.pause();DISC.leaveRoute()}}
  if(k==='duel')renderDuel();if(k==='quiz')renderQuiz();
  if(k==='run')renderRun();
  if(k==='exam'){const box=$('tab-exam');const active=BANK&&activeExam();if(active&&box.dataset.view!=='run')runExam(active);else if(box.dataset.view!=='run'&&box.dataset.view!=='res')renderExamTab()}
@@ -389,7 +391,7 @@ window.ARS_APPLY_PROGRESS=()=>{
  if(typeof gLoad==='function'&&typeof GS!=='undefined'&&GS){gLoad();chipUpd();renderGame();gNotices()}
 };
 function restoreDraft(){const v=store.get('ars-draft-view',null);if(!v||!v.task||!DRAFTS.get(v.task)||v.n<1||v.n>12)return;
- if(location.hash.startsWith('#duel=')||location.hash==='#quiz'||new URLSearchParams(location.search).has('hw')||duelRun())return;
+ if(location.hash.startsWith('#duel=')||location.hash==='#quiz'||new URLSearchParams(location.search).has('hw')||duelRun()||(typeof DISC!=='undefined'&&DISC.hasEntry()))return;
  const t=v.task;if(!t.gen&&doneGet(t.id)){DRAFTS.drop(t);return}setTab('num');openNum(v.n,v.i||0);
  if(t.gen){$('numTask').innerHTML='';$('numTask').appendChild(taskCard(t));$('numHead').querySelectorAll('.dot').forEach(b=>b.setAttribute('aria-pressed','false'))}
  if(typeof window.ARS_PAGE==='function')window.ARS_PAGE('trainer');toast('Черновик ответа восстановлен');

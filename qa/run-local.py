@@ -7,7 +7,7 @@ root = Path(__file__).resolve().parent.parent
 commands = [[sys.executable, "build.py"]] + [
     ["node", name] for name in (
         "qa/worker.test.mjs", "qa/worker-storage.test.mjs", "qa/gens.test.js",
-        "qa/dialogs.test.js", "qa/sync-runtime.test.js", "qa/counters.test.js", "qa/state.test.js", "qa/drafts.test.js", "qa/cloud-capacity.test.js", "qa/solutions.test.js",
+        "qa/dialogs.test.js", "qa/sync-runtime.test.js", "qa/counters.test.js", "qa/state.test.js", "qa/drafts.test.js", "qa/cloud-capacity.test.js", "qa/solutions.test.js", "qa/discovery.test.js",
     )
 ] + [[sys.executable, 'qa/bank-extension.test.py']]
 for command in commands:

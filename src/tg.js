@@ -33,7 +33,7 @@ if(TGM){const html=document.documentElement;html.classList.add('static'); // PRO
  try{if(!sp&&TGW&&TGW.initDataUnsafe)sp=TGW.initDataUnsafe.start_param}catch(e){}
  window.ARS_START=sp||'';
  if(sp){let h='';if(sp[0]==='d'&&sp.length>1){try{h='#duel='+unb64u(sp.slice(1)).replace(/^(\d+\.\d\.\d+\.?)(.*)$/,(a,b,c)=>b+encodeURIComponent(c))}catch(e){}}
-  else if(sp==='quiz')h='#quiz';else if(sp==='trainer')h='#trainer';
+  else if(sp==='quiz')h='#quiz';else if(sp==='trainer')h='#trainer';else if(/^clip_[A-Za-z0-9]{1,12}$/.test(sp))h=DISC_CORE.telegramHash(location.search,sp);
   if(h)history.replaceState(null,'',location.pathname+h)}
  if(TGW){html.classList.add('tgapp');
   try{TGW.ready();TGW.expand()}catch(e){}
@@ -78,7 +78,7 @@ if(TGM){const html=document.documentElement;html.classList.add('static'); // PRO
    Синхронизация: при запуске, при возвращении в приложение, через 2,5 с после правки, при сворачивании и когда
    возвращается связь. Полученный прогресс применяется без перезагрузки и замены открытого поля ответа. */
 const SYNC=(function(){
- const SKIP=['ars-sync-t','ars-sync-m','ars-sync-c','ars-sync-dev','ars-sync-slot','ars-install-hide','ars-drafts','ars-draft-view','ars-wallet-notices'];
+ const SKIP=['ars-sync-t','ars-sync-m','ars-sync-c','ars-sync-dev','ars-sync-slot','ars-install-hide','ars-drafts','ars-draft-view','ars-wallet-notices','ars-discovery-local'];
  const own=k=>!!k&&k.startsWith('ars-')&&!SKIP.includes(k);
  const P=v=>{try{return JSON.parse(v)}catch(e){return undefined}};
  const isO=o=>!!o&&typeof o==='object'&&!Array.isArray(o);

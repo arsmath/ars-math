@@ -508,6 +508,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <a href="#trainer"><div class="k">ТРЕНАЖЁР ПО НОМЕРАМ</div><h3>Выбрал номер — решаешь его тип</h3><p>Все 19 номеров ЕГЭ: банк задач по прототипам ФИПИ, решения, подсказки и бесконечные аналоги.</p></a>
     <a href="#trainer"><div class="k">ПРОБНИКИ 3:55</div><h3>Как на настоящем экзамене</h3><p>19 заданий, таймер на 3 часа 55 минут, автопроверка первой части и самопроверка второй по критериям ФИПИ.</p></a>
     <a href="#cards"><div class="k">ФОРМУЛЫ И КАРТОЧКИ</div><h3>Всё, что знать наизусть</h3><p>Справочник с поиском и карточки «знаю / повторить».</p></a>
+    <a href="#trainer" data-tab-go="discovery"><div class="k">ЖИВЫЕ РЕШЕНИЯ</div><h3>Увидь, почему шаг верен</h3><p>Нажимай на шаги: появляются построения, выделяются нужные отрезки и объясняется каждый переход.</p></a>
+    <a href="#trainer" data-tab-go="discovery"><div class="k">ПОЙМАЙ ОШИБКУ</div><h3>Из ролика — прямо в практику</h3><p>Найди первый неверный шаг, разбери причину и закрепи её на трёх заданиях. Открой нужную тему по коду из видео.</p></a>
   </div>
 </div></section>
 
@@ -537,6 +539,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <button type="button" data-tab="num" aria-pressed="true">%%ICON:graph%% По номерам</button>
       <button type="button" data-tab="run" aria-pressed="false">%%ICON:bolt%% Марафон</button>
       <button type="button" data-tab="duel" aria-pressed="false">%%ICON:duel%% Дуэль</button>
+      <button type="button" data-tab="discovery" aria-pressed="false">%%ICON:spark%% Открытия</button>
       <button type="button" data-tab="exam" aria-pressed="false" hidden>%%ICON:clock%% Пробники</button>
       <button type="button" data-tab="prog" aria-pressed="false" hidden>%%ICON:graph%% Мой прогресс</button>
     </div>
@@ -557,6 +560,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div id="tab-quiz" hidden></div>
   <div id="tab-exam" hidden></div>
   <div id="tab-prog" hidden></div>
+  <div id="tab-discovery" hidden></div>
 </div></section>
 
 <section id="game"><div class="wrap">
@@ -1168,7 +1172,7 @@ const PUSH=(function(){
   if(ME&&!ME.premium){let n=0;const t=setInterval(async()=>{n++;const m=await api('/api/me').catch(()=>null);if(m&&m.data.user&&m.data.user.premium){ME=m.data.user;renderAcct();MENTOR.refresh();loadBank();toast('Оплата прошла, PRO включён!');clearInterval(t)}if(n>12)clearInterval(t)},5000)}}
  if(sp.get('ref')&&!ME)toast(`Тебя пригласил друг: войди через VK ID и получи ${(CONF.ref||{}).friendDays||7} дней PRO бесплатно`);
  const promo=sp.get('promo')||(ME&&store.get('ars-promo',null));if(promo)applyPromo(promo,!sp.get('promo'));
- if(sp.has('paid')||sp.has('login_error')||sp.has('ref')||sp.has('promo')||sp.has('utm_source'))history.replaceState(null,'',location.pathname+location.hash);
+ if(sp.has('paid')||sp.has('login_error')||sp.has('ref')||sp.has('promo')||sp.has('utm_source')){const now=new URLSearchParams(location.search),clip=DISC_CORE.code(now.get('clip'));history.replaceState(null,'',location.pathname+(clip?'?clip='+encodeURIComponent(clip):now.get('view')==='trainer'?'?view=trainer':'')+location.hash)}
 })();
 
 $('copy').onclick=async()=>{const b=$('copy');try{await navigator.clipboard.writeText('@snmbound');b.textContent='Скопировано'}catch(e){const r=document.createRange();r.selectNodeContents($('handle'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Выделено'}setTimeout(()=>b.textContent='Скопировать ник',2000)};
