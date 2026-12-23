@@ -113,14 +113,14 @@ export default {
           const friend = fromId;
           // бонусы только новичку (раньше не писал боту и не открывал приложение) по подписанной ссылке, один раз
           const good = fresh && friend && friend !== inv[1] && await eqTag(env, 'i' + inv[1], inv[2]) && !(await seen(env, 'inv:' + friend, 3600 * 24 * 365));
-          text = (good ? '🎁 Тебя позвал друг — при входе получишь +50 арсиков.\n\n' : '👋 Тебя позвал друг.\n\n') + text;
+          text = (good ? '🎁 Тебя позвал друг — при входе получишь +50 🪙.\n\n' : '👋 Тебя позвал друг.\n\n') + text;
           if (good) {
             await setInviter(env, friend, inv[1]);
             const r = 'r' + friend + 'z' + await tag(env, 'r' + inv[1] + '.' + friend);
             await tg(env, 'sendMessage', {
               chat_id: inv[1],
-              text: `🎉 ${who} пришёл в Arsinus по твоей ссылке! Забирай +150 арсиков 👇`,
-              reply_markup: { inline_keyboard: [[{ text: '🎁 Забрать +150 арсиков', web_app: { url: env.APP_URL + '?tgWebAppStartParam=' + r } }]] },
+              text: `🎉 ${who} пришёл в Arsinus по твоей ссылке! Забирай +150 🪙 👇`,
+              reply_markup: { inline_keyboard: [[{ text: '🎁 Забрать +150 🪙', web_app: { url: env.APP_URL + '?tgWebAppStartParam=' + r } }]] },
             }).catch(() => null);
           }
         }

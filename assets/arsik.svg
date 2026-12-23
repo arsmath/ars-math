@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+  <defs>
+    <linearGradient id="rim" x1="17" y1="8" x2="79" y2="89" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF1BA"/><stop offset=".22" stop-color="#D29438"/>
+      <stop offset=".46" stop-color="#FFE3A0"/><stop offset=".69" stop-color="#A95F1C"/>
+      <stop offset=".88" stop-color="#E9B55D"/><stop offset="1" stop-color="#FFF0BB"/>
+    </linearGradient>
+    <radialGradient id="face" cx="0" cy="0" r="1" gradientTransform="translate(34 23) rotate(65) scale(70)">
+      <stop stop-color="#7250A8"/><stop offset=".48" stop-color="#342050"/><stop offset="1" stop-color="#160E29"/>
+    </radialGradient>
+    <linearGradient id="mark" x1="32" y1="28" x2="65" y2="68" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF1BF"/><stop offset=".52" stop-color="#F2C97C"/><stop offset="1" stop-color="#C48C43"/>
+    </linearGradient>
+  </defs>
+  <circle cx="48" cy="51" r="44" fill="#160C29" fill-opacity=".35"/>
+  <circle cx="48" cy="47" r="44" fill="url(#rim)" stroke="#89511E" stroke-width="1.5"/>
+  <circle cx="48" cy="47" r="41.6" stroke="#9B5D24" stroke-opacity=".6" stroke-width="1.7" stroke-dasharray="1 4.5"/>
+  <circle cx="48" cy="47" r="38.4" fill="#D6A150" stroke="#FFF2C6" stroke-opacity=".5"/>
+  <circle cx="48" cy="46.5" r="35.7" fill="url(#face)" stroke="#261534" stroke-width="1.7"/>
+  <circle cx="48" cy="46.5" r="32.6" stroke="#D1A5F1" stroke-opacity=".18"/>
+  <path d="M30 64 44 30c1.5-3.7 6.5-3.7 8 0l14 34" stroke="#0D071C" stroke-opacity=".5" stroke-width="7" stroke-linecap="round" transform="translate(0 1.8)"/>
+  <path d="M30 63 44 29c1.5-3.7 6.5-3.7 8 0l14 34" stroke="url(#mark)" stroke-width="5.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 53c6-9 12 9 20 0l8-7" stroke="#0F0820" stroke-opacity=".65" stroke-width="5.7" stroke-linecap="round"/>
+  <path d="M32 52c6-9 12 9 20 0l8-7" stroke="#D4AEFF" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="m72 23 1.6 4.8 4.8 1.6-4.8 1.6-1.6 4.8-1.6-4.8-4.8-1.6 4.8-1.6L72 23Z" fill="#FFF2C6"/>
+  <path d="M12 37a38 38 0 0 1 32-27" stroke="#FFF7D9" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

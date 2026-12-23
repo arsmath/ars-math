@@ -454,7 +454,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <a class="nl" href="#sections">Сечения</a><a class="nl" href="#trainer">Тренажёр</a><a class="nl" href="#mentor" data-ai-only="mentor">ИИ-ментор</a><a class="nl" href="#ege">ЕГЭ</a><a class="nl" href="#price">Тарифы</a>
     <button class="installbtn" id="installBtn" type="button" hidden aria-label="Установить приложение">📲<span>Приложение</span></button>
     <div class="acct" id="acct"></div>
-    <button class="coinchip" id="coinChip" type="button" hidden aria-label="Мои арсики"><span aria-hidden="true">А</span><b>0</b></button>
+    <button class="coinchip" id="coinChip" type="button" hidden aria-label="Мои арсики"><span class="ars-coin" aria-hidden="true"></span><b>0</b></button>
     <button class="themebtn" id="theme" type="button" aria-label="Сменить тему"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="display:block;margin:auto"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
   </nav>
 </div></header>
@@ -994,7 +994,7 @@ function applyAI(){const html=document.documentElement;html.classList.toggle('no
  [['mentor','.mFree,.mPro'],['photo','.phFree,.phPro']].forEach(([k,sel])=>document.querySelectorAll(sel).forEach(e=>{const li=e.closest('li');if(li)li.setAttribute('data-ai-only',k)}))}
 async function api(url,opt={}){const o={method:opt.method||'GET',headers:{},credentials:'same-origin'};if(opt.body){o.headers['Content-Type']='application/json';o.body=JSON.stringify(opt.body)}
  const r=await fetch(url,o);let d=null;try{d=await r.json()}catch(e){}return{status:r.status,ok:r.ok,data:d}}
-function toast(t){const el=$('toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,4200)}
+function toast(t){const el=$('toast');if(t instanceof Node)el.replaceChildren(t);else el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,4200)}
 function sync(){if(!ME)return;clearTimeout(syncTimer);syncTimer=setTimeout(()=>{api('/api/progress',{method:'PUT',body:{data:{stats,known,p2s,errs,exams}}}).catch(()=>{})},800)}
 const fmtDate=ms=>new Date(ms).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
 function paywall(text){$('pwText').textContent=text;$('paywall').hidden=false;$('pwClose').focus()}

@@ -890,7 +890,11 @@ html:not(.has-ads) .ads-only{display:none}
 .static #game{display:block}.static .tabbar a.gtab{display:flex}
 .coinchip{display:inline-flex;align-items:center;gap:5px;height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:800 15px var(--f-body);cursor:pointer;position:relative;flex:none}
 .coinchip[hidden]{display:none}
-.coinchip span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#ffcf4d,#ff9d00);color:#3a2300;font-size:13px;font-weight:900}
+.ars-coin{display:inline-block;flex:none;width:24px;height:24px;vertical-align:middle;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2096%2096%22%20fill%3D%22none%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22rim%22%20x1%3D%2217%22%20y1%3D%228%22%20x2%3D%2279%22%20y2%3D%2289%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%3Cstop%20stop-color%3D%22%23FFF1BA%22%2F%3E%3Cstop%20offset%3D%22.22%22%20stop-color%3D%22%23D29438%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22.46%22%20stop-color%3D%22%23FFE3A0%22%2F%3E%3Cstop%20offset%3D%22.69%22%20stop-color%3D%22%23A95F1C%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22.88%22%20stop-color%3D%22%23E9B55D%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23FFF0BB%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22face%22%20cx%3D%220%22%20cy%3D%220%22%20r%3D%221%22%20gradientTransform%3D%22translate%2834%2023%29%20rotate%2865%29%20scale%2870%29%22%3E%0A%20%20%20%20%20%20%3Cstop%20stop-color%3D%22%237250A8%22%2F%3E%3Cstop%20offset%3D%22.48%22%20stop-color%3D%22%23342050%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23160E29%22%2F%3E%0A%20%20%20%20%3C%2FradialGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22mark%22%20x1%3D%2232%22%20y1%3D%2228%22%20x2%3D%2265%22%20y2%3D%2268%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%3Cstop%20stop-color%3D%22%23FFF1BF%22%2F%3E%3Cstop%20offset%3D%22.52%22%20stop-color%3D%22%23F2C97C%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23C48C43%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Ccircle%20cx%3D%2248%22%20cy%3D%2251%22%20r%3D%2244%22%20fill%3D%22%23160C29%22%20fill-opacity%3D%22.35%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2248%22%20cy%3D%2247%22%20r%3D%2244%22%20fill%3D%22url%28%23rim%29%22%20stroke%3D%22%2389511E%22%20stroke-width%3D%221.5%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2248%22%20cy%3D%2247%22%20r%3D%2241.6%22%20stroke%3D%22%239B5D24%22%20stroke-opacity%3D%22.6%22%20stroke-width%3D%221.7%22%20stroke-dasharray%3D%221%204.5%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2248%22%20cy%3D%2247%22%20r%3D%2238.4%22%20fill%3D%22%23D6A150%22%20stroke%3D%22%23FFF2C6%22%20stroke-opacity%3D%22.5%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2248%22%20cy%3D%2246.5%22%20r%3D%2235.7%22%20fill%3D%22url%28%23face%29%22%20stroke%3D%22%23261534%22%20stroke-width%3D%221.7%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2248%22%20cy%3D%2246.5%22%20r%3D%2232.6%22%20stroke%3D%22%23D1A5F1%22%20stroke-opacity%3D%22.18%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M30%2064%2044%2030c1.5-3.7%206.5-3.7%208%200l14%2034%22%20stroke%3D%22%230D071C%22%20stroke-opacity%3D%22.5%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20transform%3D%22translate%280%201.8%29%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M30%2063%2044%2029c1.5-3.7%206.5-3.7%208%200l14%2034%22%20stroke%3D%22url%28%23mark%29%22%20stroke-width%3D%225.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M32%2053c6-9%2012%209%2020%200l8-7%22%20stroke%3D%22%230F0820%22%20stroke-opacity%3D%22.65%22%20stroke-width%3D%225.7%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M32%2052c6-9%2012%209%2020%200l8-7%22%20stroke%3D%22%23D4AEFF%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%3Cpath%20d%3D%22m72%2023%201.6%204.8%204.8%201.6-4.8%201.6-1.6%204.8-1.6-4.8-4.8-1.6%204.8-1.6L72%2023Z%22%20fill%3D%22%23FFF2C6%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M12%2037a38%2038%200%200%201%2032-27%22%20stroke%3D%22%23FFF7D9%22%20stroke-opacity%3D%22.7%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E%0A") center/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(28,12,48,.25))}
+.coinchip>.ars-coin{width:28px;height:28px;margin-left:-4px}
+.ars-amount{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ars-amount>.ars-coin{width:22px;height:22px}
+.ars-toast{line-height:1.6}.ars-toast .ars-amount{margin-inline:2px}
 .coinchip.pop{animation:cpop .45s ease}
 @keyframes cpop{40%{transform:scale(1.15)}}
 .coinfly{position:absolute;right:6px;top:-4px;font:800 13px var(--f-body);color:#e9a400;pointer-events:none;animation:cfly .9s ease forwards}
@@ -900,8 +904,8 @@ html:not(.has-ads) .ads-only{display:none}
 .glv>div:last-child{flex:1;min-width:0}
 .glv-n{flex:none;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font:900 26px var(--f-body);color:#fff;background:linear-gradient(135deg,#7c5cff,#00c2ff);box-shadow:0 8px 22px rgba(124,92,255,.35)}
 .glv b{font-size:18px}.glv small{color:var(--muted);font-size:12px}
-.gbal{flex:0 1 180px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(255,207,77,.18),rgba(255,157,0,.12));border:1px solid rgba(255,170,0,.35);border-radius:18px;padding:12px 18px}
-.gbal span{font:900 18px var(--f-body);color:#e9a400}.gbal b{font:900 34px var(--f-body);line-height:1.1}.gbal small{color:var(--muted);font-size:12px}
+.gbal{flex:0 1 180px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 12% 0,rgba(157,111,225,.3),transparent 70%),linear-gradient(135deg,#302040,#171127);color:#fff7e6;border:1px solid rgba(214,174,108,.5);border-radius:18px;padding:12px 18px;box-shadow:inset 0 1px 0 rgba(255,239,199,.1),0 8px 26px rgba(34,17,51,.1)}
+.gbal>.ars-coin{width:48px;height:48px;margin-bottom:4px}.gbal b{font:900 34px var(--f-body);line-height:1.1}.gbal small{color:#d1bfdc;font-size:12px}
 .gbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 4px}
 .gbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7c5cff,#00c2ff);transition:width .4s}
 .ggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
@@ -932,6 +936,7 @@ html:not(.has-ads) .ads-only{display:none}
 .aa-tx{flex:1;min-width:0;display:flex;flex-direction:column}.aa-tx span{color:var(--muted);font-size:13px}
 .authad button{flex:none}
 @media(max-width:520px){.authad{flex-wrap:wrap}.authad button{width:100%}.gbal{flex:1 1 100%;flex-direction:row;gap:8px}.gbal small{margin-left:auto}}
+@media(max-width:520px){.gbal>.ars-coin{width:40px;height:40px;margin-bottom:0}}
 .gsync{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:var(--blue-soft);font-size:14px}
 
 
@@ -1076,7 +1081,7 @@ html.gated,html.gated body{overflow:hidden}
     <a class="nl" href="#sections">Сечения</a><a class="nl" href="#trainer">Тренажёр</a><a class="nl" href="#mentor" data-ai-only="mentor">ИИ-ментор</a><a class="nl" href="#ege">ЕГЭ</a><a class="nl" href="#price">Тарифы</a>
     <button class="installbtn" id="installBtn" type="button" hidden aria-label="Установить приложение">📲<span>Приложение</span></button>
     <div class="acct" id="acct"></div>
-    <button class="coinchip" id="coinChip" type="button" hidden aria-label="Мои арсики"><span aria-hidden="true">А</span><b>0</b></button>
+    <button class="coinchip" id="coinChip" type="button" hidden aria-label="Мои арсики"><span class="ars-coin" aria-hidden="true"></span><b>0</b></button>
     <button class="themebtn" id="theme" type="button" aria-label="Сменить тему"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="display:block;margin:auto"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
   </nav>
 </div></header>
@@ -3398,6 +3403,9 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
    Всё хранится у ученика в браузере: сервер не нужен. Валюта ничего не стоит в реальности,
    поэтому «накрутка» вредит только самому накрутчику — защита от неё лёгкая (контрольная сумма в ссылках). */
 function arsiks(n){return n+' '+plural(n,'арсик','арсика','арсиков')}
+function arsCoin(){return '<span class="ars-coin" aria-hidden="true"></span>'}
+function arsikAmount(n,prefix=''){return `<span class="ars-amount" role="img" aria-label="${prefix}${arsiks(n)}"><span aria-hidden="true">${prefix}${n}</span>${arsCoin()}</span>`}
+function arsikToast(n,before='',after='',prefix=''){const body=document.createElement('span');body.className='ars-toast';body.append(document.createTextNode(before));body.insertAdjacentHTML('beforeend',arsikAmount(n,prefix));body.append(document.createTextNode(after));toast(body)}
 const GAME_CFG={
  author:'snmbound',authorName:'Арсений', // перезаписываются из author.json при сборке
  channel:TGM&&TGM.channel||'',               // канал (без @) — из tg-channel.txt или TG_CHANNEL при сборке
@@ -3451,7 +3459,7 @@ function gDay(){const d=dayStr();if(GS.day&&GS.day.d===d)return GS.day;
  GS.day={d,ans:0,q:q.map(x=>({...x,p:0,c:0})),chest:0};gSave(true);return GS.day}
 function gAdd(sum,why,quiet,key){if(!TGM||!sum||!GS)return;gSave();const l0=gLevel(GS.xp),r=ARS_STATE.wallet.grant(GS,sum,ARS_STATE.actor(),key||{});GS=r.game;sum=r.added;if(!sum)return;gSave();chipUpd(sum);
  const l1=gLevel(GS.xp);if(l1>l0){celebrate(90);toast(`🎉 Новый уровень ${l1}: «${GLVL[Math.min(l1-1,GLVL.length-1)]}»!`)}
- else if(!quiet)toast(`+${arsiks(sum)} · ${why}`);renderGame()}
+ else if(!quiet)arsikToast(sum,'',' · '+why,'+');renderGame()}
 function gQuest(id,inc,val){const D=gDay();let ch=false;
  D.q.forEach(q=>{if(q.id!==id||q.c)return;const goal=QPOOL.find(x=>x[0]===id)[2];const np=val!=null?Math.max(q.p,val):q.p+inc;if(np!==q.p){q.p=Math.min(goal,np);ch=true}});
  if(ch){gSave();renderGame()}}
@@ -3506,22 +3514,22 @@ function renderGame(){const box=$('gameHub');if(!box||!GS)return;const D=gDay(),
  const lv=gLevel(GS.xp),a=gNeed(lv-1),b=gNeed(lv),pct=Math.round((GS.xp-a)/(b-a)*100);
  const qs=D.q.map((q,i)=>{const P=QPOOL.find(x=>x[0]===q.id),goal=P[2],done=q.p>=goal;
   return`<div class="gq${q.c?' got':''}"><div class="gq-t"><b>${P[1].replace('{n}',q.n)}</b><span>${q.c?'получено':`${Math.min(q.p,goal)} / ${goal}`}</span></div><div class="gbar"><i style="width:${Math.min(100,Math.round(q.p/goal*100))}%"></i></div>
-   ${q.c?'<span class="gq-r">✓</span>':done?`<button class="btn sm red" type="button" data-q="${i}">+${arsiks(P[3])}</button>`:`<span class="gq-r">+${arsiks(P[3])}</span>`}</div>`}).join('');
+   ${q.c?'<span class="gq-r">✓</span>':done?`<button class="btn sm red" type="button" data-q="${i}">${arsikAmount(P[3],'+')}</button>`:`<span class="gq-r">${arsikAmount(P[3],'+')}</span>`}</div>`}).join('');
  const allDone=D.q.every(q=>q.c);
  const shop=SHOP.map(([id,e,name,desc,cost])=>{if(id.startsWith('pro')&&(GS.proUntil||0)>Date.now())desc+=` Сейчас активно до ${new Date(GS.proUntil).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}.`;
   if(id==='var'&&typeof BANK!=='undefined'&&BANK&&!BANK.variants.some(v=>!varOpen(v)))desc='Все пробники уже открыты.';const skin=id.startsWith('skin_'),sk=id.slice(5),own=skin&&GS.skins.includes(sk),on=skin&&GS.skin===sk,cnt=!skin&&GS.items[id]||0,lock=id==='skin_gold'&&lv<5&&!own;
-  return`<div class="gitem"><div class="gi-e">${e}</div><div class="gi-t"><b>${name}${cnt?` <em>×${cnt}</em>`:''}</b><span>${desc}</span></div>${own?`<button class="btn sm ${on?'':'ghost'}" type="button" data-skin="${on?'def':sk}">${on?'Снять':'Надеть'}</button>`:`<button class="btn sm${GS.bal>=cost&&!lock?' red':' ghost'}" type="button" data-buy="${id}" ${lock?'disabled':''}>${lock?'с 5 ур.':arsiks(cost)}</button>`}</div>`}).join('');
+  return`<div class="gitem"><div class="gi-e">${e}</div><div class="gi-t"><b>${name}${cnt?` <em>×${cnt}</em>`:''}</b><span>${desc}</span></div>${own?`<button class="btn sm ${on?'':'ghost'}" type="button" data-skin="${on?'def':sk}">${on?'Снять':'Надеть'}</button>`:`<button class="btn sm${GS.bal>=cost&&!lock?' red':' ghost'}" type="button" data-buy="${id}" ${lock?'disabled':''}>${lock?'с 5 ур.':arsikAmount(cost)}</button>`}</div>`}).join('');
  box.innerHTML=`<div class="ghead"><div class="glv"><div class="glv-n">${lv}</div><div><div class="eyebrow">Уровень ${lv}</div><b>${GLVL[Math.min(lv-1,GLVL.length-1)]}</b><div class="gbar xp"><i style="width:${pct}%"></i></div><small>${GS.xp-a} / ${b-a} опыта до ${lv+1} уровня</small></div></div>
-  <div class="gbal"><span aria-hidden="true">А</span><b>${GS.bal}</b><small>${plural(GS.bal,'арсик','арсика','арсиков')} на счету</small></div></div>
+  <div class="gbal" aria-label="${arsiks(GS.bal)}">${arsCoin()}<b>${GS.bal}</b><small>Арсики на счету</small></div></div>
  <div class="ggrid">
   <div class="pcard"><h3>Задания на сегодня</h3><p class="muted">Каждый день новые. Выполни все три — откроешь сундук.</p>${qs}
-   <div class="gchest${allDone?' open':''}">${D.chest?'🎁 Сундук открыт — приходи завтра за новыми заданиями':allDone?`<button class="btn red" type="button" id="gChest">🎁 Открыть сундук · +${arsiks(R.chest)}</button>`:'🔒 Сундук: выполни все 3 задания'}</div></div>
-  <div class="pcard"><h3>Магазин</h3><p class="muted">Арсики можно потратить на PRO, закрытые пробники и бонусы в тренажёре.</p><div class="gshop">${shop}</div></div>
-  <div class="pcard"><h3>Позови друзей — получи арсики</h3><p class="muted">Отправь другу ссылку. Он получит <b>+${arsiks(R.invited)}</b>, а тебе бот пришлёт <b>+${arsiks(R.inviter)}</b>, как только друг зайдёт.</p>
+   <div class="gchest${allDone?' open':''}">${D.chest?'🎁 Сундук открыт — приходи завтра за новыми заданиями':allDone?`<button class="btn red" type="button" id="gChest">🎁 Открыть сундук · ${arsikAmount(R.chest,'+')}</button>`:'🔒 Сундук: выполни все 3 задания'}</div></div>
+  <div class="pcard"><h3>Магазин</h3><p class="muted">Открывай PRO, пробники и бонусы за заработанные монеты.</p><div class="gshop">${shop}</div></div>
+  <div class="pcard"><h3>Позови друзей — получи бонус</h3><p class="muted">Отправь другу ссылку. Он получит <b>${arsikAmount(R.invited,'+')}</b>, а тебе бот пришлёт <b>${arsikAmount(R.inviter,'+')}</b>, как только друг зайдёт.</p>
    <div class="gref"><div><b>${GS.refs.length}</b><span>${GS.refs.length?plural(GS.refs.length,'друг пришёл','друга пришли','друзей пришли'):'друзей пока нет'}</span></div><button class="btn red" type="button" id="gInv">Пригласить друга</button></div>
-   ${GS.inv?'<div class="gthx"><span>🎁 Ты пришёл по приглашению друга: бонус +'+arsiks(R.invited)+' уже у тебя.</span></div>':''}</div>
-  ${GAME_CFG.channel?`<div class="pcard gch"><h3>Канал @${esc(GAME_CFG.channel)}</h3><p class="muted">${esc(AUTH.channelNote||'Разборы задач и новости тренажёра')}.</p>${GS.ch===2?'<b class="ok">✓ Ты подписан, +'+arsiks(R.channel)+' получено</b>':GS.ch===1?`<button class="btn red" type="button" id="gChOk">Я подписался · +${arsiks(R.channel)}</button>`:`<button class="btn red" type="button" id="gCh">Подписаться · +${arsiks(R.channel)}</button>`}</div>`:''}
- </div><div id="achBoxG"></div>${typeof CLOUD!=='undefined'&&CLOUD?'<p class="gsync">☁️ Прогресс и арсики сохраняются в твоём Telegram: открой бота на телефоне, планшете или компьютере, и всё будет на месте.</p>':'<p class="gsync">💡 Открывай тренажёр через Telegram-бота: тогда прогресс и арсики сохранятся на всех твоих устройствах.</p>'}${authorAd()}`;
+   ${GS.inv?'<div class="gthx"><span>🎁 Ты пришёл по приглашению друга: бонус '+arsikAmount(R.invited,'+')+' уже у тебя.</span></div>':''}</div>
+  ${GAME_CFG.channel?`<div class="pcard gch"><h3>Канал @${esc(GAME_CFG.channel)}</h3><p class="muted">${esc(AUTH.channelNote||'Разборы задач и новости тренажёра')}.</p>${GS.ch===2?'<b class="ok">✓ Ты подписан, '+arsikAmount(R.channel,'+')+' получено</b>':GS.ch===1?`<button class="btn red" type="button" id="gChOk">Я подписался · ${arsikAmount(R.channel,'+')}</button>`:`<button class="btn red" type="button" id="gCh">Подписаться · ${arsikAmount(R.channel,'+')}</button>`}</div>`:''}
+ </div><div id="achBoxG"></div>${typeof CLOUD!=='undefined'&&CLOUD?'<p class="gsync">☁️ Прогресс и баланс сохраняются в твоём Telegram: открой бота на телефоне, планшете или компьютере, и всё будет на месте.</p>':'<p class="gsync">💡 Открывай тренажёр через Telegram-бота: тогда прогресс и баланс сохранятся на всех твоих устройствах.</p>'}${authorAd()}`;
  if(typeof renderAch==='function')renderAch();
  box.querySelectorAll('[data-q]').forEach(btn=>btn.onclick=()=>{const q=GS.day.q[+btn.dataset.q];if(q.c)return;q.c=1;const date=GS.day.d;gSave();gAdd(QPOOL.find(x=>x[0]===q.id)[3],'задание выполнено',false,{once:'quest:'+date+':'+q.id})});
  if($('gChest'))$('gChest').onclick=()=>{GS.day.chest=1;const date=GS.day.d;gSave();celebrate(160);gAdd(R.chest,'сундук открыт',false,{once:'chest:'+date})};
@@ -3529,7 +3537,7 @@ function renderGame(){const box=$('gameHub');if(!box||!GS)return;const D=gDay(),
  if($('gCh'))$('gCh').onclick=()=>{gOpen('https://t.me/'+GAME_CFG.channel);GS.ch=1;gSave();setTimeout(renderGame,600)};
  if($('gChOk'))$('gChOk').onclick=()=>{if(SUBGATE){SUBGATE.recheck();return}GS.ch=2;gSave();gAdd(R.channel,'подписка на канал',false,{once:'channel'})};
  box.querySelectorAll('[data-buy]').forEach(btn=>btn.onclick=()=>{const it=SHOP.find(x=>x[0]===btn.dataset.buy);gSave();
-  if(GS.bal<it[4]){toast(`Не хватает ${it[4]-GS.bal} ${plural(it[4]-GS.bal,'арсика','арсиков','арсиков')}. Решай задачи и выполняй задания!`);return}
+  if(GS.bal<it[4]){arsikToast(it[4]-GS.bal,'Не хватает ','. Решай задачи и выполняй задания!');return}
   const id=it[0],data={day:dayStr()};
   if(id==='var'){const v=typeof BANK!=='undefined'&&BANK&&BANK.variants.find(v=>!varOpen(v));if(!v){toast('Все пробники уже открыты');return}data.variant=v.id}
   const r=ARS_STATE.wallet.buy(GS,id,it[4],data);if(!r.ok){toast('Не получилось подтвердить покупку. Обнови прогресс и попробуй ещё раз.');return}
@@ -3550,7 +3558,7 @@ const SUBGATE=(function(){const url=TGM&&TGM.check,ch=GAME_CFG.channel;if(!TGW||
  function hide(){const g=$('subgate');if(g)g.remove();document.documentElement.classList.remove('gated')}
  function loading(){box().innerHTML='<div class="sg-box"><div class="sg-ic">⏳</div><p class="muted">Проверяю подписку…</p></div>'}
  function ask(msg){const g=box();g.innerHTML=`<div class="sg-box"><p class="au-eye">Тренажёр бесплатный</p><h3>Подпишись на канал @${esc(ch)}, и он откроется</h3>
-  <p class="muted">${esc(AUTH.channelNote||'Разборы задач и новости тренажёра')}. За подписку начислю ${arsiks(GAME_CFG.reward.channel)}.</p>
+  <p class="muted">${esc(AUTH.channelNote||'Разборы задач и новости тренажёра')}. За подписку начислю ${arsikAmount(GAME_CFG.reward.channel)}.</p>
   <button class="au-btn" type="button" data-sub>Открыть канал<span aria-hidden="true">→</span></button><button class="btn ghost" type="button" data-re>Я подписался</button>
   <p class="sg-msg">${msg||''}</p>${authorAd()}</div>`;
   g.querySelector('[data-sub]').onclick=()=>{TGW.openTelegramLink('https://t.me/'+ch)};
@@ -3682,7 +3690,7 @@ function applyAI(){const html=document.documentElement;html.classList.toggle('no
  [['mentor','.mFree,.mPro'],['photo','.phFree,.phPro']].forEach(([k,sel])=>document.querySelectorAll(sel).forEach(e=>{const li=e.closest('li');if(li)li.setAttribute('data-ai-only',k)}))}
 async function api(url,opt={}){const o={method:opt.method||'GET',headers:{},credentials:'same-origin'};if(opt.body){o.headers['Content-Type']='application/json';o.body=JSON.stringify(opt.body)}
  const r=await fetch(url,o);let d=null;try{d=await r.json()}catch(e){}return{status:r.status,ok:r.ok,data:d}}
-function toast(t){const el=$('toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,4200)}
+function toast(t){const el=$('toast');if(t instanceof Node)el.replaceChildren(t);else el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,4200)}
 function sync(){if(!ME)return;clearTimeout(syncTimer);syncTimer=setTimeout(()=>{api('/api/progress',{method:'PUT',body:{data:{stats,known,p2s,errs,exams}}}).catch(()=>{})},800)}
 const fmtDate=ms=>new Date(ms).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
 function paywall(text){$('pwText').textContent=text;$('paywall').hidden=false;$('pwClose').focus()}

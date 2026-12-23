@@ -2,6 +2,7 @@
 #   public/index.html — версия для сервера (банк задач грузится с /api/bank с учётом подписки)
 #   preview.html      — автономная версия для превью (банк встроен, есть демо-режим PRO)
 import json, os, subprocess, sys
+from urllib.parse import quote
 D = os.path.dirname(os.path.abspath(__file__))
 subprocess.run([sys.executable, os.path.join(D, 'bank', 'build_bank.py')], check=True)
 page = open(os.path.join(D, 'src', 'page.html'), encoding='utf-8').read()
@@ -18,6 +19,8 @@ THEORY += json.load(open(_sf, encoding='utf-8')) if os.path.exists(_sf) else []
 trainer = 'window.ARS_THEORY=' + json.dumps(THEORY, ensure_ascii=False) + ';\n' + trainer
 bank = json.load(open(os.path.join(D, 'bank', 'bank.json'), encoding='utf-8'))
 skin = open(os.path.join(D, 'src', 'skin.css'), encoding='utf-8').read()
+coin = open(os.path.join(D, 'assets', 'arsik.svg'), encoding='utf-8').read()
+skin = skin.replace('%%ARSIK_COIN%%', quote(coin, safe=''))
 page = page.replace('%%GENS%%', gens).replace('%%TRAINER%%', trainer).replace('%%SKIN%%', skin)
 
 embed = '<script>window.BANK_EMBED=' + json.dumps(bank, ensure_ascii=False).replace('</', '<\\/') + ';</script>'
