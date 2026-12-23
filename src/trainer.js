@@ -16,7 +16,7 @@ let stats=store.get('ars-stats',{})||{},p2s=store.get('ars-p2',{})||{},errs=stor
 if(store.get('ars-fmt',0)!==19){stats=to19(stats);p2s=to19(p2s);Object.values(exams).forEach(e=>{if(e&&e.p2map)e.p2map=to19(e.p2map)});errs=[];
  store.set('ars-stats',stats);store.set('ars-p2',p2s);store.set('ars-exams',exams);store.set('ars-errs',errs);store.set('ars-srs',[]);store.set('ars-fmt',19)}
 function save(){store.set('ars-stats',stats);store.set('ars-p2',p2s);store.set('ars-errs',errs);store.set('ars-exams',exams);sync()}
-/* покупки за сигмы лежат в ars-game (game.js): PRO на время, открытые пробники, доп. аналоги */
+/* покупки за арсики лежат в ars-game (game.js): PRO на время, открытые пробники, доп. аналоги */
 const gBuy=()=>store.get('ars-game',{})||{};
 const gPro=()=>(gBuy().proUntil||0)>Date.now();
 const varOpen=v=>!!(v.free||(gBuy().vars||[]).includes(v.id));
@@ -82,7 +82,7 @@ function doneSet(id,ok,v){const m=doneAll(),td='day'+dayStr();for(const k in m)i
 function showDone(d,t,r){const inp=d.querySelector('input'),sol=d.querySelector('.sol'),vd=d.querySelector('.verdict');if(!inp)return;
  inp.value=r[1];inp.disabled=true;d.dataset.done=1;d.classList.add(r[0]?'ok':'bad');vd.textContent=(r[0]?'верно':'ответ: '+fmt(t.a))+' · уже решал';
  sol.hidden=false;sol.innerHTML='<b>Решение.</b> '+t.sol;tex(sol);
- const b=document.createElement('button');b.type='button';b.className='btn sm ghost';b.textContent='Решить ещё раз';b.title='Тренировка: без зачёта в статистику и без Σ';
+ const b=document.createElement('button');b.type='button';b.className='btn sm ghost';b.textContent='Решить ещё раз';b.title='Тренировка: без зачёта в статистику и без арсиков';
  b.onclick=()=>{d.dataset.retry=1;delete d.dataset.done;d.classList.remove('ok','bad');inp.disabled=false;inp.value='';vd.textContent='тренировка, без зачёта';sol.hidden=true;sol.innerHTML='';b.remove();inp.focus()};
  d.querySelector('.tools').prepend(b)}
 function checkCard(d,t){const inp=d.querySelector('input');const v=parse(inp.value);if(v===null){inp.focus();toast(ansHint(inp.value));return null}
@@ -121,7 +121,7 @@ function openNum(n,i){if(!BANK)return;cur={n,i};const list=BY[n]||[];const fr=li
  $('numFoot').innerHTML=`<button class="btn ghost sm" id="prevT" type="button" ${i===0?'disabled':''}>← Назад</button><button class="btn sm" id="nextT" type="button" ${i>=list.length-1?'disabled':''}>Следующая →</button>${an?`<button class="btn sm red" id="anT" type="button">Аналог · ${left}</button>`:''}${n===13||n===15?'<button class="btn sm red" id="stepT" type="button">🪜 Решить по шагам</button>':''}`;
  if($('stepT'))$('stepT').onclick=()=>{$('numHead').querySelectorAll('.dot').forEach(b=>b.setAttribute('aria-pressed','false'));stepTrainer(n,$('numTask'));$('numTask').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})};
  $('prevT').onclick=()=>openNum(n,i-1);$('nextT').onclick=()=>openNum(n,i+1);
- if(an)$('anT').onclick=()=>{if(!isPro()){const u=analogsToday();if(u>=anaLim()){paywall('Аналоги на сегодня закончились. В «Наградах» можно купить ещё 5 за сигмы, а в PRO аналогов сколько угодно.');return}store.set('ars-an-'+dayStr(),u+1)}
+ if(an)$('anT').onclick=()=>{if(!isPro()){const u=analogsToday();if(u>=anaLim()){paywall('Аналоги на сегодня закончились. В «Наградах» можно купить ещё 5 за арсики, а в PRO аналогов сколько угодно.');return}store.set('ars-an-'+dayStr(),u+1)}
   const g=G[n]();const t2={id:'g'+Date.now(),n,gen:1,type:g.type,q:g.q,a:g.a,sol:g.s,svg:g.svg};$('numTask').innerHTML='';$('numTask').appendChild(taskCard(t2));$('numHead').querySelectorAll('.dot').forEach(b=>b.setAttribute('aria-pressed','false'));
   $('anT').textContent='Аналог · '+(isPro()?'∞':Math.max(0,anaLim()-analogsToday()))};
  updStat()}
@@ -166,9 +166,9 @@ function renderExamTab(){if(!BANK)return;const box=$('tab-exam');
   <div id="vCard"></div></div>`;
  const vcard=()=>{const v=BANK.variants.find(x=>x.id===cons.vsel),s=examState(v.id),r=exams[v.id],lk=!varOpen(v)&&!pro;
   const act=s&&!s.done?'Продолжить':r?'Решить заново':'Начать';
-  $('vCard').innerHTML=`<div class="vcard${lk?' lk':''}"><div class="vt"><b>${v.title}</b>${v.free?'<span class="pill done">бесплатно</span>':varOpen(v)?'<span class="pill done">открыт за Σ</span>':pro?'':'<span class="pill pro">PRO</span>'}</div><div class="vs">${r?`Результат: <b>${r.score} из 32</b> · ≈${toTest(r.score)} тестовых`:s&&!s.done?`Идёт · осталось ${hms(s.start+EXAM_MS-Date.now())}`:'Не начат'}</div>
+  $('vCard').innerHTML=`<div class="vcard${lk?' lk':''}"><div class="vt"><b>${v.title}</b>${v.free?'<span class="pill done">бесплатно</span>':varOpen(v)?'<span class="pill done">открыт за арсики</span>':pro?'':'<span class="pill pro">PRO</span>'}</div><div class="vs">${r?`Результат: <b>${r.score} из 32</b> · ≈${toTest(r.score)} тестовых`:s&&!s.done?`Идёт · осталось ${hms(s.start+EXAM_MS-Date.now())}`:'Не начат'}</div>
   <div class="ctas">${lk?'<button class="btn sm red" data-pro>Открыть в PRO</button>':`<button class="btn sm${s&&!s.done?' red':''}" data-start="${v.id}">${act}</button>${r?`<button class="btn sm ghost" data-res="${v.id}">Разбор</button>`:''}`}</div></div>`;
-  $('vCard').querySelectorAll('[data-pro]').forEach(b=>b.onclick=()=>paywall('Пробники №3 и дальше доступны в PRO. Пробники №1 и №2 бесплатные, а любой другой можно открыть за сигмы в «Наградах».'));
+  $('vCard').querySelectorAll('[data-pro]').forEach(b=>b.onclick=()=>paywall('Пробники №3 и дальше доступны в PRO. Пробники №1 и №2 бесплатные, а любой другой можно открыть за арсики в «Наградах».'));
   $('vCard').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{const id=b.dataset.start,s=examState(id);if(!s||s.done)store.set(exKey(id),{start:Date.now(),ans:{},done:false});runExam(id)});
   $('vCard').querySelectorAll('[data-res]').forEach(b=>b.onclick=()=>showResults(b.dataset.res))};
  vcard();$('vSel').onchange=e=>{cons.vsel=e.target.value;vcard()};

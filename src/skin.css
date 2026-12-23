@@ -417,7 +417,7 @@ html:not(.has-ads) .ads-only{display:none}
 .tgapp header{padding-top:0}
 .static .pgrid2{grid-template-columns:1fr}
 
-/* ---- игра: сигмы, уровни, задания, магазин ---- */
+/* ---- игра: арсики, уровни, задания, магазин ---- */
 #game,.tabbar a.gtab{display:none}
 .static #game{display:block}.static .tabbar a.gtab{display:flex}
 .coinchip{display:inline-flex;align-items:center;gap:5px;height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:800 15px var(--f-body);cursor:pointer;position:relative;flex:none}
@@ -436,7 +436,7 @@ html:not(.has-ads) .ads-only{display:none}
 .gbal span{font:900 18px var(--f-body);color:#e9a400}.gbal b{font:900 34px var(--f-body);line-height:1.1}.gbal small{color:var(--muted);font-size:12px}
 .gbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 4px}
 .gbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7c5cff,#00c2ff);transition:width .4s}
-.ggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
 .ggrid .pcard h3{margin:0 0 4px}
 .gq{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .gq-t{display:flex;justify-content:space-between;gap:8px;font-size:14px}.gq-t span{color:var(--muted);white-space:nowrap}
@@ -455,6 +455,7 @@ html:not(.has-ads) .ads-only{display:none}
 .gi-e{font-size:26px;flex:none;width:34px;text-align:center}
 .gi-t{flex:1;min-width:0;display:flex;flex-direction:column;font-size:14px}.gi-t span{color:var(--muted);font-size:13px}.gi-t em{font-style:normal;color:#e9a400}
 .gitem>button{flex:none;white-space:nowrap}
+@media(max-width:520px){.gitem{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:start}.gitem>button{grid-column:2;justify-self:start;max-width:100%;white-space:normal}}
 .gcoupon{margin-top:6px;border-top:2px solid rgba(255,170,0,.4)}
 .gcoupon code{font-weight:800;color:var(--ink)}
 .authad{display:flex;align-items:center;gap:14px;margin-top:16px;padding:16px;border-radius:18px;background:linear-gradient(135deg,rgba(124,92,255,.14),rgba(0,194,255,.1));border:1px solid rgba(124,92,255,.35)}

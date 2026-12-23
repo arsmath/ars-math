@@ -3,7 +3,7 @@
       Принимает {initData}, проверяет подпись Telegram токеном бота и спрашивает getChatMember.
       Ответ: {member:true|false}.
    2) POST /tg          — вебхук бота: на /start отвечает приветствием и кнопкой «Открыть тренажёр».
-      Ссылки t.me/бот?start=… : d… — вызов на дуэль, i<id> — приглашение (пригласившему придёт +Σ).
+      Ссылки t.me/бот?start=… : d… — вызов на дуэль, i<id> — приглашение (пригласившему придут арсики).
    3) POST /sign        — {initData, kind:'i'|'d', seed}: подпись ссылки-приглашения или дуэли для этого
       пользователя. Без подписи бот никому не пишет (B4, B6: нельзя слать сообщения чужим chat_id).
    4) POST /duel        — {initData, to, seed, sig, score, time, chScore, chTime, name, link}: сообщить автору
@@ -105,7 +105,7 @@ export default {
         const ok = /^[A-Za-z0-9_-]{1,64}$/.test(arg);
         const app = env.APP_URL + (ok ? '?tgWebAppStartParam=' + arg : '');
         const who = (m.from && m.from.first_name) || 'Друг';
-        let text = 'Привет! 👋 Это Arsinus — тренажёр ЕГЭ по профильной математике.\n\n• задания 1–19 с решениями и бесконечными аналогами\n• пробники с таймером 3:55\n• 3D-сечения, дуэли с друзьями и сигмы Σ за задания\n\nЖми кнопку и начинай 👇';
+        let text = 'Привет! 👋 Это Arsinus — тренажёр ЕГЭ по профильной математике.\n\n• задания 1–19 с решениями и бесконечными аналогами\n• пробники с таймером 3:55\n• 3D-сечения, дуэли с друзьями и арсики за задания\n\nЖми кнопку и начинай 👇';
         let btn = '🚀 Открыть тренажёр';
         if (ok && arg[0] === 'd') { text = '⚔️ Тебя вызвали на дуэль по ЕГЭ!\n\n5 задач первой части, у вас одинаковые. Больше верных — победа, при равенстве решает время.'; btn = '⚔️ Принять вызов'; }
         const inv = /^i(\d{3,15})(?:z([0-9a-f]{10}))?$/.exec(arg);
@@ -113,14 +113,14 @@ export default {
           const friend = fromId;
           // бонусы только новичку (раньше не писал боту и не открывал приложение) по подписанной ссылке, один раз
           const good = fresh && friend && friend !== inv[1] && await eqTag(env, 'i' + inv[1], inv[2]) && !(await seen(env, 'inv:' + friend, 3600 * 24 * 365));
-          text = (good ? '🎁 Тебя позвал друг — при входе получишь +50 Σ.\n\n' : '👋 Тебя позвал друг.\n\n') + text;
+          text = (good ? '🎁 Тебя позвал друг — при входе получишь +50 арсиков.\n\n' : '👋 Тебя позвал друг.\n\n') + text;
           if (good) {
             await setInviter(env, friend, inv[1]);
             const r = 'r' + friend + 'z' + await tag(env, 'r' + inv[1] + '.' + friend);
             await tg(env, 'sendMessage', {
               chat_id: inv[1],
-              text: `🎉 ${who} пришёл в Arsinus по твоей ссылке! Забирай +150 Σ 👇`,
-              reply_markup: { inline_keyboard: [[{ text: '🎁 Забрать +150 Σ', web_app: { url: env.APP_URL + '?tgWebAppStartParam=' + r } }]] },
+              text: `🎉 ${who} пришёл в Arsinus по твоей ссылке! Забирай +150 арсиков 👇`,
+              reply_markup: { inline_keyboard: [[{ text: '🎁 Забрать +150 арсиков', web_app: { url: env.APP_URL + '?tgWebAppStartParam=' + r } }]] },
             }).catch(() => null);
           }
         }

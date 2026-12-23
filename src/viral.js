@@ -135,7 +135,7 @@ const ACH=[
  ['all19','🌍','Весь ЕГЭ','Баллы в каждом номере с 1 по 19',()=>Array.from({length:12},(_,i)=>i+1).every(n=>(stats[n]||{}).ok>0)&&Array.from({length:7},(_,i)=>i+13).every(n=>(p2s[n]||{}).sum>0)],
  ['lvl5','⭐','Хорошист','Дойди до 5 уровня',()=>gLevel((store.get('ars-game',{})||{}).xp)>=5],
  ['lvl10','🌟','Легенда ЕГЭ','Дойди до 10 уровня',()=>gLevel((store.get('ars-game',{})||{}).xp)>=10],
- ['rich','💰','Копилка','Накопи 1000 Σ',()=>((store.get('ars-game',{})||{}).bal||0)>=1000],
+ ['rich','💰','Копилка','Накопи 1000 арсиков',()=>((store.get('ars-game',{})||{}).bal||0)>=1000],
  ['buy','🛒','Первая покупка','Купи что-нибудь в магазине наград',()=>{const g=store.get('ars-game',{})||{};return Object.values(g.items||{}).some(x=>x>0)||(g.skins||[]).length>0||(g.vars||[]).length>0||!!g.proUntil||!!g.ana}],
  ['friend','🤝','Командный игрок','Друг пришёл по твоей ссылке',()=>((store.get('ars-game',{})||{}).refs||[]).length>=1]];
 function checkAch(silent){const un=store.get('ars-ach',{})||{};const fresh=[],ids=[];

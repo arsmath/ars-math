@@ -903,7 +903,7 @@ html:not(.has-ads) .ads-only{display:none}
 .tgapp header{padding-top:0}
 .static .pgrid2{grid-template-columns:1fr}
 
-/* ---- игра: сигмы, уровни, задания, магазин ---- */
+/* ---- игра: арсики, уровни, задания, магазин ---- */
 #game,.tabbar a.gtab{display:none}
 .static #game{display:block}.static .tabbar a.gtab{display:flex}
 .coinchip{display:inline-flex;align-items:center;gap:5px;height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:800 15px var(--f-body);cursor:pointer;position:relative;flex:none}
@@ -922,7 +922,7 @@ html:not(.has-ads) .ads-only{display:none}
 .gbal span{font:900 18px var(--f-body);color:#e9a400}.gbal b{font:900 34px var(--f-body);line-height:1.1}.gbal small{color:var(--muted);font-size:12px}
 .gbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 4px}
 .gbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7c5cff,#00c2ff);transition:width .4s}
-.ggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
 .ggrid .pcard h3{margin:0 0 4px}
 .gq{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .gq-t{display:flex;justify-content:space-between;gap:8px;font-size:14px}.gq-t span{color:var(--muted);white-space:nowrap}
@@ -941,6 +941,7 @@ html:not(.has-ads) .ads-only{display:none}
 .gi-e{font-size:26px;flex:none;width:34px;text-align:center}
 .gi-t{flex:1;min-width:0;display:flex;flex-direction:column;font-size:14px}.gi-t span{color:var(--muted);font-size:13px}.gi-t em{font-style:normal;color:#e9a400}
 .gitem>button{flex:none;white-space:nowrap}
+@media(max-width:520px){.gitem{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:start}.gitem>button{grid-column:2;justify-self:start;max-width:100%;white-space:normal}}
 .gcoupon{margin-top:6px;border-top:2px solid rgba(255,170,0,.4)}
 .gcoupon code{font-weight:800;color:var(--ink)}
 .authad{display:flex;align-items:center;gap:14px;margin-top:16px;padding:16px;border-radius:18px;background:linear-gradient(135deg,rgba(124,92,255,.14),rgba(0,194,255,.1));border:1px solid rgba(124,92,255,.35)}
@@ -1093,7 +1094,7 @@ html.gated,html.gated body{overflow:hidden}
     <a class="nl" href="#sections">Сечения</a><a class="nl" href="#trainer">Тренажёр</a><a class="nl" href="#mentor" data-ai-only="mentor">ИИ-ментор</a><a class="nl" href="#ege">ЕГЭ</a><a class="nl" href="#price">Тарифы</a>
     <button class="installbtn" id="installBtn" type="button" hidden aria-label="Установить приложение">📲<span>Приложение</span></button>
     <div class="acct" id="acct"></div>
-    <button class="coinchip" id="coinChip" type="button" hidden aria-label="Мои сигмы"><span>Σ</span><b>0</b></button>
+    <button class="coinchip" id="coinChip" type="button" hidden aria-label="Мои арсики"><span aria-hidden="true">А</span><b>0</b></button>
     <button class="themebtn" id="theme" type="button" aria-label="Сменить тему"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="display:block;margin:auto"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
   </nav>
 </div></header>
@@ -1198,8 +1199,8 @@ html.gated,html.gated body{overflow:hidden}
 
 <section id="game"><div class="wrap">
   <div class="eyebrow">Награды</div>
-  <h2 style="margin-top:8px">Решай задачи — копи сигмы Σ</h2>
-  <p class="muted" style="max-width:640px">За верные ответы, задачу дня, марафон, блиц, дуэли и пробники начисляются сигмы. Их можно потратить на заморозку серии, лишнюю жизнь в марафоне и новые цвета карточек.</p>
+  <h2 style="margin-top:8px">Решай задачи — копи арсики</h2>
+  <p class="muted" style="max-width:640px">За верные ответы, задачу дня, марафон, блиц, дуэли и пробники начисляются арсики. Их можно потратить на заморозку серии, лишнюю жизнь в марафоне и новые цвета карточек.</p>
   <div id="gameHub"></div>
 </div></section>
 
@@ -2033,7 +2034,7 @@ const ARS_STATE=(()=>{
   g._wallet.ops[id]={t,kind:'buy',sku,cost,...data};g=materialize(g);return{game:g,ok:!g._walletRejected.includes(id),id}}
  function use(g,sku,n=1,id=uid(),t=clock()){g=materialize(ensure(g));if((g.items[sku]||0)<n)return{game:g,ok:false};
   g._wallet.ops[id]={t,kind:'use',sku,n};g=materialize(g);return{game:g,ok:!g._walletRejected.includes(id),id}}
- // Отмена после сверки окончательна: новые заработанные сигмы не выполняют старую покупку.
+ // Отмена после сверки окончательна: новые заработанные арсики не выполняют старую покупку.
  function settle(g){g=materialize(ensure(g));const w=g._wallet;w.voids=w.voids||{};for(const id of g._walletRejected)w.voids[id]=1;return materialize(g)}
  const kinds={'ars-done':'map','ars-exams':'map','ars-ach':'map','ars-duels':'map','ars-errs':'set','ars-known':'set','ars-labs':'set','ars-duel-won':'set','ars-srs':'keyed'};
  const entries=(key,v)=>kinds[key]==='map'?(obj(v)?v:{}):Object.fromEntries((Array.isArray(v)?v:[]).map(x=>[kinds[key]==='keyed'?x.k:JSON.stringify(x),x]));
@@ -2105,7 +2106,7 @@ let stats=store.get('ars-stats',{})||{},p2s=store.get('ars-p2',{})||{},errs=stor
 if(store.get('ars-fmt',0)!==19){stats=to19(stats);p2s=to19(p2s);Object.values(exams).forEach(e=>{if(e&&e.p2map)e.p2map=to19(e.p2map)});errs=[];
  store.set('ars-stats',stats);store.set('ars-p2',p2s);store.set('ars-exams',exams);store.set('ars-errs',errs);store.set('ars-srs',[]);store.set('ars-fmt',19)}
 function save(){store.set('ars-stats',stats);store.set('ars-p2',p2s);store.set('ars-errs',errs);store.set('ars-exams',exams);sync()}
-/* покупки за сигмы лежат в ars-game (game.js): PRO на время, открытые пробники, доп. аналоги */
+/* покупки за арсики лежат в ars-game (game.js): PRO на время, открытые пробники, доп. аналоги */
 const gBuy=()=>store.get('ars-game',{})||{};
 const gPro=()=>(gBuy().proUntil||0)>Date.now();
 const varOpen=v=>!!(v.free||(gBuy().vars||[]).includes(v.id));
@@ -2171,7 +2172,7 @@ function doneSet(id,ok,v){const m=doneAll(),td='day'+dayStr();for(const k in m)i
 function showDone(d,t,r){const inp=d.querySelector('input'),sol=d.querySelector('.sol'),vd=d.querySelector('.verdict');if(!inp)return;
  inp.value=r[1];inp.disabled=true;d.dataset.done=1;d.classList.add(r[0]?'ok':'bad');vd.textContent=(r[0]?'верно':'ответ: '+fmt(t.a))+' · уже решал';
  sol.hidden=false;sol.innerHTML='<b>Решение.</b> '+t.sol;tex(sol);
- const b=document.createElement('button');b.type='button';b.className='btn sm ghost';b.textContent='Решить ещё раз';b.title='Тренировка: без зачёта в статистику и без Σ';
+ const b=document.createElement('button');b.type='button';b.className='btn sm ghost';b.textContent='Решить ещё раз';b.title='Тренировка: без зачёта в статистику и без арсиков';
  b.onclick=()=>{d.dataset.retry=1;delete d.dataset.done;d.classList.remove('ok','bad');inp.disabled=false;inp.value='';vd.textContent='тренировка, без зачёта';sol.hidden=true;sol.innerHTML='';b.remove();inp.focus()};
  d.querySelector('.tools').prepend(b)}
 function checkCard(d,t){const inp=d.querySelector('input');const v=parse(inp.value);if(v===null){inp.focus();toast(ansHint(inp.value));return null}
@@ -2210,7 +2211,7 @@ function openNum(n,i){if(!BANK)return;cur={n,i};const list=BY[n]||[];const fr=li
  $('numFoot').innerHTML=`<button class="btn ghost sm" id="prevT" type="button" ${i===0?'disabled':''}>← Назад</button><button class="btn sm" id="nextT" type="button" ${i>=list.length-1?'disabled':''}>Следующая →</button>${an?`<button class="btn sm red" id="anT" type="button">Аналог · ${left}</button>`:''}${n===13||n===15?'<button class="btn sm red" id="stepT" type="button">🪜 Решить по шагам</button>':''}`;
  if($('stepT'))$('stepT').onclick=()=>{$('numHead').querySelectorAll('.dot').forEach(b=>b.setAttribute('aria-pressed','false'));stepTrainer(n,$('numTask'));$('numTask').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})};
  $('prevT').onclick=()=>openNum(n,i-1);$('nextT').onclick=()=>openNum(n,i+1);
- if(an)$('anT').onclick=()=>{if(!isPro()){const u=analogsToday();if(u>=anaLim()){paywall('Аналоги на сегодня закончились. В «Наградах» можно купить ещё 5 за сигмы, а в PRO аналогов сколько угодно.');return}store.set('ars-an-'+dayStr(),u+1)}
+ if(an)$('anT').onclick=()=>{if(!isPro()){const u=analogsToday();if(u>=anaLim()){paywall('Аналоги на сегодня закончились. В «Наградах» можно купить ещё 5 за арсики, а в PRO аналогов сколько угодно.');return}store.set('ars-an-'+dayStr(),u+1)}
   const g=G[n]();const t2={id:'g'+Date.now(),n,gen:1,type:g.type,q:g.q,a:g.a,sol:g.s,svg:g.svg};$('numTask').innerHTML='';$('numTask').appendChild(taskCard(t2));$('numHead').querySelectorAll('.dot').forEach(b=>b.setAttribute('aria-pressed','false'));
   $('anT').textContent='Аналог · '+(isPro()?'∞':Math.max(0,anaLim()-analogsToday()))};
  updStat()}
@@ -2255,9 +2256,9 @@ function renderExamTab(){if(!BANK)return;const box=$('tab-exam');
   <div id="vCard"></div></div>`;
  const vcard=()=>{const v=BANK.variants.find(x=>x.id===cons.vsel),s=examState(v.id),r=exams[v.id],lk=!varOpen(v)&&!pro;
   const act=s&&!s.done?'Продолжить':r?'Решить заново':'Начать';
-  $('vCard').innerHTML=`<div class="vcard${lk?' lk':''}"><div class="vt"><b>${v.title}</b>${v.free?'<span class="pill done">бесплатно</span>':varOpen(v)?'<span class="pill done">открыт за Σ</span>':pro?'':'<span class="pill pro">PRO</span>'}</div><div class="vs">${r?`Результат: <b>${r.score} из 32</b> · ≈${toTest(r.score)} тестовых`:s&&!s.done?`Идёт · осталось ${hms(s.start+EXAM_MS-Date.now())}`:'Не начат'}</div>
+  $('vCard').innerHTML=`<div class="vcard${lk?' lk':''}"><div class="vt"><b>${v.title}</b>${v.free?'<span class="pill done">бесплатно</span>':varOpen(v)?'<span class="pill done">открыт за арсики</span>':pro?'':'<span class="pill pro">PRO</span>'}</div><div class="vs">${r?`Результат: <b>${r.score} из 32</b> · ≈${toTest(r.score)} тестовых`:s&&!s.done?`Идёт · осталось ${hms(s.start+EXAM_MS-Date.now())}`:'Не начат'}</div>
   <div class="ctas">${lk?'<button class="btn sm red" data-pro>Открыть в PRO</button>':`<button class="btn sm${s&&!s.done?' red':''}" data-start="${v.id}">${act}</button>${r?`<button class="btn sm ghost" data-res="${v.id}">Разбор</button>`:''}`}</div></div>`;
-  $('vCard').querySelectorAll('[data-pro]').forEach(b=>b.onclick=()=>paywall('Пробники №3 и дальше доступны в PRO. Пробники №1 и №2 бесплатные, а любой другой можно открыть за сигмы в «Наградах».'));
+  $('vCard').querySelectorAll('[data-pro]').forEach(b=>b.onclick=()=>paywall('Пробники №3 и дальше доступны в PRO. Пробники №1 и №2 бесплатные, а любой другой можно открыть за арсики в «Наградах».'));
   $('vCard').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{const id=b.dataset.start,s=examState(id);if(!s||s.done)store.set(exKey(id),{start:Date.now(),ans:{},done:false});runExam(id)});
   $('vCard').querySelectorAll('[data-res]').forEach(b=>b.onclick=()=>showResults(b.dataset.res))};
  vcard();$('vSel').onchange=e=>{cons.vsel=e.target.value;vcard()};
@@ -3127,7 +3128,7 @@ const ACH=[
  ['all19','🌍','Весь ЕГЭ','Баллы в каждом номере с 1 по 19',()=>Array.from({length:12},(_,i)=>i+1).every(n=>(stats[n]||{}).ok>0)&&Array.from({length:7},(_,i)=>i+13).every(n=>(p2s[n]||{}).sum>0)],
  ['lvl5','⭐','Хорошист','Дойди до 5 уровня',()=>gLevel((store.get('ars-game',{})||{}).xp)>=5],
  ['lvl10','🌟','Легенда ЕГЭ','Дойди до 10 уровня',()=>gLevel((store.get('ars-game',{})||{}).xp)>=10],
- ['rich','💰','Копилка','Накопи 1000 Σ',()=>((store.get('ars-game',{})||{}).bal||0)>=1000],
+ ['rich','💰','Копилка','Накопи 1000 арсиков',()=>((store.get('ars-game',{})||{}).bal||0)>=1000],
  ['buy','🛒','Первая покупка','Купи что-нибудь в магазине наград',()=>{const g=store.get('ars-game',{})||{};return Object.values(g.items||{}).some(x=>x>0)||(g.skins||[]).length>0||(g.vars||[]).length>0||!!g.proUntil||!!g.ana}],
  ['friend','🤝','Командный игрок','Друг пришёл по твоей ссылке',()=>((store.get('ars-game',{})||{}).refs||[]).length>=1]];
 function checkAch(silent){const un=store.get('ars-ach',{})||{};const fresh=[],ids=[];
@@ -3171,7 +3172,7 @@ function consentBanner(){if($('consent'))return;const b=document.createElement('
 
 /* =================== TELEGRAM MINI APP · СТАТИЧЕСКАЯ ВЕРСИЯ =================== */
 /* Сборка docs/ (python3 build.py) кладёт в страницу window.ARS_TG={bot:'имя_бота'}.
-   Тогда сайт работает без сервера: базовый доступ бесплатный, PRO за сигмы, без входа, денежной оплаты и пушей,
+   Тогда сайт работает без сервера: базовый доступ бесплатный, PRO за арсики, без входа, денежной оплаты и пушей,
    а внутри Телеграма подстраивается под его тему, кнопку «Назад» и делится ссылками через бота.
    На обычном сайте (arsmath.ru) ARS_TG нет и этот блок ничего не меняет. */
 const TGM=window.ARS_TG||null;
@@ -3196,8 +3197,8 @@ window.TG_UID=(()=>{try{const u=TGW&&TGW.initDataUnsafe&&TGW.initDataUnsafe.user
 /* отправить ссылку в чат Телеграма; false — если мы не в Телеграме */
 function tgShare(text,url){if(!TGW)return false;
  TGW.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(shareUrl(url))+'&text='+encodeURIComponent(text));return true}
-if(TGM){const html=document.documentElement;html.classList.add('static'); // PRO здесь покупается за сигмы в «Наградах»
- {const g=document.getElementById('pwGo');if(g){g.href='#game';g.textContent='PRO за сигмы Σ'}}
+if(TGM){const html=document.documentElement;html.classList.add('static'); // PRO здесь покупается за арсики в «Наградах»
+ {const g=document.getElementById('pwGo');if(g){g.href='#game';g.textContent='PRO за арсики'}}
  {const f=document.querySelector('footer .wrap>span');if(f)f.firstChild.textContent='© 2026 Arsinus · тренажёр ЕГЭ по профильной математике'}
  // параметр запуска из ссылки t.me/бот?startapp=… превращаем в обычный адрес сайта до старта тренажёра
  let sp=new URLSearchParams(location.search).get('tgWebAppStartParam');
@@ -3410,10 +3411,11 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  box.innerHTML=(F.length?`<div class="thhead"><h3>Полная теория</h3><span class="muted">Подробно: все правила с примерами, разборы всех типов задач.</span></div><div class="thgrid">${F.map(card).join('')}</div><div style="height:22px"></div>`:'')+(K.length?`<div class="thhead"><h3>Краткие конспекты</h3><span class="muted">Главное по номеру, разборы и задачи для самопроверки. Можно распечатать.</span></div><div class="thgrid">${K.map(card).join('')}</div>`:'')
   +(S.length?`<div class="thhead"${K.length?' style="margin-top:22px"':''}><h3>Справочные материалы</h3><span class="muted">Все формулы и чертежи к номеру. Удобно держать под рукой.</span></div><div class="thgrid sm">${S.map(t=>card(t,1)).join('')}</div>`:'')})();
 
-/* =================== ИГРА: СИГМЫ Σ, УРОВНИ, КВЕСТЫ, МАГАЗИН, ДРУЗЬЯ =================== */
+/* =================== ИГРА: АРСИКИ, УРОВНИ, КВЕСТЫ, МАГАЗИН, ДРУЗЬЯ =================== */
 /* Работает в статической версии (Telegram Mini App / GitHub Pages, window.ARS_TG).
    Всё хранится у ученика в браузере: сервер не нужен. Валюта ничего не стоит в реальности,
    поэтому «накрутка» вредит только самому накрутчику — защита от неё лёгкая (контрольная сумма в ссылках). */
+function arsiks(n){return n+' '+plural(n,'арсик','арсика','арсиков')}
 const GAME_CFG={
  author:'snmbound',authorName:'Арсений', // перезаписываются из author.json при сборке
  channel:TGM&&TGM.channel||'',               // канал (без @) — из tg-channel.txt или TG_CHANNEL при сборке
@@ -3453,7 +3455,7 @@ function gSave(bootstrap=false){if(!GS)return;const stamp=ARS_STATE.clock(),stor
  if(stored)next=ARS_STATE.wallet.merge(next,stored,stamp,gameStamp());GS=ARS_STATE.wallet.settle(next);
  store.set('ars-game',GS,bootstrap?{bootstrap:true}:undefined);gPrevious=ARS_STATE.clone(GS)}
 function gNotices(){if(!GS)return;const seen=store.get('ars-wallet-notices',[])||[],fresh=(GS._walletRejected||[]).filter(id=>!seen.includes(id));if(!fresh.length)return;
- gSave();store.set('ars-wallet-notices',[...seen,...fresh]);toast('Покупка или использование предмета отменены после синхронизации: не хватило общего остатка либо покупка повторилась. Σ за отменённую покупку возвращены.')}
+ gSave();store.set('ars-wallet-notices',[...seen,...fresh]);toast('Покупка или использование предмета отменены после синхронизации: не хватило общего остатка либо покупка повторилась. Арсики за отменённую покупку возвращены.')}
 const gLevel=xp=>Math.floor(Math.sqrt((xp||0)/40))+1;
 const gNeed=l=>40*l*l; // xp до следующего уровня
 /* ссылка-приглашение: в Телеграме i<id>z<подпись воркера>; без подписи бот не напишет пригласившему */
@@ -3467,7 +3469,7 @@ function gDay(){const d=dayStr();if(GS.day&&GS.day.d===d)return GS.day;
  GS.day={d,ans:0,q:q.map(x=>({...x,p:0,c:0})),chest:0};gSave(true);return GS.day}
 function gAdd(sum,why,quiet,key){if(!TGM||!sum||!GS)return;gSave();const l0=gLevel(GS.xp),r=ARS_STATE.wallet.grant(GS,sum,ARS_STATE.actor(),key||{});GS=r.game;sum=r.added;if(!sum)return;gSave();chipUpd(sum);
  const l1=gLevel(GS.xp);if(l1>l0){celebrate(90);toast(`🎉 Новый уровень ${l1}: «${GLVL[Math.min(l1-1,GLVL.length-1)]}»!`)}
- else if(!quiet)toast(`+${sum} Σ · ${why}`);renderGame()}
+ else if(!quiet)toast(`+${arsiks(sum)} · ${why}`);renderGame()}
 function gQuest(id,inc,val){const D=gDay();let ch=false;
  D.q.forEach(q=>{if(q.id!==id||q.c)return;const goal=QPOOL.find(x=>x[0]===id)[2];const np=val!=null?Math.max(q.p,val):q.p+inc;if(np!==q.p){q.p=Math.min(goal,np);ch=true}});
  if(ch){gSave();renderGame()}}
@@ -3522,22 +3524,22 @@ function renderGame(){const box=$('gameHub');if(!box||!GS)return;const D=gDay(),
  const lv=gLevel(GS.xp),a=gNeed(lv-1),b=gNeed(lv),pct=Math.round((GS.xp-a)/(b-a)*100);
  const qs=D.q.map((q,i)=>{const P=QPOOL.find(x=>x[0]===q.id),goal=P[2],done=q.p>=goal;
   return`<div class="gq${q.c?' got':''}"><div class="gq-t"><b>${P[1].replace('{n}',q.n)}</b><span>${q.c?'получено':`${Math.min(q.p,goal)} / ${goal}`}</span></div><div class="gbar"><i style="width:${Math.min(100,Math.round(q.p/goal*100))}%"></i></div>
-   ${q.c?'<span class="gq-r">✓</span>':done?`<button class="btn sm red" type="button" data-q="${i}">+${P[3]} Σ</button>`:`<span class="gq-r">+${P[3]} Σ</span>`}</div>`}).join('');
+   ${q.c?'<span class="gq-r">✓</span>':done?`<button class="btn sm red" type="button" data-q="${i}">+${arsiks(P[3])}</button>`:`<span class="gq-r">+${arsiks(P[3])}</span>`}</div>`}).join('');
  const allDone=D.q.every(q=>q.c);
  const shop=SHOP.map(([id,e,name,desc,cost])=>{if(id.startsWith('pro')&&(GS.proUntil||0)>Date.now())desc+=` Сейчас активно до ${new Date(GS.proUntil).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}.`;
   if(id==='var'&&typeof BANK!=='undefined'&&BANK&&!BANK.variants.some(v=>!varOpen(v)))desc='Все пробники уже открыты.';const skin=id.startsWith('skin_'),sk=id.slice(5),own=skin&&GS.skins.includes(sk),on=skin&&GS.skin===sk,cnt=!skin&&GS.items[id]||0,lock=id==='skin_gold'&&lv<5&&!own;
-  return`<div class="gitem"><div class="gi-e">${e}</div><div class="gi-t"><b>${name}${cnt?` <em>×${cnt}</em>`:''}</b><span>${desc}</span></div>${own?`<button class="btn sm ${on?'':'ghost'}" type="button" data-skin="${on?'def':sk}">${on?'Снять':'Надеть'}</button>`:`<button class="btn sm${GS.bal>=cost&&!lock?' red':' ghost'}" type="button" data-buy="${id}" ${lock?'disabled':''}>${lock?'с 5 ур.':cost+' Σ'}</button>`}</div>`}).join('');
+  return`<div class="gitem"><div class="gi-e">${e}</div><div class="gi-t"><b>${name}${cnt?` <em>×${cnt}</em>`:''}</b><span>${desc}</span></div>${own?`<button class="btn sm ${on?'':'ghost'}" type="button" data-skin="${on?'def':sk}">${on?'Снять':'Надеть'}</button>`:`<button class="btn sm${GS.bal>=cost&&!lock?' red':' ghost'}" type="button" data-buy="${id}" ${lock?'disabled':''}>${lock?'с 5 ур.':arsiks(cost)}</button>`}</div>`}).join('');
  box.innerHTML=`<div class="ghead"><div class="glv"><div class="glv-n">${lv}</div><div><div class="eyebrow">Уровень ${lv}</div><b>${GLVL[Math.min(lv-1,GLVL.length-1)]}</b><div class="gbar xp"><i style="width:${pct}%"></i></div><small>${GS.xp-a} / ${b-a} опыта до ${lv+1} уровня</small></div></div>
-  <div class="gbal"><span>Σ</span><b>${GS.bal}</b><small>сигм на счету</small></div></div>
+  <div class="gbal"><span aria-hidden="true">А</span><b>${GS.bal}</b><small>${plural(GS.bal,'арсик','арсика','арсиков')} на счету</small></div></div>
  <div class="ggrid">
   <div class="pcard"><h3>Задания на сегодня</h3><p class="muted">Каждый день новые. Выполни все три — откроешь сундук.</p>${qs}
-   <div class="gchest${allDone?' open':''}">${D.chest?'🎁 Сундук открыт — приходи завтра за новыми заданиями':allDone?`<button class="btn red" type="button" id="gChest">🎁 Открыть сундук · +${R.chest} Σ</button>`:'🔒 Сундук: выполни все 3 задания'}</div></div>
-  <div class="pcard"><h3>Магазин</h3><p class="muted">Сигмы можно потратить на PRO, закрытые пробники и бонусы в тренажёре.</p><div class="gshop">${shop}</div></div>
-  <div class="pcard"><h3>Позови друзей — получи Σ</h3><p class="muted">Отправь другу ссылку. Он получит <b>+${R.invited} Σ</b>, а тебе бот пришлёт <b>+${R.inviter} Σ</b>, как только друг зайдёт.</p>
+   <div class="gchest${allDone?' open':''}">${D.chest?'🎁 Сундук открыт — приходи завтра за новыми заданиями':allDone?`<button class="btn red" type="button" id="gChest">🎁 Открыть сундук · +${arsiks(R.chest)}</button>`:'🔒 Сундук: выполни все 3 задания'}</div></div>
+  <div class="pcard"><h3>Магазин</h3><p class="muted">Арсики можно потратить на PRO, закрытые пробники и бонусы в тренажёре.</p><div class="gshop">${shop}</div></div>
+  <div class="pcard"><h3>Позови друзей — получи арсики</h3><p class="muted">Отправь другу ссылку. Он получит <b>+${arsiks(R.invited)}</b>, а тебе бот пришлёт <b>+${arsiks(R.inviter)}</b>, как только друг зайдёт.</p>
    <div class="gref"><div><b>${GS.refs.length}</b><span>${GS.refs.length?plural(GS.refs.length,'друг пришёл','друга пришли','друзей пришли'):'друзей пока нет'}</span></div><button class="btn red" type="button" id="gInv">Пригласить друга</button></div>
-   ${GS.inv?'<div class="gthx"><span>🎁 Ты пришёл по приглашению друга: бонус +'+R.invited+' Σ уже у тебя.</span></div>':''}</div>
-  ${GAME_CFG.channel?`<div class="pcard gch"><h3>Канал @${esc(GAME_CFG.channel)}</h3><p class="muted">${esc(AUTH.channelNote||'Разборы задач и новости тренажёра')}.</p>${GS.ch===2?'<b class="ok">✓ Ты подписан, +'+R.channel+' Σ получено</b>':GS.ch===1?`<button class="btn red" type="button" id="gChOk">Я подписался · +${R.channel} Σ</button>`:`<button class="btn red" type="button" id="gCh">Подписаться · +${R.channel} Σ</button>`}</div>`:''}
- </div><div id="achBoxG"></div>${typeof CLOUD!=='undefined'&&CLOUD?'<p class="gsync">☁️ Прогресс и сигмы сохраняются в твоём Telegram: открой бота на телефоне, планшете или компьютере, и всё будет на месте.</p>':'<p class="gsync">💡 Открывай тренажёр через Telegram-бота: тогда прогресс и сигмы сохранятся на всех твоих устройствах.</p>'}${authorAd()}`;
+   ${GS.inv?'<div class="gthx"><span>🎁 Ты пришёл по приглашению друга: бонус +'+arsiks(R.invited)+' уже у тебя.</span></div>':''}</div>
+  ${GAME_CFG.channel?`<div class="pcard gch"><h3>Канал @${esc(GAME_CFG.channel)}</h3><p class="muted">${esc(AUTH.channelNote||'Разборы задач и новости тренажёра')}.</p>${GS.ch===2?'<b class="ok">✓ Ты подписан, +'+arsiks(R.channel)+' получено</b>':GS.ch===1?`<button class="btn red" type="button" id="gChOk">Я подписался · +${arsiks(R.channel)}</button>`:`<button class="btn red" type="button" id="gCh">Подписаться · +${arsiks(R.channel)}</button>`}</div>`:''}
+ </div><div id="achBoxG"></div>${typeof CLOUD!=='undefined'&&CLOUD?'<p class="gsync">☁️ Прогресс и арсики сохраняются в твоём Telegram: открой бота на телефоне, планшете или компьютере, и всё будет на месте.</p>':'<p class="gsync">💡 Открывай тренажёр через Telegram-бота: тогда прогресс и арсики сохранятся на всех твоих устройствах.</p>'}${authorAd()}`;
  if(typeof renderAch==='function')renderAch();
  box.querySelectorAll('[data-q]').forEach(btn=>btn.onclick=()=>{const q=GS.day.q[+btn.dataset.q];if(q.c)return;q.c=1;const date=GS.day.d;gSave();gAdd(QPOOL.find(x=>x[0]===q.id)[3],'задание выполнено',false,{once:'quest:'+date+':'+q.id})});
  if($('gChest'))$('gChest').onclick=()=>{GS.day.chest=1;const date=GS.day.d;gSave();celebrate(160);gAdd(R.chest,'сундук открыт',false,{once:'chest:'+date})};
@@ -3545,7 +3547,7 @@ function renderGame(){const box=$('gameHub');if(!box||!GS)return;const D=gDay(),
  if($('gCh'))$('gCh').onclick=()=>{gOpen('https://t.me/'+GAME_CFG.channel);GS.ch=1;gSave();setTimeout(renderGame,600)};
  if($('gChOk'))$('gChOk').onclick=()=>{if(SUBGATE){SUBGATE.recheck();return}GS.ch=2;gSave();gAdd(R.channel,'подписка на канал',false,{once:'channel'})};
  box.querySelectorAll('[data-buy]').forEach(btn=>btn.onclick=()=>{const it=SHOP.find(x=>x[0]===btn.dataset.buy);gSave();
-  if(GS.bal<it[4]){toast(`Не хватает ${it[4]-GS.bal} Σ. Решай задачи и выполняй задания!`);return}
+  if(GS.bal<it[4]){toast(`Не хватает ${it[4]-GS.bal} ${plural(it[4]-GS.bal,'арсика','арсиков','арсиков')}. Решай задачи и выполняй задания!`);return}
   const id=it[0],data={day:dayStr()};
   if(id==='var'){const v=typeof BANK!=='undefined'&&BANK&&BANK.variants.find(v=>!varOpen(v));if(!v){toast('Все пробники уже открыты');return}data.variant=v.id}
   const r=ARS_STATE.wallet.buy(GS,id,it[4],data);if(!r.ok){toast('Не получилось подтвердить покупку. Обнови прогресс и попробуй ещё раз.');return}
@@ -3566,7 +3568,7 @@ const SUBGATE=(function(){const url=TGM&&TGM.check,ch=GAME_CFG.channel;if(!TGW||
  function hide(){const g=$('subgate');if(g)g.remove();document.documentElement.classList.remove('gated')}
  function loading(){box().innerHTML='<div class="sg-box"><div class="sg-ic">⏳</div><p class="muted">Проверяю подписку…</p></div>'}
  function ask(msg){const g=box();g.innerHTML=`<div class="sg-box"><p class="au-eye">Тренажёр бесплатный</p><h3>Подпишись на канал @${esc(ch)}, и он откроется</h3>
-  <p class="muted">${esc(AUTH.channelNote||'Разборы задач и новости тренажёра')}. За подписку начислю ${GAME_CFG.reward.channel} Σ.</p>
+  <p class="muted">${esc(AUTH.channelNote||'Разборы задач и новости тренажёра')}. За подписку начислю ${arsiks(GAME_CFG.reward.channel)}.</p>
   <button class="au-btn" type="button" data-sub>Открыть канал<span aria-hidden="true">→</span></button><button class="btn ghost" type="button" data-re>Я подписался</button>
   <p class="sg-msg">${msg||''}</p>${authorAd()}</div>`;
   g.querySelector('[data-sub]').onclick=()=>{TGW.openTelegramLink('https://t.me/'+ch)};

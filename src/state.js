@@ -64,7 +64,7 @@ const ARS_STATE=(()=>{
   g._wallet.ops[id]={t,kind:'buy',sku,cost,...data};g=materialize(g);return{game:g,ok:!g._walletRejected.includes(id),id}}
  function use(g,sku,n=1,id=uid(),t=clock()){g=materialize(ensure(g));if((g.items[sku]||0)<n)return{game:g,ok:false};
   g._wallet.ops[id]={t,kind:'use',sku,n};g=materialize(g);return{game:g,ok:!g._walletRejected.includes(id),id}}
- // Отмена после сверки окончательна: новые заработанные сигмы не выполняют старую покупку.
+ // Отмена после сверки окончательна: новые заработанные арсики не выполняют старую покупку.
  function settle(g){g=materialize(ensure(g));const w=g._wallet;w.voids=w.voids||{};for(const id of g._walletRejected)w.voids[id]=1;return materialize(g)}
  const kinds={'ars-done':'map','ars-exams':'map','ars-ach':'map','ars-duels':'map','ars-errs':'set','ars-known':'set','ars-labs':'set','ars-duel-won':'set','ars-srs':'keyed'};
  const entries=(key,v)=>kinds[key]==='map'?(obj(v)?v:{}):Object.fromEntries((Array.isArray(v)?v:[]).map(x=>[kinds[key]==='keyed'?x.k:JSON.stringify(x),x]));

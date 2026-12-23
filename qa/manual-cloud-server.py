@@ -15,8 +15,8 @@ CloudStorage:{getItems(ks,cb){call('get',[ks],cb)},getItem(k,cb){call('get',[[k]
 addEventListener('DOMContentLoaded',()=>{const bar=document.createElement('div');bar.id='qa-controls';bar.style='position:fixed;top:66px;right:8px;z-index:1000;background:#fff;color:#000;padding:6px;border:1px solid #000;font:14px Arial';
 const label=document.createElement('span');label.textContent='Тест: облако включено ';bar.appendChild(label);
 const toggle=document.createElement('button');toggle.textContent='Отключить тестовое облако';toggle.onclick=()=>{online=!online;label.textContent=online?'Тест: облако включено ':'Тест: облако отключено ';toggle.textContent=online?'Отключить тестовое облако':'Включить тестовое облако';if(online)dispatchEvent(new Event('online'))};bar.appendChild(toggle);
-const seed=document.createElement('button');seed.textContent='Новый тестовый профиль: 1000 Σ';seed.onclick=async()=>{await fetch('/__seed',{method:'POST'});for(const k of Object.keys(localStorage))if(k.startsWith('ars-'))localStorage.removeItem(k);location.reload()};bar.appendChild(seed);
-const low=document.createElement('button');low.textContent='Тест конфликта: 100 Σ';low.onclick=async()=>{await fetch('/__seed?balance=100',{method:'POST'});for(const k of Object.keys(localStorage))if(k.startsWith('ars-'))localStorage.removeItem(k);location.reload()};bar.appendChild(low);
+const seed=document.createElement('button');seed.textContent='Новый тестовый профиль: 1000 арсиков';seed.onclick=async()=>{await fetch('/__seed',{method:'POST'});for(const k of Object.keys(localStorage))if(k.startsWith('ars-'))localStorage.removeItem(k);location.reload()};bar.appendChild(seed);
+const low=document.createElement('button');low.textContent='Тест конфликта: 100 арсиков';low.onclick=async()=>{await fetch('/__seed?balance=100',{method:'POST'});for(const k of Object.keys(localStorage))if(k.startsWith('ars-'))localStorage.removeItem(k);location.reload()};bar.appendChild(low);
 const back=document.createElement('button');back.textContent='Назад Telegram (тест)';back.onclick=()=>bb.forEach(f=>f());bar.appendChild(back);document.body.appendChild(bar)});
 })();
 """

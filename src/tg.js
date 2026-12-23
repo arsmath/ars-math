@@ -1,6 +1,6 @@
 /* =================== TELEGRAM MINI APP · СТАТИЧЕСКАЯ ВЕРСИЯ =================== */
 /* Сборка docs/ (python3 build.py) кладёт в страницу window.ARS_TG={bot:'имя_бота'}.
-   Тогда сайт работает без сервера: базовый доступ бесплатный, PRO за сигмы, без входа, денежной оплаты и пушей,
+   Тогда сайт работает без сервера: базовый доступ бесплатный, PRO за арсики, без входа, денежной оплаты и пушей,
    а внутри Телеграма подстраивается под его тему, кнопку «Назад» и делится ссылками через бота.
    На обычном сайте (arsmath.ru) ARS_TG нет и этот блок ничего не меняет. */
 const TGM=window.ARS_TG||null;
@@ -25,8 +25,8 @@ window.TG_UID=(()=>{try{const u=TGW&&TGW.initDataUnsafe&&TGW.initDataUnsafe.user
 /* отправить ссылку в чат Телеграма; false — если мы не в Телеграме */
 function tgShare(text,url){if(!TGW)return false;
  TGW.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(shareUrl(url))+'&text='+encodeURIComponent(text));return true}
-if(TGM){const html=document.documentElement;html.classList.add('static'); // PRO здесь покупается за сигмы в «Наградах»
- {const g=document.getElementById('pwGo');if(g){g.href='#game';g.textContent='PRO за сигмы Σ'}}
+if(TGM){const html=document.documentElement;html.classList.add('static'); // PRO здесь покупается за арсики в «Наградах»
+ {const g=document.getElementById('pwGo');if(g){g.href='#game';g.textContent='PRO за арсики'}}
  {const f=document.querySelector('footer .wrap>span');if(f)f.firstChild.textContent='© 2026 Arsinus · тренажёр ЕГЭ по профильной математике'}
  // параметр запуска из ссылки t.me/бот?startapp=… превращаем в обычный адрес сайта до старта тренажёра
  let sp=new URLSearchParams(location.search).get('tgWebAppStartParam');
