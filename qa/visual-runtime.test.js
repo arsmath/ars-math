@@ -1,0 +1,19 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const code=fs.readFileSync('src/world-loader.js','utf8');let count=0;
+function test(name,fn){fn();count++;console.log('PASS '+name)}
+function boot({webgl=true,reduced=false,storageFails=false}={}){
+ const scripts=[],observers=[],idle=[],memory={},root={dataset:{}},button={setAttribute(k,v){this[k]=v}},events={};
+ const media={matches:reduced,addEventListener(_,fn){this.update=fn}};
+ const document={documentElement:root,baseURI:'https://example.test/ars-math/',body:{appendChild(s){scripts.push(s)}},getElementById(id){return id==='effectsToggle'?button:{id}},createElement(tag){return tag==='canvas'?{getContext:()=>webgl?{getExtension:()=>({loseContext(){}})}:null}:{}},querySelector:()=>null,querySelectorAll:()=>[],addEventListener(){}};
+ const ctx={document,URL,navigator:{},matchMedia:()=>media,localStorage:{getItem(k){if(storageFails)throw Error('blocked');return memory[k]},setItem(k,v){if(storageFails)throw Error('blocked');memory[k]=v}},requestAnimationFrame:fn=>fn(),requestIdleCallback:fn=>idle.push(fn),setTimeout:fn=>fn(),Event:class{constructor(type){this.type=type}},addEventListener:(k,fn)=>events[k]=fn,dispatchEvent(){},IntersectionObserver:class{constructor(fn){this.fn=fn;observers.push(this)}observe(node){this.node=node}disconnect(){this.closed=true}}};ctx.window=ctx;
+ vm.runInNewContext(code,ctx);
+ return{scripts,observers,idle,root,button,media,memory};
+}
+test('тяжёлая 3D-сцена не загружается до появления главной',()=>{const x=boot();assert.equal(x.scripts.length,0);x.idle.forEach(fn=>fn());assert.equal(x.scripts.length,1);assert(x.scripts[0].src.endsWith('/vendor/world/glass.js'));assert(!x.scripts.some(s=>s.src.includes('scene')))});
+test('визуальные модули грузятся один раз и только с нашего домена',()=>{const x=boot();const intro=x.observers.find(o=>o.node.id==='world-mount');intro.fn([{isIntersecting:true}]);intro.fn([{isIntersecting:true}]);const logo=x.observers.find(o=>o.node.id==='liquid-brand');logo.fn([{isIntersecting:true}]);assert.equal(x.scripts.length,2);for(const s of x.scripts)assert.equal(new URL(s.src).origin,'https://example.test');assert(intro.closed&&logo.closed)});
+test('без WebGL остаётся HTML/CSS, без загрузки тяжёлых эффектов',()=>{const x=boot({webgl:false});x.observers.forEach(o=>o.fn([{isIntersecting:true}]));x.idle.forEach(fn=>fn());assert.equal(x.scripts.length,0);assert.equal(typeof x.button.onclick,'function')});
+test('блокировка localStorage не ломает переключатель и страницу',()=>{const x=boot({storageFails:true});assert.equal(x.root.dataset.effects,'on');x.button.onclick();assert.equal(x.root.dataset.effects,'off');assert.equal(x.button['aria-pressed'],'true')});
+test('системное уменьшение движения имеет приоритет над ручным включением',()=>{const x=boot({reduced:true});assert.equal(x.root.dataset.effects,'off');x.button.onclick();x.button.onclick();assert.equal(x.root.dataset.effects,'off');x.media.matches=false;x.media.update();assert.equal(x.root.dataset.effects,'on')});
+test('ошибка загрузки эффекта включает мягкий fallback без замены элементов',()=>{const x=boot();x.observers[0].fn([{isIntersecting:true}]);x.scripts[0].onerror();assert.equal(x.root.dataset.visualFallback,'true');assert.equal(typeof x.button.onclick,'function')});
+test('в сборке реально присутствуют R3F, ShaderGradient и LiquidGlass',()=>{const scene=JSON.parse(fs.readFileSync('frontend/build-meta/scene.json','utf8'));const glass=JSON.parse(fs.readFileSync('frontend/build-meta/glass.json','utf8'));for(const name of ['@react-three/fiber','@shadergradient/react','node_modules/three/'])assert(Object.keys(scene.inputs).some(k=>k.includes(name)),name);assert(Object.keys(glass.inputs).some(k=>k.includes('@ybouane/liquidglass')))});
+console.log('ИТОГО '+count+' PASS, 0 FAIL');

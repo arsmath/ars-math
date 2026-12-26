@@ -1,7 +1,4 @@
 <title>Arsinus</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 /* Layout: тетрадь в клетку с красными полями. Главный момент — 3D-сечение, нарисованное как в учебнике (невидимые рёбра пунктиром). Ответы — в клеточки бланка ЕГЭ. */
 :root{
@@ -449,9 +446,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
 
 <header><div class="wrap">
-  <a class="logo" href="#top">Ar<em>sin</em>us</a>
+  <a class="logo" href="#top" aria-label="Arsinus — главная">arsinus<span class="brand-period">.</span></a>
   <nav>
-    <a class="nl" href="#sections">Сечения</a><a class="nl" href="#trainer">Тренажёр</a><a class="nl" href="#mentor" data-ai-only="mentor">ИИ-ментор</a><a class="nl" href="#ege">ЕГЭ</a><a class="nl" href="#price">Тарифы</a>
+    <a class="header-author" href="#author" aria-label="Об авторе">%%ICON:person%%</a><a class="nl" href="#author">Автор</a><a class="nl" href="#sections">Лаборатория</a><a class="nl" href="#trainer">Тренажёр</a><a class="nl" href="#mentor" data-ai-only="mentor">ИИ-ментор</a><a class="nl" href="#ege">ЕГЭ</a><a class="nl" href="#price">Тарифы</a>
     <button class="installbtn" id="installBtn" type="button" hidden aria-label="Установить приложение">📲<span>Приложение</span></button>
     <div class="acct" id="acct"></div>
     <button class="coinchip" id="coinChip" type="button" hidden aria-label="Мои арсики"><span class="ars-coin" aria-hidden="true"></span><b>0</b></button>
@@ -459,25 +456,31 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </nav>
 </div></header>
 
+<aside class="world-rail" aria-label="Рабочее пространство"><div class="rail-title">Твоё пространство</div><nav><a href="#intro">%%ICON:home%%Главная</a><a href="#trainer" data-tab-go="num">%%ICON:graph%%Тренажёр</a><a href="#trainer" data-tab-go="exam">%%ICON:clock%%Пробники</a><a href="#trainer" data-tab-go="discovery">%%ICON:spark%%Открытия</a><a href="#cards">%%ICON:cards%%Теория</a><a href="#trainer" data-tab-go="prog">%%ICON:graph%%Мой прогресс</a><a href="#game">%%ICON:trophy%%Награды</a></nav><a href="#author" class="rail-author">%%ICON:person%%Об авторе</a><p>Сложное — по шагам.<br>В своём темпе.</p></aside>
 <main id="top">
-<section class="hero" id="sections"><div class="wrap">
-  <div class="margin">
-    <div class="studio-brandline">Arsinus <span>Профильная математика</span></div>
-    <h1 style="margin-top:14px">Не заучивай.<br><span class="studio-word">Разберись.</span></h1>
-    <p class="lead">Математика для ЕГЭ, которую можно покрутить, понять и решить.</p>
-    <div class="ctas">
-      <a class="btn red" href="#trainer">Начать бесплатно</a>
-      <a class="btn ghost" href="#mentor" data-ai-only="mentor">Спросить ментора</a><a class="btn ghost" href="#trainer" data-ai-off="mentor" data-tab-go="quiz">Узнать свой балл</a>
-    </div>
-    <p class="studio-note">Начни с задачи. К сложному придём по шагам.</p>
-    <div class="nums4">
-      <div><b>19</b><span>заданий ЕГЭ, все в тренажёре</span></div>
-      <div><b class="bankN">99</b><span class="bankDesc">задач в банке по прототипам ФИПИ</span></div>
-      <div><b>3:55</b><span>пробники с таймером</span></div>
-      <div><b class="typeN">144</b><span>тип задач-аналогов с новыми числами</span></div>
-    </div>
-  </div>
+<section id="intro" class="world-intro"><div class="wrap world-opening">
+ <div class="world-copy"><p class="world-subject">Профильный ЕГЭ по математике</p><h1>У сложного<br>есть решение.</h1><p class="world-lead">Не просто запомнить ответ. Увидеть идею, разобрать шаги и решить самому.</p>
+ <div class="launch-actions"><canvas class="glass-base" aria-hidden="true"></canvas><a class="btn red" href="#trainer">Начать бесплатно %%ICON:arrow%%</a><a class="btn ghost" href="#trainer" data-tab-go="quiz">Узнать свой уровень</a></div>
+ <p class="world-footnote">Тренажёр. Визуальные разборы. Твой темп.</p></div>
+ <div class="world-art"><div id="world-mount"><svg class="world-fallback" viewBox="0 0 500 500" aria-hidden="true"><defs><linearGradient id="fallback-sculpture"><stop stop-color="#e1f3ab"/><stop offset="1" stop-color="#50816a"/></linearGradient></defs><path d="M130 160C25 270 230 440 350 320S300 80 165 185 260 400 380 280" fill="none" stroke="url(#fallback-sculpture)" stroke-width="62" stroke-linecap="round"/></svg></div><div class="world-art-caption"><span>Мышью или двумя пальцами — меняй угол зрения</span><button type="button" id="effectsToggle" aria-pressed="false" aria-label="Приостановить визуальные эффекты">%%ICON:pause%% Пауза</button></div></div>
+ <div class="world-index"><span><b>19</b> номеров ЕГЭ</span><span><b class="bankN">641</b> задача в банке</span><span><b class="varN">9</b> пробников</span><a href="#sections">Исследовать математику %%ICON:arrow%%</a></div>
+</div></section>
 
+<section id="features" class="band"><div class="wrap">
+  <div class="eyebrow">Возможности</div>
+  <h2 style="margin-top:8px">Каждый шаг<br>имеет значение.</h2><p class="world-section-lead">Выбери, что поможет продвинуться сегодня.</p>
+  <div class="feat">
+    <a href="#sections"><div class="k">3D-СЕЧЕНИЯ</div><h3>Сечение любой фигуры за 3 касания</h3><p>Куб, пирамида, тетраэдр, призма. Видно форму, площадь и угол с основанием. Для задания 14 то, что надо.</p></a>
+    <a href="#mentor" data-ai-only="mentor"><div class="k">ИИ-МЕНТОР</div><h3>Не решает за тебя</h3><p>Задаёт наводящие вопросы и ловит ошибку в рассуждении. Можно скинуть задачу прямо из тренажёра.</p></a>
+    <a href="#trainer"><div class="k">ТРЕНАЖЁР ПО НОМЕРАМ</div><h3>Выбрал номер — решаешь его тип</h3><p>Все 19 номеров ЕГЭ: банк задач по прототипам ФИПИ, решения, подсказки и бесконечные аналоги.</p></a>
+    <a href="#trainer"><div class="k">ПРОБНИКИ 3:55</div><h3>Как на настоящем экзамене</h3><p>19 заданий, таймер на 3 часа 55 минут, автопроверка первой части и самопроверка второй по критериям ФИПИ.</p></a>
+    <a href="#cards"><div class="k">ФОРМУЛЫ И КАРТОЧКИ</div><h3>Всё, что знать наизусть</h3><p>Справочник с поиском и карточки «знаю / повторить».</p></a>
+    <a href="#trainer" data-tab-go="discovery"><div class="k">ЖИВЫЕ РЕШЕНИЯ</div><h3>Увидь, почему шаг верен</h3><p>Нажимай на шаги: появляются построения, выделяются нужные отрезки и объясняется каждый переход.</p></a>
+    <a href="#trainer" data-tab-go="discovery"><div class="k">ПОЙМАЙ ОШИБКУ</div><h3>Задача дня с подвохом</h3><p>Найди первый неверный шаг, разбери причину и закрепи её на трёх заданиях. Каждый день — короткая ловушка и отметка в календаре.</p></a>
+  </div>
+</div></section>
+
+<section id="sections" class="geometry-section"><div class="wrap geometry-layout"><div class="geometry-copy"><p class="world-label">Геометрия без догадок</p><h2>Плоский рисунок.<br>Объёмное понимание.</h2><p>Поверни фигуру, выбери три ребра и посмотри, как проходит сечение. Построение можно проверить руками.</p><div class="geometry-facts"><span>Куб</span><span>Пирамида</span><span>Тетраэдр</span><span>Призма</span></div><a href="#lab" class="text-action">Открыть другие лаборатории %%ICON:arrow%%</a></div>
   <div class="lab studio-instrument" aria-label="3D-конструктор сечений">
     <div class="studio-instrument-title"><span>Геометрия в твоих руках</span><span class="studio-coin" aria-hidden="true"></span></div>
     <div class="top">
@@ -501,23 +504,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </div></section>
 
-<section id="features" class="band"><div class="wrap">
-  <div class="eyebrow">Возможности</div>
-  <h2 style="margin-top:8px">От «не понимаю»<br>до «сейчас решу».</h2>
-  <div class="feat">
-    <a href="#sections"><div class="k">3D-СЕЧЕНИЯ</div><h3>Сечение любой фигуры за 3 касания</h3><p>Куб, пирамида, тетраэдр, призма. Видно форму, площадь и угол с основанием. Для задания 14 то, что надо.</p></a>
-    <a href="#mentor" data-ai-only="mentor"><div class="k">ИИ-МЕНТОР</div><h3>Не решает за тебя</h3><p>Задаёт наводящие вопросы и ловит ошибку в рассуждении. Можно скинуть задачу прямо из тренажёра.</p></a>
-    <a href="#trainer"><div class="k">ТРЕНАЖЁР ПО НОМЕРАМ</div><h3>Выбрал номер — решаешь его тип</h3><p>Все 19 номеров ЕГЭ: банк задач по прототипам ФИПИ, решения, подсказки и бесконечные аналоги.</p></a>
-    <a href="#trainer"><div class="k">ПРОБНИКИ 3:55</div><h3>Как на настоящем экзамене</h3><p>19 заданий, таймер на 3 часа 55 минут, автопроверка первой части и самопроверка второй по критериям ФИПИ.</p></a>
-    <a href="#cards"><div class="k">ФОРМУЛЫ И КАРТОЧКИ</div><h3>Всё, что знать наизусть</h3><p>Справочник с поиском и карточки «знаю / повторить».</p></a>
-    <a href="#trainer" data-tab-go="discovery"><div class="k">ЖИВЫЕ РЕШЕНИЯ</div><h3>Увидь, почему шаг верен</h3><p>Нажимай на шаги: появляются построения, выделяются нужные отрезки и объясняется каждый переход.</p></a>
-    <a href="#trainer" data-tab-go="discovery"><div class="k">ПОЙМАЙ ОШИБКУ</div><h3>Задача дня с подвохом</h3><p>Найди первый неверный шаг, разбери причину и закрепи её на трёх заданиях. Каждый день — короткая ловушка и отметка в календаре.</p></a>
-  </div>
-</div></section>
+
 
 <section id="ege"><div class="wrap">
   <div class="eyebrow">ЕГЭ по профилю</div>
-  <h2 style="margin-top:8px">Какой балл тебе нужен?</h2>
+  <h2 style="margin-top:8px">У цели появляется маршрут.</h2>
   <p class="sub">Выбери цель, и мы подсветим номера, которые нужно решать стабильно. Или собери свой набор: тапай по клеткам, во второй части каждый тап добавляет балл.</p>
   <div class="examfacts"><span>часть 1: <b>1–12</b>, краткий ответ</span><span>часть 2: <b>13–19</b>, развёрнутое решение</span><span>максимум <b>32</b> первичных</span><span><b>3 ч 55 мин</b></span></div>
   <div class="goals" role="group" aria-label="Целевой балл">
@@ -534,7 +525,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <svg class="trainer-art" viewBox="0 0 300 145" aria-hidden="true" focusable="false"><path class="art-grid" d="M30 15v115M90 15v115M150 15v115M210 15v115M270 15v115M15 25h270M15 70h270M15 115h270"/><path class="art-axis" d="M15 70h270m-7-5 7 5-7 5M150 130V10m-5 7 5-7 5 7"/><path class="art-wave" d="M30 70C50 70 60 25 90 25S130 70 150 70 180 115 210 115 250 70 270 70"/><circle cx="90" cy="25" r="4"/><circle cx="210" cy="115" r="4"/></svg>
     <div>
       <div class="eyebrow trainer-kicker">%%ICON:graph%% Тренажёр ЕГЭ · профильная математика</div>
-      <h2 style="margin-top:8px">Решай по номерам или пиши пробник</h2>
+      <h2 style="margin-top:8px">Время разобраться.</h2>
       <div class="trainer-facts"><span>19 номеров</span><span><b class="bankN">…</b> <span class="bankWord">задач</span></span><span><b class="varN">…</b> пробников</span></div>
     </div>
     <div class="modes" id="ttabs" role="group" aria-label="Режим тренажёра">
@@ -567,7 +558,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section id="game"><div class="wrap">
   <div class="eyebrow">Награды</div>
-  <h2 style="margin-top:8px">Решай задачи — копи арсики</h2>
+  <h2 style="margin-top:8px">Усилия, которые<br>можно увидеть.</h2>
   <p class="muted" style="max-width:640px">За верные ответы, задачу дня, марафон, блиц, дуэли и пробники начисляются арсики. Их можно потратить на заморозку серии, лишнюю жизнь в марафоне и новые цвета карточек.</p>
   <div id="gameHub"></div>
 </div></section>
@@ -763,13 +754,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="ctas"><a class="btn" href="https://t.me/snmbound" target="_blank" rel="noopener">Написать в Телеграм</a><button class="btn ghost" id="copy" type="button">Скопировать ник</button></div>
   </div>
 </div></section>
+<section id="world-faq" class="world-faq"><div class="wrap faq-layout"><h2>Перед первым<br>решением.</h2><div><details><summary>Можно начать бесплатно?</summary><p>Да. Первые задачи каждого номера и первые два пробника доступны бесплатно. Дополнительные материалы и возможности можно открывать за заработанные арсики.</p></details><details><summary>Как проверяется вторая часть?</summary><p>Решение пишешь самостоятельно. Затем сравниваешь его с разбором и оцениваешь по учебным ориентирам для самопроверки.</p></details><details><summary>Где сохраняется мой прогресс?</summary><p>В браузере — на этом устройстве. При открытии через Telegram доступны сохранение и перенос основного прогресса между устройствами. Календарь «Открытий» хранится локально.</p></details><details><summary>Что делать, если ответ не сошёлся?</summary><p>Открой подсказку или полное решение. Для первых восьми подготовленных задач есть «Где я ошибся?» — можно выбрать свой промежуточный шаг и разобрать его.</p></details></div></div></section><section id="world-start" class="world-start"><div class="wrap"><p>Один понятный шаг — уже начало.</p><h2>Теперь твой ход.</h2><a href="#trainer" class="btn red">Открыть тренажёр %%ICON:arrow%%</a><div id="liquid-brand" class="liquid-brand" aria-label="Arsinus"><span aria-hidden="true">arsinus</span></div></div></section>
 </main>
 <div class="wrap adslot" hidden><div class="adlbl"><span>Реклама</span><a href="#price">Убрать рекламу — PRO</a></div><div class="adin"></div></div>
 <footer><div class="wrap"><span>© 2026 Arsinus · arsmath.ru<br><span id="sellerLine"></span></span><span class="legal"><a href="/oferta">Публичная оферта</a> · <a href="/privacy">Политика конфиденциальности</a></span></div></footer>
 
-<nav class="tabbar" aria-label="Разделы">
-  <a href="#sections">%%ICON:cube%%3D</a><a href="#trainer" data-tab-go="num">%%ICON:graph%%Тренажёр</a><a href="#mentor" data-ai-only="mentor">%%ICON:spark%%Ментор</a><a href="#trainer" data-ai-off="mentor" data-tab-go="exam">%%ICON:clock%%Пробники</a><a href="#cards">%%ICON:cards%%Формулы</a><a href="#game" class="gtab">%%ICON:trophy%%Награды</a><a href="#author" class="gtab">%%ICON:person%%Автор</a><a href="#price">%%ICON:spark%%Тарифы</a>
-</nav>
+<div class="glass-dock"><canvas class="glass-base" aria-hidden="true"></canvas><nav class="tabbar" aria-label="Разделы">
+  <a href="#intro">%%ICON:home%%Главная</a><a href="#trainer" data-tab-go="num">%%ICON:graph%%Тренажёр</a><a href="#mentor" data-ai-only="mentor">%%ICON:spark%%Ментор</a><a href="#trainer" data-ai-off="mentor" data-tab-go="exam">%%ICON:clock%%Пробники</a><a href="#cards">%%ICON:cards%%Формулы</a><a href="#game" class="gtab">%%ICON:trophy%%Награды</a><a href="#price">%%ICON:spark%%Тарифы</a>
+</nav></div>
 <button class="fab" id="fab" type="button"><span class="bot">∑</span><span class="t">ИИ-ментор</span></button>
 <div id="toast" class="toast" role="status" hidden></div>
 <div class="ibanner" id="ibanner" hidden role="dialog" aria-labelledby="ibT"><span class="ibic" aria-hidden="true">∑</span>

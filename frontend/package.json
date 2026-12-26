@@ -1,0 +1,21 @@
+{
+  "name": "arsinus-visuals",
+  "private": true,
+  "version": "2.0.0",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@shadergradient/react": "2.4.25",
+    "@ybouane/liquidglass": "1.0.3",
+    "camera-controls": "3.1.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.180.0",
+    "three-stdlib": "2.36.1"
+  }
+}

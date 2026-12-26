@@ -11,6 +11,9 @@ node qa/drafts.test.js || fail=1
 node qa/cloud-capacity.test.js || fail=1
 node qa/solutions.test.js || fail=1
 node qa/discovery.test.js || fail=1
+node qa/error-coach.test.js || fail=1
+node qa/visual-runtime.test.js || fail=1
+node qa/glass-runtime.test.js || fail=1
 python3 qa/bank-extension.test.py || fail=1
 node qa/worker-storage.test.mjs || fail=1
 echo "== worker"; node qa/worker.test.mjs | tail -1 | grep -q " 0 FAIL" && echo PASS || { echo FAIL; fail=1; }
@@ -20,5 +23,3 @@ for f in qa/e2e/f_*.js qa/e2e/q19.js qa/e2e/v8.js qa/e2e/dots.js qa/e2e/c2_ui.js
   if echo "$last" | grep -q "всё PASS"; then echo "PASS $f"; else echo "FAIL $f"; echo "$out" | grep -E "FAIL|Error" | head -5; fail=1; fi
 done
 [ $fail = 0 ] && echo "ИТОГ: всё PASS" || echo "ИТОГ: есть FAIL"; exit $fail
-
-node qa/error-coach.test.js
