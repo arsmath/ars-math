@@ -1,0 +1,10 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const ctx=vm.createContext({});vm.runInContext(fs.readFileSync('src/error-coach.js','utf8')+';this.coach=ERROR_COACH',ctx);const C=ctx.coach,bank=JSON.parse(fs.readFileSync('bank/bank.json','utf8'));let total=0;
+function test(name,fn){fn();total++;console.log('PASS '+name)}
+const ids=['1-1','1-2','4-1','4-2','6-1','7-1','8-1','12-1'];
+test('восемь разборов соответствуют точным условиям банка',()=>{for(const id of ids){const t=bank.tasks.find(t=>t.id===id),c=C.get(t);assert(c,id);assert.equal(c.choices.length,3);assert.equal(c.check.choices.length,2);assert(c.check.correct>=0&&c.check.correct<2);for(const x of c.choices)assert(x.label&&x.why);assert(c.check.why)}});
+test('изменённое условие, ответ и случайный аналог не получают чужой разбор',()=>{const t=bank.tasks.find(t=>t.id==='1-1');assert.equal(C.get({...t,q:t.q+' другой'}),null);assert.equal(C.get({...t,a:107}),null);assert.equal(C.get({...t,gen:1}),null);assert.equal(C.get({...t,id:'unknown'}),null);assert.equal(C.get(null),null)});
+test('ответы восьми задач пересчитаны независимо',()=>{const values=[180-37*2,180-104-5*2,16/20,(50-13)/50,-(3+7/9)/(2/9),5**(4*6-22),(7-6)/2,Math.max(...[-3,-2,0].map(x=>x**3-12*x+5))];ids.forEach((id,i)=>assert(Math.abs(bank.tasks.find(t=>t.id===id).a-values[i])<1e-8))});
+test('разбор не записывает статистику, кошелёк и облако',()=>{const src=fs.readFileSync('src/error-coach.js','utf8');for(const forbidden of ['store.set','gameEv(','doneSet(','fetch(','stats[','navigator.'])assert(!src.includes(forbidden))});
+test('после неверного ответа и при восстановлении есть разбор, повтор очищает его',()=>{const src=fs.readFileSync('src/trainer.js','utf8');assert(src.includes("if(!ok&&typeof ERROR_COACH!=="));assert(src.includes("if(!r[0]&&typeof ERROR_COACH!=="));assert(src.includes("sol.hidden=true;sol.innerHTML='';b.remove()"));const build=fs.readFileSync('build.py','utf8');assert(build.indexOf("'error-coach.js'")<build.indexOf("'trainer.js'"))});
+console.log('ИТОГО '+total+' PASS, 0 FAIL');

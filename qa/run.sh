@@ -20,3 +20,5 @@ for f in qa/e2e/f_*.js qa/e2e/q19.js qa/e2e/v8.js qa/e2e/dots.js qa/e2e/c2_ui.js
   if echo "$last" | grep -q "всё PASS"; then echo "PASS $f"; else echo "FAIL $f"; echo "$out" | grep -E "FAIL|Error" | head -5; fail=1; fi
 done
 [ $fail = 0 ] && echo "ИТОГ: всё PASS" || echo "ИТОГ: есть FAIL"; exit $fail
+
+node qa/error-coach.test.js
