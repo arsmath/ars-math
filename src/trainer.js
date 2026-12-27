@@ -294,7 +294,7 @@ function renderProgress(){const box=$('tab-prog');if(!box)return;
 
 /* ---------- вкладки ---------- */
 function setTab(k){document.querySelectorAll('#ttabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===k));
- {const ex=k==='exam'||k==='prog';document.querySelectorAll('#ttabs button').forEach(b=>b.hidden=ex!==(b.dataset.tab==='exam'||b.dataset.tab==='prog'));const h=document.querySelector('#trainer .thead h2'),e=document.querySelector('#trainer .thead .eyebrow');if(h)h.textContent=ex?'Пробники и прогресс':k==='discovery'?'Разберись. Попробуй. Пойми.':'Решай по номерам';if(e)e.textContent=ex?'Пробники ЕГЭ':k==='discovery'?'Открытия Arsinus':'Тренажёр ЕГЭ'}if(window.ARS_MARK)setTimeout(window.ARS_MARK,0);['num','run','duel','exam','prog','hw','quiz','discovery'].forEach(x=>{const el=$('tab-'+x);if(el)el.hidden=x!==k});
+ {const ex=k==='exam'||k==='prog';document.querySelectorAll('#ttabs button').forEach(b=>b.hidden=ex!==(b.dataset.tab==='exam'||b.dataset.tab==='prog'));const h=document.querySelector('#trainer .thead h2'),e=document.querySelector('#trainer .thead .eyebrow');if(h)h.textContent=({num:'По номерам',exam:'Пробники',prog:'Мой прогресс',run:'Марафон',duel:'Дуэль',discovery:'Открытия',quiz:'Твой уровень',hw:'Домашняя работа'})[k]||'Тренажёр';if(e)e.textContent='ЕГЭ · Профиль'}if(window.ARS_MARK)setTimeout(window.ARS_MARK,0);['num','run','duel','exam','prog','hw','quiz','discovery'].forEach(x=>{const el=$('tab-'+x);if(el)el.hidden=x!==k});
  if(typeof DISC!=='undefined'){if(k==='discovery')DISC.render();else{DISC.pause();DISC.leaveRoute()}}
  if(k==='duel')renderDuel();if(k==='quiz')renderQuiz();
  if(k==='run')renderRun();

@@ -1,6 +1,15 @@
 /* Motion is bundled locally; study content remains visible without animation. */
 (()=>{
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ if('IntersectionObserver' in window&&!navigator.connection?.saveData){
+  const arrival=new IntersectionObserver(entries=>{
+   for(const e of entries)if(e.isIntersecting){
+    e.target.classList.add('is-arriving');
+    arrival.unobserve(e.target);
+   }
+  },{threshold:.1});
+  document.querySelectorAll('.feat>a,.ray-finish').forEach(el=>arrival.observe(el));
+ }
  let running=null,runningTarget=null;
  document.addEventListener('click',event=>{
   const control=event.target.closest('a[href^="#"],#ttabs button,#labTabs button');

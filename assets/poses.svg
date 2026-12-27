@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 560 350">
+<defs>
+ <linearGradient id="ray-fin" x1=".2" y1=".15" x2=".8" y2="1"><stop stop-color="#57ebc4"/><stop offset=".36" stop-color="#0eaaab"/><stop offset=".73" stop-color="#126589"/><stop offset="1" stop-color="#182e57"/></linearGradient>
+ <radialGradient id="ray-mantle" cx=".35" cy=".03" r=".96"><stop stop-color="#66ffe2"/><stop offset=".27" stop-color="#16c9be"/><stop offset=".62" stop-color="#087b96"/><stop offset="1" stop-color="#12375c"/></radialGradient>
+ <linearGradient id="ray-pearl" x1=".4" y1=".3" x2=".5" y2="1"><stop stop-color="#f8fff2"/><stop offset=".52" stop-color="#d8fff0"/><stop offset="1" stop-color="#7de4df"/></linearGradient>
+ <linearGradient id="ray-sun" x1=".2" y1="0" x2=".7" y2="1"><stop stop-color="#ffec94"/><stop offset=".48" stop-color="#ffce49"/><stop offset="1" stop-color="#ff943b"/></linearGradient>
+ <path id="ray-spark" d="M0 -30Q4 -5 26 0Q4 4 0 30Q-4 4 -26 0Q-4 -5 0 -30" fill="url(#ray-sun)"/>
+ <g id="ray-wing">
+  <path fill="url(#ray-fin)" d="M228 133C137 163 103 75 40 77C12 78 61 98 72 146C85 207 129 244 207 249L269 159Z"/>
+  <path fill="#8aefdf" d="M40 77C105 74 138 166 221 132L218 143C133 174 97 81 40 77"/>
+  <path fill="#122948" opacity=".32" d="M46 91C92 133 122 210 206 183L233 249C150 247 89 219 72 146Q67 120 46 91"/>
+  <g fill="#adffe2"><circle cx="127" cy="150" r="6"/><circle cx="110" cy="139" r="3"/><circle cx="143" cy="163" r="3"/><circle cx="124" cy="168" r="2"/></g>
+ </g>
+ <g id="ray-eyes">
+  <g id="ray-eye"><ellipse rx="15" ry="20" fill="#08263d"/><circle cx="-4" cy="-7" r="5.6" fill="white"/><circle cx="6" cy="6" r="2.6" fill="#6fe8ff"/></g>
+  <use xlink:href="#ray-eye" x="112"/>
+ </g>
+ <g id="ray-core">
+  <path fill="url(#ray-mantle)" d="M127 197C163 178 172 83 274 82C379 80 392 171 437 194C412 247 340 286 279 287C211 289 144 247 127 197"/>
+  <path fill="url(#ray-pearl)" d="M111 210C158 227 174 165 228 171C245 173 258 182 279 182C298 182 316 170 336 170C379 170 409 225 448 208C393 256 342 290 278 290C217 290 150 248 111 210Z"/>
+  <path fill="#bcfff4" opacity=".63" d="M187 134Q226 69 307 89Q241 82 187 134"/>
+  <g fill="#afffe4"><circle cx="202" cy="143" r="5"/><circle cx="216" cy="134" r="3"/><circle cx="352" cy="141" r="5"/><circle cx="340" cy="130" r="3"/></g>
+  <path d="M252 151L271 111Q278 100 284 111L304 151" stroke="#dcffa3" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M249 143C267 123 278 168 305 125" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <g transform="translate(222 212)"><use class="ray-blink" xlink:href="#ray-eyes"/></g>
+  <g fill="#ffb797"><ellipse cx="198" cy="232" rx="14" ry="6"/><ellipse cx="359" cy="232" rx="14" ry="6"/></g>
+  <path d="M264 235Q279 251 294 235" stroke="#10354b" fill="none" stroke-width="6" stroke-linecap="round"/>
+ </g>
+ <g id="ray-tail"><path fill="#0c8190" d="M272 108C334 93 307 1 415 48C375 39 354 39 341 69C328 95 324 108 303 125Z"/><use xlink:href="#ray-spark" transform="translate(416 48) rotate(12)"/></g>
+ <g id="pose-fly" transform="rotate(-7 278 190)">
+  <use xlink:href="#ray-tail"/><use xlink:href="#ray-wing"/>
+  <use transform="translate(560 0) scale(-1 1) rotate(-8 206 170)" xlink:href="#ray-wing"/>
+  <use xlink:href="#ray-core"/>
+ </g>
+ <g id="pose-dive" transform="rotate(10 280 180)">
+  <use xlink:href="#ray-tail"/><use xlink:href="#ray-wing" transform="rotate(-34 214 181)"/>
+  <use xlink:href="#ray-wing" transform="translate(560 0) scale(-1 1) rotate(-22 214 181)"/><use xlink:href="#ray-core"/>
+ </g>
+ <g id="pose-rise" transform="translate(0 22) rotate(4 280 180)">
+  <use xlink:href="#ray-tail"/><use xlink:href="#ray-wing" transform="rotate(20 214 181)"/>
+  <use transform="translate(560 0) scale(-1 1) rotate(22 214 181)" xlink:href="#ray-wing"/><use xlink:href="#ray-core"/>
+ </g>
+</defs>
+<use xlink:href="#pose-fly"/>
+</svg>

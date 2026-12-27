@@ -6,6 +6,9 @@ from urllib.parse import quote
 D = os.path.dirname(os.path.abspath(__file__))
 subprocess.run([sys.executable, os.path.join(D, 'bank', 'build_bank.py')], check=True)
 page = open(os.path.join(D, 'src', 'page.html'), encoding='utf-8').read()
+with open(os.path.join(D, 'assets', 'poses.svg'), encoding='utf-8') as sheet:
+    parts = sheet.read().split('<defs>', 1)[1].split('</defs>', 1)[0]
+page = page.replace('%%RAY_PARTS%%', parts)
 gens = open(os.path.join(D, 'src', 'gens.js'), encoding='utf-8').read()
 gens += '\n' + open(os.path.join(D, 'src', 'gens8.js'), encoding='utf-8').read()
 gens += '\n' + open(os.path.join(D, 'src', 'figlib.js'), encoding='utf-8').read()
@@ -24,6 +27,7 @@ skin = open(os.path.join(D, 'src', 'skin.css'), encoding='utf-8').read()
 skin += '\n' + open(os.path.join(D, 'src', 'brand.css'), encoding='utf-8').read()
 skin += '\n' + open(os.path.join(D, 'src', 'discovery.css'), encoding='utf-8').read()
 skin += '\n' + open(os.path.join(D, 'src', 'world.css'), encoding='utf-8').read()
+skin += '\n' + open(os.path.join(D, 'src', 'tide.css'), encoding='utf-8').read()
 coin = open(os.path.join(D, 'assets', 'arsik.svg'), encoding='utf-8').read()
 skin = skin.replace('%%ARSIK_COIN%%', quote(coin, safe=''))
 mark = open(os.path.join(D, 'assets', 'brand-mark.svg'), encoding='utf-8').read()
@@ -74,7 +78,8 @@ HEAD = '''<!doctype html>
 <meta property="og:url" content="https://arsmath.ru/">
 <link rel="icon" href="data:image/svg+xml,%%FAVICON%%">
 '''
-HEAD = HEAD.replace('%%FAVICON%%', quote(mark, safe=''))
+with open(os.path.join(D, 'assets', 'favicon.svg'), encoding='utf-8') as favicon:
+    HEAD = HEAD.replace('%%FAVICON%%', quote(favicon.read(), safe=''))
 def full(body, head=None):
     i = body.index('<header>')
     return (head or HEAD) + body[:i] + '</head>\n<body>\n' + body[i:] + '\n</body>\n</html>\n'

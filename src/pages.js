@@ -26,7 +26,7 @@
   if(id==='top'||id===''){e.preventDefault();show('home');window.scrollTo(0,0);return}
   const el=document.getElementById(id),p=pageOf(el);if(!p)return;
   e.preventDefault();const was=cur;show(p,tb&&tb.contains(a)?a:null);
-  if(was===p||!el.matches('main>section'))orig.call(el,{block:'start'})});
+  if(was===p||!el.matches('main>section')||id==='lab'||id==='sections'||id==='ege')orig.call(el,{block:'start'})});
  window.ARS_CUR=()=>cur; // «Назад» обрабатывает tg.js (один обработчик)
  if(BB&&typeof window.ARS_BBUPD!=='function'){try{BB.onClick(()=>show('home'))}catch(e){}}
  const t0=location.hash&&document.getElementById(location.hash.slice(1));
