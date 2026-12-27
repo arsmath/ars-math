@@ -1,6 +1,27 @@
 <!doctype html>
-<html lang="ru" class="no-mentor no-photo">
-<head>
+<html lang="ru" class="static no-mentor no-photo">
+<head><script>// Separate from the application bundle so a parse failure leaves a recovery action.
+(function(){
+ const launch=location.href;
+ window.addEventListener('DOMContentLoaded',function(){
+  setTimeout(function(){
+   if(window.arsStarted)return;
+   const box=document.createElement('div'),button=document.createElement('button');
+   box.style.cssText='position:fixed;inset:auto 12px 14vh;z-index:2147483646;background:#0c3043;color:white;padding:16px;border-radius:16px;text-align:center';
+   box.setAttribute('role','alert');
+   box.textContent='Тренажёр не загрузился. ';
+   button.type='button';button.textContent='Обновить приложение';
+   button.style.cssText='background:#99f5da;color:#092332;padding:12px;border:0;border-radius:10px;font:inherit';
+   button.onclick=function(){
+    const next=new URL(launch);
+    next.searchParams.set('refresh',Date.now().toString());
+    location.replace(next.href);
+   };
+   box.appendChild(button);document.body.appendChild(box);
+  },4500);
+ });
+})();
+</script>
 <meta charset="utf-8">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>window.ARS_TG={"bot": "arsmath_bot", "channel": "arsmath", "check": "https://arsinus.arsenykudin.workers.dev/", "author": {"name": "Арсений", "handle": "snmbound", "role": "Репетитор по математике ОГЭ и ЕГЭ", "photo": "author.jpg", "photoFocus": "43% 56%", "ava": "author-ava.jpg", "title": "Я Арсений, четыре года готовлю к ЕГЭ по профилю", "lead": "Этот тренажёр я сделал для своих учеников. Если хочешь разбирать задачи вместе со мной, приходи на пробное занятие.", "results": [{"big": "80", "text": "средний балл моих учеников на ЕГЭ"}, {"big": "40+", "text": "учеников"}, {"big": "4 года", "text": "преподаю"}], "stories": [{"name": "Георгий, 11 класс", "from": "11", "to": "80", "time": "9 месяцев", "text": "Начинал с больших пробелов в геометрии и путался даже в первой части. Поступил в ВШЭ."}, {"name": "Алина, 11 класс", "from": "46", "to": "86", "time": "6 месяцев", "text": "Не решала вторую часть и часто ошибалась в первой. Сдала на 86 и прошла на бюджет в ИТМО."}], "how": "Два раза в неделю по полтора часа. На уроке разбираем тему и сразу решаем задачи, дома закрепляешь её на платформе. Раз в месяц пишем пробник, его проверяет эксперт ЕГЭ.", "trial": {"title": "Посмотрим твой уровень и найдём, где ты теряешь баллы", "text": "Напиши мне в Telegram, сколько сейчас набираешь на пробниках и сколько хочешь. После пробного пришлю все формулы по стереометрии. Запишешься в течение двух дней, будет скидка 25%."}, "friend": "Приведёшь друга: ему скидка 25% навсегда, а тебе бонус.", "channelNote": "Разборы заданий ЕГЭ, конспекты и полезные материалы", "card": "Мои ученики сдают ЕГЭ в среднем на 80. Запишись на пробное занятие.", "cta": "Записаться на пробное", "message": "Привет! Хочу на пробное. Сейчас на пробниках примерно … баллов, хочу …"}};</script>
@@ -1897,6 +1918,21 @@ header .logo{color:var(--ink);gap:10px}
 .shm .shbox img{max-height:48dvh;object-fit:contain;user-select:auto;-webkit-touch-callout:default}
 .shm .ctas{display:grid;width:100%;gap:7px}
 .shm .ctas>*{min-height:44px;padding:8px;justify-content:center;text-align:center}
+
+.tg-full{--tg-top:calc(var(--tg-safe-area-inset-top,env(safe-area-inset-top,0px)) + var(--tg-content-safe-area-inset-top,44px));scroll-padding-top:var(--tg-top)}
+.tg-full header{top:0;padding-top:var(--tg-top)}
+.tg-full .glass-dock{bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--tg-safe-area-inset-bottom,0px)))}
+@media(max-width:540px){
+ .can-full header .wrap{padding-inline:10px;gap:4px}
+ .can-full header nav{gap:4px}
+ .can-full header .header-author{display:none}
+ .can-full header .coinchip{padding-inline:7px;gap:4px}
+ .can-full header .themebtn{width:44px;padding:0}
+}
+@media(max-width:380px){
+ .can-full header .logo{font-size:0;gap:0}
+ .can-full header .logo::before{width:34px;height:34px}
+}
 
 </style>
 
@@ -4714,7 +4750,7 @@ if(TGM){const html=document.documentElement;html.classList.add('static'); // PRO
  try{if(!sp&&TGW&&TGW.initDataUnsafe)sp=TGW.initDataUnsafe.start_param}catch(e){}
  window.ARS_START=sp||'';
  if(sp){let h='';if(sp[0]==='d'&&sp.length>1){try{h='#duel='+unb64u(sp.slice(1)).replace(/^(\d+\.\d\.\d+\.?)(.*)$/,(a,b,c)=>b+encodeURIComponent(c))}catch(e){}}
-  else if(sp==='quiz')h='#quiz';else if(sp==='trainer')h='#trainer';else if(/^clip_[A-Za-z0-9]{1,12}$/.test(sp))h=DISC_CORE.telegramHash(location.search,sp);
+  else if(sp==='quiz')h='#quiz';else if(sp==='trainer'||/^repair_[a-z0-9]+$/.test(sp))h='#trainer';else if(/^clip_[A-Za-z0-9]{1,12}$/.test(sp))h=DISC_CORE.telegramHash(location.search,sp);
   if(h)history.replaceState(null,'',location.pathname+h)}
  if(TGW){html.classList.add('tgapp');
   try{TGW.ready();TGW.expand()}catch(e){}
@@ -4727,18 +4763,25 @@ if(TGM){const html=document.documentElement;html.classList.add('static'); // PRO
   const theme=()=>{if(!store.get('ars-theme',null))html.dataset.theme=TGW.colorScheme==='dark'?'dark':'light';requestAnimationFrame(paint)};
   theme();TGW.onEvent('themeChanged',()=>{theme();if(typeof SEC!=='undefined')SEC.draw()});
   $('theme').addEventListener('click',()=>requestAnimationFrame(paint));
-  // на компьютере — кнопка «во весь экран» (Bot API 8.0)
-  if(/tdesktop|macos|weba|webk|unigram/.test(TGW.platform)&&TGW.requestFullscreen&&TGW.isVersionAtLeast('8.0')){
+  // Telegram 8.0+ on desktop and mobile.
+  if(typeof TGW.requestFullscreen==='function'&&typeof TGW.exitFullscreen==='function'&&TGW.isVersionAtLeast?.('8.0')){
    const fb=document.createElement('button');fb.type='button';fb.className='themebtn';fb.id='fsBtn';fb.setAttribute('aria-label','Во весь экран');fb.title='Во весь экран';
-   const ico=()=>{fb.textContent=TGW.isFullscreen?'🗗':'⛶';fb.title=TGW.isFullscreen?'Выйти из полного экрана':'Во весь экран'};ico();
-   fb.onclick=()=>{try{TGW.isFullscreen?TGW.exitFullscreen():TGW.requestFullscreen()}catch(e){}};
+   html.classList.add('can-full');
+   const ico=()=>{
+    const full=!!TGW.isFullscreen;
+    html.classList.toggle('tg-full',full);
+    fb.title=full?'Выйти из полного экрана':'Во весь экран';
+    fb.setAttribute('aria-label',fb.title);
+    fb.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(full?'M3 8h5V3m8 0v5h5M3 16h5v5m8 0v-5h5':'M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5')+'"/></svg>';
+   };ico();
+   fb.onclick=()=>{try{TGW.isFullscreen?TGW.exitFullscreen():TGW.requestFullscreen()}catch(e){toast('Этот клиент не поддерживает полный экран')}};
    $('theme').before(fb);TGW.onEvent('fullscreenChanged',ico);
    TGW.onEvent('fullscreenFailed',e=>toast(e&&e.error==='UNSUPPORTED'?'Обнови Telegram, чтобы открыть во весь экран':'Не получилось открыть во весь экран'))}
   // «Назад» — один обработчик на всё приложение (B19, B20): открытое окно → закрыть; другой раздел → на главную; главная → наверх
   const BB=TGW.BackButton;const open=()=>document.querySelector('.shm,.modal:not([hidden])');
   const page=()=>typeof window.ARS_CUR==='function'?window.ARS_CUR():null;
   const upd=window.ARS_BBUPD=()=>{try{const pg=page();(open()||(pg&&pg!=='home')||scrollY>500)?BB.show():BB.hide()}catch(e){}};
-  BB.onClick(()=>{const m=document.querySelector('.ars-dialog')||open(),pg=page();if(m){if(!m.dispatchEvent(new Event('ars:close',{cancelable:true})))return;if(m.classList.contains('shm'))m.parentNode.removeChild(m);else m.hidden=true}
+  BB?.onClick?.(()=>{const m=document.querySelector('.ars-dialog')||open(),pg=page();if(m){if(!m.dispatchEvent(new Event('ars:close',{cancelable:true})))return;if(m.classList.contains('shm'))m.parentNode.removeChild(m);else m.hidden=true}
    else if(pg&&pg!=='home'&&typeof window.ARS_PAGE==='function')window.ARS_PAGE('home');
    else scrollTo({top:0,behavior:reduce?'auto':'smooth'});setTimeout(upd,350)});
   addEventListener('scroll',()=>{clearTimeout(upd.t);upd.t=setTimeout(upd,120)},{passive:true});
@@ -5629,7 +5672,7 @@ const PUSH=(function(){
  document.querySelectorAll('.freeN').forEach(e=>e.textContent=CONF.freePerDay);document.querySelectorAll('.mFree').forEach(e=>e.textContent=CONF.mentorFree);document.querySelectorAll('.mPro').forEach(e=>e.textContent=CONF.mentorPro);document.querySelectorAll('.phFree').forEach(e=>e.textContent=CONF.photoFree);document.querySelectorAll('.phPro').forEach(e=>e.textContent=CONF.photoPro);
  showPrices();
  $('sellerLine').textContent=CONF.seller?`Самозанятый ${CONF.seller.name}, ИНН ${CONF.seller.inn}`:'';
- applyAI();renderAcct();MENTOR.refresh();await loadBank();if(ME)loadProgress();
+ applyAI();renderAcct();MENTOR.refresh();await loadBank();if(BANK&&$('numTask').childElementCount)window.arsStarted=true;if(ME)loadProgress();
  if(ONLINE||PUSH.native)PUSH.sync().then(()=>renderPushRow());
  const sp=new URLSearchParams(location.search);
  if(sp.get('login_error'))toast('Не получилось войти: '+sp.get('login_error'));

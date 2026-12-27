@@ -1256,7 +1256,7 @@ const PUSH=(function(){
  document.querySelectorAll('.freeN').forEach(e=>e.textContent=CONF.freePerDay);document.querySelectorAll('.mFree').forEach(e=>e.textContent=CONF.mentorFree);document.querySelectorAll('.mPro').forEach(e=>e.textContent=CONF.mentorPro);document.querySelectorAll('.phFree').forEach(e=>e.textContent=CONF.photoFree);document.querySelectorAll('.phPro').forEach(e=>e.textContent=CONF.photoPro);
  showPrices();
  $('sellerLine').textContent=CONF.seller?`Самозанятый ${CONF.seller.name}, ИНН ${CONF.seller.inn}`:'';
- applyAI();renderAcct();MENTOR.refresh();await loadBank();if(ME)loadProgress();
+ applyAI();renderAcct();MENTOR.refresh();await loadBank();if(BANK&&$('numTask').childElementCount)window.arsStarted=true;if(ME)loadProgress();
  if(ONLINE||PUSH.native)PUSH.sync().then(()=>renderPushRow());
  const sp=new URLSearchParams(location.search);
  if(sp.get('login_error'))toast('Не получилось войти: '+sp.get('login_error'));

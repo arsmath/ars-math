@@ -93,3 +93,18 @@
 .shm .shbox img{max-height:48dvh;object-fit:contain;user-select:auto;-webkit-touch-callout:default}
 .shm .ctas{display:grid;width:100%;gap:7px}
 .shm .ctas>*{min-height:44px;padding:8px;justify-content:center;text-align:center}
+
+.tg-full{--tg-top:calc(var(--tg-safe-area-inset-top,env(safe-area-inset-top,0px)) + var(--tg-content-safe-area-inset-top,44px));scroll-padding-top:var(--tg-top)}
+.tg-full header{top:0;padding-top:var(--tg-top)}
+.tg-full .glass-dock{bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--tg-safe-area-inset-bottom,0px)))}
+@media(max-width:540px){
+ .can-full header .wrap{padding-inline:10px;gap:4px}
+ .can-full header nav{gap:4px}
+ .can-full header .header-author{display:none}
+ .can-full header .coinchip{padding-inline:7px;gap:4px}
+ .can-full header .themebtn{width:44px;padding:0}
+}
+@media(max-width:380px){
+ .can-full header .logo{font-size:0;gap:0}
+ .can-full header .logo::before{width:34px;height:34px}
+}

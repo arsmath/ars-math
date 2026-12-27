@@ -33,7 +33,7 @@ if(TGM){const html=document.documentElement;html.classList.add('static'); // PRO
  try{if(!sp&&TGW&&TGW.initDataUnsafe)sp=TGW.initDataUnsafe.start_param}catch(e){}
  window.ARS_START=sp||'';
  if(sp){let h='';if(sp[0]==='d'&&sp.length>1){try{h='#duel='+unb64u(sp.slice(1)).replace(/^(\d+\.\d\.\d+\.?)(.*)$/,(a,b,c)=>b+encodeURIComponent(c))}catch(e){}}
-  else if(sp==='quiz')h='#quiz';else if(sp==='trainer')h='#trainer';else if(/^clip_[A-Za-z0-9]{1,12}$/.test(sp))h=DISC_CORE.telegramHash(location.search,sp);
+  else if(sp==='quiz')h='#quiz';else if(sp==='trainer'||/^repair_[a-z0-9]+$/.test(sp))h='#trainer';else if(/^clip_[A-Za-z0-9]{1,12}$/.test(sp))h=DISC_CORE.telegramHash(location.search,sp);
   if(h)history.replaceState(null,'',location.pathname+h)}
  if(TGW){html.classList.add('tgapp');
   try{TGW.ready();TGW.expand()}catch(e){}
@@ -46,18 +46,25 @@ if(TGM){const html=document.documentElement;html.classList.add('static'); // PRO
   const theme=()=>{if(!store.get('ars-theme',null))html.dataset.theme=TGW.colorScheme==='dark'?'dark':'light';requestAnimationFrame(paint)};
   theme();TGW.onEvent('themeChanged',()=>{theme();if(typeof SEC!=='undefined')SEC.draw()});
   $('theme').addEventListener('click',()=>requestAnimationFrame(paint));
-  // на компьютере — кнопка «во весь экран» (Bot API 8.0)
-  if(/tdesktop|macos|weba|webk|unigram/.test(TGW.platform)&&TGW.requestFullscreen&&TGW.isVersionAtLeast('8.0')){
+  // Telegram 8.0+ on desktop and mobile.
+  if(typeof TGW.requestFullscreen==='function'&&typeof TGW.exitFullscreen==='function'&&TGW.isVersionAtLeast?.('8.0')){
    const fb=document.createElement('button');fb.type='button';fb.className='themebtn';fb.id='fsBtn';fb.setAttribute('aria-label','Во весь экран');fb.title='Во весь экран';
-   const ico=()=>{fb.textContent=TGW.isFullscreen?'🗗':'⛶';fb.title=TGW.isFullscreen?'Выйти из полного экрана':'Во весь экран'};ico();
-   fb.onclick=()=>{try{TGW.isFullscreen?TGW.exitFullscreen():TGW.requestFullscreen()}catch(e){}};
+   html.classList.add('can-full');
+   const ico=()=>{
+    const full=!!TGW.isFullscreen;
+    html.classList.toggle('tg-full',full);
+    fb.title=full?'Выйти из полного экрана':'Во весь экран';
+    fb.setAttribute('aria-label',fb.title);
+    fb.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(full?'M3 8h5V3m8 0v5h5M3 16h5v5m8 0v-5h5':'M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5')+'"/></svg>';
+   };ico();
+   fb.onclick=()=>{try{TGW.isFullscreen?TGW.exitFullscreen():TGW.requestFullscreen()}catch(e){toast('Этот клиент не поддерживает полный экран')}};
    $('theme').before(fb);TGW.onEvent('fullscreenChanged',ico);
    TGW.onEvent('fullscreenFailed',e=>toast(e&&e.error==='UNSUPPORTED'?'Обнови Telegram, чтобы открыть во весь экран':'Не получилось открыть во весь экран'))}
   // «Назад» — один обработчик на всё приложение (B19, B20): открытое окно → закрыть; другой раздел → на главную; главная → наверх
   const BB=TGW.BackButton;const open=()=>document.querySelector('.shm,.modal:not([hidden])');
   const page=()=>typeof window.ARS_CUR==='function'?window.ARS_CUR():null;
   const upd=window.ARS_BBUPD=()=>{try{const pg=page();(open()||(pg&&pg!=='home')||scrollY>500)?BB.show():BB.hide()}catch(e){}};
-  BB.onClick(()=>{const m=document.querySelector('.ars-dialog')||open(),pg=page();if(m){if(!m.dispatchEvent(new Event('ars:close',{cancelable:true})))return;if(m.classList.contains('shm'))m.parentNode.removeChild(m);else m.hidden=true}
+  BB?.onClick?.(()=>{const m=document.querySelector('.ars-dialog')||open(),pg=page();if(m){if(!m.dispatchEvent(new Event('ars:close',{cancelable:true})))return;if(m.classList.contains('shm'))m.parentNode.removeChild(m);else m.hidden=true}
    else if(pg&&pg!=='home'&&typeof window.ARS_PAGE==='function')window.ARS_PAGE('home');
    else scrollTo({top:0,behavior:reduce?'auto':'smooth'});setTimeout(upd,350)});
   addEventListener('scroll',()=>{clearTimeout(upd.t);upd.t=setTimeout(upd,120)},{passive:true});
