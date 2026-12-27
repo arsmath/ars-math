@@ -26,6 +26,8 @@ skin += '\n' + open(os.path.join(D, 'src', 'discovery.css'), encoding='utf-8').r
 skin += '\n' + open(os.path.join(D, 'src', 'world.css'), encoding='utf-8').read()
 skin += '\n' + open(os.path.join(D, 'src', 'tide.css'), encoding='utf-8').read()
 skin += '\n' + open(os.path.join(D, 'src', 'atelier.css'), encoding='utf-8').read()
+skin += '\n' + open(os.path.join(D, 'src', 'recall.css'), encoding='utf-8').read()
+page = page.replace('%%RECALL%%', open(os.path.join(D, 'src', 'recall.js'), encoding='utf-8').read())
 coin = open(os.path.join(D, 'assets', 'arsik.svg'), encoding='utf-8').read()
 skin = skin.replace('%%ARSIK_COIN%%', quote(coin, safe=''))
 mark = open(os.path.join(D, 'assets', 'brand-mark.svg'), encoding='utf-8').read()

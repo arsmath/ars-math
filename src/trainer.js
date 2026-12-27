@@ -134,9 +134,10 @@ function renderNumPicker(){suggestPractice();const mk=(a,b)=>{let h='';for(let n
  $('numPick').querySelectorAll('.nb').forEach(b=>b.onclick=()=>{streak=0;openNum(+b.dataset.n,0);$('numHead').scrollIntoView({behavior:reduce?'auto':'smooth',block:matchMedia('(max-width:760px)').matches?'start':'nearest'})})}
 function openNum(n,i){if(!BANK)return;cur={n,i};const list=BY[n]||[];const fr=list.filter(t=>!locked(t)).length;
  $('numPick').querySelectorAll('.nb').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));
- $('numHead').innerHTML=`<div><div class="eyebrow">Задание ${n}${n>12?` · часть 2 · до ${MAXP[n]} баллов`:' · часть 1'}</div><h3>${TOP[n]}${NEW[n]?' <span class="pill wip">новое в 2027</span>':''}</h3>${theoryBtn(n)}</div>
+ $('numHead').innerHTML=`<div><div class="eyebrow">Задание ${n}${n>12?` · часть 2 · до ${MAXP[n]} баллов`:' · часть 1'}</div><h3>${TOP[n]}${NEW[n]?' <span class="pill wip">новое в 2027</span>':''}</h3>${theoryBtn(n)}<button type="button" id="numRecall" class="linkbtn">Формулы №${n}</button></div>
   <div class="dots" role="group" aria-label="Задачи банка">${list.map((t,k)=>`<button type="button" class="dot${locked(t)?' lk':''}" aria-pressed="${k===i}" aria-label="Задача ${k+1}${locked(t)?', PRO':''}">${locked(t)?arsIcon('lock'):k+1}</button>`).join('')}</div>
   <div class="bankinfo">В банке ${list.length} · доступно тебе ${fr}${fr===list.length?'':' · остальное в PRO'}</div>`;
+ $('numRecall').onclick=()=>flash.forNumber(n);
  $('numHead').querySelectorAll('.dot').forEach((b,k)=>b.onclick=()=>openNum(n,k));
  {const ds=$('numHead').querySelector('.dots'),a=ds&&ds.children[i];if(a&&ds.scrollWidth>ds.clientWidth)ds.scrollLeft=a.offsetLeft-ds.clientWidth/2+a.offsetWidth/2}
  const t=list[i];$('numTask').innerHTML='';$('numTask').appendChild(locked(t)?lockedCard(n):taskCard(t,{track:1}));
@@ -289,7 +290,7 @@ function renderProgress(){const box=$('tab-prog');if(!box)return;
  box.querySelectorAll('[data-topro]').forEach(b=>b.onclick=toPrice);
  if($('delAcc'))$('delAcc').onclick=async e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Точно удалить? Нажми ещё раз';b.classList.add('red');setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Удалить аккаунт';b.classList.remove('red')}},5000);return}
   b.disabled=true;const r=await api('/api/account',{method:'DELETE'}).catch(()=>null);
-  if(r&&r.ok){['ars-history-local','ars-stats','ars-p2','ars-errs','ars-exams','ars-known','ars-daily','ars-push','ars-run-best','ars-ach','ars-quiz','ars-blitz-best','ars-dmax','ars-plan','ars-plan-days','ars-duel-wins','ars-mist','ars-today','ars-srs','ars-srs-done','ars-done'].forEach(k=>store.set(k,null));stats={};p2s={};errs=[];exams={};ME=null;renderAcct();MENTOR.refresh();await loadBank();toast('Аккаунт удалён')}else{b.disabled=false;toast('Не получилось удалить аккаунт. Попробуй ещё раз.')}};
+  if(r&&r.ok){['ars-hard-local','ars-history-local','ars-stats','ars-p2','ars-errs','ars-exams','ars-known','ars-daily','ars-push','ars-run-best','ars-ach','ars-quiz','ars-blitz-best','ars-dmax','ars-plan','ars-plan-days','ars-duel-wins','ars-mist','ars-today','ars-srs','ars-srs-done','ars-done'].forEach(k=>store.set(k,null));stats={};p2s={};errs=[];exams={};ME=null;renderAcct();MENTOR.refresh();await loadBank();toast('Аккаунт удалён')}else{b.disabled=false;toast('Не получилось удалить аккаунт. Попробуй ещё раз.')}};
  box.querySelectorAll('[data-toduel]').forEach(b=>b.onclick=()=>{setTab('duel');$('trainer').scrollIntoView({behavior:reduce?'auto':'smooth'})});
  box.querySelectorAll('[data-toref]').forEach(b=>b.onclick=()=>$('refBox').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}));
  if(pro)box.querySelectorAll('.erow').forEach(b=>b.onclick=()=>{const t=BANK.tasks.find(x=>x.id===b.dataset.id);setTab('num');openNum(t.n,t.idx);$('numHead').scrollIntoView({behavior:reduce?'auto':'smooth'})})}

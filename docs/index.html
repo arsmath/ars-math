@@ -1934,6 +1934,62 @@ header .logo{color:var(--ink);gap:10px}
  .can-full header .logo::before{width:34px;height:34px}
 }
 
+#cards{padding-block:clamp(18px,4vw,48px) 10px}
+#cards>.wrap{max-width:740px;margin-inline:auto;min-width:0}
+#cards h2{margin:0 0 16px;font:680 clamp(1.65rem,6.6vw,2.7rem)/1.12 var(--f-display);letter-spacing:-.045em;color:var(--ink)}
+#cards [hidden]{display:none!important}
+.recall-mode{display:grid;grid-template-columns:.6fr 1fr 1.24fr 1.33fr;background:var(--card-2);border:1px solid var(--line);border-radius:17px;padding:4px;gap:2px}
+.recall-mode button{border:0;min-width:0;min-height:44px;background:transparent;color:var(--ink);border-radius:13px;font:590 clamp(.75rem,3.35vw,.96rem)/1.22 var(--f-body);padding:4px 1px;cursor:pointer}
+.recall-mode button[aria-pressed=true]{color:var(--on-action);background:var(--action);box-shadow:0 3px 8px #082c3b14}
+#cards :focus-visible{outline:3px solid var(--pen);outline-offset:3px}
+#cFilter{font:550 1rem var(--f-body);background:var(--card);color:var(--ink);width:100%;min-width:0;max-width:100%;min-height:48px;margin-top:10px;padding:9px 12px;border:1px solid var(--line);border-radius:14px;text-overflow:ellipsis}
+#cEmpty{padding:24px 0}
+#cEmpty p{color:var(--muted);line-height:1.55}
+.recall-meta,.recall-links{display:flex;align-items:center;justify-content:space-between;font-size:.86rem;color:var(--muted);font-variant-numeric:tabular-nums;gap:6px;flex-wrap:wrap}
+.recall-meta{margin-top:16px}
+#cards .progress{height:5px;margin:9px 0 16px;border-radius:4px;background:var(--line)}
+#cards #cBar{display:block;height:100%;background:var(--pen);border-radius:4px}
+#cards .flip{height:clamp(224px,32svh,306px);touch-action:manipulation}
+#cards .flip .in{transition-duration:.34s}
+#cards .flip :is(.f,.b){isolation:isolate;border:0;border-radius:24px;overflow:hidden;padding:49px 16px 48px;display:flex;align-items:center;justify-content:center;box-shadow:0 9px 18px -11px #072b4555;-webkit-backface-visibility:hidden}
+#cards .flip .f{background:radial-gradient(ellipse at 98% 0%,#186362,transparent 58%),linear-gradient(125deg,#0b2035,#103850);color:#fff}
+#cards .flip .b{background:linear-gradient(135deg,#d9f9e9,#9de6d9);color:#083340}
+#cards .flip :is(.b,.f)::after{content:"";position:absolute;z-index:-1;inset:auto -12% -49% 25%;height:72%;border-radius:50%;border:1px solid currentColor;box-shadow:0 0 0 7px transparent,0 0 0 8px currentColor,0 0 0 15px transparent,0 0 0 16px currentColor;transform:rotate(-16deg);opacity:.11}
+#cards .flip small{top:18px;left:20px;color:inherit;letter-spacing:0;text-transform:none;font:550 .9rem var(--f-body)}
+#cards .flip small::before{content:"";width:8px;height:8px;background:#ffca66;border-radius:50%;display:inline-block;margin-right:8px}
+#cards .flip .b small::before{background:#087567}
+#cards :is(#cFront,#cBack){color:inherit;max-width:100%;font:600 clamp(1.08rem,4.6vw,1.52rem)/1.28 var(--f-display);overflow-wrap:anywhere;letter-spacing:-.025em}
+#cards .flip mjx-container,#cards .flip mjx-container svg{color:inherit;max-width:100%;height:auto}
+#cards .flip mjx-container:only-child{font-size:132%!important}
+#cards .recall-hint{position:absolute;bottom:17px;left:16px;right:16px;font:500 .84rem var(--f-body);color:inherit}
+#cards .decktools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 2px}
+#cards .decktools button{padding:10px 4px;min-height:50px;min-width:0;font:600 clamp(.91rem,3.7vw,1.03rem) var(--f-body)}
+#cards .recall-links button{min-height:44px;padding:2px 0;font-size:.82rem;color:var(--pen)}
+#cards #cReset{color:var(--muted)}
+@media(max-width:355px){
+ #cards>.wrap{padding-inline:10px}
+ .recall-mode{grid-template-columns:.6fr 1fr 1.24fr 1.35fr;padding:3px}
+ .recall-mode button{font-size:.73rem}
+ #hardCount{display:block;line-height:1}
+}
+@media(max-height:745px) and (max-width:600px){
+ #cards{padding-block:10px}
+ #cards h2{margin-bottom:9px;font-size:1.55rem}
+ #cFilter{min-height:44px;margin-top:7px}
+ .recall-meta{margin-top:8px}
+ #cards .progress{margin:5px 0 10px}
+ #cards .flip{height:clamp(170px,29svh,215px)}
+ #cards .flip :is(.f,.b){padding:36px 12px}
+ #cards .flip small{top:12px;left:15px;font-size:.81rem}
+ #cards .recall-hint{bottom:11px;font-size:.8rem}
+ #cards .decktools{margin-top:10px}
+ #cards .decktools button{min-height:46px}
+ #cards :is(#cFront,#cBack){font-size:1.02rem}
+}
+@media(prefers-reduced-motion:no-preference){#cards .progress i,.recall-mode button{transition:width .25s,background .18s,color .18s}}
+
+#numRecall{display:inline-flex;align-items:center;color:var(--pen);min-height:44px;padding:4px 8px;font-size:.9rem}
+
 </style>
 
 </head>
@@ -2189,21 +2245,27 @@ header .logo{color:var(--ink);gap:10px}
 
 <div class="wrap adslot" hidden><div class="adlbl"><span>Реклама</span><a href="#price">Убрать рекламу — PRO</a></div><div class="adin"></div></div>
 <section id="cards" class="band"><div class="wrap">
-  <div class="eyebrow">Карточки</div>
-  <h2 style="margin-top:8px">Формулы без лимита</h2>
-  <div class="deck">
-    <div>
-      <div class="flip" id="flip" tabindex="0" role="button" aria-label="Перевернуть карточку">
-        <div class="in"><div class="f"><small id="cTopic"></small><div id="cFront"></div></div><div class="b"><small>ответ</small><div id="cBack"></div></div></div>
-      </div>
-      <div class="decktools"><button class="btn sm ghost" id="cAgain" type="button">Повторить ещё</button><button class="btn sm" id="cKnow" type="button">Знаю</button></div>
-    </div>
-    <div>
-      <p style="margin:0;color:var(--muted)">Нажми на карточку, чтобы перевернуть. Сначала идут новые вопросы. Когда выучишь все формулы, начнётся новый круг в случайном порядке.</p>
-      <div class="progress"><i id="cBar" style="width:0"></i></div>
-      <p style="margin:8px 0 0;font-size:.9rem;color:var(--muted)">Выучено: <b id="cDone" style="color:var(--ink)">0</b> из <b id="cTotal" style="color:var(--ink)">0</b> · <button class="linkbtn" id="cReset" type="button">начать заново</button></p>
-    </div>
+ <h2>Повтори формулы</h2>
+ <div class="recall-mode" role="group" aria-label="Подборка карточек">
+  <button type="button" id="cm-all">Все</button>
+  <button type="button" id="cm-topic">По теме</button>
+  <button type="button" id="cm-number">По номеру</button>
+  <button type="button" id="cm-hard">Сложные <span id="hardCount"></span></button>
+ </div>
+ <select id="cFilter" aria-label="Подборка" hidden></select>
+ <div id="cEmpty" hidden><h3>Сложных пока нет</h3><p>Нажми «Повторить» под карточкой, и она появится здесь. Когда вспомнишь ответ, нажми «Знаю».</p><button id="cAllBack" type="button" class="btn red">Ко всем формулам</button></div>
+ <div id="cStudy">
+  <div class="recall-meta"><span id="cRound"></span><span>Знаю <b id="cDone">0</b> из <b id="cTotal">0</b></span></div>
+  <div class="progress"><i id="cBar"></i></div>
+  <div class="flip" id="flip" tabindex="0" role="button" aria-label="Перевернуть карточку" aria-describedby="cFront cBack">
+   <div class="in">
+    <div class="f" id="cQuestion"><small id="cTopic"></small><div id="cFront"></div><span class="recall-hint">Показать ответ ↻</span></div>
+    <div class="b" id="cAnswer"><small>Ответ</small><div id="cBack"></div><span class="recall-hint" id="cNums"></span></div>
+   </div>
   </div>
+  <div class="decktools"><button class="btn ghost" id="cAgain" type="button">↺ Повторить</button><button class="btn red" id="cKnow" type="button">✓ Знаю</button></div>
+  <div class="recall-links"><button class="linkbtn" id="cReset" type="button">Сбросить отметки</button><button class="linkbtn" id="cPractice" type="button" hidden></button></div>
+ </div>
 </div></section>
 
 <section id="formulas"><div class="wrap">
@@ -3572,9 +3634,10 @@ function renderNumPicker(){suggestPractice();const mk=(a,b)=>{let h='';for(let n
  $('numPick').querySelectorAll('.nb').forEach(b=>b.onclick=()=>{streak=0;openNum(+b.dataset.n,0);$('numHead').scrollIntoView({behavior:reduce?'auto':'smooth',block:matchMedia('(max-width:760px)').matches?'start':'nearest'})})}
 function openNum(n,i){if(!BANK)return;cur={n,i};const list=BY[n]||[];const fr=list.filter(t=>!locked(t)).length;
  $('numPick').querySelectorAll('.nb').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));
- $('numHead').innerHTML=`<div><div class="eyebrow">Задание ${n}${n>12?` · часть 2 · до ${MAXP[n]} баллов`:' · часть 1'}</div><h3>${TOP[n]}${NEW[n]?' <span class="pill wip">новое в 2027</span>':''}</h3>${theoryBtn(n)}</div>
+ $('numHead').innerHTML=`<div><div class="eyebrow">Задание ${n}${n>12?` · часть 2 · до ${MAXP[n]} баллов`:' · часть 1'}</div><h3>${TOP[n]}${NEW[n]?' <span class="pill wip">новое в 2027</span>':''}</h3>${theoryBtn(n)}<button type="button" id="numRecall" class="linkbtn">Формулы №${n}</button></div>
   <div class="dots" role="group" aria-label="Задачи банка">${list.map((t,k)=>`<button type="button" class="dot${locked(t)?' lk':''}" aria-pressed="${k===i}" aria-label="Задача ${k+1}${locked(t)?', PRO':''}">${locked(t)?arsIcon('lock'):k+1}</button>`).join('')}</div>
   <div class="bankinfo">В банке ${list.length} · доступно тебе ${fr}${fr===list.length?'':' · остальное в PRO'}</div>`;
+ $('numRecall').onclick=()=>flash.forNumber(n);
  $('numHead').querySelectorAll('.dot').forEach((b,k)=>b.onclick=()=>openNum(n,k));
  {const ds=$('numHead').querySelector('.dots'),a=ds&&ds.children[i];if(a&&ds.scrollWidth>ds.clientWidth)ds.scrollLeft=a.offsetLeft-ds.clientWidth/2+a.offsetWidth/2}
  const t=list[i];$('numTask').innerHTML='';$('numTask').appendChild(locked(t)?lockedCard(n):taskCard(t,{track:1}));
@@ -3727,7 +3790,7 @@ function renderProgress(){const box=$('tab-prog');if(!box)return;
  box.querySelectorAll('[data-topro]').forEach(b=>b.onclick=toPrice);
  if($('delAcc'))$('delAcc').onclick=async e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Точно удалить? Нажми ещё раз';b.classList.add('red');setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Удалить аккаунт';b.classList.remove('red')}},5000);return}
   b.disabled=true;const r=await api('/api/account',{method:'DELETE'}).catch(()=>null);
-  if(r&&r.ok){['ars-history-local','ars-stats','ars-p2','ars-errs','ars-exams','ars-known','ars-daily','ars-push','ars-run-best','ars-ach','ars-quiz','ars-blitz-best','ars-dmax','ars-plan','ars-plan-days','ars-duel-wins','ars-mist','ars-today','ars-srs','ars-srs-done','ars-done'].forEach(k=>store.set(k,null));stats={};p2s={};errs=[];exams={};ME=null;renderAcct();MENTOR.refresh();await loadBank();toast('Аккаунт удалён')}else{b.disabled=false;toast('Не получилось удалить аккаунт. Попробуй ещё раз.')}};
+  if(r&&r.ok){['ars-hard-local','ars-history-local','ars-stats','ars-p2','ars-errs','ars-exams','ars-known','ars-daily','ars-push','ars-run-best','ars-ach','ars-quiz','ars-blitz-best','ars-dmax','ars-plan','ars-plan-days','ars-duel-wins','ars-mist','ars-today','ars-srs','ars-srs-done','ars-done'].forEach(k=>store.set(k,null));stats={};p2s={};errs=[];exams={};ME=null;renderAcct();MENTOR.refresh();await loadBank();toast('Аккаунт удалён')}else{b.disabled=false;toast('Не получилось удалить аккаунт. Попробуй ещё раз.')}};
  box.querySelectorAll('[data-toduel]').forEach(b=>b.onclick=()=>{setTab('duel');$('trainer').scrollIntoView({behavior:reduce?'auto':'smooth'})});
  box.querySelectorAll('[data-toref]').forEach(b=>b.onclick=()=>$('refBox').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}));
  if(pro)box.querySelectorAll('.erow').forEach(b=>b.onclick=()=>{const t=BANK.tasks.find(x=>x.id===b.dataset.id);setTab('num');openNum(t.n,t.idx);$('numHead').scrollIntoView({behavior:reduce?'auto':'smooth'})})}
@@ -4802,7 +4865,7 @@ if(TGM){const html=document.documentElement;html.classList.add('static'); // PRO
    Синхронизация: при запуске, при возвращении в приложение, через 2,5 с после правки, при сворачивании и когда
    возвращается связь. Полученный прогресс применяется без перезагрузки и замены открытого поля ответа. */
 const SYNC=(function(){
- const SKIP=['ars-sync-t','ars-sync-m','ars-sync-c','ars-sync-dev','ars-sync-slot','ars-install-hide','ars-drafts','ars-draft-view','ars-wallet-notices','ars-discovery-local','ars-history-local'];
+ const SKIP=['ars-sync-t','ars-sync-m','ars-sync-c','ars-sync-dev','ars-sync-slot','ars-install-hide','ars-drafts','ars-draft-view','ars-wallet-notices','ars-discovery-local','ars-history-local','ars-hard-local'];
  const own=k=>!!k&&k.startsWith('ars-')&&!SKIP.includes(k);
  const P=v=>{try{return JSON.parse(v)}catch(e){return undefined}};
  const isO=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
@@ -5481,22 +5544,218 @@ C.push(
  ['Степени',T`$a^m a^n$ при $a>0$`,T`$a^{m+n}$`],
  ['Степени',T`$(a^m)^n$ при $a>0$`,T`$a^{mn}$`]
 );
-$('cTotal').textContent=C.length;
-let known=store.get('ars-known',[])||[];let queue;
-function rebuild(){queue=C.map((_,i)=>i).filter(i=>!known.includes(i));for(let i=queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]]}showCard()}
-function showCard(){const was=$('flip').classList.contains('on');$('flip').classList.remove('on');$('cDone').textContent=known.length;$('cBar').style.width=Math.round(known.length/C.length*100)+'%';
- if(!queue.length){
-  queue=C.map((_,i)=>i);
-  for(let i=queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]]}
-  if(queue[0]===showCard.last)queue.push(queue.shift());
+// Append only. Existing 0–126 are saved on pupils' devices.
+const formulaTopics={
+ 'Тригонометрия':[1,6,7,13,17], 'Производная':[8,12], 'Степени':[6,7,13,15],
+ 'Логарифмы':[6,7,13,15], 'Квадраты':[7], 'Стереометрия':[3,14],
+ 'Планиметрия':[1,17], 'Алгебра':[6,7,13,15,18], 'Вероятность':[4,5],
+ 'Прогрессии':[16,19]
+};
+function addFormulas(topic,nums,items){
+ for(const [front,back,targets] of items)C.push([topic,front,back,targets||nums]);
+}
+addFormulas('Векторы',[2],[
+ ['Вектор из A в B',T`$(x_B-x_A;\,y_B-y_A)$`],
+ ['Длина вектора (x; y)',T`$\sqrt{x^2+y^2}$`],
+ ['Скалярное произведение в координатах',T`$x_1x_2+y_1y_2$`],
+ ['Скалярное произведение через угол',T`$|\vec a|\,|\vec b|\cos\alpha$`],
+ ['Признак перпендикулярности ненулевых векторов',T`$\vec a\cdot\vec b=0$`],
+ ['Условие коллинеарности на плоскости',T`$x_1y_2=x_2y_1$`]
+]);
+addFormulas('Вероятность',[4,5],[
+ ['Вероятность события при m благоприятных исходах из n равновозможных',T`$P=\frac mn$`],
+ ['Сумма вероятностей всех исходов конечного опыта','1'],
+ ['Вероятность хотя бы одного успеха за n независимых попыток с вероятностью p',T`$1-(1-p)^n$`,[5]],
+ ['Вероятность объединения событий A и B',T`$P(A)+P(B)-P(A\cap B)$`,[5]],
+ ['Вероятность двух несовместных событий одновременно','0'],
+ ['Два броска честной монеты. Вероятность ровно одного орла',T`$\frac12$`]
+]);
+addFormulas('Прикладные формулы',[9],[
+ ['Вырази время из s = vt при v > 0',T`$t=s/v$`],
+ ['Вырази R из U = IR при I ≠ 0',T`$R=U/I$`],
+ ['Кинетическая энергия тела',T`$E_k=mv^2/2$`],
+ ['Вырази скорость через кинетическую энергию и массу',T`$v=\sqrt{2E_k/m}$`],
+ ['Вырази плотность через массу и объём',T`$\rho=m/V$`],
+ ['Переведи скорость из км/ч в м/с','Раздели на 3,6']
+]);
+addFormulas('Движение и работа',[10],[
+ ['Средняя скорость за всю поездку','Весь путь разделить на всё время'],
+ ['Скорость по течению при собственной скорости v и скорости течения u',T`$v+u$`],
+ ['Скорость против течения при v > u',T`$v-u$`],
+ ['Производительность, если вся работа занимает t часов',T`$1/t$ работы в час`],
+ ['Время совместной работы, если по отдельности нужно a и b часов',T`$\frac{ab}{a+b}$ ч`],
+ ['Средняя скорость на двух равных отрезках пути со скоростями u и v',T`$\frac{2uv}{u+v}$`]
+]);
+addFormulas('Графики функций',[11],[
+ ['Наклон прямой через две точки с разными абсциссами',T`$k=\frac{y_2-y_1}{x_2-x_1}$`,[8,11]],
+ ['Где прямая y = kx + b пересекает ось Oy?',T`$(0;b)$`],
+ ['Абсцисса вершины параболы y = ax² + bx + c',T`$x_0=-\frac b{2a}$`,[11,12,18]],
+ ['Как сдвинется график y = f(x − 3)?','На 3 вправо'],
+ ['Как сдвинется график y = f(x) + 2?','На 2 вверх'],
+ ['Когда ветви параболы направлены вниз?',T`$a\lt 0$`,[11,12,18]],
+ ['Касательная к графику в точке с абсциссой a',T`$y=f(a)+f'(a)(x-a)$`,[8,11,12]]
+]);
+addFormulas('Проценты и кредиты',[10,16],[
+ ['Множитель при увеличении на p процентов',T`$1+\frac{p}{100}$`],
+ ['Множитель при снижении на p процентов',T`$1-\frac{p}{100}$`],
+ ['Вклад S через n лет с ежегодной капитализацией под p процентов',T`$S(1+p/100)^n$`,[16]],
+ ['Остаток долга S после начисления p процентов и взноса A',T`$S(1+p/100)-A$`,[16]],
+ ['Переплата по кредиту без комиссий','Сумма платежей минус сумма кредита',[16]],
+ ['Основной долг S уменьшается равномерно за n платежей. На сколько за один платёж?',T`$S/n$`,[16]]
+]);
+addFormulas('Неравенства',[15],[
+ ['При делении неравенства на отрицательное число…','Знак меняется на противоположный'],
+ ['Когда логарифмическая функция убывает?',T`$0\lt a\lt 1$`],
+ ['При каких основаниях показательная функция возрастает?',T`$a>1$`],
+ ['Что происходит со знаком произведения при переходе через корень чётной кратности?','Знак сохраняется'],
+ ['Реши |x| < a при a > 0',T`$-a\lt x\lt a$`,[15,18]]
+]);
+addFormulas('Параметры',[18],[
+ ['При каком дискриминанте квадратное уравнение имеет один корень?',T`$D=0$`],
+ ['Когда ax = b имеет бесконечно много решений?',T`$a=b=0$`],
+ ['Когда ax = b не имеет решений?',T`$a=0,\ b\ne0$`],
+ ['Число решений |x| = a при a > 0','Два'],
+ ['Сколько корней уравнения f(x) = a видно на графике?','Столько, сколько пересечений с прямой y = a']
+]);
+addFormulas('Теория чисел',[19],[
+ ['Двузначное число с цифрами a и b',T`$10a+b$`],
+ ['Общий вид нечётного числа',T`$2k+1,\ k\in\mathbb Z$`],
+ ['Признак делимости на 9','Сумма цифр делится на 9'],
+ ['Возможные остатки квадрата целого числа при делении на 4','0 или 1'],
+ ['Число при делении на 7 даёт остаток 3. Как его записать?',T`$7k+3,\ k\in\mathbb Z$`],
+ ['Произведение НОД и НОК натуральных чисел a и b',T`$ab$`]
+]);
+addFormulas('Планиметрия',[1,17],[
+ ['Теорема синусов через радиус описанной окружности',T`$\frac a{\sin A}=2R$`],
+ ['Теорема косинусов для стороны c',T`$c^2=a^2+b^2-2ab\cos C$`],
+ ['Площадь треугольника через две стороны и угол между ними',T`$\frac12 ab\sin C$`],
+ ['Площадь треугольника через полупериметр p и радиус вписанной окружности r',T`$S=pr$`]
+]);
+addFormulas('Стереометрия',[3,14],[
+ ['Пространственная диагональ куба со стороной a',T`$a\sqrt3$`],
+ ['Диагональ прямоугольного параллелепипеда',T`$\sqrt{a^2+b^2+c^2}$`],
+ ['Объём призмы через площадь основания S и высоту h',T`$V=Sh$`],
+ ['Угол между прямой и плоскостью для наклонной','Угол между наклонной и её проекцией на плоскость',[14]]
+]);
+// Specific exceptions for the original stable deck.
+for(const i of [4,5,6])C[i][3]=[6,7,13];
+for(const i of [15,16])C[i][3]=[14];
+for(const i of [11,12])C[i][3]=[7];
+for(let i=33;i<77;i++)if(C[i][0]==='Логарифмы')C[i][3]=[6,7];
+addFormulas('Производная',[8,12],[
+ ['Внутри интервала производная положительна. Как ведёт себя функция?','Возрастает'],
+ ['Знак производной меняется с плюса на минус. Что в этой точке непрерывной функции?','Локальный максимум'],
+ ['Знак производной меняется с минуса на плюс. Что в этой точке непрерывной функции?','Локальный минимум'],
+ ['Где искать наибольшее значение непрерывной функции на отрезке?','На концах и во внутренних критических точках',[12]],
+ ['Геометрический смысл производной в точке','Угловой коэффициент касательной',[8]]
+]);
+addFormulas('Алгебра',[6,13],[
+ ['Когда квадратный корень определён в действительных числах?','Подкоренное выражение неотрицательно'],
+ ['Что проверить перед сокращением дроби?','Знаменатель не равен нулю',[6,7,13,15]],
+ ['Когда логарифм определён?',T`$x>0,\ a>0,\ a\ne1$ для $\log_a x$`,[6,7,13,15]],
+ ['Какие корни могут появиться при возведении уравнения в квадрат?','Посторонние. Нужна проверка.']
+]);
+const cardTargets=id=>C[id][3]||formulaTopics[C[id][0]];
+let known=store.get('ars-known',[])||[];
+const flash=(()=>{
+ const ids=C.map((_,i)=>i),modes=['all','topic','number','hard'];
+ const select=$('cFilter'),face=$('flip'),flags=new Set(store.get('ars-hard-local',[])||[]);
+ const topics=[...new Set(C.map(c=>c[0]))].sort((a,b)=>a.localeCompare(b,'ru'));
+ const numbers=Object.keys(TOP).map(Number);
+ let mode='all',pool=[],queue=[],last=-1,timer,round=1;
+ const picked={topic:topics[0],number:1};
+ function shuffle(list){
+  for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}
+  if(list.length>1&&list[0]===last)list.push(list.shift());
+  return list;
  }
- showCard.last=queue[0];
-  $('cKnow').disabled=false;$('cAgain').disabled=false;const c=C[queue[0]];clearTimeout(showCard.timer);showCard.timer=setTimeout(()=>{$('cTopic').textContent=c[0];$('cFront').innerHTML=c[1];$('cBack').innerHTML=c[2];tex($('flip'))},was?220:0)}
-const flip=()=>$('flip').classList.toggle('on');$('flip').onclick=flip;$('flip').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};
-$('cKnow').onclick=()=>{const id=queue.shift();if(!known.includes(id))known.push(id);store.set('ars-known',known);sync();showCard()};
-$('cAgain').onclick=()=>{queue.push(queue.shift());showCard()};
-$('cReset').onclick=()=>{known=[];store.set('ars-known',known);sync();rebuild()};
-rebuild();
+ function filter(){
+  return ids.filter(id=>mode==='all'||(mode==='topic'?C[id][0]===picked.topic:mode==='number'?cardTargets(id).includes(picked.number):flags.has(id)));
+ }
+ function reset(){
+  pool=filter();round=1;
+  queue=shuffle(pool.filter(id=>!known.includes(id)));
+  if(!queue.length)queue=shuffle([...pool]);
+  show();
+ }
+ function choose(key){
+  mode=key;
+  for(const name of modes)$('cm-'+name).setAttribute('aria-pressed',String(name===mode));
+  select.hidden=key!=='topic'&&key!=='number';
+  $('cPractice').hidden=key!=='number';
+  if(!select.hidden){
+   const topic=key==='topic';
+   select.setAttribute('aria-label',topic?'Тема карточек':'Номер задания ЕГЭ');
+   const compact={5:'Вероятность (сложная)',12:'Максимум и минимум',16:'Экономика'};
+   select.replaceChildren(...(topic?topics:numbers).map(x=>new Option(topic?x:'№'+x+' · '+(compact[x]||TOP[x]),String(x))));
+   select.value=String(picked[key]);
+   $('cPractice').textContent='К задачам №'+picked.number+' →';
+  }
+  reset();
+ }
+ function side(back){
+  face.classList.toggle('on',back);
+  face.setAttribute('aria-pressed',String(back));face.setAttribute('aria-describedby',back?'cBack':'cFront');
+  $('cQuestion').setAttribute('aria-hidden',String(back));$('cAnswer').setAttribute('aria-hidden',String(!back));
+ }
+ function show(){
+  clearTimeout(timer);
+  const was=face.classList.contains('on');
+  side(false);
+  $('hardCount').textContent=flags.size||'';
+  const empty=!pool.length;
+  $('cEmpty').hidden=!empty;$('cStudy').hidden=empty;
+  if(empty){last=-1;return}
+  if(!queue.length){round++;queue=shuffle([...pool])}
+  last=queue[0];
+  const count=pool.filter(id=>known.includes(id)).length;
+  $('cReset').hidden=count===0;
+  $('cDone').textContent=count;$('cTotal').textContent=pool.length;
+  $('cBar').style.width=Math.round(count/pool.length*100)+'%';
+  $('cRound').textContent='Круг '+round;
+  $('cKnow').disabled=$('cAgain').disabled=false;
+  const [topic,q,a]=C[last];
+  face.setAttribute('aria-busy','true');
+  timer=setTimeout(()=>{
+   $('cTopic').textContent=topic;
+   window.MathJax?.typesetClear?.([face]);
+   $('cFront').innerHTML=q;$('cBack').innerHTML=a;
+   $('cNums').textContent='№ '+cardTargets(last).join(' · ');
+   tex(face);face.setAttribute('aria-busy','false');
+  },was&&!reduce?170:0);
+ }
+ function rate(ok){
+  if(last<0||face.getAttribute('aria-busy')==='true')return;
+  const id=queue.shift();
+  if(ok){flags.delete(id);if(!known.includes(id))known.push(id)}
+  else{flags.add(id);known=known.filter(n=>n!==id)}
+  store.set('ars-hard-local',[...flags]);store.set('ars-known',known);sync();
+  if(mode==='hard')pool=filter();
+  if(!ok&&pool.length>1&&!queue.length)queue=shuffle(pool.filter(n=>n!==id));
+  if(!ok)queue.splice(Math.min(4,queue.length),0,id);
+  show();
+ }
+ for(const name of modes)$('cm-'+name).onclick=()=>{if(mode!==name)choose(name)};
+ select.onchange=()=>{picked[mode]=mode==='number'?+select.value:select.value;reset();$('cPractice').textContent='К задачам №'+picked.number+' →'};
+ face.onclick=()=>side(!face.classList.contains('on'));
+ face.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();face.onclick()}};
+ $('cKnow').onclick=()=>rate(true);$('cAgain').onclick=()=>rate(false);
+ $('cAllBack').onclick=()=>choose('all');
+ $('cPractice').onclick=()=>{if(!BANK)return;setTab('num');if(cur.n!==picked.number)openNum(picked.number,0);$('numHead').scrollIntoView({block:'start'})};
+ $('cReset').onclick=async()=>{
+  if(await arsConfirm('Снять отметки «Знаю» в этой подборке?','Снять отметки')){
+   known=known.filter(id=>!pool.includes(id));store.set('ars-known',known);sync();reset();
+  }
+ };
+ choose('all');
+ function forNumber(n){
+  picked.number=n;choose('number');
+  $('cards').scrollIntoView({block:'start'});
+ }
+ return {reset,forNumber};
+})();
+function rebuild(){flash.reset()}
+
 
 /* =================== АККАУНТ, ЛИМИТЫ, ОПЛАТА =================== */
 let ME=null,CONF={freePerDay:15,mentorFree:5,mentorPro:100,photoFree:1,photoPro:15,plans:{month:{price:290},season:{price:690}}},ONLINE=false,syncTimer=null;

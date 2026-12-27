@@ -696,21 +696,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <div class="wrap adslot" hidden><div class="adlbl"><span>Реклама</span><a href="#price">Убрать рекламу — PRO</a></div><div class="adin"></div></div>
 <section id="cards" class="band"><div class="wrap">
-  <div class="eyebrow">Карточки</div>
-  <h2 style="margin-top:8px">Формулы без лимита</h2>
-  <div class="deck">
-    <div>
-      <div class="flip" id="flip" tabindex="0" role="button" aria-label="Перевернуть карточку">
-        <div class="in"><div class="f"><small id="cTopic"></small><div id="cFront"></div></div><div class="b"><small>ответ</small><div id="cBack"></div></div></div>
-      </div>
-      <div class="decktools"><button class="btn sm ghost" id="cAgain" type="button">Повторить ещё</button><button class="btn sm" id="cKnow" type="button">Знаю</button></div>
-    </div>
-    <div>
-      <p style="margin:0;color:var(--muted)">Нажми на карточку, чтобы перевернуть. Сначала идут новые вопросы. Когда выучишь все формулы, начнётся новый круг в случайном порядке.</p>
-      <div class="progress"><i id="cBar" style="width:0"></i></div>
-      <p style="margin:8px 0 0;font-size:.9rem;color:var(--muted)">Выучено: <b id="cDone" style="color:var(--ink)">0</b> из <b id="cTotal" style="color:var(--ink)">0</b> · <button class="linkbtn" id="cReset" type="button">начать заново</button></p>
-    </div>
+ <h2>Повтори формулы</h2>
+ <div class="recall-mode" role="group" aria-label="Подборка карточек">
+  <button type="button" id="cm-all">Все</button>
+  <button type="button" id="cm-topic">По теме</button>
+  <button type="button" id="cm-number">По номеру</button>
+  <button type="button" id="cm-hard">Сложные <span id="hardCount"></span></button>
+ </div>
+ <select id="cFilter" aria-label="Подборка" hidden></select>
+ <div id="cEmpty" hidden><h3>Сложных пока нет</h3><p>Нажми «Повторить» под карточкой, и она появится здесь. Когда вспомнишь ответ, нажми «Знаю».</p><button id="cAllBack" type="button" class="btn red">Ко всем формулам</button></div>
+ <div id="cStudy">
+  <div class="recall-meta"><span id="cRound"></span><span>Знаю <b id="cDone">0</b> из <b id="cTotal">0</b></span></div>
+  <div class="progress"><i id="cBar"></i></div>
+  <div class="flip" id="flip" tabindex="0" role="button" aria-label="Перевернуть карточку" aria-describedby="cFront cBack">
+   <div class="in">
+    <div class="f" id="cQuestion"><small id="cTopic"></small><div id="cFront"></div><span class="recall-hint">Показать ответ ↻</span></div>
+    <div class="b" id="cAnswer"><small>Ответ</small><div id="cBack"></div><span class="recall-hint" id="cNums"></span></div>
+   </div>
   </div>
+  <div class="decktools"><button class="btn ghost" id="cAgain" type="button">↺ Повторить</button><button class="btn red" id="cKnow" type="button">✓ Знаю</button></div>
+  <div class="recall-links"><button class="linkbtn" id="cReset" type="button">Сбросить отметки</button><button class="linkbtn" id="cPractice" type="button" hidden></button></div>
+ </div>
 </div></section>
 
 <section id="formulas"><div class="wrap">
@@ -1065,22 +1071,7 @@ C.push(
  ['Степени',T`$a^m a^n$ при $a>0$`,T`$a^{m+n}$`],
  ['Степени',T`$(a^m)^n$ при $a>0$`,T`$a^{mn}$`]
 );
-$('cTotal').textContent=C.length;
-let known=store.get('ars-known',[])||[];let queue;
-function rebuild(){queue=C.map((_,i)=>i).filter(i=>!known.includes(i));for(let i=queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]]}showCard()}
-function showCard(){const was=$('flip').classList.contains('on');$('flip').classList.remove('on');$('cDone').textContent=known.length;$('cBar').style.width=Math.round(known.length/C.length*100)+'%';
- if(!queue.length){
-  queue=C.map((_,i)=>i);
-  for(let i=queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]]}
-  if(queue[0]===showCard.last)queue.push(queue.shift());
- }
- showCard.last=queue[0];
-  $('cKnow').disabled=false;$('cAgain').disabled=false;const c=C[queue[0]];clearTimeout(showCard.timer);showCard.timer=setTimeout(()=>{$('cTopic').textContent=c[0];$('cFront').innerHTML=c[1];$('cBack').innerHTML=c[2];tex($('flip'))},was?220:0)}
-const flip=()=>$('flip').classList.toggle('on');$('flip').onclick=flip;$('flip').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};
-$('cKnow').onclick=()=>{const id=queue.shift();if(!known.includes(id))known.push(id);store.set('ars-known',known);sync();showCard()};
-$('cAgain').onclick=()=>{queue.push(queue.shift());showCard()};
-$('cReset').onclick=()=>{known=[];store.set('ars-known',known);sync();rebuild()};
-rebuild();
+%%RECALL%%
 
 /* =================== АККАУНТ, ЛИМИТЫ, ОПЛАТА =================== */
 let ME=null,CONF={freePerDay:15,mentorFree:5,mentorPro:100,photoFree:1,photoPro:15,plans:{month:{price:290},season:{price:690}}},ONLINE=false,syncTimer=null;
