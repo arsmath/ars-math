@@ -24,7 +24,7 @@ const atelier=(()=>{
  ['Решить √(x + 2) = x',['После возведения в квадрат x² − x − 2 = 0.','Кандидаты равны 2 и −1.','Оба корня подходят.'],2,'Корень неотрицателен. Проверка оставляет только x = 2.']];
  function mount(host){
   const block=document.createElement('section');block.className='atelier';
-  block.innerHTML='<div class="studio-tabs"><button type="button" data-mode="draw">Живой чертёж</button><button type="button" data-mode="judge">Экзаменатор</button></div><div class="workshop"></div>';
+  block.innerHTML='<div class="studio-tabs"><button type="button" data-mode="draw">Живой чертёж</button><button type="button" data-mode="judge">Экзаменатор</button><button type="button" data-mode="cube">Сечения куба</button><button type="button" data-mode="detect">Детектив</button></div><div class="workshop"></div>';
   host.prepend(block);
   const panel=block.lastChild;
   function draw(n){
@@ -60,7 +60,8 @@ const atelier=(()=>{
   modes.forEach(b=>b.onclick=()=>{
    if(panel.childElementCount&&b.getAttribute('aria-pressed')==='true')return;
    modes.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-   if(b.dataset.mode==='draw')draw(0);else judge(0,0);
+   panel.oninput=null;
+   if(b.dataset.mode==='cube')practice.cube(panel);else if(b.dataset.mode==='detect')practice.detective(panel);else if(b.dataset.mode==='draw')draw(0);else judge(0,0);
   });
   modes[0].click();
  }

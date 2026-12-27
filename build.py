@@ -6,16 +6,13 @@ from urllib.parse import quote
 D = os.path.dirname(os.path.abspath(__file__))
 subprocess.run([sys.executable, os.path.join(D, 'bank', 'build_bank.py')], check=True)
 page = open(os.path.join(D, 'src', 'page.html'), encoding='utf-8').read()
-with open(os.path.join(D, 'assets', 'poses.svg'), encoding='utf-8') as sheet:
-    parts = sheet.read().split('<defs>', 1)[1].split('</defs>', 1)[0]
-page = page.replace('%%RAY_PARTS%%', parts)
 gens = open(os.path.join(D, 'src', 'gens.js'), encoding='utf-8').read()
 gens += '\n' + open(os.path.join(D, 'src', 'gens8.js'), encoding='utf-8').read()
 gens += '\n' + open(os.path.join(D, 'src', 'figlib.js'), encoding='utf-8').read()
 gens += '\n' + open(os.path.join(D, 'src', 'gens2.js'), encoding='utf-8').read()
 icons = json.load(open(os.path.join(D, 'assets', 'icons.json'), encoding='utf-8'))
 trainer = open(os.path.join(D, 'src', 'vendor', 'motion-12.23.26.js'), encoding='utf-8').read() + ';\n' + 'const ARS_ICONS=' + json.dumps(icons, ensure_ascii=False) + ';\n'
-trainer += '\n'.join(open(os.path.join(D, 'src', f), encoding='utf-8').read() for f in ('icons.js', 'solutions.js', 'discovery-data.js', 'discovery-core.js', 'state.js', 'dialogs.js', 'drafts.js', 'error-coach.js', 'cube-view.js', 'atelier.js', 'trainer.js', 'hints.js', 'extras.js', 'srs.js', 'steps.js', 'discovery.js', 'labs.js', 'viral.js', 'tg.js', 'theory.js', 'game.js', 'author.js', 'pages.js', 'studio.js', 'world-loader.js', 'hero-graph.js', 'crystal.js'))
+trainer += '\n'.join(open(os.path.join(D, 'src', f), encoding='utf-8').read() for f in ('icons.js', 'solutions.js', 'discovery-data.js', 'discovery-core.js', 'state.js', 'dialogs.js', 'drafts.js', 'error-coach.js', 'cube-view.js', 'practice.js', 'atelier.js', 'trainer.js', 'hints.js', 'extras.js', 'srs.js', 'steps.js', 'discovery.js', 'labs.js', 'viral.js', 'tg.js', 'theory.js', 'game.js', 'author.js', 'pages.js', 'studio.js', 'world-loader.js', 'hero-graph.js', 'crystal.js', 'signet.js'))
 # конспекты PDF (собираются отдельно: node theory/make.js)
 _tf = os.path.join(D, 'public', 'theory', 'index.json')
 THEORY = json.load(open(_tf, encoding='utf-8')) if os.path.exists(_tf) else []

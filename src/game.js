@@ -26,14 +26,7 @@ const SHOP=[ // [id, эмодзи, название, описание, цена]
  ['freeze','❄️','Заморозка серии','Пропустил день — серия задачи дня не сгорит. Срабатывает сама.',60],
  ['life','❤️','Доп. жизнь','Следующий марафон начнёшь с 4 жизнями вместо 3.',25],
  ['time','⏱️','+30 секунд к блицу','Следующий блиц будет длиться 2:30.',20],
- ['skin_sun','🌅','Карточки «Закат»','Тёплые цвета для карточек в сторис.',120],
- ['skin_neon','💚','Карточки «Неон»','Зелёный неон для карточек в сторис.',120],
- ['skin_gold','👑','Карточки «Золото»','Золотые карточки для тех, кто дошёл до 5 уровня.',250]];
-const SKINS={def:['#0b1020','124,92,255','0,194,255','#7c5cff','#00c2ff','#9b85ff','#22d3ff'],
- sun:['#1a0b14','255,94,98','255,170,60','#ff5e62','#ffaa3c','#ff8a7a','#ffc46b'],
- neon:['#06140f','0,230,140','160,255,60','#00e68c','#a0ff3c','#3dffb0','#c8ff6b'],
- gold:['#141008','255,196,60','255,140,0','#ffc43c','#ff8c00','#ffd977','#ffb347']};
-const cardSkin=()=>SKINS[(TGM&&(store.get('ars-game',{})||{}).skin)||'def']||SKINS.def;
+ ['hour','60′','Час практики','Весь банк, пробники и аналоги на 60 минут.',55]];
 let GS=null,gPrevious=null;
 const gameStamp=()=>{try{const m=JSON.parse(localStorage.getItem('ars-sync-m')||'{}');return m['ars-game']??(localStorage.getItem('ars-game')?1:-1)}catch(e){return 1}};
 function gLoad(){GS=store.get('ars-game',null);const fresh=!GS;
@@ -83,10 +76,6 @@ function gFreeze(){const st=store.get('ars-daily',{})||{};if(!st.last||!(st.stre
  const y=new Date();y.setDate(y.getDate()-1);const today=dayStr(),yd=dayStr(y);if(st.last===today||st.last===yd)return;
  const miss=Math.round((new Date(yd)-new Date(st.last))/864e5);if(miss<1||miss>GS.items.freeze)return;
  const r=ARS_STATE.wallet.use(GS,'freeze',miss,'freeze:'+st.last+':'+yd);if(!r.ok)return;GS=r.game;st.last=yd;store.set('ars-daily',st);gSave();setTimeout(()=>toast(`❄️ Заморозка спасла серию ${st.streak} ${plural(st.streak,'день','дня','дней')}!`),1500)}
-/* поделиться ссылкой: в Телеграме — выбор чата, иначе — системное меню или копирование */
-async function gShare(text,url){if(TGW){TGW.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(text));return}
- if(navigator.share){try{await navigator.share({text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
- try{await navigator.clipboard.writeText(text+' '+url);toast('Ссылка скопирована — отправь её другу')}catch(e){arsCopyFallback('Скопируй и отправь другу',text+' '+url)}}
 function gOpen(u){if(TGW)TGW.openTelegramLink(u);else window.open(u,'_blank','noopener')}
 const authorUrl=t=>'https://t.me/'+GAME_CFG.author+(t?'?text='+encodeURIComponent(t):'');
 /* реклама автора */
@@ -116,15 +105,18 @@ function renderGame(){const box=$('gameHub');if(!box||!GS)return;const D=gDay(),
   return`<div class="gq${q.c?' got':''}"><div class="gq-t"><b>${P[1].replace('{n}',q.n)}</b><span>${q.c?'получено':`${Math.min(q.p,goal)} / ${goal}`}</span></div><div class="gbar"><i style="width:${Math.min(100,Math.round(q.p/goal*100))}%"></i></div>
    ${q.c?'<span class="gq-r">✓</span>':done?`<button class="btn sm red" type="button" data-q="${i}">${arsikAmount(P[3],'+')}</button>`:`<span class="gq-r">${arsikAmount(P[3],'+')}</span>`}</div>`}).join('');
  const allDone=D.q.every(q=>q.c);
+ const unlocked=Object.keys(GS.items).filter(k=>k.startsWith('topic_')&&GS.items[k]>0).map(k=>+k.slice(6));
+ const topics=Array.from({length:19},(_,i)=>i+1).filter(n=>!unlocked.includes(n));
+ const special=topics.length?'<div class="topic-buy"><b>Открыть номер навсегда</b><p>Все задачи выбранного номера в тренажёре</p><select aria-label="Выбери номер для открытия">'+topics.map(n=>'<option value="'+n+'">№'+n+' · '+esc(TOP[n])+'</option>').join('')+'</select><button class="btn red" data-buy="topic">Открыть за '+arsikAmount(220)+'</button></div>':'Все номера открыты';
  const shop=SHOP.map(([id,e,name,desc,cost])=>{if(id.startsWith('pro')&&(GS.proUntil||0)>Date.now())desc+=` Сейчас активно до ${new Date(GS.proUntil).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}.`;
-  if(id==='var'&&typeof BANK!=='undefined'&&BANK&&!BANK.variants.some(v=>!varOpen(v)))desc='Все пробники уже открыты.';const skin=id.startsWith('skin_'),sk=id.slice(5),own=skin&&GS.skins.includes(sk),on=skin&&GS.skin===sk,cnt=!skin&&GS.items[id]||0,lock=id==='skin_gold'&&lv<5&&!own;
-  return`<div class="gitem"><div class="gi-e">${e}</div><div class="gi-t"><b>${name}${cnt?` <em>×${cnt}</em>`:''}</b><span>${desc}</span></div>${own?`<button class="btn sm ${on?'':'ghost'}" type="button" data-skin="${on?'def':sk}">${on?'Снять':'Надеть'}</button>`:`<button class="btn sm${GS.bal>=cost&&!lock?' red':' ghost'}" type="button" data-buy="${id}" ${lock?'disabled':''}>${lock?'с 5 ур.':arsikAmount(cost)}</button>`}</div>`}).join('');
+  if(id==='var'&&typeof BANK!=='undefined'&&BANK&&!BANK.variants.some(v=>!varOpen(v)))desc='Все пробники уже открыты.';const cnt=GS.items[id]||0;
+  return `<div class="gitem"><div class="gi-t"><b>${name}${cnt?' ×'+cnt:''}</b><span>${desc}</span></div><button class="btn sm ghost" type="button" data-buy="${id}">${arsikAmount(cost)}</button></div>`}).join('');
  box.innerHTML=`<div class="ghead"><div class="glv"><div class="glv-n">${lv}</div><div><div class="eyebrow">Уровень ${lv}</div><b>${GLVL[Math.min(lv-1,GLVL.length-1)]}</b><div class="gbar xp"><i style="width:${pct}%"></i></div><small>${GS.xp-a} / ${b-a} опыта до ${lv+1} уровня</small></div></div>
   <div class="gbal" aria-label="${arsiks(GS.bal)}">${arsCoin()}<b>${GS.bal}</b><small>Арсики на счету</small></div></div>
  <div class="ggrid">
-  <div class="pcard"><h3>Задания на сегодня</h3><p class="muted">Каждый день новые. Выполни все три — откроешь сундук.</p>${qs}
-   <div class="gchest${allDone?' open':''}">${D.chest?'🎁 Сундук открыт — приходи завтра за новыми заданиями':allDone?`<button class="btn red" type="button" id="gChest">🎁 Открыть сундук · ${arsikAmount(R.chest,'+')}</button>`:'🔒 Сундук: выполни все 3 задания'}</div></div>
-  <div class="pcard"><h3>Магазин</h3><p class="muted">Открывай PRO, пробники и бонусы за заработанные монеты.</p><div class="gshop">${shop}</div></div>
+  <div class="pcard"><h3>Задания на сегодня</h3><p class="muted">Каждый день новые. Выполни все три — получишь бонус.</p>${qs}
+   <div class="gchest${allDone?' open':''}">${D.chest?'🎁 Бонус получен':allDone?`<button class="btn red" type="button" id="gChest">Забрать бонус · ${arsikAmount(R.chest,'+')}</button>`:'Бонус за все три задания'}</div></div>
+  <div class="pcard"><h3>Магазин</h3><p class="muted">Выбери, на что потратить монеты.</p>${special}<div class="gshop">${shop}</div></div>
   <div class="pcard"><h3>Позови друзей — получи бонус</h3><p class="muted">Отправь другу ссылку. Он получит <b>${arsikAmount(R.invited,'+')}</b>, а тебе бот пришлёт <b>${arsikAmount(R.inviter,'+')}</b>, как только друг зайдёт.</p>
    <div class="gref"><div><b>${GS.refs.length}</b><span>${GS.refs.length?plural(GS.refs.length,'друг пришёл','друга пришли','друзей пришли'):'друзей пока нет'}</span></div><button class="btn red" type="button" id="gInv">Пригласить друга</button></div>
    ${GS.inv?'<div class="gthx"><span>🎁 Ты пришёл по приглашению друга: бонус '+arsikAmount(R.invited,'+')+' уже у тебя.</span></div>':''}</div>
@@ -132,18 +124,24 @@ function renderGame(){const box=$('gameHub');if(!box||!GS)return;const D=gDay(),
  </div><div id="achBoxG"></div>${typeof CLOUD!=='undefined'&&CLOUD?'<p class="gsync">☁️ Прогресс и баланс сохраняются в твоём Telegram: открой бота на телефоне, планшете или компьютере, и всё будет на месте.</p>':'<p class="gsync">💡 Открывай тренажёр через Telegram-бота: тогда прогресс и баланс сохранятся на всех твоих устройствах.</p>'}${authorAd()}`;
  if(typeof renderAch==='function')renderAch();
  box.querySelectorAll('[data-q]').forEach(btn=>btn.onclick=()=>{const q=GS.day.q[+btn.dataset.q];if(q.c)return;q.c=1;const date=GS.day.d;gSave();gAdd(QPOOL.find(x=>x[0]===q.id)[3],'задание выполнено',false,{once:'quest:'+date+':'+q.id})});
- if($('gChest'))$('gChest').onclick=()=>{GS.day.chest=1;const date=GS.day.d;gSave();celebrate(160);gAdd(R.chest,'сундук открыт',false,{once:'chest:'+date})};
- $('gInv').onclick=async()=>{gameEv('invite');const l=await invLink();gShare('Готовлюсь к ЕГЭ по профильной математике в Arsinus: задачи, дуэли и 3D. Заходи — получишь бонус 🎁',l)};
+ if($('gChest'))$('gChest').onclick=()=>{GS.day.chest=1;const date=GS.day.d;gSave();celebrate(160);gAdd(R.chest,'бонус за задания',false,{once:'chest:'+date})};
+ $('gInv').onclick=async()=>{const l=await invLink();await shareCard({kind:'invite',kicker:'Приглашение',big:'Решаем вместе?',sub:'Задачи, пробники и дуэли по профильной математике. Бонус за старт — '+arsiks(R.invited)+'.',text:'Давай готовиться к ЕГЭ вместе в Arsinus',url:l,onShare:()=>gameEv('invite')};
  if($('gCh'))$('gCh').onclick=()=>{gOpen('https://t.me/'+GAME_CFG.channel);GS.ch=1;gSave();setTimeout(renderGame,600)};
  if($('gChOk'))$('gChOk').onclick=()=>{if(SUBGATE){SUBGATE.recheck();return}GS.ch=2;gSave();gAdd(R.channel,'подписка на канал',false,{once:'channel'})};
- box.querySelectorAll('[data-buy]').forEach(btn=>btn.onclick=()=>{const it=SHOP.find(x=>x[0]===btn.dataset.buy);gSave();
+ box.querySelectorAll('[data-buy]').forEach(btn=>btn.onclick=()=>{const num=Number(box.querySelector('.topic-buy select')?.value);
+  const it=btn.dataset.buy==='topic'?['topic_'+num,'','Номер '+num, '',220]:SHOP.find(x=>x[0]===btn.dataset.buy);gSave();
   if(GS.bal<it[4]){arsikToast(it[4]-GS.bal,'Не хватает ','. Решай задачи и выполняй задания!');return}
   const id=it[0],data={day:dayStr()};
   if(id==='var'){const v=typeof BANK!=='undefined'&&BANK&&BANK.variants.find(v=>!varOpen(v));if(!v){toast('Все пробники уже открыты');return}data.variant=v.id}
   const r=ARS_STATE.wallet.buy(GS,id,it[4],data);if(!r.ok){toast('Не получилось подтвердить покупку. Обнови прогресс и попробуй ещё раз.');return}
-  GS=r.game;gSave();chipUpd();toast(`${it[1]} Куплено: ${it[2]}`);renderGame();if(typeof renderExamTab==='function')renderExamTab();if(typeof renderNumPicker==='function')renderNumPicker()
+  GS=r.game;gSave();chipUpd();toast('Покупка · '+it[2]);renderGame();if(typeof renderExamTab==='function')renderExamTab();if(typeof renderNumPicker==='function')renderNumPicker()
  });
- box.querySelectorAll('[data-skin]').forEach(btn=>btn.onclick=()=>{GS.skin=btn.dataset.skin;gSave();renderGame();if(GS.skin!=='def')shareCard({kicker:'Новый стиль карточек',emoji:'🎨',big:'Ур. '+lv,sub:'Так теперь выглядят мои карточки в Arsinus',text:'Мой уровень в Arsinus — '+lv,url:gLink('i'+GS.id)})});
+ if(GS.skins.length){
+  const sel=document.createElement('select');sel.setAttribute('aria-label','Оформление результата');
+  for(const [key,name] of Object.entries({def:'Морской',sun:'Янтарный',neon:'Малахит',gold:'Золотой'}))if(key==='def'||GS.skins.includes(key))sel.add(new Option(name,key,false,GS.skin===key));
+  sel.onchange=()=>{GS.skin=sel.value;gSave()};
+  box.querySelector('.gshop').after('Оформление результата ',sel);
+ }
 
 
  bindAuthor(box)}

@@ -26,9 +26,10 @@ const ARS_STATE=(()=>{
   for(const [id,p]of Object.entries(w.ops).sort(([ia,a],[ib,b])=>(a.t-b.t)||(ia<ib?-1:ia>ib?1:0))){
    if(w.voids&&w.voids[id]){rejected.push(id);continue}
    if(p.kind==='buy'){
-    const duplicate=p.sku.startsWith('skin_')?out.skins.includes(p.sku.slice(5)):p.sku==='var'?out.vars.includes(p.variant):false;
+    const duplicate=p.sku.startsWith('skin_')?out.skins.includes(p.sku.slice(5)):p.sku==='var'?out.vars.includes(p.variant):p.sku.startsWith('topic_')&&out.items[p.sku]>0;
     if(duplicate||out.bal<number(p.cost)){rejected.push(id);continue}out.bal-=number(p.cost);
-    if(p.sku==='pro1'||p.sku==='pro7')out.proUntil=Math.max(out.proUntil,p.t)+(p.sku==='pro1'?1:7)*864e5;
+    if(p.sku==='hour')out.proUntil=Math.max(out.proUntil,p.t)+36e5;
+    else if(p.sku==='pro1'||p.sku==='pro7')out.proUntil=Math.max(out.proUntil,p.t)+(p.sku==='pro1'?1:7)*864e5;
     else if(p.sku==='var')out.vars.push(p.variant);
     else if(p.sku==='ana5'){if(!out.ana||out.ana.d<p.day)out.ana={d:p.day,n:5};else if(out.ana.d===p.day)out.ana.n+=5}
     else if(p.sku.startsWith('skin_'))out.skins.push(p.sku.slice(5));

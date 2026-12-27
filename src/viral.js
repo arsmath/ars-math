@@ -1,35 +1,57 @@
-/* =================== КАРТОЧКИ ДЛЯ СТОРИС =================== */
-/* Картинка 1080×1920 с результатом: ученик выкладывает её в сторис/ТикТок — и рекламирует сайт */
-function rrect(x,X,Y,W,H,R){x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath()}
 function wrapText(x,text,maxW){const out=[];String(text).split('\n').forEach(par=>{let line='';par.split(' ').forEach(w=>{const t=line?line+' '+w:w;if(x.measureText(t).width>maxW&&line){out.push(line);line=w}else line=t});out.push(line)});return out}
-const CARD_FONT='Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
-function cardBg(x,W,H){const S=cardSkin();x.fillStyle=S[0];x.fillRect(0,0,W,H);
- [[W*.15,H*.18,W*.75,`rgba(${S[1]},.55)`],[W*.95,H*.78,W*.8,`rgba(${S[2]},.32)`],[W*.1,H*.95,W*.5,`rgba(${S[1]},.25)`]].forEach(([cx,cy,r,c])=>{const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,c);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H)});
- const lg=x.createLinearGradient(80,100,176,196);lg.addColorStop(0,S[3]);lg.addColorStop(1,S[4]);x.fillStyle=lg;rrect(x,80,100,96,96,24);x.fill();
- x.fillStyle='#fff';x.font=`900 64px ${CARD_FONT}`;x.textAlign='center';x.textBaseline='middle';x.fillText('∑',128,150);
- x.textAlign='left';x.font=`800 60px ${CARD_FONT}`;x.fillText('Arsinus',200,152)}
-async function makeCard(o){const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
- try{await document.fonts.ready}catch(e){}
- cardBg(x,W,H);x.textAlign='center';x.textBaseline='alphabetic';
- x.fillStyle='#a2aac6';x.font=`700 40px ${CARD_FONT}`;x.fillText(String(o.kicker||'').toUpperCase(),W/2,520);
- if(o.emoji){x.font=`170px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;x.fillText(o.emoji,W/2,760)}
- let fs=280;x.font=`900 ${fs}px ${CARD_FONT}`;while(x.measureText(o.big).width>960&&fs>80){fs-=10;x.font=`900 ${fs}px ${CARD_FONT}`}
- const g=x.createLinearGradient(W/2-400,0,W/2+400,0);{const S=cardSkin();g.addColorStop(0,S[5]);g.addColorStop(1,S[6])}x.fillStyle=g;x.fillText(o.big,W/2,1060);
- x.fillStyle='#e8ebf7';x.font=`600 54px ${CARD_FONT}`;wrapText(x,o.sub||'',900).slice(0,5).forEach((l,i)=>x.fillText(l,W/2,1200+i*72));
- x.fillStyle='rgba(255,255,255,.07)';rrect(x,80,1560,W-160,250,36);x.fill();x.strokeStyle='rgba(255,255,255,.14)';x.lineWidth=2;x.stroke();
- x.fillStyle='#fff';x.font=`800 54px ${CARD_FONT}`;x.fillText(o.cta||'А ты сможешь лучше?',W/2,1665);
- x.fillStyle='#a2aac6';x.font=`600 40px ${CARD_FONT}`;x.fillText(CARD_SITE,W/2,1740);
- return c}
-async function shareCard(o){const c=await makeCard(o);const blob=await new Promise(r=>c.toBlob(r,'image/png'));
- const url=shareUrl(o.url||HOME+'?utm_source=share');const text=(o.text||'')+' '+url;
- const file=new File([blob],'arsinus.png',{type:'image/png'});
- if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text});return}catch(e){if(e&&e.name==='AbortError')return}}
- const u=URL.createObjectURL(blob);const m=document.createElement('div');m.className='shm';m.setAttribute('role','dialog');m.setAttribute('aria-label','Карточка для сторис');
- m.innerHTML=`<div class="shbox"><img src="${u}" alt="Карточка с результатом"><div class="ctas"><a class="btn red" href="${u}" download="arsinus.png">Скачать картинку</a>${TGW?'<button class="btn" type="button" data-tg>Отправить ссылку в чат</button>':''}<button class="btn ghost" type="button" data-copy>Скопировать текст со ссылкой</button><button class="btn ghost" type="button" data-x>Закрыть</button></div><p class="muted">${TGW?'Чтобы сохранить картинку, зажми её пальцем. ':''}Выложи в сторис ВК, ТикТок или Телеграм — пусть друзья тоже попробуют.</p></div>`;
- document.body.appendChild(m);const close=()=>{m.remove();URL.revokeObjectURL(u)};
- m.querySelector('[data-x]').onclick=close;if(TGW)m.querySelector('[data-tg]').onclick=()=>tgShare(o.text||'Arsinus — тренажёр ЕГЭ по профилю',o.url||HOME);m.onclick=e=>{if(e.target===m)close()};
- m.querySelector('[data-copy]').onclick=async e=>{try{await navigator.clipboard.writeText(text);e.target.textContent='Скопировано'}catch(err){arsCopyFallback('Скопируй текст',text)}}}
-function shareBtn(label,o){const b=document.createElement('button');b.type='button';b.className='btn ghost';b.textContent=label||'📸 Поделиться';b.onclick=async()=>{b.disabled=true;try{await shareCard(typeof o==='function'?o():o)}finally{b.disabled=false}};return b}
+async function makeCard(o){
+ const c=document.createElement('canvas');c.width=1080;c.height=1350;
+ const x=c.getContext('2d'),duel=o.kind==='duel',invite=o.kind==='invite';
+ const [base,a,b]=({sun:['#331926','#ffb18e','#ffdeac'],gold:['#201f24','#e7ba6c','#fff0bc'],neon:['#06372f','#74ebbd','#c7ffeb']})[gBuy().skin]|| (duel?['#191e48','#a3acff','#6ff2dd']:['#082739','#7ff0d6','#b1d5ff']);
+ const face=getComputedStyle(document.body).fontFamily;
+ await document.fonts.ready;
+ function type(t,y,size,color='#f7fbff',weight=650,max=928,left=76){
+  x.font=weight+' '+size+'px '+face;
+  while(size>20&&x.measureText(t).width>max)x.font=weight+' '+(--size)+'px '+face;
+  x.fillStyle=color;x.fillText(t,left,y,max);
+ }
+ x.fillStyle=base;x.fillRect(0,0,1080,1350);
+ const ink=x.createLinearGradient(0,650,1080,1110);
+ ink.addColorStop(0,a);ink.addColorStop(1,b);
+ for(let j=0;j<68;j++){
+  x.beginPath();x.moveTo(-20,1010+j*2);
+  x.bezierCurveTo(320,400+j*10,760,1480-j*9,1110,730+j*4);
+  x.strokeStyle=ink;x.globalAlpha=.35+j/135;x.lineWidth=2.6;x.stroke();
+ }
+ x.globalAlpha=1;
+ drawArsinus(x,117,107,85);
+ type('arsinus.',126,60,'#ffffff',720,360,182);
+ x.textAlign='right';type('Профильный ЕГЭ',121,34,b,500,425,1004);x.textAlign='left';
+ x.fillStyle=b;x.fillRect(76,185,928,2);
+ type(o.kicker,295,49,a,550);
+ type(String(o.big),529,214);
+ x.font="460 45px "+face;const lines=wrapText(x,o.sub||'',915);
+ lines.slice(0,3).forEach((t,i)=>type(t,622+i*58,45,'#ebf3fb',460));
+ drawArsinus(x,duel?390:534,939,duel?235:320,-.32);
+ if(duel)drawArsinus(x,690,939,235,.32);
+ x.fillStyle=b;x.fillRect(76,1152,928,2);
+ type(duel?'Сыграть дуэль':invite?'Начать подготовку':'Математика',1255,42,a,600,464);
+ x.textAlign='right';type(TGM?.bot?'@'+TGM.bot:'arsmath.ru',1255,39,'#ffffff',550,443,1004);
+ return c;
+}
+async function shareCard(o){
+ const c=await makeCard(o),blob=await new Promise(r=>c.toBlob(r,'image/png'));
+ if(!blob){toast('Не удалось создать изображение');return}
+ const url=shareUrl(o.url||HOME),text=(o.text||'Arsinus')+' '+url;
+ const file=typeof File==='function'?new File([blob],'arsinus.png',{type:'image/png'}):null;
+ let native=false;try{native=!!(file&&navigator.canShare?.({files:[file],text}))}catch{}
+ const u=URL.createObjectURL(blob),m=document.createElement('div');m.className='shm';m.setAttribute('role','dialog');m.setAttribute('aria-label','Поделиться');
+ m.innerHTML=`<div class="shbox"><img src="${u}" alt="Карточка Arsinus"><div class="ctas">${native?'<button class="btn red" data-send>Поделиться изображением</button>':''}<a class="btn ${native?'ghost':'red'}" href="${u}" download="arsinus.png">Сохранить PNG</a>${TGW?'<button class="btn" data-tg>Отправить ссылку в чат</button>':''}<button class="btn ghost" data-copy>Скопировать ссылку</button><button class="btn ghost" data-x>Закрыть</button></div><p class="muted">${o.kind?'Для перехода отправь вместе с картинкой ссылку. ':''}${TGW?'Картинку можно сохранить долгим нажатием.':''}</p></div>`;
+ document.body.appendChild(m);
+ const close=()=>{m.remove();URL.revokeObjectURL(u)};
+ m.querySelector('[data-x]').onclick=close;m.onclick=e=>{if(e.target===m)close()};
+ m.addEventListener('ars:close',e=>{e.preventDefault();close()});
+ m.onkeydown=e=>{if(e.key==='Escape')close()};
+ if(native)m.querySelector('[data-send]').onclick=async()=>{try{await navigator.share({files:[file],text});o.onShare?.();close()}catch(e){if(e.name!=='AbortError')toast('Сохрани изображение и отправь его вместе со ссылкой')}};
+ if(TGW)m.querySelector('[data-tg]').onclick=()=>{tgShare(o.text||'Arsinus',url);o.onShare?.()};
+ m.querySelector('[data-copy]').onclick=async e=>{try{await navigator.clipboard.writeText(url);o.onShare?.();e.target.textContent='Скопировано'}catch{arsCopyFallback('Скопируй ссылку',url)}};
+}
+function shareBtn(label,o){const b=document.createElement('button');b.type='button';b.className='btn ghost';b.textContent=(label||'').replace('📸','').trim()||'Поделиться';b.onclick=async()=>{b.disabled=true;try{await shareCard(typeof o==='function'?o():o)}finally{b.disabled=false}};return b}
 
 /* =================== ТЕСТ «КАКОЙ У ТЕБЯ БАЛЛ» =================== */
 const QZ_N=[1,2,3,4,5,6,7,8,9,10,11,12],QZ_T=2700;let QZ=null;
@@ -106,16 +128,16 @@ function blitzEnd(){if(!BZ)return;clearInterval(blitzStart.t);const r=BZ;BZ=null
 const okSum=()=>Object.values(stats).reduce((s,x)=>s+(x&&x.ok||0),0);
 const dmax=()=>{const st=store.get('ars-daily',{})||{};const m=Math.max(store.get('ars-dmax',0)||0,st.best||0,st.streak||0);store.set('ars-dmax',m);return m};
 const ACH=[
- ['first','🐣','Первый шаг','Реши первую задачу',()=>okSum()>=1],
+ ['first','✓','Первый ответ','Реши первую задачу',()=>okSum()>=1],
  ['ok10','✏️','Разогрев','10 верных ответов',()=>okSum()>=10],
- ['ok100','💯','Сотка','100 верных ответов',()=>okSum()>=100],
- ['ok500','🧠','Машина','500 верных ответов',()=>okSum()>=500],
+ ['ok100','100','Сто решений','100 верных ответов',()=>okSum()>=100],
+ ['ok500','500','Пятьсот решений','500 верных ответов',()=>okSum()>=500],
  ['all12','🗺️','Вся первая часть','Верный ответ в каждом номере 1–12',()=>Array.from({length:12},(_,i)=>i+1).every(n=>(stats[n]||{}).ok>0)],
  ['day3','🔥','Три дня подряд','Задача дня 3 дня подряд',()=>dmax()>=3],
  ['day7','🔥','Неделя','Задача дня 7 дней подряд',()=>dmax()>=7],
  ['day30','🌋','Месяц','Задача дня 30 дней подряд',()=>dmax()>=30],
  ['run10','🏃','Марафонец','10 подряд в марафоне',()=>store.get('ars-run-best',0)>=10],
- ['run25','🦾','Железный','25 подряд в марафоне',()=>store.get('ars-run-best',0)>=25],
+ ['run25','25','Без ошибок','25 подряд в марафоне',()=>store.get('ars-run-best',0)>=25],
  ['blitz10','⚡','Молния','10 верных в блице',()=>store.get('ars-blitz-best',0)>=10],
  ['duel','⚔️','Дуэлянт','Победи друга в дуэли',()=>store.get('ars-duel-wins',0)>=1],
  ['quiz','🎯','Знаю свой балл','Пройди тест «Какой у тебя балл»',()=>!!store.get('ars-quiz',null)],
@@ -140,11 +162,11 @@ const ACH=[
  ['friend','🤝','Командный игрок','Друг пришёл по твоей ссылке',()=>((store.get('ars-game',{})||{}).refs||[]).length>=1]];
 function checkAch(silent){const un=store.get('ars-ach',{})||{};const fresh=[],ids=[];
  ACH.forEach(([id,,name,,test])=>{if(!un[id]){let ok=false;try{ok=test()}catch(e){}if(ok){un[id]=Date.now();fresh.push(name);ids.push(id)}}});
- if(fresh.length){store.set('ars-ach',un);if(!silent){toast('🏅 Новая ачивка: '+fresh.join(', '));celebrate(70);gameEv('ach',{n:fresh.length,ids})}renderAch()}}
+ if(fresh.length){store.set('ars-ach',un);if(!silent){toast('Новое достижение · '+fresh.join(', '));celebrate(70);gameEv('ach',{n:fresh.length,ids})}renderAch()}}
 function renderAch(){['achBox','achBoxG'].forEach(i=>{const b=$(i);if(b)renderAchIn(b)})}
 function renderAchIn(box){const un=store.get('ars-ach',{})||{};const n=ACH.filter(a=>un[a[0]]).length;
- box.innerHTML=`<div class="pcard"><h3>Ачивки · ${n} из ${ACH.length}</h3><p class="muted">Нажми на открытую — получишь карточку для сторис.</p><div class="achs">${ACH.map(([id,e,name,desc])=>`<button type="button" class="ach${un[id]?' on':''}" data-a="${id}" ${un[id]?'':'disabled'} title="${desc}"><span>${e}</span><b>${name}</b><small>${desc}</small></button>`).join('')}</div></div>`;
- box.querySelectorAll('.ach.on').forEach(b=>b.onclick=()=>{const a=ACH.find(x=>x[0]===b.dataset.a);shareCard({kicker:'Ачивка в Arsinus',emoji:a[1],big:a[2],sub:a[3],text:`Новая ачивка в подготовке к ЕГЭ: «${a[2]}»`,url:HOME+'?utm_source=ach'})})}
+ box.innerHTML=`<div class="pcard"><h3>Достижения · ${n} из ${ACH.length}</h3><p class="muted">Нажми на достижение, чтобы поделиться результатом.</p><div class="achs">${ACH.map(([id,e,name,desc])=>`<button type="button" class="ach${un[id]?' on':''}" data-a="${id}" ${un[id]?'':'disabled'} title="${desc}"><span>${e}</span><b>${name}</b><small>${desc}</small></button>`).join('')}</div></div>`;
+ box.querySelectorAll('.ach.on').forEach(b=>b.onclick=()=>{const a=ACH.find(x=>x[0]===b.dataset.a);shareCard({kicker:'Достижение',emoji:a[1],big:a[2],sub:a[3],text:`Новое достижение в подготовке к ЕГЭ: «${a[2]}»`,url:HOME+'?utm_source=ach'})})}
 addEventListener('ars-engaged',()=>checkAch());
 
 /* =================== БИТВА ШКОЛ =================== */

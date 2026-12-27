@@ -94,18 +94,14 @@ function duelNotify(){const ch=DUEL&&DUEL.challenge,r=DUEL&&DUEL.res;if(!ch||!ch
  try{fetch(new URL('duel',TGM.check.replace(/\/?$/,'/')).href,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:W.initData,to:ch.uid,seed:String(DUEL.seed),sig:ch.sig,score:r.score,time:r.time,chScore:ch.score,chTime:ch.time,name:store.get('ars-name','')||'',link:p[1]})}).then(x=>x.json()).then(j=>{if(j&&j.ok)toast(`${ch.name} получит твой результат в боте ⚔️`)}).catch(()=>{})}catch(e){}}
 function duelResult(){const box=$('tab-duel');const r=DUEL.res,ch=DUEL.challenge,name=store.get('ars-name','')||'Я';
  let verdict='',emo='⚔️';if(ch){const win=r.score>ch.score||(r.score===ch.score&&r.time<ch.time),draw=r.score===ch.score&&r.time===ch.time;emo=draw?'🤝':win?'🏆':'💪';verdict=draw?'Ничья!':win?`Ты победил ${esc(ch.name)}!`:`Победа за ${esc(ch.name)}. Реванш?`;if(win){const key=DUEL.seed+':'+ch.name+':'+ch.score+':'+ch.time,done=store.get('ars-duel-won',[])||[];if(!done.includes(key)){done.push(key);store.set('ars-duel-won',done.slice(-50));celebrate();store.set('ars-duel-wins',(store.get('ars-duel-wins',0)||0)+1);checkAch();gameEv('duelwin')}}}
- const link0=duelLink(),link=shareUrl(link0);
+ const link0=duelLink();
  box.innerHTML=`<div class="runlobby"><div class="big-emoji">${emo}</div><h3>${verdict||`${r.score} из 5 за ${mmss(r.time)}`}</h3>
   ${ch?`<div class="duelvs"><div class="${r.score>ch.score||(r.score===ch.score&&r.time<ch.time)?'w':''}"><span>${esc(name)}</span><b>${r.score}/5</b><em>${mmss(r.time)}</em></div><i>vs</i><div class="${ch.score>r.score||(r.score===ch.score&&ch.time<r.time)?'w':''}"><span>${esc(ch.name)}</span><b>${ch.score}/5</b><em>${mmss(ch.time)}</em></div></div>`:'<p class="muted">Теперь отправь ссылку другу: у него будут те же задачи, а твой результат он увидит до старта.</p>'}
   <div class="ctas" style="justify-content:center"><button class="btn red" type="button" id="duelShare">${ch?'Отправить результат':'Вызвать друга'}</button><button class="btn ghost" type="button" id="duelAgain">Новая дуэль</button></div></div>
   <div class="tasks" id="duelReview"></div>`;
  DUEL.tasks.forEach((t,i)=>{const c=taskCard(t,{exam:true});const inp=c.querySelector('input');inp.value=r.ans[i];inp.disabled=true;c.classList.add(r.ok[i]?'ok':'bad');c.dataset.done=1;
   c.querySelector('.verdict').textContent=r.ok[i]?'верно!':'ответ: '+fmt(t.a);const so=c.querySelector('.sol');so.hidden=false;const v=parse(r.ans[i]);so.innerHTML=(!r.ok[i]&&v!==null?mistakeHint(v,t):'')+'<b>Решение.</b> '+t.sol;tex(so);$('duelReview').appendChild(c)});
- $('duelShare').onclick=async()=>{const text=`${name}: ${r.score} из 5 за ${mmss(r.time)} в дуэли Arsinus по ЕГЭ. Сможешь лучше? ⚔️`;
-  if(tgShare(text,link0))return;
-  if(navigator.share){try{await navigator.share({title:'Дуэль Arsinus',text,url:link});return}catch(e){if(e&&e.name==='AbortError')return}}
-  try{await navigator.clipboard.writeText(text+' '+link);toast('Ссылка скопирована — отправь её другу')}catch(e){arsCopyFallback('Скопируй ссылку и отправь другу',link)}};
- const won=ch&&(r.score>ch.score||(r.score===ch.score&&r.time<ch.time));$('duelShare').parentNode.appendChild(shareBtn('📸 Карточка',{kicker:'Дуэль по ЕГЭ',emoji:won?'🏆':'⚔️',big:ch?`${r.score}:${ch.score}`:`${r.score} из 5`,sub:ch?(won?`Победил ${ch.name} в дуэли по профильной математике`:`Дуэль с ${ch.name}: ${r.score} против ${ch.score}. Реванш!`):`5 задач ЕГЭ за ${mmss(r.time)}. Вызови меня на дуэль`,cta:'Прими вызов',text:`Дуэль по ЕГЭ: ${r.score} из 5 за ${mmss(r.time)}. Сможешь лучше?`,url:link0}));
+ $('duelShare').onclick=()=>shareCard({kind:'duel',kicker:ch?'Итоги дуэли':'Приглашение на дуэль',big:ch?r.score+' : '+ch.score:r.score+' из 5',sub:ch?'Моё время — '+mmss(r.time)+' · Время соперника — '+mmss(ch.time):'Моё время — '+mmss(r.time)+'. Решим одни и те же пять задач?',text:'Дуэль Arsinus · '+r.score+' из 5 за '+mmss(r.time)+'. Твоя очередь!',url:link0});
  $('duelAgain').onclick=()=>{DUEL=null;history.replaceState(null,'',location.pathname+location.search);renderDuel()}}
 
 /* =================== ДОМАШНЕЕ ЗАДАНИЕ ОТ ПРЕПОДАВАТЕЛЯ =================== */

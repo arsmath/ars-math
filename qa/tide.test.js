@@ -19,8 +19,9 @@ for(const theme of themes){
 }
 assert.match(css,/#lab \.labnote,#lab \.circle\{[^}]*background:var\(--card\);color:var\(--ink\)/);
 assert(!built.includes('#lab .labnote b{color:var(--on-forest)'));
-assert(built.includes('id="pose-fly"')&&built.includes('id="pose-dive"')&&built.includes('id="pose-rise"')&&!built.includes('%%RAY_PARTS%%'));
-console.log('PASS both lab palettes, readable control pairs, mascot parts in release');
+assert(built.includes('id="signet"')&&!built.includes('data-mascot=')&&!built.includes('%%RAY_PARTS%%'));
+console.log('PASS both lab palettes and interactive signet');
+
 const angles=[...page.matchAll(/data-degree="(\d+)"/g)].map(m=>+m[1]);
 const node=()=>({setAttribute(k,v){this[k]=v},addEventListener(){},scrollIntoView(){}});
 const presets=angles.map(degree=>({...node(),dataset:{degree}}));

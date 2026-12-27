@@ -36,7 +36,7 @@ BackButton:{show:C('b'),hide:C('b'),onClick:C('b')},CloudStorage:null}};`;
  // 1. Приглашение: ссылка подписана
  let pa=await page(A,'');const s=await sig(pa);ok(s&&s.u===String(A)&&/^[0-9a-f]{10}$/.test(s.t),'подпись приглашения получена и сохранена');
  await pa.evaluate(()=>{location.hash='#game'});await pa.waitForTimeout(400);
- await pa.$eval('#gInv',x=>x.click());await pa.waitForTimeout(600);
+ await pa.$eval('#gInv',x=>x.click());await pa.waitForSelector('.shm img');await pa.click('.shm [data-tg]');await pa.click('.shm [data-x]');await pa.waitForTimeout(600);
  const call=await pa.evaluate(()=>__calls.filter(c=>c[0]==='openTelegramLink').pop());
  const inv=call&&decodeURIComponent(/url=([^&]+)/.exec(call[1])[1]);const ip=inv&&/start(?:app)?=([\w-]+)/.exec(inv);
  ok(ip&&ip[1]==='i'+A+'z'+s.t,'ссылка-приглашение содержит подпись: '+(ip&&ip[1]));
@@ -65,7 +65,7 @@ BackButton:{show:C('b'),hide:C('b'),onClick:C('b')},CloudStorage:null}};`;
  // 4. Дуэль: A вызывает, ссылка подписана; B играет — сообщение A ровно одно
  await pa.click('.tabbar a[data-tab-go="num"]');await pa.click('#ttabs button[data-tab="duel"]');await pa.fill('#duelName','Ann');await pa.click('#duelGo');await pa.waitForTimeout(500);
  pa.on('dialog',d=>d.accept());await pa.click('#duelDone');await pa.waitForTimeout(300);
- await pa.click('#duelShare');await pa.waitForTimeout(300);const dc=await pa.evaluate(()=>__calls.filter(c=>c[0]==='openTelegramLink').pop());
+ await pa.click('#duelShare');await pa.waitForSelector('.shm img');await pa.click('.shm [data-tg]');await pa.click('.shm [data-x]');await pa.waitForTimeout(300);const dc=await pa.evaluate(()=>__calls.filter(c=>c[0]==='openTelegramLink').pop());
  const dl=decodeURIComponent(/url=([^&]+)/.exec(dc[1])[1]);const dp=(/start(?:app)?=(d[\w-]+)/.exec(dl)||[,console.log('DL',dl)])[1];
  const raw=Buffer.from(dp.slice(1),'base64url').toString();ok(/\.u111111111\.s[0-9a-f]{10}\./.test(raw)&&dp.length<=64,'ссылка дуэли подписана: '+raw+' ('+dp.length+' симв.)');
  tgSent.length=0;
