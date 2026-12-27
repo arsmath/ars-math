@@ -218,6 +218,49 @@ def triangle(q, grp):
         L = {o[0]: (0, 0), o[1]: (3, 0), apex: (1.5, 2.3)}
     else:
         L = {'A': (0, 0), 'B': (1.2, 2.1), 'C': (3.5, 0)}
+    # Resolve supplied angles before constructing bisectors, feet and medians.
+    angles = {k:float(v) for k,v in re.findall(r'угол \$([ABC])\$ равен \$(\d+)\^', q, re.I)}
+    half = re.search(r'угол \$[BC]AD\$ равен \$(\d+)', q)
+    if half and 'биссектрис' in q:
+        angles['A'] = 2*int(half[1])
+    if apex and not m and 'Прямоуг' not in grp and 'равносторон' not in grp.lower():
+        o=[v for v in 'ABC' if v!=apex]
+        ext = re.search(r'Внешний угол при вершине \$[ABC]\$ равен \$(\d+)', q)
+        if ext: angles[apex] = 180-int(ext[1])
+        if 'противолежащей основанию' in q and '$30^' in q: angles[apex]=30
+        base = next((angles[v] for v in o if v in angles), None)
+        if apex in angles: base = (180-angles[apex])/2
+        if '$CH$ равна $7$' in q and '$AC=14$' in q: base = 30
+        if '$AH$ равна $8$' in q and '$AB=20$' in q: base = math.degrees(math.asin(.4))
+        if '$BH=6$' in q and '$AB=15$' in q: base = math.degrees(math.acos(.4))
+        if '$AC=BC=20$' in q and '$AB=28$' in q: base = math.degrees(math.acos(.7))
+        if '$CH$ равна $19{,}2$' in q: base = math.degrees(math.acos(7/25))
+        if base and 0 < base < 90:
+            L = {o[0]:(0,0),o[1]:(3,0),apex:(1.5,1.5*math.tan(math.radians(base)))}
+    elif m or 'Прямоуг' in grp:
+        b = angles.get('B')
+        if ('$BC=12$' in q and '$AC=9$' not in q) or '$BC=6$' in q: b=math.degrees(math.acos(.6))
+        if r'$\sin A=0{,}8$' in q: b=math.degrees(math.acos(.8))
+        if r'$\operatorname{tg}A=' in q: b=math.degrees(math.asin(2/3))
+        if 'равен $66^' in q: b=66
+        if 'равен $23^' in q: b=23
+        if 'равен $14^' in q: b=31
+        if 'равны $84^' in q: b=6
+        if b and 0<b<90 and r=='C':
+            L={'C':(0,0),'A':(0,3*math.sin(math.radians(b))),'B':(3*math.cos(math.radians(b)),0)}
+    elif angles:
+        if len(angles)==1:
+            for v in 'ABC':
+                if v not in angles:
+                    angles[v]=(180-sum(angles.values()))/2
+                    break
+        for v in 'ABC':
+            if v not in angles: angles[v]=180-sum(angles.values())
+        if min(angles.values())>0:
+            length=3*math.sin(math.radians(angles['C']))/math.sin(math.radians(angles['B']))
+            L={'A':(0,0),'C':(3,0),'B':_on((0,0),length,angles['A'])}
+    if 'стороны треугольника равны $21$ и $28$' in q:
+        L={'A':(0,0),'B':(math.sqrt(21**2-15**2),15),'C':(28,0)}
     for k, p in L.items(): F.pt(k, p)
     F.poly('ABC')
     if m or ('Прямоуг' in grp):
@@ -274,8 +317,12 @@ def quad(q, grp):
     if 'трапец' in g:
         iso = 'равнобедренн' in q
         L = {'A': (0, 0), 'B': (1 if iso else 0.7, 1.7), 'C': (2.6, 1.7), 'D': (3.6 if iso else 3.8, 0)}
+        if 'равные $10$ и $4$' in q: L={'A':(0,0),'B':(4,6),'C':(10,6),'D':(14,0)}
+        if 'равны $2$ и $4$' in q: L={'A':(0,0),'B':(.6,2),'C':(2.6,2),'D':(4,0)}
+        if 'равна $150$' in q: L={'A':(0,0),'B':(3,10),'C':(13,10),'D':(20,0)}
     elif 'ромб' in g:
-        L = {'A': (0, 0), 'B': _on((0, 0), 2, 50), 'D': (2, 0)}
+        angle=102 if '$78^' in q else 72 if '$54^' in q else 50
+        L = {'A': (0, 0), 'B': _on((0, 0), 2, angle), 'D': (2, 0)}
         L['C'] = _add(L['B'], L['D'])
     else:
         L = {'A': (0, 0), 'B': (0.9, 1.7), 'C': (3.9, 1.7), 'D': (3, 0)}
@@ -319,15 +366,23 @@ def circle(q, grp):
     elif re.search(r'трапеци\w+, описанной около окружности', q):
         tang([90, 180, 270, 340] if 'прямоугольн' in q else [90, 205, 270, 335], 'BADC')
     elif re.search(r'[Чч]етырёхугольник\w* \$?A?B?C?D?\$? ?вписан|вписанного в окружность четырёхугольника', q):
-        for nm, d in zip('ABCD', (215, 125, 40, 305)): on(nm, d)
+        arcs=(215,125,40,305)
+        if '$56^' in q and '$77^' in q: arcs=(230,76,24,324)
+        if '$ABD$ равен $61^' in q: arcs=(210,128,46,332)
+        if '$ABD$ равен $53^' in q: arcs=(210,134,45,316)
+        if '$ABC$ равен $82^' in q: arcs=(210,112,14,304)
+        if '$BAD$ равен $58^' in q: arcs=(210,88,30,332)
+        for nm,d in zip('ABCD',arcs): on(nm,d)
         F.poly('ABCD')
     elif 'касается окружности' in q:
-        C = F.pt('C', (2.3, 0), d=(1, 0)); a = math.degrees(math.acos(R / 2.3))
+        a = 63 if '$27^' in q else 62
+        C = F.pt('C', (R/math.cos(math.radians(a)),0),d=(1,0))
         F.pt('A', _on(O, R, a), d=_on((0, 0), 1, a)); F.pt('B', (R, 0), d=(0.6, -1))
         if '$D$' in q: F.pt('D', (-R, 0), d=(-1, 0)); F.seg('C', 'D')
         F.seg('C', 'A'); F.seg('C', O); F.seg(O, 'A', dash=True); F.right('A', O, 'C'); showO = True
     elif 'касательные' in q:
-        F.pt('C', (2.4, 0), d=(1, 0)); a = math.degrees(math.acos(R / 2.4))
+        a=29 if '$58^' in q else math.degrees(math.acos(R / 2.4))
+        F.pt('C',(R/math.cos(math.radians(a)),0),d=(1,0))
         F.pt('A', _on(O, R, a), d=_on((0, 0), 1, a)); F.pt('B', _on(O, R, -a), d=_on((0, 0), 1, -a))
         F.seg('A', 'C'); F.seg('B', 'C'); F.seg(O, 'A', dash=True); F.seg(O, 'B', dash=True); showO = True
     elif 'касательной' in q:
@@ -336,14 +391,15 @@ def circle(q, grp):
         mm = re.search(r'\$AOD\$ равен \$(\d+)', q); k = int(mm.group(1)) if mm else 110
         on('A', 160); on('C', 340); on('D', 160 + k); on('B', 340 + k); F.seg('A', 'C'); F.seg('B', 'D'); showO = True
     elif re.search(r'отмечены точки', q):
-        on('A', 210); on('B', 95); on('C', 330)
+        on('A', 190); on('B', 110); on('C', 30); F.poly('ABC')
     elif re.search(r'вписанный угол|центральный угол', q):
-        on('A', 215); on('B', 325); on('C', 100); F.seg('C', 'A'); F.seg('C', 'B')
+        arc=72 if 'dfrac15' in q else 56 if '$28^' in q else 110
+        on('A',270-arc/2); on('B',270+arc/2); on('C',100); F.seg('C', 'A'); F.seg('C', 'B')
         if 'центральн' in q.lower(): F.seg(O, 'A'); F.seg(O, 'B')
     elif re.search(r'\$135\^\\circ\$', q):
-        on('A', 210); on('B', 330); on('C', 270); F.poly('ABC'); showO = True
+        on('A', 225); on('B', 315); on('C', 270); F.poly('ABC'); showO = True
     else:   # треугольник, вписанный в окружность
-        on('A', 150); on('B', 300); on('C', 5); F.poly('ABC')
+        on('A', 210 if 'острый угол' in q else 150); on('B', 300); on('C', 4 if '$32^' in q else 5); F.poly('ABC')
         if 'описанной окружности' in q or 'описанной около' in q: showO = True
     if showO:
         F.pt('O', O, d=(-0.5, -1) if 'касательные' not in q else (-1, 0)); F.dot('O')
@@ -571,6 +627,7 @@ def _marks(F, q):
     done = set()
     for m in re.finditer(r'(?:[Уу]гол|\\angle)\s*\$?\s*([A-Z]{1,3})\$?\s*(?:равен|=)\s*\$?\s*(\d+(?:\{,\}\d+)?)\s*\^\\circ', q):
         v, d = m.group(1), m.group(2)
+        if '$104^' in q and '$5^' in q: continue
         if len(v) == 2 or d == '90' or v in done: continue
         r = rays(v)
         if r and all(x in F.P for x in r): F.angle(*r, label=_num(d) + '°'); done.add(v)

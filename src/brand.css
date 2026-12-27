@@ -82,7 +82,7 @@ body::before{background:radial-gradient(closest-side,rgba(164,112,215,.12),trans
 .task .answer{margin-top:20px}
 .task .tools{padding-top:16px;border-top:1px solid var(--line);gap:9px}
 .task .ans{background-color:var(--paper)}
-.task>svg{margin:22px auto!important;padding:14px;box-sizing:content-box;border:1px solid var(--line);border-radius:16px;background:var(--paper);max-width:calc(100% - 30px)!important}
+.task>svg{margin:22px auto!important;padding:14px;box-sizing:content-box;border:1px solid var(--line);border-radius:16px;background:var(--paper);max-width:min(360px,100% - 30px)!important}
 .task .glab text{fill:var(--ink)}
 .task svg.fig text{paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round}
 .task svg.fig text tspan{stroke:none}
@@ -151,7 +151,7 @@ body::before{background:radial-gradient(closest-side,rgba(164,112,215,.12),trans
  .task .tools .btn{flex:1 1 115px;white-space:normal;line-height:1.3}
  .task.p2 .tools .btn{flex:1 1 100%;justify-content:center}
  .task.p2 .tools .btn.ghost{flex-basis:100%}
- .task>svg{padding:10px;max-width:calc(100% - 22px)!important}
+ .task>svg{padding:10px;max-width:min(340px,100% - 22px)!important}
  .exam-sheet{padding:21px 16px;border-radius:13px;margin:0 -7px}
  .exam-caption{font-size:.59rem;letter-spacing:.06em;padding-bottom:12px;margin-bottom:18px}
  .exam-sheet p{font-size:.9rem}

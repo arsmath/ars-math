@@ -64,6 +64,7 @@ function taskCard(t,o={}){const n=t.n,p2=n>12;const d=document.createElement('ar
  ${p2?`<div class="answer"><span class="note">Решение пишешь на листке, как на экзамене.</span></div>`:`<div class="answer"><label for="a_${t.id}">Ответ:</label><input class="ans" id="a_${t.id}" inputmode="decimal" autocomplete="off" maxlength="10"><button class="pm" type="button" aria-label="Поставить минус" title="Минус">−</button><span class="verdict" aria-live="polite"></span></div>`}
  <div class="tools"></div><div class="sol" hidden></div>`;
  const tools=d.querySelector('.tools'),sol=d.querySelector('.sol');
+ if(n===3&&!o.exam&&!t.gen)cubeView.attach(d,t);
  if(!p2&&!o.exam){const input=d.querySelector('input');input.value=DRAFTS.get(t)||'';
   input.addEventListener('input',()=>DRAFTS.put(t,input.value,d.closest('#numTask')?{n:cur.n,i:cur.i}:null))}
  const btn=(txt,cls,fn)=>{const b=document.createElement('button');b.type='button';b.className=cls;const ic={'Проверить':'check','Сверить решение':'cards','Подсказка':'hint','Живое решение':'spark'}[txt];if(ic)b.innerHTML=arsIcon(ic)+'<span>'+esc(txt)+'</span>';else b.textContent=txt;b.onclick=fn;tools.appendChild(b);return b};
