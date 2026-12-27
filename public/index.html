@@ -1439,6 +1439,47 @@ footer{font-family:var(--f-body);border-color:var(--line);font-size:.78rem;paddi
 .ghead .glv-n{box-shadow:0 6px 20px #dcf69f22}
 .ghead .gbal{background:#102a24;border:1px solid #dcf69f44;box-shadow:none;color:#f2f6e8}
 
+/* A real example replaces the decorative WebGL sculpture. Its bounds stay in flow. */
+.world-opening{min-height:620px;gap:0 40px;padding-top:48px}
+.world-art.hero-example{align-self:center;min-height:0;margin:0 0 34px;border:1px solid var(--glass-line);border-radius:24px;padding:24px;background:var(--forest);min-width:0;max-width:100%;overflow:hidden}
+.world-art.hero-example:before{display:none}
+.hero-example #world-mount{position:relative;inset:auto;width:100%;min-width:0}
+.hero-example-head{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--forest-muted);font-size:.8rem}
+.hero-example-head button{font:inherit;font-size:.75rem;color:var(--forest-muted);background:none;border:1px solid var(--glass-line);border-radius:12px;min-height:44px;padding:8px 10px;flex:none}
+.hero-example-title{font:450 clamp(1.5rem,2.4vw,2.1rem)/1.2 var(--f-display);letter-spacing:-.03em;margin:22px 0 18px}
+.hero-formula{font:500 1.4rem var(--f-display);letter-spacing:-.02em;color:var(--accent);min-height:34px}
+.hero-plot{display:block;width:100%;height:auto;max-height:290px;touch-action:pan-y;overflow:hidden}
+.hero-grid{stroke:var(--glass-line);opacity:.2;stroke-width:1}.hero-axis{stroke:var(--forest-muted);stroke-width:1.5}.hero-axis-label{fill:var(--forest-muted);font:16px var(--f-body)}
+.hero-curve{stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.hero-point{fill:var(--accent);stroke:var(--forest);stroke-width:3}.hero-zero{fill:var(--on-forest);stroke:var(--forest);stroke-width:2}
+.hero-shift-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.95rem}
+.hero-shift-controls button{min-width:0;flex:1;min-height:46px;border-radius:12px;border:1px solid var(--glass-line);background:var(--glass-edge);color:var(--on-forest);font:600 .85rem var(--f-body);padding:10px 12px}
+.hero-shift-controls>span{min-width:44px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hero-example button:disabled{opacity:.4;cursor:default}.hero-example button:not(:disabled):active{background:var(--forest-deep)}
+.hero-example-result{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-top:12px;color:var(--forest-muted)}
+.hero-example-result p{font-size:.8rem;margin:0;line-height:1.5}.hero-example-result button{font:500 .75rem var(--f-body);color:var(--forest-muted);min-height:44px;border:0;text-decoration:underline;text-underline-offset:3px;background:none;padding:8px 0;flex:none}
+.world-index{min-width:0}.geometry-layout>*,.faq-layout>*,.studio-instrument,.thead,.numhead,.plancard,.cons-row,.cons-f{min-width:0}
+@media(max-width:760px){
+ .world-opening{padding:28px 20px 0;gap:0}
+ .world-copy h1{font-size:clamp(2rem,9vw,4.2rem);max-width:14ch;letter-spacing:-.035em}
+ .world-subject{margin-bottom:20px}.world-lead{font-size:1rem;margin-bottom:20px}.world-footnote{font-size:.75rem;margin-bottom:24px}
+ .world-art.hero-example{padding:18px 16px;margin:0 0 4px;border-radius:18px;width:100%;max-width:100%}
+ .hero-example-head{font-size:.75rem;gap:6px;flex-wrap:wrap}.hero-example-head button{font-size:.7rem;min-height:44px}
+ .hero-example-title{font-size:1.5rem;margin:16px 0 14px}.hero-formula{font-size:1.2rem}.hero-plot{max-height:none}
+ .hero-shift-controls{gap:7px}.hero-shift-controls button{padding-inline:7px;font-size:.8rem}.hero-example-result{gap:6px;flex-wrap:wrap}.hero-example-result p{font-size:.78rem}
+ .launch-actions{padding:0;overflow:visible;gap:10px}.launch-actions>.btn{min-height:48px;font-size:.85rem;flex:1 1 100%;padding:13px 15px;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+ .launch-actions>.btn.red{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.launch-actions>.btn.ghost{background:none;color:var(--on-forest);border-color:var(--glass-line)}.launch-actions>.glass-base{display:none}
+ .world-index{font-size:.7rem;padding-block:20px;gap:8px}.world-index b{font-size:1.4rem}
+ .liquid-brand{height:auto;aspect-ratio:800/220;margin:24px auto 0}.liquid-brand>span{font-size:18vw;line-height:1.2;opacity:1}.liquid-brand>canvas{display:none}.liquid-brand[data-liquid-logo=true]>span{opacity:1}
+ .canvasbox,.studio-instrument .top{min-width:0;max-width:100%}.studio-instrument .top{flex-wrap:wrap}.studio-instrument .chips{min-width:0;max-width:100%;flex-wrap:wrap}.labbar .chips{flex-wrap:wrap}
+ header .themebtn,header .header-author,header .coinchip{min-height:44px}.header-author,.themebtn{min-width:44px}
+ .tabbar,.static .tabbar{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+ .task .q,.task .sol,.exam-work,.ec-option{overflow-wrap:anywhere;min-width:0}
+}
+@media(max-width:359px){.world-copy h1{font-size:2rem}.world-opening{padding-inline:17px}.hero-example-head>span{flex-basis:100%}.hero-shift-controls button{font-size:.75rem}header .wrap{padding-inline:12px;gap:4px}header nav{gap:4px}.coinchip{padding-inline:5px}}
+@media(min-width:761px) and (max-width:860px){.header-author{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--ink)}.header-author .ars-icon{width:20px;height:20px}}
+
+html[data-effects=off] .btn,html[data-effects=off] .feat>a,html[data-effects=off] .au-btn{transition:none;transform:none}html[data-effects=off] .ars-coin{animation:none}
+
 </style>
 
 </head>
@@ -1460,7 +1501,19 @@ footer{font-family:var(--f-body);border-color:var(--line);font-size:.78rem;paddi
  <div class="world-copy"><p class="world-subject">Профильный ЕГЭ по математике</p><h1>У сложного<br>есть решение.</h1><p class="world-lead">Не просто запомнить ответ. Увидеть идею, разобрать шаги и решить самому.</p>
  <div class="launch-actions"><canvas class="glass-base" aria-hidden="true"></canvas><a class="btn red" href="#trainer">Начать бесплатно <svg class="ars-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="btn ghost" href="#trainer" data-tab-go="quiz">Узнать свой уровень</a></div>
  <p class="world-footnote">Тренажёр. Визуальные разборы. Твой темп.</p></div>
- <div class="world-art"><div id="world-mount"><svg class="world-fallback" viewBox="0 0 500 500" aria-hidden="true"><defs><linearGradient id="fallback-sculpture"><stop stop-color="#e1f3ab"/><stop offset="1" stop-color="#50816a"/></linearGradient></defs><path d="M130 160C25 270 230 440 350 320S300 80 165 185 260 400 380 280" fill="none" stroke="url(#fallback-sculpture)" stroke-width="62" stroke-linecap="round"/></svg></div><div class="world-art-caption"><span>Мышью или двумя пальцами — меняй угол зрения</span><button type="button" id="effectsToggle" aria-pressed="false" aria-label="Приостановить визуальные эффекты"><svg class="ars-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5v14M15 5v14"/></svg> Пауза</button></div></div>
+ <div class="world-art hero-example" id="heroGraph" data-shift="0">
+  <div class="hero-example-head"><span>Попробуй прямо здесь</span><button type="button" id="effectsToggle" aria-pressed="false" aria-label="Отключить визуальные эффекты">Эффекты: вкл.</button></div>
+  <div class="hero-example-title">Одна формула.<br>И всё становится видно.</div>
+  <div class="hero-formula" id="heroFormula">y = x² − 1</div>
+  <div id="world-mount"><svg class="hero-plot" viewBox="0 0 400 260" role="img" aria-labelledby="heroGraphTitle heroGraphDesc"><title id="heroGraphTitle">Парабола и её сдвиг</title><desc id="heroGraphDesc">Кнопки под графиком сдвигают параболу на единицу влево или вправо. Вершина и нули подписаны под кнопками.</desc><defs><clipPath id="heroPlotClip"><rect x="24" y="22" width="352" height="212" rx="8"/></clipPath></defs>
+   <g class="hero-grid" fill="none"><path d="M40 40V222M93.33 40V222M146.67 40V222M253.33 40V222M306.67 40V222M360 40V222M24 66H376M24 118H376M24 222H376"/></g>
+   <g class="hero-axis" fill="none"><path d="M24 170H376m-7-5 7 5-7 5M200 232V22m-5 7 5-7 5 7"/></g>
+   <g class="hero-axis-label"><text x="374" y="157">x</text><text x="212" y="31">y</text><text x="183" y="189">0</text><text x="138" y="189">−1</text><text x="248" y="189">1</text></g>
+   <g clip-path="url(#heroPlotClip)"><path data-curve d="M40 -38Q200 430 360 -38" class="hero-curve" fill="none"/><circle data-vertex cx="200" cy="196" r="6" class="hero-point"/><circle data-root cx="146.67" cy="170" r="4" class="hero-zero"/><circle data-root cx="253.33" cy="170" r="4" class="hero-zero"/></g>
+  </svg></div>
+  <div class="hero-shift-controls" role="group" aria-label="Сдвиг параболы"><button type="button" data-shift="-1" aria-label="Сдвинуть параболу влево">← Влево</button><span>a = <b id="heroShift">0</b></span><button type="button" data-shift="1" aria-label="Сдвинуть параболу вправо">Вправо →</button></div>
+  <div class="hero-example-result"><p id="heroGraphCaption" aria-live="polite">Вершина (0; −1). Нули: −1 и 1.</p><button type="button" data-reset disabled>Сбросить</button></div>
+ </div>
  <div class="world-index"><span><b>19</b> номеров ЕГЭ</span><span><b class="bankN">641</b> задача в банке</span><span><b class="varN">9</b> пробников</span><a href="#sections">Исследовать математику <svg class="ars-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
 </div></section>
 
@@ -4300,36 +4353,53 @@ if(TGM)renderAuthor();
 /* Motion is bundled locally; study content remains visible without animation. */
 (()=>{
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- let running=null;
+ let running=null,runningTarget=null;
  document.addEventListener('click',event=>{
   const control=event.target.closest('a[href^="#"],#ttabs button,#labTabs button');
-  if(!control||reduced.matches||navigator.connection?.saveData||!window.Motion)return;
+  if(!control||document.documentElement.dataset.effects==='off'||reduced.matches||navigator.connection?.saveData||!window.Motion)return;
   requestAnimationFrame(()=>{
    const page=typeof window.ARS_CUR==='function'?window.ARS_CUR():null;
    const target=control.closest('#ttabs')?document.querySelector('#trainer .thead h2'):page?document.querySelector('main>section[data-page="'+page+'"] h2,main>section[data-page="'+page+'"] h1'):null;
    if(!target||target.getBoundingClientRect().height===0)return;
    if(running)running.stop();
-   running=Motion.animate(target,{opacity:[.88,1],y:[7,0]},{duration:.24,ease:[.22,1,.36,1]});
+   runningTarget=target;running=Motion.animate(target,{opacity:[.88,1],y:[7,0]},{duration:.24,ease:[.22,1,.36,1]});
   });
  });
- reduced.addEventListener('change',()=>{if(reduced.matches&&running)running.stop()});
+ function stop(){if(running)running.stop();if(runningTarget){runningTarget.style.removeProperty('opacity');runningTarget.style.removeProperty('transform')}}
+ reduced.addEventListener('change',()=>{if(reduced.matches)stop()});addEventListener('ars-effects',()=>{if(document.documentElement.dataset.effects==='off')stop()});
 })();
 
 /* Visuals are optional: existing training, navigation and storage do not depend on them. */
 (()=>{
- const root=document.documentElement,reduceMotion=matchMedia('(prefers-reduced-motion: reduce)'),loaded=new Set();
- const canWebGL=(()=>{try{const c=document.createElement('canvas'),gl=c.getContext('webgl');if(!gl)return false;gl.getExtension('WEBGL_lose_context')?.loseContext();return true}catch{return false}})();
+ const mobile=matchMedia('(max-width: 760px), (pointer: coarse)'),root=document.documentElement,reduceMotion=matchMedia('(prefers-reduced-motion: reduce)'),loaded=new Set();
+ const canWebGL=(()=>{if(mobile.matches)return false;try{const c=document.createElement('canvas'),gl=c.getContext('webgl');if(!gl)return false;gl.getExtension('WEBGL_lose_context')?.loseContext();return true}catch{return false}})();
  let paused=false;try{paused=localStorage.getItem('arsinus-effects-paused')==='1'}catch{}
- function update(){root.dataset.effects=paused||reduceMotion.matches?'off':'on';const b=document.getElementById('effectsToggle');if(b){b.setAttribute('aria-pressed',String(root.dataset.effects==='off'));b.textContent=root.dataset.effects==='off'?'Включить движение':'Пауза'}dispatchEvent(new Event('ars-effects'))}
+ function update(){root.dataset.effects=paused||reduceMotion.matches?'off':'on';const b=document.getElementById('effectsToggle');if(b){b.setAttribute('aria-pressed',String(root.dataset.effects==='off'));b.textContent=root.dataset.effects==='off'?'Эффекты: выкл.':'Эффекты: вкл.'}dispatchEvent(new Event('ars-effects'))}
  const toggle=document.getElementById('effectsToggle');if(toggle)toggle.onclick=()=>{paused=!paused;try{localStorage.setItem('arsinus-effects-paused',paused?'1':'0')}catch{}update()};reduceMotion.addEventListener('change',update);update();
  function load(name){if(loaded.has(name)||!canWebGL)return;loaded.add(name);const script=document.createElement('script');script.src=new URL('vendor/world/'+name+'.js',document.baseURI).href;script.async=true;script.onerror=()=>{root.dataset.visualFallback='true'};document.body.appendChild(script)}
  function observe(id,name){const target=document.getElementById(id);if(!target)return;if(!('IntersectionObserver'in window)){load(name);return}const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){load(name);observer.disconnect()}},{rootMargin:'160px'});observer.observe(target)}
- observe('world-mount','scene');observe('liquid-brand','logo');
+ if(!mobile.matches)observe('liquid-brand','logo');
  function paint(){document.querySelectorAll('canvas.glass-base').forEach(canvas=>{const box=canvas.parentElement.getBoundingClientRect();if(!box.width)return;canvas.width=Math.ceil(box.width);canvas.height=Math.max(68,Math.ceil(box.height));const ctx=canvas.getContext('2d');const gradient=ctx.createLinearGradient(0,0,canvas.width,canvas.height);const dark=root.dataset.theme==='dark'||root.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches||canvas.parentElement.classList.contains('launch-actions');gradient.addColorStop(0,dark?'#1a3b30':'#eef4e2');gradient.addColorStop(.45,dark?'#385a43':'#e0e9d4');gradient.addColorStop(.65,dark?'#476b4b':'#f7faec');gradient.addColorStop(1,dark?'#254736':'#e6eedc');ctx.fillStyle=gradient;ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#f4ffce';ctx.globalAlpha=.08;ctx.beginPath();ctx.ellipse(canvas.width*.6,canvas.height*1.7,canvas.width*.5,canvas.height*1.2,-.18,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1})}
- if(canWebGL){const start=()=>{paint();load('glass')};if('requestIdleCallback'in window)requestIdleCallback(start,{timeout:1600});else setTimeout(start,500)}
+ if(canWebGL&&!mobile.matches){const start=()=>{paint();load('glass')};if('requestIdleCallback'in window)requestIdleCallback(start,{timeout:1600});else setTimeout(start,500)}
  document.addEventListener('click',event=>{if(event.target.closest('#theme'))requestAnimationFrame(()=>{paint();dispatchEvent(new Event('ars-glass-refresh'))})});addEventListener('resize',paint);addEventListener('ars-page',()=>requestAnimationFrame(paint));
  function markRail(){const page=root.dataset.arsPage,mode=document.querySelector('#ttabs [aria-pressed="true"]')?.dataset.tab;document.querySelectorAll('.world-rail a').forEach(a=>{const href=a.getAttribute('href'),on=page==='trainer'?href==='#trainer'&&a.dataset.tabGo===(['exam','prog','discovery'].includes(mode)?mode:'num'):page==='formulas'?href==='#cards':page==='game'?href==='#game':page==='author'?href==='#author':href==='#intro';a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
  addEventListener('ars-page',markRail);document.addEventListener('click',()=>requestAnimationFrame(markRail));markRail();
+})();
+
+/* A small, deterministic learning example. No animation loop, storage or scoring. */
+(function(){
+ function model(value){
+  const a=Math.max(-1,Math.min(1,Math.round(Number(value)||0)));
+  const point=x=>({x,y:(x-a)**2-1,px:200+x*53.3333333333,py:170-((x-a)**2-1)*26});
+  const points=Array.from({length:121},(_,i)=>point(-3+i/20));
+  return{a,vertex:point(a),zeros:[a-1,a+1],path:points.map((p,i)=>(i?'L':'M')+p.px.toFixed(2)+','+p.py.toFixed(2)).join(' '),formula:a===0?'y = x² − 1':`y = (x ${a<0?'+':'−'} 1)² − 1`};
+ }
+ if(typeof module==='object'&&module.exports){module.exports={model};return}
+ const host=document.getElementById('heroGraph');if(!host)return;
+ const curve=host.querySelector('[data-curve]'),vertex=host.querySelector('[data-vertex]'),caption=document.getElementById('heroGraphCaption'),formula=document.getElementById('heroFormula'),value=document.getElementById('heroShift');
+ const minus=host.querySelector('[data-shift="-1"]'),plus=host.querySelector('[data-shift="1"]'),reset=host.querySelector('[data-reset]');let a=0;
+ function render(next){const m=model(next);a=m.a;curve.setAttribute('d',m.path);vertex.setAttribute('cx',m.vertex.px);vertex.setAttribute('cy',m.vertex.py);host.querySelectorAll('[data-root]').forEach((el,i)=>el.setAttribute('cx',200+m.zeros[i]*53.3333333333));formula.textContent=m.formula;value.textContent=String(a).replace('-','−');caption.textContent=`Вершина (${a}; −1). Нули: ${m.zeros.join(' и ')}.`;minus.disabled=a===-1;plus.disabled=a===1;reset.disabled=a===0;host.dataset.shift=String(a)}
+ minus.onclick=()=>render(a-1);plus.onclick=()=>render(a+1);reset.onclick=()=>render(0);render(0);
 })();
 
 

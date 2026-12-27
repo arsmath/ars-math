@@ -462,7 +462,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
  <div class="world-copy"><p class="world-subject">Профильный ЕГЭ по математике</p><h1>У сложного<br>есть решение.</h1><p class="world-lead">Не просто запомнить ответ. Увидеть идею, разобрать шаги и решить самому.</p>
  <div class="launch-actions"><canvas class="glass-base" aria-hidden="true"></canvas><a class="btn red" href="#trainer">Начать бесплатно %%ICON:arrow%%</a><a class="btn ghost" href="#trainer" data-tab-go="quiz">Узнать свой уровень</a></div>
  <p class="world-footnote">Тренажёр. Визуальные разборы. Твой темп.</p></div>
- <div class="world-art"><div id="world-mount"><svg class="world-fallback" viewBox="0 0 500 500" aria-hidden="true"><defs><linearGradient id="fallback-sculpture"><stop stop-color="#e1f3ab"/><stop offset="1" stop-color="#50816a"/></linearGradient></defs><path d="M130 160C25 270 230 440 350 320S300 80 165 185 260 400 380 280" fill="none" stroke="url(#fallback-sculpture)" stroke-width="62" stroke-linecap="round"/></svg></div><div class="world-art-caption"><span>Мышью или двумя пальцами — меняй угол зрения</span><button type="button" id="effectsToggle" aria-pressed="false" aria-label="Приостановить визуальные эффекты">%%ICON:pause%% Пауза</button></div></div>
+ <div class="world-art hero-example" id="heroGraph" data-shift="0">
+  <div class="hero-example-head"><span>Попробуй прямо здесь</span><button type="button" id="effectsToggle" aria-pressed="false" aria-label="Отключить визуальные эффекты">Эффекты: вкл.</button></div>
+  <div class="hero-example-title">Одна формула.<br>И всё становится видно.</div>
+  <div class="hero-formula" id="heroFormula">y = x² − 1</div>
+  <div id="world-mount"><svg class="hero-plot" viewBox="0 0 400 260" role="img" aria-labelledby="heroGraphTitle heroGraphDesc"><title id="heroGraphTitle">Парабола и её сдвиг</title><desc id="heroGraphDesc">Кнопки под графиком сдвигают параболу на единицу влево или вправо. Вершина и нули подписаны под кнопками.</desc><defs><clipPath id="heroPlotClip"><rect x="24" y="22" width="352" height="212" rx="8"/></clipPath></defs>
+   <g class="hero-grid" fill="none"><path d="M40 40V222M93.33 40V222M146.67 40V222M253.33 40V222M306.67 40V222M360 40V222M24 66H376M24 118H376M24 222H376"/></g>
+   <g class="hero-axis" fill="none"><path d="M24 170H376m-7-5 7 5-7 5M200 232V22m-5 7 5-7 5 7"/></g>
+   <g class="hero-axis-label"><text x="374" y="157">x</text><text x="212" y="31">y</text><text x="183" y="189">0</text><text x="138" y="189">−1</text><text x="248" y="189">1</text></g>
+   <g clip-path="url(#heroPlotClip)"><path data-curve d="M40 -38Q200 430 360 -38" class="hero-curve" fill="none"/><circle data-vertex cx="200" cy="196" r="6" class="hero-point"/><circle data-root cx="146.67" cy="170" r="4" class="hero-zero"/><circle data-root cx="253.33" cy="170" r="4" class="hero-zero"/></g>
+  </svg></div>
+  <div class="hero-shift-controls" role="group" aria-label="Сдвиг параболы"><button type="button" data-shift="-1" aria-label="Сдвинуть параболу влево">← Влево</button><span>a = <b id="heroShift">0</b></span><button type="button" data-shift="1" aria-label="Сдвинуть параболу вправо">Вправо →</button></div>
+  <div class="hero-example-result"><p id="heroGraphCaption" aria-live="polite">Вершина (0; −1). Нули: −1 и 1.</p><button type="button" data-reset disabled>Сбросить</button></div>
+ </div>
  <div class="world-index"><span><b>19</b> номеров ЕГЭ</span><span><b class="bankN">641</b> задача в банке</span><span><b class="varN">9</b> пробников</span><a href="#sections">Исследовать математику %%ICON:arrow%%</a></div>
 </div></section>
 

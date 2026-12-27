@@ -20,10 +20,10 @@ Playwright CLI 0.1.27 установлен глобально. Context7 доба
 | [Supabase](https://github.com/supabase/supabase) | Три навыка: SQL, UI patterns, обработка ошибок Studio. База и сервер не развёртывались |
 | [Strix](https://github.com/usestrix/strix) | Девять навыков. Runtime не установлен: нет Docker; сканирование не запускалось |
 | [Motion](https://github.com/motiondivision/motion) | В сайт встроена локальная версия 12.23.26, MIT |
-| [React Three Fiber](https://github.com/pmndrs/react-three-fiber) | Реальная локальная React/Three-сцена на главной, версия 9.8.2 |
-| [ShaderGradient](https://github.com/ruucm/shadergradient) | Реальный мягкий шейдерный фон, версия 2.4.25 |
-| [LiquidGlass](https://github.com/ybouane/liquidglass) | Реальный WebGL runtime 1.0.3: кнопки главной, нижняя навигация, видимые действия заданий |
-| [Liquid Logo](https://github.com/collidingScopes/liquid-logo) | MIT-шейдер адаптирован для собственной надписи Arsinus в конце главной |
+| [React Three Fiber](https://github.com/pmndrs/react-three-fiber) | Библиотека 9.8.2 установлена, исходник сцены сохранён. По отзыву владельца декоративная сцена убрана с главной и больше не загружается |
+| [ShaderGradient](https://github.com/ruucm/shadergradient) | Библиотека 2.4.25 установлена; шейдерный фон бывшего 3D-узла отключён вместе с ним |
+| [LiquidGlass](https://github.com/ybouane/liquidglass) | Реальный WebGL runtime 1.0.3 на компьютере. На телефонах используется стабильный CSS-вариант без растеризации текста |
+| [Liquid Logo](https://github.com/collidingScopes/liquid-logo) | MIT-шейдер своей надписи Arsinus на компьютере. На телефоне — обычная надпись без WebGL |
 
 Крупные демонстрационные медиа из наборов навыков не скачивались. Загруженные инструкции и исходные файлы проверены на наличие: пропусков из-за сетевых ошибок не осталось. Не все навыки нужно запускать одновременно: iOS-, React- и backend-инструкции применяются только к соответствующим задачам.
 

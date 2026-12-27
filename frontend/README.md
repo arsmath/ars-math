@@ -7,3 +7,5 @@ From the repository root run `node frontend/build.mjs`, then `python build.py`. 
 scene.tsx mounts a React/Three island only inside #world-mount. glass.js enhances existing native buttons without replacing application state. logo.js renders our own wordmark mask with the licensed Liquid Logo shader. Training, storage, scoring and Telegram handlers remain in the original application.
 
 All runtime assets and fonts are local. Modules load on visibility or idle; WebGL failure leaves native content usable. The pause control, reduced-motion, hidden document and offscreen observers limit animation. No telemetry service was added.
+
+The decorative scene island is now retained as source only: the loader no longer requests scene.js. The home learning example is native src/hero-graph.js / SVG. Mobile/coarse-pointer clients do not request the glass or logo modules; CSS and semantic buttons remain.
