@@ -37,7 +37,7 @@ page = page.replace('%%GENS%%', gens).replace('%%TRAINER%%', trainer).replace('%
 embed = '<script>window.BANK_EMBED=' + json.dumps(bank, ensure_ascii=False).replace('</', '<\\/') + ';</script>'
 
 HEAD = '''<!doctype html>
-<html lang="ru">
+<html lang="ru" class="no-mentor no-photo">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">

@@ -125,7 +125,7 @@ function renderGame(){const box=$('gameHub');if(!box||!GS)return;const D=gDay(),
  if(typeof renderAch==='function')renderAch();
  box.querySelectorAll('[data-q]').forEach(btn=>btn.onclick=()=>{const q=GS.day.q[+btn.dataset.q];if(q.c)return;q.c=1;const date=GS.day.d;gSave();gAdd(QPOOL.find(x=>x[0]===q.id)[3],'задание выполнено',false,{once:'quest:'+date+':'+q.id})});
  if($('gChest'))$('gChest').onclick=()=>{GS.day.chest=1;const date=GS.day.d;gSave();celebrate(160);gAdd(R.chest,'бонус за задания',false,{once:'chest:'+date})};
- $('gInv').onclick=async()=>{const l=await invLink();await shareCard({kind:'invite',kicker:'Приглашение',big:'Решаем вместе?',sub:'Задачи, пробники и дуэли по профильной математике. Бонус за старт — '+arsiks(R.invited)+'.',text:'Давай готовиться к ЕГЭ вместе в Arsinus',url:l,onShare:()=>gameEv('invite')};
+ $('gInv').onclick=async()=>{const l=await invLink();await shareCard({kind:'invite',kicker:'Приглашение',big:'Решаем вместе?',sub:'Задачи, пробники и дуэли по профильной математике. Бонус за старт — '+arsiks(R.invited)+'.',text:'Давай готовиться к ЕГЭ вместе в Arsinus',url:l,onShare:()=>gameEv('invite')});};
  if($('gCh'))$('gCh').onclick=()=>{gOpen('https://t.me/'+GAME_CFG.channel);GS.ch=1;gSave();setTimeout(renderGame,600)};
  if($('gChOk'))$('gChOk').onclick=()=>{if(SUBGATE){SUBGATE.recheck();return}GS.ch=2;gSave();gAdd(R.channel,'подписка на канал',false,{once:'channel'})};
  box.querySelectorAll('[data-buy]').forEach(btn=>btn.onclick=()=>{const num=Number(box.querySelector('.topic-buy select')?.value);
