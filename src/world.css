@@ -255,3 +255,6 @@ html[data-effects=off] .btn,html[data-effects=off] .feat>a,html[data-effects=off
 @media(prefers-reduced-motion:no-preference){
  html:not([data-effects=off]) .wave-study g{stroke-dasharray:900;animation:drawCurve 1.65s ease-out}
 }
+
+#intro .launch-actions>.btn.ghost{color:var(--on-forest);border:1px solid #94b5ac;background:#143d39}
+#intro .launch-actions .glass-base{display:none}

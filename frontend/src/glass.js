@@ -5,7 +5,7 @@ const visible=el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height
 async function update(){
  scheduled=false;
  const disabled=mobile.matches||reduced.matches||document.documentElement.dataset.effects==='off'||!!navigator.connection?.saveData;
- const candidates=disabled?[]:[...document.querySelectorAll('.launch-actions,.glass-dock,.task .tools,.tfoot')].filter(visible).slice(0,4);
+ const candidates=disabled?[]:[...document.querySelectorAll('.glass-dock,.task .tools,.tfoot')].filter(visible).slice(0,4);
  for(const [el,instance] of active)if(!candidates.includes(el)||!el.isConnected||document.hidden){instance.destroy();active.delete(el);delete el.dataset.glassLive;}
  if(document.hidden)return;
  for(const root of candidates){
