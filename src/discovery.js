@@ -56,6 +56,16 @@ const DISC=(()=>{
   const c=current(),a=saved.active;if(!c)view='hub';
   el.innerHTML='<div class="discovery">'+(view==='hub'?hub():view==='live'?live(c,a):view==='practice'?drills(c,a):challenge(c,a))+'</div>';
   el.querySelectorAll('[data-disc]').forEach(b=>b.onclick=()=>action(b.dataset.disc));
+  if(view==='hub')atelier.mount(el.firstChild);
+  if(view==='live'&&c&&c.lesson){
+   const lesson=DISC_DATA.lessons[c.lesson],figure=el.querySelector('.disc-figure');
+   if(figure&&lesson){
+    const seek=document.createElement('input');seek.type='range';seek.min=0;seek.max=lesson.steps.length-1;seek.value=a.step;
+    seek.setAttribute('aria-label','Перемотка решения');figure.append(seek);
+    seek.oninput=()=>{const step=lesson.steps[+seek.value];figure.querySelector('.disc-figure-stage').innerHTML=diagram(lesson.diagram,step.stage);figure.querySelector('p').textContent=step.title;figure.querySelector('span').textContent='Шаг '+(+seek.value+1)+' из '+lesson.steps.length};
+    seek.onchange=()=>{action('step:'+seek.value);el.querySelector('.disc-figure input')?.focus({preventScroll:true})};
+   }
+  }
   const answer=$('discAnswer');if(answer)answer.oninput=()=>{saved.active.drill.answers[saved.active.drill.at]=answer.value.slice(0,12);persist()};
   const af=$('discAnswerForm');if(af)af.onsubmit=e=>{e.preventDefault();checkDrill()};
   tex(el);
@@ -109,5 +119,10 @@ const DISC=(()=>{
   for(const [name,[x,y]]of Object.entries(pts)){if((name==='O'||name==='M')&&stage<3)continue;g+=`<circle class="disc-svg-point" cx="${x}" cy="${y}" r="3"/><text class="disc-svg-vertex" x="${x+(name==='S'?-14:name==='A'||name==='M'?-20:8)}" y="${y+(name==='O'?16:name==='S'?-6:6)}">${name}</text>`}
   return `<svg viewBox="0 0 370 280" role="img" aria-label="Пирамида SABCD. ${stage>=3?'Добавлены середины O и M и средняя линия OM, параллельная SC.':'По длинам доказываем перпендикулярность SA основанию.'}">${g}<g class="disc-svg-label"><text x="146" y="238">8</text><text x="289" y="201">6</text>${stage<3?'<text x="20" y="173">√21</text><text x="136" y="115">√85</text><text x="91" y="73">√57</text>':''}${stage===5?'<text x="185" y="267" text-anchor="middle">Ищем острый угол между OM и BD</text>':''}</g></svg>`;
  }
+ document.querySelectorAll('[data-station]').forEach(link=>link.addEventListener('click',()=>{
+  view='hub';render();
+  const target=box().querySelector('[data-mode="'+link.dataset.station+'"]');
+  if(target)target.click();
+ }));
  return{render,pause,openLive,entry,hasEntry,forTask,leaveRoute};
 })();

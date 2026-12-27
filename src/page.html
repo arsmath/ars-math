@@ -465,7 +465,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
    <h1>Математика<br><em>по шагам.</em></h1>
    <p class="world-lead">Решай задания, разбирай ошибки и проверяй себя на пробниках.</p>
  </div>
- <a href="#circleLesson" class="sky" id="rayJump" aria-label="Синус приглашает в лабораторию. Почему sin 30° = sin 150°?">
+ <div id="crystal">
+   <div class="solid-stage"><svg viewBox="0 0 480 324" role="img"></svg></div>
+   <span class="spin-note">Потяни в сторону, чтобы повернуть</span>
+   <div class="solid-picker"><button type="button" aria-label="Предыдущая фигура">‹</button><output aria-live="polite"></output><button type="button" aria-label="Следующая фигура">›</button></div>
+   <div class="solid-tools"><button type="button" aria-label="Вращать влево">↶</button><button type="button" aria-label="Вращать вправо">↷</button><button type="button" aria-pressed="false">Каркас</button></div>
+   <small>Вершины − рёбра + грани · формула Эйлера</small>
+ </div><div class="start-block">
+  <div class="launch-actions"><a class="btn red" href="#trainer" data-tab-go="num">Начать тренировку %%ICON:arrow%%</a><a class="btn ghost" href="#trainer" data-tab-go="quiz">Узнать свой уровень</a></div>
+  <p class="world-footnote"><span class="bankFree">…</span> <span class="bankFreeWord">задачи</span> бесплатно</p>
+ </div>
+ </div>
+ <div class="wrap explore-row"><a href="#circleLesson" class="sky" id="rayJump" aria-label="Синус приглашает в лабораторию. Почему sin 30° = sin 150°?">
    <svg xmlns:xlink="http://www.w3.org/1999/xlink" class="sky-art" data-mascot="flight" role="img" aria-label="Синус — скат со звёздочкой на хвосте" viewBox="0 0 580 400">
     <g class="flight-lines" fill="none" stroke="currentColor">
      <ellipse cx="288" cy="199" rx="270" ry="126" transform="rotate(-24 288 199)" stroke-dasharray="3 7"/>
@@ -485,12 +496,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
    </svg>
    <span class="ray-lesson">sin 30° = sin 150° <b>Почему? %%ICON:arrow%%</b></span>
  </a>
- <div class="start-block">
-  <div class="launch-actions"><a class="btn red" href="#trainer" data-tab-go="num">Начать тренировку %%ICON:arrow%%</a><a class="btn ghost" href="#trainer" data-tab-go="quiz">Узнать свой уровень</a></div>
-  <p class="world-footnote"><span class="bankFree">…</span> <span class="bankFreeWord">задачи</span> бесплатно</p>
- </div>
- </div>
- <div class="wrap example-pair">
+ <div class="shortcuts"><h2>Проверить себя</h2><a href="#trainer" data-tab-go="discovery" data-station="draw">Живой чертёж <b>↗</b></a><a href="#trainer" data-tab-go="discovery" data-station="judge">Режим экзаменатора <b>↗</b></a><a href="#trainer" data-tab-go="prog">Карта знаний <b>↗</b></a></div></div><div class="wrap example-pair">
  <div class="try-graph"><p class="world-subject">Лаборатория · Графики</p><h2>Сдвинь параболу</h2><p>Меняй число <i>a</i> и следи за вершиной. Что произойдёт с корнями уравнения?</p><a href="#lab" class="text-action">Все эксперименты %%ICON:arrow%%</a></div>
  <div class="world-art hero-example" id="heroGraph" data-shift="0">
   <div class="hero-example-head"><span>y = (x − a)² − 1</span><button type="button" id="effectsToggle" aria-pressed="false" aria-label="Отключить визуальные эффекты">Эффекты: вкл.</button></div>

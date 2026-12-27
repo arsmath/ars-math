@@ -1820,6 +1820,76 @@ header .logo{color:var(--ink);gap:10px}
 
 .cube-stage .edge.rear{stroke-dasharray:4 4;opacity:.65}
 
+#crystal{grid-column:2;grid-row:1/3;min-width:0;text-align:center;color:var(--ink);width:100%;max-width:530px;justify-self:center}
+.solid-stage{position:relative;isolation:isolate}
+.solid-stage:before{content:"";position:absolute;inset:11% 8%;border:1px dashed var(--pen);opacity:.28;transform:rotate(-17deg);border-radius:50%;z-index:-1}
+.solid-stage svg{display:block;width:100%;height:auto;max-height:335px;touch-action:pan-y;cursor:grab;filter:drop-shadow(0 15px 14px #0f787728)}
+.solid-stage svg:active{cursor:grabbing}
+.solid-picker,.solid-tools,.seek,.studio-tabs{display:flex;align-items:center;justify-content:center;gap:8px}
+.solid-picker output{display:grid;min-width:156px;line-height:1.35}
+.solid-picker b{font:600 1.28rem var(--f-display);letter-spacing:-.03em}
+.solid-picker span{font-variant-numeric:tabular-nums;color:var(--pen);font-weight:600}
+.solid-tools{margin:12px 0 6px}
+#crystal small,.workshop small{font-size:.82rem;color:var(--muted)}
+#crystal button,.atelier button,.knowledge [data-topic],.atelier select{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:9px 14px;min-height:44px;min-width:44px;font:600 .94rem var(--f-body);cursor:pointer}
+#crystal .solid-picker button,#crystal .solid-tools button:not(:last-child){font-size:1.4rem;line-height:1}
+#crystal button[aria-pressed=true],.atelier button[aria-pressed=true],.knowledge [data-topic][aria-pressed=true]{color:var(--on-action);background:var(--action)}
+.explore-row{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding-block:46px}
+.explore-row .sky{grid-column:1;grid-row:1;max-width:450px;justify-self:center}
+.shortcuts a{display:flex;align-items:center;justify-content:space-between;color:var(--ink);font-weight:600;font-size:1.05rem;text-decoration:none;padding:17px 0;border-bottom:1px solid var(--line)}
+.shortcuts b{color:var(--pen)}
+.shortcuts h2{margin-bottom:18px}
+.atelier,.knowledge{margin-bottom:24px;padding:clamp(14px,3vw,30px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;min-width:0}
+.studio-tabs{margin-bottom:16px;flex-wrap:wrap}
+.studio-tabs button{flex:auto}
+.workshop{margin:auto;max-width:680px;overflow-wrap:anywhere}
+.workshop select{width:100%;max-width:100%}
+.workshop p,.knowledge p{margin:10px 0;line-height:1.5;color:var(--muted)}
+.workshop svg{display:block;width:100%;max-height:255px;background:var(--paper);border-radius:14px}
+.workshop path{fill:none;stroke:var(--ink);stroke-width:1.8}
+.workshop text{font:600 14px var(--f-body);fill:var(--ink)}
+.workshop .lit{stroke:var(--pen);stroke-width:3}.workshop .shade,.workshop circle{fill:var(--pen)}.workshop .shade{opacity:.22}
+.seek input,.disc-figure input[type=range]{accent-color:var(--pen);width:100%;min-width:0;height:44px;cursor:pointer}
+.seek{margin-block:10px}
+.explain,.topic-info{background:var(--card-2);border-radius:14px;padding:14px;line-height:1.5}
+.workshop .verdict-row{display:block;width:100%;text-align:left;margin-bottom:8px;font-weight:500;line-height:1.45}
+.workshop .right-choice{color:var(--ok);background:var(--ok-soft);border-color:var(--ok)}
+.workshop .wrong-choice{color:var(--bad);background:var(--bad-soft);border-color:var(--bad)}
+.workshop h3{margin:10px 0}
+.branch{padding:10px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:165px 1fr;align-items:center;gap:8px}
+.branch>div{display:flex;gap:6px;flex-wrap:wrap}
+.knowledge [data-topic]{display:grid;gap:3px;place-items:center;position:relative;overflow:hidden;padding:7px;min-width:54px}
+.knowledge [data-topic]:after{content:"";position:absolute;bottom:0;left:0;height:4px;width:var(--pct);background:var(--pen)}
+.branch small{font-size:.76rem;font-weight:500}
+@media(max-width:760px){
+ #intro .world-opening{padding-top:18px}
+ #crystal{margin:4px auto 16px}
+ #crystal .solid-stage svg{max-height:clamp(145px,24svh,210px)}
+ .solid-picker b{font-size:1.06rem}
+ #crystal small{font-size:.76rem}
+ .solid-tools{margin:6px 0 2px}
+ .explore-row{display:flex;flex-direction:column;gap:12px;padding-block:22px}
+ .shortcuts{width:100%}.shortcuts h2{font-size:1.7rem}
+ .studio-tabs button{padding-inline:7px;font-size:.84rem}
+ .branch{grid-template-columns:1fr}
+ .knowledge [data-topic]{min-width:46px;padding:7px 4px}
+}
+@media(max-width:380px){#intro .world-lead{display:none}.solid-picker output{min-width:138px}}
+@media(prefers-reduced-motion:no-preference){
+ html[data-effects=on] .workshop svg g{animation:risePane .26s ease-out}
+ html[data-effects=on] .knowledge [data-topic]:after{animation:fillTopic .5s ease-out}
+ html[data-effects=on] :is(#crystal,.atelier,.knowledge) button{transition:background .22s,transform .15s}
+ html[data-effects=on] :is(#crystal,.atelier,.knowledge) button:active{transform:scale(.96)}
+}
+@keyframes fillTopic{from{transform:scaleX(0);transform-origin:left}}
+
+#crystal .spin-note{display:block;font-size:13px;font-weight:550;margin:0 auto 8px;color:var(--ink);text-align:center}
+.knowledge .topic-info{margin:8px 0;scroll-margin-block:90px 120px}
+@media(prefers-reduced-motion:no-preference){
+ html[data-effects="on"] .topic-info button{animation:topicEnter .3s ease-out}
+ @keyframes topicEnter{from{transform:translateY(5px);opacity:.5}}
+}
+
 </style>
 
 </head>
@@ -1885,7 +1955,18 @@ header .logo{color:var(--ink);gap:10px}
    <h1>Математика<br><em>по шагам.</em></h1>
    <p class="world-lead">Решай задания, разбирай ошибки и проверяй себя на пробниках.</p>
  </div>
- <a href="#circleLesson" class="sky" id="rayJump" aria-label="Синус приглашает в лабораторию. Почему sin 30° = sin 150°?">
+ <div id="crystal">
+   <div class="solid-stage"><svg viewBox="0 0 480 324" role="img"></svg></div>
+   <span class="spin-note">Потяни в сторону, чтобы повернуть</span>
+   <div class="solid-picker"><button type="button" aria-label="Предыдущая фигура">‹</button><output aria-live="polite"></output><button type="button" aria-label="Следующая фигура">›</button></div>
+   <div class="solid-tools"><button type="button" aria-label="Вращать влево">↶</button><button type="button" aria-label="Вращать вправо">↷</button><button type="button" aria-pressed="false">Каркас</button></div>
+   <small>Вершины − рёбра + грани · формула Эйлера</small>
+ </div><div class="start-block">
+  <div class="launch-actions"><a class="btn red" href="#trainer" data-tab-go="num">Начать тренировку <svg class="ars-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="btn ghost" href="#trainer" data-tab-go="quiz">Узнать свой уровень</a></div>
+  <p class="world-footnote"><span class="bankFree">…</span> <span class="bankFreeWord">задачи</span> бесплатно</p>
+ </div>
+ </div>
+ <div class="wrap explore-row"><a href="#circleLesson" class="sky" id="rayJump" aria-label="Синус приглашает в лабораторию. Почему sin 30° = sin 150°?">
    <svg xmlns:xlink="http://www.w3.org/1999/xlink" class="sky-art" data-mascot="flight" role="img" aria-label="Синус — скат со звёздочкой на хвосте" viewBox="0 0 580 400">
     <g class="flight-lines" fill="none" stroke="currentColor">
      <ellipse cx="288" cy="199" rx="270" ry="126" transform="rotate(-24 288 199)" stroke-dasharray="3 7"/>
@@ -1905,12 +1986,7 @@ header .logo{color:var(--ink);gap:10px}
    </svg>
    <span class="ray-lesson">sin 30° = sin 150° <b>Почему? <svg class="ars-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></b></span>
  </a>
- <div class="start-block">
-  <div class="launch-actions"><a class="btn red" href="#trainer" data-tab-go="num">Начать тренировку <svg class="ars-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="btn ghost" href="#trainer" data-tab-go="quiz">Узнать свой уровень</a></div>
-  <p class="world-footnote"><span class="bankFree">…</span> <span class="bankFreeWord">задачи</span> бесплатно</p>
- </div>
- </div>
- <div class="wrap example-pair">
+ <div class="shortcuts"><h2>Проверить себя</h2><a href="#trainer" data-tab-go="discovery" data-station="draw">Живой чертёж <b>↗</b></a><a href="#trainer" data-tab-go="discovery" data-station="judge">Режим экзаменатора <b>↗</b></a><a href="#trainer" data-tab-go="prog">Карта знаний <b>↗</b></a></div></div><div class="wrap example-pair">
  <div class="try-graph"><p class="world-subject">Лаборатория · Графики</p><h2>Сдвинь параболу</h2><p>Меняй число <i>a</i> и следи за вершиной. Что произойдёт с корнями уравнения?</p><a href="#lab" class="text-action">Все эксперименты <svg class="ars-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
  <div class="world-art hero-example" id="heroGraph" data-shift="0">
   <div class="hero-example-head"><span>y = (x − a)² − 1</span><button type="button" id="effectsToggle" aria-pressed="false" aria-label="Отключить визуальные эффекты">Эффекты: вкл.</button></div>
@@ -3171,6 +3247,98 @@ const cubeView=(()=>{
  return {attach,frame,pairs};
 })();
 
+const atelier=(()=>{
+ const lessons=[
+ ['Угол при вершине','AC = BC, угол A равен 37°. Найди угол C.',[
+  ['Проводим основание AB.','<path d="M30 158H310"/><text x="23" y="178">A</text><text x="304" y="178">B</text>'],
+  ['Строим равные стороны. Углы у основания равны.','<path d="M30 158L170 52.5L310 158M96 99l8 12M236 111l8-12"/><text x="165" y="42">C</text>'],
+  ['Отмечаем по 37° при A и B.','<path class="lit" d="M65 158Q65 145 58 137M275 158Q275 145 282 137"/><text x="78" y="149">37°</text><text x="233" y="149">37°</text>'],
+  ['Из суммы углов вычитаем два известных. Получаем 180° − 74° = 106°.','<path class="lit" d="M146 71Q170 95 194 71"/><text x="150" y="106">106°</text>']]],
+ ['Средняя линия','Площадь ABC равна 24. D и E — середины AC и BC. Найди площадь CDE.',[
+  ['Построим треугольник ABC.','<path d="M30 165L130 25L310 165Z"/><text x="20" y="183">A</text><text x="307" y="183">B</text><text x="125" y="18">C</text>'],
+  ['Делим стороны пополам.','<circle cx="80" cy="95" r="4"/><circle cx="220" cy="95" r="4"/><text x="58" y="97">D</text><text x="232" y="97">E</text>'],
+  ['DE параллельна AB и вдвое короче. Треугольники подобны.','<path class="lit" d="M80 95H220"/>'],
+  ['Площадь уменьшается в квадрат коэффициента подобия. 24 × (½)² = 6.','<path class="shade" d="M80 95L130 25L220 95Z"/><text x="133" y="79">6</text>']]],
+ ['Высота к гипотенузе','Катеты равны 9 и 12. Найди высоту CH, опущенную на гипотенузу.',[
+  ['Проводим два перпендикулярных катета.','<path d="M75 26V161H255M75 149H87V161"/><text x="56" y="24">A</text><text x="264" y="168">B</text><text x="55" y="177">C</text><text x="53" y="98">9</text><text x="151" y="182">12</text>'],
+  ['По теореме Пифагора AB = √(81 + 144) = 15.','<path d="M75 26L255 161"/><text x="190" y="95">15</text>'],
+  ['Опускаем перпендикуляр из C на AB.','<path class="lit" d="M75 161L139.8 74.6M133.8 82.6l8 6 6-8"/><text x="141" y="65">H</text>'],
+  ['Вычисляем площадь двумя способами. 9 × 12 = 15 × CH, поэтому CH = 7,2.','<text x="117" y="130">7,2</text>']]]];
+ const papers=[
+ ['Решить x² = 16',['Переносим 16 влево. Получаем x² − 16 = 0.','Раскладываем на множители (x − 4)(x + 4) = 0.','Ответ только x = 4.'],2,'Нулю может равняться любой множитель. Подходят 4 и −4.'],
+ ['Найти минимум y = x² − 6x + 11',['Выделим квадрат (x − 3)² + 2.','Квадрат неотрицателен и равен нулю при x = 3.','Наименьшее значение равно 2.'],-1,'При x = 3 нижняя граница достигается.'],
+ ['Решить 0,5ˣ > 0,25',['Запишем 0,25 как 0,5².','Сравним показатели и получим x > 2.'],1,'Основание между 0 и 1. Функция убывает, поэтому x < 2.'],
+ ['Найти вероятность хотя бы одного орла за два независимых броска честной монеты',['Вероятность двух решек равна ½ + ½.','Вычтем её из единицы. Получим 0.'],0,'Для двух независимых событий вероятности перемножаются. Ответ равен 1 − ¼ = ¾.'],
+ ['Найти площадь круга диаметра 8',['Радиус равен 4.','Площадь равна π × 4² = 16π.'],-1,'Верно использован радиус, равный половине диаметра.'],
+ ['Решить √(x + 2) = x',['После возведения в квадрат x² − x − 2 = 0.','Кандидаты равны 2 и −1.','Оба корня подходят.'],2,'Корень неотрицателен. Проверка оставляет только x = 2.']];
+ function mount(host){
+  const block=document.createElement('section');block.className='atelier';
+  block.innerHTML='<div class="studio-tabs"><button type="button" data-mode="draw">Живой чертёж</button><button type="button" data-mode="judge">Экзаменатор</button></div><div class="workshop"></div>';
+  host.prepend(block);
+  const panel=block.lastChild;
+  function draw(n){
+   const [name,q,steps]=lessons[n];
+   panel.innerHTML=`<select aria-label="Выбери построение">${lessons.map(([title],i)=>`<option value="${i}" ${i===n?'selected':''}>${title}</option>`).join('')}</select><p>${q}</p><svg viewBox="0 0 340 194" aria-label="${name}" role="img"></svg><div class="seek"><button type="button" aria-label="Предыдущий шаг">←</button><input type="range" min="0" max="${steps.length-1}" value="0" aria-label="Перемотка построения"><button type="button" aria-label="Следующий шаг">→</button></div><div class="explain" aria-live="polite"></div>`;
+   const slider=panel.querySelector('input'),[back,next]=panel.querySelectorAll('button'),svg=panel.querySelector('svg');
+   function go(i){
+    const from=svg.children.length;
+    while(svg.children.length>i+1)svg.lastElementChild.remove();
+    for(let k=from;k<=i;k++)svg.insertAdjacentHTML('beforeend','<g>'+steps[k][1]+'</g>');
+    slider.value=i;back.disabled=i===0;next.disabled=i===steps.length-1;
+    panel.lastChild.textContent=(i+1)+' / '+steps.length+' · '+steps[i][0];
+   }
+   slider.oninput=()=>go(+slider.value);back.onclick=()=>go(+slider.value-1);next.onclick=()=>go(+slider.value+1);
+   panel.firstChild.onchange=e=>draw(+e.target.value);go(0);
+  }
+  function judge(i,score){
+   if(i===papers.length){
+    panel.innerHTML=`<h3>Верных проверок — ${score} из ${i}</h3><button type="button">Проверить заново</button>`;
+    panel.lastChild.onclick=()=>judge(0,0);return;
+   }
+   const [title,lines,bad,why]=papers[i];
+   panel.innerHTML=`<small>Работа ${i+1} из ${papers.length} · Верно ${score}</small><h3>${title}</h3><p>Выбери первую ошибочную строку или зачти работу целиком.</p>${[...lines,'Всё верно'].map((l,k)=>`<button type="button" class="verdict-row">${k<lines.length?k+1+'. ':''}${l}</button>`).join('')}<div aria-live="polite"></div>`;
+   const keys=[...panel.querySelectorAll('button')],correct=bad===-1?lines.length:bad;
+   keys.forEach((b,k)=>b.onclick=()=>{
+    keys.forEach(x=>x.disabled=true);keys[correct].classList.add('right-choice');
+    const ok=k===correct;if(!ok)b.classList.add('wrong-choice');
+    panel.lastChild.innerHTML=`<p><b>${ok?'Верно.':bad===-1?'В работе нет ошибок.':'Ошибка в строке '+(bad+1)+'.'}</b> ${why}</p><button type="button">${i+1===papers.length?'Итоги':'Следующая работа'}</button>`;
+    panel.lastChild.lastChild.onclick=()=>{judge(i+1,score+Number(ok));block.scrollIntoView({block:'start'})};
+   });
+  }
+  const modes=block.querySelectorAll('[data-mode]');
+  modes.forEach(b=>b.onclick=()=>{
+   if(panel.childElementCount&&b.getAttribute('aria-pressed')==='true')return;
+   modes.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+   if(b.dataset.mode==='draw')draw(0);else judge(0,0);
+  });
+  modes[0].click();
+ }
+ const branches=[['Геометрия',1,2,3,14,17],['Вероятность',4,5],['Алгебра',6,7,13,15,18,19],['Функции',8,11,12],['Модели и задачи',9,10,16]];
+ function map(box){
+  const node=document.createElement('section');node.className='knowledge';
+  const results={};
+  function point(n){
+   const s=(n<=12?stats[n]:p2s[n])||{},max=n<=12?s.all:s.max,ok=n<=12?s.ok:s.sum;
+   const pct=max?Math.round(100*ok/max):null;
+   results[n]=max?ok+' из '+max+(n<=12?' верных ответов':' баллов по самопроверке'):'Пока нет попыток';
+   return `<button type="button" data-topic="${n}" aria-label="№${n}. ${esc(TOP[n])}. ${results[n]}" style="--pct:${pct||0}%"><b>${n}</b><small>${pct===null?'—':pct+'%'}</small></button>`;
+  }
+  node.innerHTML=`<h3>Карта знаний</h3><p>Выбери номер, чтобы увидеть результат и перейти к практике.</p>${branches.map(([label,...nums])=>`<div class="branch"><b>${label}</b><div>${nums.map(point).join('')}</div></div>`).join('')}<div class="topic-info" aria-live="polite"></div>`;
+  const info=node.lastChild;
+  const keys=node.querySelectorAll('[data-topic]');
+  keys.forEach(b=>b.onclick=e=>{
+   const n=+b.dataset.topic;
+   keys.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+   b.closest('.branch').after(info);
+   info.innerHTML=`<b>№${n} · ${esc(TOP[n])}</b><p>${results[n]}</p><button type="button" class="btn red">Тренировать №${n}</button>`;
+   if(e.isTrusted)info.scrollIntoView({block:'nearest'});
+   info.lastChild.onclick=()=>{setTab('num');openNum(n,0);$('numHead').scrollIntoView({block:'start'})};
+  });
+  box.prepend(node);keys[0].click();
+ }
+ return {mount,map,branches,lessons,papers};
+})();
+
 /* =================== БАНК, ТРЕНАЖЁР, ПРОБНИКИ, ПРОГРЕСС =================== */
 /* ЕГЭ по профильной математике: 19 заданий. Часть 1 — 1–12 (краткий ответ), часть 2 — 13–19.
    Часть текстов писалась под проект 2027 года (20 номеров): to19 (src/hints.js) переводит такие словари в нумерацию ЕГЭ. */
@@ -3457,6 +3625,7 @@ function renderProgress(){const box=$('tab-prog');if(!box)return;
    ${ME?`<div class="pcard"><h3>Аккаунт</h3><p class="muted">Ты вошёл как <b>${esc(ME.name||'Ученик')}</b>. Удаление аккаунта сотрёт прогресс, статистику и подписки на уведомления. Отменить это нельзя.</p><button class="btn sm ghost" type="button" id="delAcc">Удалить аккаунт</button></div>`:''}
    <div class="pcard"><h3>Готовиться вместе веселее</h3>${ONLINE?`<p class="muted">Позови друга по личной ссылке: ему — ${(CONF.ref||{}).friendDays||7} дней PRO, тебе — ${(CONF.ref||{}).rewardDays||30} дней после его первой оплаты.</p><button class="btn sm red" type="button" data-toref>Пригласить друга</button>`:'<p class="muted">Вызови друга на дуэль: 5 одинаковых задач, побеждает тот, кто решит больше и быстрее.</p><button class="btn sm red" type="button" data-toduel>Вызвать на дуэль</button>'}</div>
   </div></div><div id="schoolBox"></div>`;
+ atelier.map(box);
  renderAch();renderSchools();
  box.querySelectorAll('[data-topro]').forEach(b=>b.onclick=toPrice);
  if($('delAcc'))$('delAcc').onclick=async e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Точно удалить? Нажми ещё раз';b.classList.add('red');setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Удалить аккаунт';b.classList.remove('red')}},5000);return}
@@ -3986,6 +4155,16 @@ const DISC=(()=>{
   const c=current(),a=saved.active;if(!c)view='hub';
   el.innerHTML='<div class="discovery">'+(view==='hub'?hub():view==='live'?live(c,a):view==='practice'?drills(c,a):challenge(c,a))+'</div>';
   el.querySelectorAll('[data-disc]').forEach(b=>b.onclick=()=>action(b.dataset.disc));
+  if(view==='hub')atelier.mount(el.firstChild);
+  if(view==='live'&&c&&c.lesson){
+   const lesson=DISC_DATA.lessons[c.lesson],figure=el.querySelector('.disc-figure');
+   if(figure&&lesson){
+    const seek=document.createElement('input');seek.type='range';seek.min=0;seek.max=lesson.steps.length-1;seek.value=a.step;
+    seek.setAttribute('aria-label','Перемотка решения');figure.append(seek);
+    seek.oninput=()=>{const step=lesson.steps[+seek.value];figure.querySelector('.disc-figure-stage').innerHTML=diagram(lesson.diagram,step.stage);figure.querySelector('p').textContent=step.title;figure.querySelector('span').textContent='Шаг '+(+seek.value+1)+' из '+lesson.steps.length};
+    seek.onchange=()=>{action('step:'+seek.value);el.querySelector('.disc-figure input')?.focus({preventScroll:true})};
+   }
+  }
   const answer=$('discAnswer');if(answer)answer.oninput=()=>{saved.active.drill.answers[saved.active.drill.at]=answer.value.slice(0,12);persist()};
   const af=$('discAnswerForm');if(af)af.onsubmit=e=>{e.preventDefault();checkDrill()};
   tex(el);
@@ -4039,6 +4218,11 @@ const DISC=(()=>{
   for(const [name,[x,y]]of Object.entries(pts)){if((name==='O'||name==='M')&&stage<3)continue;g+=`<circle class="disc-svg-point" cx="${x}" cy="${y}" r="3"/><text class="disc-svg-vertex" x="${x+(name==='S'?-14:name==='A'||name==='M'?-20:8)}" y="${y+(name==='O'?16:name==='S'?-6:6)}">${name}</text>`}
   return `<svg viewBox="0 0 370 280" role="img" aria-label="Пирамида SABCD. ${stage>=3?'Добавлены середины O и M и средняя линия OM, параллельная SC.':'По длинам доказываем перпендикулярность SA основанию.'}">${g}<g class="disc-svg-label"><text x="146" y="238">8</text><text x="289" y="201">6</text>${stage<3?'<text x="20" y="173">√21</text><text x="136" y="115">√85</text><text x="91" y="73">√57</text>':''}${stage===5?'<text x="185" y="267" text-anchor="middle">Ищем острый угол между OM и BD</text>':''}</g></svg>`;
  }
+ document.querySelectorAll('[data-station]').forEach(link=>link.addEventListener('click',()=>{
+  view='hub';render();
+  const target=box().querySelector('[data-mode="'+link.dataset.station+'"]');
+  if(target)target.click();
+ }));
  return{render,pause,openLive,entry,hasEntry,forTask,leaveRoute};
 })();
 
@@ -4963,6 +5147,105 @@ if(TGM)renderAuthor();
  function render(next){const m=model(next);a=m.a;curve.setAttribute('d',m.path);vertex.setAttribute('cx',m.vertex.px);vertex.setAttribute('cy',m.vertex.py);host.querySelectorAll('[data-root]').forEach((el,i)=>el.setAttribute('cx',200+m.zeros[i]*53.3333333333));formula.textContent=m.formula;value.textContent=String(a).replace('-','−');caption.textContent=`Вершина (${a}; −1). Нули: ${m.zeros.join(' и ')}.`;minus.disabled=a===-1;plus.disabled=a===1;reset.disabled=a===0;host.dataset.shift=String(a)}
  minus.onclick=()=>render(a-1);plus.onclick=()=>render(a+1);reset.onclick=()=>render(0);render(0);
 })();
+
+/* Convex hull of small regular solids, in model coordinates. */
+const crystal=(()=>{
+ const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),sub=(a,b)=>a.map((x,i)=>x-b[i]);
+ const cross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a];
+ const unit=a=>a.map(v=>v/Math.hypot(...a));
+ const phi=(1+Math.sqrt(5))/2;
+ function solids(){
+  const cube=[],ico=[],dod=[],oct=[];
+  for(const a of [-1,1]){
+   oct.push([a,0,0],[0,a,0],[0,0,a]);
+   for(const b of [-1,1]){
+    for(const c of [-1,1])cube.push([a,b,c]);
+    ico.push([0,a,b*phi],[b*phi,0,a],[a,b*phi,0]);
+    dod.push([0,a/phi,b*phi],[b*phi,0,a/phi],[a/phi,b*phi,0]);
+   }
+  }
+  return [['Икосаэдр',ico],['Додекаэдр',cube.concat(dod)],['Куб',cube],['Октаэдр',oct],['Тетраэдр',cube.filter(([a,b,c])=>a*b*c>0)]];
+ }
+ function hull(points){
+  const v=points.map(unit),faces=new Map(),edges=new Set();
+  for(let i=0;i<v.length;i++)for(let j=i+1;j<v.length;j++)for(let k=j+1;k<v.length;k++){
+   let n=unit(cross(sub(v[j],v[i]),sub(v[k],v[i])));
+   if(dot(n,v[i])<0)n=n.map(x=>-x);
+   const d=v.map(p=>dot(n,sub(p,v[i])));
+   if(Math.max(...d)>1e-6)continue;
+   const ids=d.flatMap((x,l)=>Math.abs(x)<1e-6?[l]:[]),key=ids.join(',');
+   if(faces.has(key))continue;
+   const a=unit(sub(v[j],v[i])),b=cross(n,a);
+   const angle=l=>Math.atan2(dot(v[l],b),dot(v[l],a));
+   ids.sort((l,m)=>angle(l)-angle(m));
+   ids.forEach((l,f)=>edges.add([l,ids[(f+1)%ids.length]].sort((x,y)=>x-y).join(',')));
+   faces.set(key,{ids,n});
+  }
+  return {v,faces:[...faces.values()],edges:edges.size};
+ }
+ function mount(host){
+  const list=solids(),svg=host.querySelector('svg'),title=host.querySelector('output');
+  let i=0,model,yaw=.4,pitch=.29,wire=false,drag,frame;
+  const motion=()=>document.documentElement.dataset.effects==='on'&&!navigator.connection?.saveData;
+  function paint(){
+   const c=Math.cos(yaw),s=Math.sin(yaw),u=Math.sin(pitch),w=Math.cos(pitch);
+   const rot=([x,y,z])=>[x*c+z*s,y*w-(z*c-x*s)*u,y*u+(z*c-x*s)*w];
+   const p=model.v.map(rot),xy=([x,y,z])=>[240+x*139/(1-z*.12),162+y*139/(1-z*.12)];
+   let out='';
+   const visible=new Set();
+   const fs=model.faces.map(({ids,n})=>({ids,n:rot(n)})).sort((a,b)=>a.n[2]-b.n[2]);
+   for(const {ids,n} of fs){
+    const rear=n[2]<.12*dot(n,p[ids[0]]);
+    if(rear&&!wire)continue;
+    const light=Math.max(0,dot(n,[-.42,-.75,.51]));
+    if(!rear)ids.forEach(j=>visible.add(j));
+    const color=wire?'none':`hsl(${201-41*light} 78% ${27+light*48}%)`;
+    out+=`<polygon points="${ids.map(j=>xy(p[j]).join(',')).join(' ')}" fill="${color}" stroke="${wire?'currentColor':'#c3fff4'}" stroke-width="${wire?2:1.3}" opacity="${rear ? .2 : 1}" stroke-linejoin="round"/>`;
+   }
+   for(const [j,a] of p.entries())if(visible.has(j)||wire){
+    const [x,y]=xy(a);out+=`<circle cx="${x}" cy="${y}" r="3.5" fill="#ffe29a" stroke="#15415b" opacity="${visible.has(j) ? 1 : .35}"/>`;
+   }
+   svg.innerHTML=out;
+  }
+  function turn(delta){
+   cancelAnimationFrame(frame);
+   if(!motion()){yaw+=delta;paint();return}
+   const start=performance.now(),from=yaw;
+   function tick(now){
+    const t=Math.max(0,Math.min(1,(now-start)/650));
+    yaw=from+delta*(1-(1-t)**3);paint();
+    if(t<1&&motion()&&host.offsetWidth)frame=requestAnimationFrame(tick);
+   }
+   frame=requestAnimationFrame(tick);
+  }
+  function load(){
+   const [name,points]=list[i];model=hull(points);
+   title.innerHTML=`<b>${name}</b><span>${model.v.length} − ${model.edges} + ${model.faces.length} = 2</span>`;
+   svg.setAttribute('aria-label',name+'. Вершин '+points.length+', рёбер '+model.edges+', граней '+model.faces.length);
+   paint();if(motion())turn(.85);
+  }
+  const [prev,next,left,right,glass]=host.querySelectorAll('button');
+  prev.onclick=()=>{i=(i+list.length-1)%list.length;load()};
+  next.onclick=()=>{i=(i+1)%list.length;load()};
+  left.onclick=()=>turn(-.65);right.onclick=()=>turn(.65);
+  glass.onclick=()=>{wire=!wire;glass.setAttribute('aria-pressed',String(wire));paint()};
+  svg.onpointerdown=e=>{if(!e.isPrimary)return;cancelAnimationFrame(frame);drag=[e.clientX,e.clientY,yaw,pitch,e.clientX,e.timeStamp,0];svg.setPointerCapture(e.pointerId)};
+  svg.onpointermove=e=>{if(!drag||!e.isPrimary)return;
+   const dt=Math.max(8,e.timeStamp-drag[5]);
+   drag[6]=.6*drag[6]+.4*(e.clientX-drag[4])/dt;
+   drag[4]=e.clientX;drag[5]=e.timeStamp;
+   yaw=drag[2]+(e.clientX-drag[0])*.014;pitch=drag[3]-(e.clientY-drag[1])*.014;paint()};
+  svg.onpointerup=e=>{
+   if(drag&&e.isPrimary&&motion()&&e.timeStamp-drag[5]<80&&Math.abs(drag[6])>.06)
+    turn(Math.max(-1.65,Math.min(1.65,drag[6]*1.3)));
+   drag=null;
+  };
+  svg.onpointercancel=svg.onlostpointercapture=()=>{drag=null};
+  load();
+ }
+ return {solids,hull,mount};
+})();
+crystal.mount(document.getElementById('crystal'));
 
 
 /* =================== ФОРМУЛЫ =================== */

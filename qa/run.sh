@@ -18,6 +18,7 @@ node qa/hero-graph.test.js || fail=1
 node qa/review.test.js || fail=1
 node qa/tide.test.js || fail=1
 node qa/cube-view.test.js || fail=1
+node qa/atelier.test.js || fail=1
 python3 qa/diagram-audit.py || fail=1
 python3 qa/bank-extension.test.py || fail=1
 node qa/worker-storage.test.mjs || fail=1
