@@ -459,12 +459,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <aside class="world-rail" aria-label="Рабочее пространство"><div class="rail-title">Твоё пространство</div><nav><a href="#intro">%%ICON:home%%Главная</a><a href="#trainer" data-tab-go="num">%%ICON:graph%%Тренажёр</a><a href="#trainer" data-tab-go="exam">%%ICON:clock%%Пробники</a><a href="#trainer" data-tab-go="discovery">%%ICON:spark%%Открытия</a><a href="#cards">%%ICON:cards%%Теория</a><a href="#trainer" data-tab-go="prog">%%ICON:graph%%Мой прогресс</a><a href="#game">%%ICON:trophy%%Награды</a></nav><a href="#author" class="rail-author">%%ICON:person%%Об авторе</a><p>Сложное — по шагам.<br>В своём темпе.</p></aside>
 <main id="top">
 <section id="intro" class="world-intro"><div class="wrap world-opening">
- <div class="world-copy"><p class="world-subject">Профильный ЕГЭ по математике</p><h1>У сложного<br>есть решение.</h1><p class="world-lead">Не просто запомнить ответ. Увидеть идею, разобрать шаги и решить самому.</p>
+ <div class="world-copy"><p class="world-subject">Профильный ЕГЭ по математике</p><h1>Математика<br>по шагам.</h1><p class="world-lead">Выбери номер ЕГЭ, реши задачу и посмотри разбор. К сложным темам вернёмся через несколько дней.</p>
  <div class="launch-actions"><canvas class="glass-base" aria-hidden="true"></canvas><a class="btn red" href="#trainer">Начать бесплатно %%ICON:arrow%%</a><a class="btn ghost" href="#trainer" data-tab-go="quiz">Узнать свой уровень</a></div>
- <p class="world-footnote">Тренажёр. Визуальные разборы. Твой темп.</p></div>
+ <p class="world-footnote"><span class="bankFree">…</span> <span class="bankFreeWord">задачи</span> бесплатно</p><svg class="wave-study" viewBox="0 0 540 132" fill="none" aria-hidden="true"><g><path d="M-20 65 C75 65 90 13 175 13 S275 139 360 95 S480 10 560 44"/><path d="M-20 68 C75 68 90 11 175 18 S275 133 360 90 S480 16 560 48"/><path d="M-20 71 C75 71 90 9 175 23 S275 127 360 85 S480 22 560 52"/><path d="M-20 74 C75 74 90 7 175 28 S275 121 360 80 S480 28 560 56"/><path d="M-20 77 C75 77 90 5 175 33 S275 115 360 75 S480 34 560 60"/><path d="M-20 80 C75 80 90 3 175 38 S275 109 360 70 S480 40 560 64"/><path d="M-20 83 C75 83 90 1 175 43 S275 103 360 65 S480 46 560 68"/><path d="M-20 86 C75 86 90 -1 175 48 S275 97 360 60 S480 52 560 72"/><path d="M-20 89 C75 89 90 -3 175 53 S275 91 360 55 S480 58 560 76"/><path d="M-20 92 C75 92 90 -5 175 58 S275 85 360 50 S480 64 560 80"/><path d="M-20 95 C75 95 90 -7 175 63 S275 79 360 45 S480 70 560 84"/><path d="M-20 98 C75 98 90 -9 175 68 S275 73 360 40 S480 76 560 88"/><path d="M-20 101 C75 101 90 -11 175 73 S275 67 360 35 S480 82 560 92"/></g><circle cx="175" cy="13" r="6"/><circle cx="360" cy="95" r="5"/></svg></div>
  <div class="world-art hero-example" id="heroGraph" data-shift="0">
-  <div class="hero-example-head"><span>Попробуй прямо здесь</span><button type="button" id="effectsToggle" aria-pressed="false" aria-label="Отключить визуальные эффекты">Эффекты: вкл.</button></div>
-  <div class="hero-example-title">Одна формула.<br>И всё становится видно.</div>
+  <div class="hero-example-head"><span>Графики функций</span><button type="button" id="effectsToggle" aria-pressed="false" aria-label="Отключить визуальные эффекты">Эффекты: вкл.</button></div>
+  <div class="hero-example-title">Куда сдвинется<br>парабола?</div>
   <div class="hero-formula" id="heroFormula">y = x² − 1</div>
   <div id="world-mount"><svg class="hero-plot" viewBox="0 0 400 260" role="img" aria-labelledby="heroGraphTitle heroGraphDesc"><title id="heroGraphTitle">Парабола и её сдвиг</title><desc id="heroGraphDesc">Кнопки под графиком сдвигают параболу на единицу влево или вправо. Вершина и нули подписаны под кнопками.</desc><defs><clipPath id="heroPlotClip"><rect x="24" y="22" width="352" height="212" rx="8"/></clipPath></defs>
    <g class="hero-grid" fill="none"><path d="M40 40V222M93.33 40V222M146.67 40V222M253.33 40V222M306.67 40V222M360 40V222M24 66H376M24 118H376M24 222H376"/></g>
@@ -475,7 +475,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="hero-shift-controls" role="group" aria-label="Сдвиг параболы"><button type="button" data-shift="-1" aria-label="Сдвинуть параболу влево">← Влево</button><span>a = <b id="heroShift">0</b></span><button type="button" data-shift="1" aria-label="Сдвинуть параболу вправо">Вправо →</button></div>
   <div class="hero-example-result"><p id="heroGraphCaption" aria-live="polite">Вершина (0; −1). Нули: −1 и 1.</p><button type="button" data-reset disabled>Сбросить</button></div>
  </div>
- <div class="world-index"><span><b>19</b> номеров ЕГЭ</span><span><b class="bankN">641</b> задача в банке</span><span><b class="varN">9</b> пробников</span><a href="#sections">Исследовать математику %%ICON:arrow%%</a></div>
+ <div class="world-index"><span><b>19</b> номеров ЕГЭ</span><span><b class="bankN">761</b> <span class="bankWord">задача</span> в банке</span><span><b class="varN">9</b> пробников</span><a href="#sections">Исследовать математику %%ICON:arrow%%</a></div>
 </div></section>
 
 <section id="features" class="band"><div class="wrap">
@@ -485,7 +485,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <a href="#sections"><div class="k">3D-СЕЧЕНИЯ</div><h3>Сечение любой фигуры за 3 касания</h3><p>Куб, пирамида, тетраэдр, призма. Видно форму, площадь и угол с основанием. Для задания 14 то, что надо.</p></a>
     <a href="#mentor" data-ai-only="mentor"><div class="k">ИИ-МЕНТОР</div><h3>Не решает за тебя</h3><p>Задаёт наводящие вопросы и ловит ошибку в рассуждении. Можно скинуть задачу прямо из тренажёра.</p></a>
     <a href="#trainer"><div class="k">ТРЕНАЖЁР ПО НОМЕРАМ</div><h3>Выбрал номер — решаешь его тип</h3><p>Все 19 номеров ЕГЭ: банк задач по прототипам ФИПИ, решения, подсказки и бесконечные аналоги.</p></a>
-    <a href="#trainer"><div class="k">ПРОБНИКИ 3:55</div><h3>Как на настоящем экзамене</h3><p>19 заданий, таймер на 3 часа 55 минут, автопроверка первой части и самопроверка второй по критериям ФИПИ.</p></a>
+    <a href="#trainer" data-tab-go="exam"><div class="k">ПРОБНИКИ 3:55</div><h3>Как на настоящем экзамене</h3><p>19 заданий, таймер на 3 часа 55 минут, автопроверка первой части и самопроверка второй по критериям ФИПИ.</p></a>
     <a href="#cards"><div class="k">ФОРМУЛЫ И КАРТОЧКИ</div><h3>Всё, что знать наизусть</h3><p>Справочник с поиском и карточки «знаю / повторить».</p></a>
     <a href="#trainer" data-tab-go="discovery"><div class="k">ЖИВЫЕ РЕШЕНИЯ</div><h3>Увидь, почему шаг верен</h3><p>Нажимай на шаги: появляются построения, выделяются нужные отрезки и объясняется каждый переход.</p></a>
     <a href="#trainer" data-tab-go="discovery"><div class="k">ПОЙМАЙ ОШИБКУ</div><h3>Задача дня с подвохом</h3><p>Найди первый неверный шаг, разбери причину и закрепи её на трёх заданиях. Каждый день — короткая ловушка и отметка в календаре.</p></a>
@@ -536,8 +536,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="thead">
     <svg class="trainer-art" viewBox="0 0 300 145" aria-hidden="true" focusable="false"><path class="art-grid" d="M30 15v115M90 15v115M150 15v115M210 15v115M270 15v115M15 25h270M15 70h270M15 115h270"/><path class="art-axis" d="M15 70h270m-7-5 7 5-7 5M150 130V10m-5 7 5-7 5 7"/><path class="art-wave" d="M30 70C50 70 60 25 90 25S130 70 150 70 180 115 210 115 250 70 270 70"/><circle cx="90" cy="25" r="4"/><circle cx="210" cy="115" r="4"/></svg>
     <div>
-      <div class="eyebrow trainer-kicker">%%ICON:graph%% Тренажёр ЕГЭ · профильная математика</div>
-      <h2 style="margin-top:8px">Время разобраться.</h2>
+      <div class="eyebrow trainer-kicker">%%ICON:graph%% ЕГЭ · Профиль</div>
+      <h2 style="margin-top:8px">Тренажёр</h2>
       <div class="trainer-facts"><span>19 номеров</span><span><b class="bankN">…</b> <span class="bankWord">задач</span></span><span><b class="varN">…</b> пробников</span></div>
     </div>
     <div class="modes" id="ttabs" role="group" aria-label="Режим тренажёра">
@@ -550,6 +550,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
   </div>
   <div id="tab-num">
+    <button id="smartPractice" class="btn" type="button" hidden></button>
+    <button id="reviewJump" class="review-shortcut" type="button" hidden></button>
     <div id="daily"></div>
     <div id="srs"></div>
     <div id="plan"></div>
@@ -701,7 +703,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="plan">
       <div class="eyebrow">Старт</div>
       <div class="sum">0 ₽ <small>навсегда</small></div>
-      <ul><li>Весь функционал можно потрогать</li><li><b>3D-сечения</b> без ограничений</li><li><b class="bankFree">33</b> задачи из банка: треть каждого номера</li><li>10 аналогов в день</li><li><b>Пробники №1 и №2</b> с таймером 3:55</li><li>Свой вариант до 12 задач</li><li><span class="freeN">15</span> проверок ответа в день</li><li>ИИ-ментор: <span class="mFree">5</span> сообщений в день</li><li>Точность по номерам</li></ul>
+      <ul><li>Весь функционал можно потрогать</li><li><b>3D-сечения</b> без ограничений</li><li><b class="bankFree">…</b> <span class="bankFreeWord">задачи</span> из банка</li><li>10 аналогов в день</li><li><b>Пробники №1 и №2</b> с таймером 3:55</li><li>Свой вариант до 12 задач</li><li><span class="freeN">15</span> проверок ответа в день</li><li>ИИ-ментор: <span class="mFree">5</span> сообщений в день</li><li>Точность по номерам</li></ul>
       <a class="btn ghost" href="#trainer">Начать</a>
     </div>
     <div class="plan best">

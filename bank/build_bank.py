@@ -501,6 +501,8 @@ for t in _launch_tasks():
         template = next(x for x in T if x['n'] == t['n'])
         t['crit'], t['max'] = template['crit'], template['max']
     T.append(t)
+from practice import tasks as practice_tasks
+T.extend(practice_tasks())
 for t in T:
     if t['n'] in (1, 3, 14, 17) and not t.get('svg'):
         _s = _fig(t['n'], t['grp'], t['q']) if t['n'] < 4 else _fig2(t['n'], t['q'])
@@ -512,7 +514,7 @@ _cnt = {}
 for t in T:
     k = _cnt[t['n']] = _cnt.get(t['n'], 0) + 1
     t['id'], t['idx'] = f"{t['n']}-{k}", k - 1
-    t['free'] = (k - 1) < (2 if t['n'] <= 12 else 1)
+    t['free'] = t.get('extension') == 'practice' or (k - 1) < (2 if t['n'] <= 12 else 1)
     if t.get('svg'):
         from svg_layout import polish_svg
         t['svg'] = polish_svg(t['n'], t['svg'])

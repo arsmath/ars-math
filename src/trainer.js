@@ -44,8 +44,9 @@ async function loadBank(){
  if(BANK&&BANK.variants)BANK.variants.forEach(v=>{if(v.id==='v2')v.free=true}); // два пробника бесплатно
  if(!BANK){$('tab-num').innerHTML='<p class="muted">Не получилось загрузить задачи. Обнови страницу.</p>';return}
  BY={};BANK.tasks.forEach(t=>(BY[t.n]=BY[t.n]||[]).push(t));
- const total=BANK.tasks.length,free=BANK.tasks.filter(t=>t.free||(t.idx|0)<freeN(t.n)).length;
+ const total=BANK.tasks.length,free=BANK.tasks.filter(t=>!t.locked&&(t.free||(t.idx|0)<freeN(t.n))).length;
  document.querySelectorAll('.bankN').forEach(e=>e.textContent=total);document.querySelectorAll('.bankFree').forEach(e=>e.textContent=free);
+ document.querySelectorAll('.bankFreeWord').forEach(e=>e.textContent=plural(free,'задача','задачи','задач'));
  document.querySelectorAll('.bankWord').forEach(e=>e.textContent=plural(total,'задача','задачи','задач'));
  document.querySelectorAll('.bankDesc').forEach(e=>e.textContent=plural(total,'задача','задачи','задач')+' в банке по прототипам ФИПИ');
  document.querySelectorAll('.varN').forEach(e=>e.textContent=BANK.variants.length);document.querySelectorAll('.typeN').forEach(e=>e.textContent=Object.values(GT).reduce((s,x)=>s+x.length,0));
@@ -54,7 +55,7 @@ async function loadBank(){
 /* ---------- карточка задачи ---------- */
 function lockedCard(n){const d=document.createElement('article');d.className='task lockcard';
  d.innerHTML=`<div class="no">${n}</div><div class="topic">Задание ${n} · ${TOP[n]}</div><div class="blurlines" aria-hidden="true"><i></i><i></i><i style="width:60%"></i></div>
- <div class="lockmsg"><span class="pill pro">PRO</span><b>Эта задача доступна в PRO</b><span>В бесплатном доступе первые задачи каждого номера. В PRO — весь банк и бесконечные аналоги.</span><button class="btn sm red" type="button">Открыть PRO</button></div>`;
+ <div class="lockmsg"><span class="pill pro">PRO</span><b>Эта задача доступна в PRO</b><span>Бесплатны первые задачи каждого номера и подборка для практики. В PRO — весь банк и бесконечные аналоги.</span><button class="btn sm red" type="button">Открыть PRO</button></div>`;
  d.querySelector('button').onclick=toPrice;return d}
 
 function taskCard(t,o={}){const n=t.n,p2=n>12;const d=document.createElement('article');d.className='task'+(p2?' p2':'');
@@ -67,7 +68,7 @@ function taskCard(t,o={}){const n=t.n,p2=n>12;const d=document.createElement('ar
   input.addEventListener('input',()=>DRAFTS.put(t,input.value,d.closest('#numTask')?{n:cur.n,i:cur.i}:null))}
  const btn=(txt,cls,fn)=>{const b=document.createElement('button');b.type='button';b.className=cls;const ic={'Проверить':'check','Сверить решение':'cards','Подсказка':'hint','Живое решение':'spark'}[txt];if(ic)b.innerHTML=arsIcon(ic)+'<span>'+esc(txt)+'</span>';else b.textContent=txt;b.onclick=fn;tools.appendChild(b);return b};
  if(!o.exam){
-  if(!p2){const chk=btn('Проверить','btn sm red',async()=>{if(d.dataset.done){return}if(!await gate())return;const ok=checkCard(d,t);if(ok!==null&&o.onCheck)o.onCheck(ok,d)});d.querySelector('input').addEventListener('keydown',e=>{if(e.key==='Enter')chk.click()})}
+  if(!p2){const chk=btn('Проверить','btn sm red',async()=>{if(d.dataset.done||d.dataset.checking)return;d.dataset.checking=1;try{if(!await gate()||!d.isConnected||d.dataset.done)return;const ok=checkCard(d,t);if(ok!==null&&o.onCheck)o.onCheck(ok,d)}finally{delete d.dataset.checking}});d.querySelector('input').addEventListener('keydown',e=>{if(e.key==='Enter')chk.click()})}
   else btn('Сверить решение','btn sm red',()=>{revealP2(d,t,true)});
   const hb=btn('Подсказка','btn sm ghost',()=>{if(sol.hidden||!sol.innerHTML){sol.hidden=false;sol.innerHTML='<b>Подсказка.</b> '+HINT[n];tex(sol)}hb.remove()});
   const live=typeof DISC!=='undefined'&&DISC.forTask(t.id);if(live)btn('Живое решение','btn sm ghost',()=>DISC.openLive(live));
@@ -108,7 +109,25 @@ function revealP2(d,t,record){if(d.dataset.done)return;d.dataset.done=1;const mx
 
 /* ---------- по номерам ---------- */
 let cur={n:1,i:0},streak=0,analogsToday=()=>store.get('ars-an-'+dayStr(),0);
-function renderNumPicker(){const mk=(a,b)=>{let h='';for(let n=a;n<=b;n++){const s=stats[n],q=p2s[n];const pct=n<=12?(s&&s.all?Math.round(s.ok/s.all*100):0):(q&&q.max?Math.round(q.sum/q.max*100):0);
+function suggestPractice(){
+ if(!BANK)return;
+ const done=doneAll();
+ const rank=n=>{
+  const s=stats[n];
+  return s&&s.all?(s.ok+1)/(s.all+2):.5;
+ };
+ const next=BANK.tasks.filter(t=>t.extension==='practice'&&!locked(t)&&!done[t.id])
+  .sort((a,b)=>rank(a.n)-rank(b.n)||a.n-b.n)[0];
+ const button=$('smartPractice');
+ button.hidden=!next;
+ if(!next)return;
+ button.innerHTML=arsIcon('target')+'<span>Подобрать задачу</span>'+arsIcon('arrow');
+ button.onclick=()=>{
+  openNum(next.n,BY[next.n].indexOf(next));
+  $('numTask').scrollIntoView({block:'start'});
+ };
+}
+function renderNumPicker(){suggestPractice();const mk=(a,b)=>{let h='';for(let n=a;n<=b;n++){const s=stats[n],q=p2s[n];const pct=n<=12?(s&&s.all?Math.round(s.ok/s.all*100):0):(q&&q.max?Math.round(q.sum/q.max*100):0);
   h+=`<button type="button" class="nb" data-n="${n}" aria-pressed="${n===cur.n}" title="${TOP[n]}"><b>${n}</b><small>${TOP[n]}</small><i style="width:${pct}%"></i></button>`}return h};
  $('numPick').innerHTML=`<div class="prow"><span class="eyebrow">Часть 1 · краткий ответ</span><div class="nbs">${mk(1,12)}</div></div><div class="prow"><span class="eyebrow">Часть 2 · развёрнутое решение</span><div class="nbs p2">${mk(13,19)}</div></div>`;
  $('numPick').querySelectorAll('.nb').forEach(b=>b.onclick=()=>{streak=0;openNum(+b.dataset.n,0);$('numHead').scrollIntoView({behavior:reduce?'auto':'smooth',block:matchMedia('(max-width:760px)').matches?'start':'nearest'})})}
@@ -336,7 +355,7 @@ function dailyTask(){const d=dayStr();let h=2166136261;for(const c of d)h=Math.i
 function renderDaily(){const box=$('daily');if(!box||!BANK)return;const st=store.get('ars-daily',{})||{},today=dayStr();
  const y=new Date();y.setDate(y.getDate()-1);const alive=st.last===today||st.last===dayStr(y);const streakD=alive?(st.streak||0):0;
  const done=st.last===today,tried=st.tried===today,t=dailyTask();
- box.innerHTML=`<div class="daily${done?' done':''}"><div class="dl"><span class="dic" aria-hidden="true">${arsIcon(done?'check':'target')}</span><div><div class="eyebrow">Задача дня · задание ${t.n}</div><b>${done?'Решена! Новая — завтра':tried?'Сегодня не получилось — разбери решение':'Одна задача для всех. Решишь — серия растёт'}</b></div></div>
+ box.innerHTML=`<div class="daily${done?' done':''}"><div class="dl"><span class="dic" aria-hidden="true">${arsIcon(done?'check':'target')}</span><div><div class="eyebrow">Задача дня · задание ${t.n}</div><b>${done?'Решена! Новая — завтра':tried?'Сегодня не получилось — разбери решение':'Реши задачу и продли серию'}</b></div></div>
   <div class="dr"><div class="dstreak" title="Дней подряд"><b>${streakD}</b><span>${streakD%10===1&&streakD%100!==11?'день':[2,3,4].includes(streakD%10)&&![12,13,14].includes(streakD%100)?'дня':'дней'} подряд</span></div>${st.best?`<div class="dstreak"><b>${st.best}</b><span>рекорд</span></div>`:''}<button class="btn sm red" type="button" id="dailyGo">${done||tried?'Открыть':'Решить'}</button></div></div><div class="dpush" id="dpush"></div><div id="dailyTask"></div>`;
  renderPushRow();
  if(done&&streakD>=2){const sb=shareBtn('📸',{kicker:'Задача дня · серия',emoji:'🔥',big:streakD+' '+plural(streakD,'день','дня','дней'),sub:'Каждый день решаю задачу ЕГЭ по профильной математике. Присоединяйся!',cta:'Начни свою серию',text:`${streakD} ${plural(streakD,'день','дня','дней')} подряд решаю задачу дня ЕГЭ 🔥`,url:HOME+'?utm_source=streak#trainer'});sb.className='btn sm ghost';sb.title='Поделиться серией';box.querySelector('.dr').insertBefore(sb,$('dailyGo'))}

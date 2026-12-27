@@ -52,6 +52,18 @@ assert sum([*range(1,10),35])==80
 example=[3,4,5,6,7,9,10,11,12,13]
 assert len(set(example))==10 and sum(example)==80 and max(example)==13
 assert sum(range(3,13))==75<80
-assert len(b['tasks'])==641 and len(b['variants'])==9
+assert len(b['tasks'])==761 and len(b['variants'])==9
 assert b['variants'][-1]['tasks']==[new[n]['id'] for n in range(1,20)]
 print('PASS: 622 existing task identities, 8 existing variants, 19 new answers/proofs, new complete variant')
+
+practice=[t for t in b['tasks'] if t.get('extension')=='practice']
+assert len(practice)==len(set(t['q'] for t in practice))==120
+assert all(t['free'] and t['sol'] and t['id'] not in baseline for t in practice)
+assert not set(t['q'] for t in practice).intersection(t['q'] for t in b['tasks'] if t not in practice)
+groups={n:[t for t in practice if t['n']==n] for n in (2,4,5,6,7,9,10,11,12)}
+for i,k in enumerate(range(2,14)):
+    batch=[rows[i] for n,rows in groups.items() if n!=6]
+    assert [t['a'] for t in batch]==[4*k-3*(k+1),float(1-F(k,40)),float(1-F(k,100)*F(5,100)),k**10/k**8,math.sqrt(6*k*k/6),1/(F(1,3*k)+F(1,6*k)),3*k+k+1,k]
+    x,y=[t['a'] for t in groups[6][2*i:2*i+2]]
+    assert math.sqrt(3*x+k*k+3*k)==k and math.log2(2*y+32-2*k)==5
+print('PASS: 120 free exercises, 10 templates, answers and unique questions')

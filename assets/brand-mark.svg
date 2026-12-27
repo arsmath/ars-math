@@ -1,1 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none"><rect width="128" height="128" rx="34" fill="#163D35"/><path d="M29 94 55 31Q64 13 73 31L99 94" stroke="#D8F3A2" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M35 72C48 50 57 94 74 72L94 55" stroke="#F4F7EC" stroke-width="6" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 128 128" fill="none">
+<defs>
+ <radialGradient id="lagoon" cx=".2" cy=".1" r="1.1"><stop stop-color="#237365"/><stop offset=".65" stop-color="#0b3939"/><stop offset="1" stop-color="#061d24"/></radialGradient>
+ <linearGradient id="leaf" x2=".8" y2="1"><stop stop-color="#f8ffc2"/><stop offset=".6" stop-color="#caf879"/><stop offset="1" stop-color="#64deb2"/></linearGradient>
+</defs>
+<rect width="128" height="128" fill="url(#lagoon)"/>
+<g stroke="#99ecd1" opacity=".12" stroke-width=".45"><path d="M0 32H128M0 64H128M0 96H128M32 0V128M64 0V128M96 0V128"/><circle cx="64" cy="64" r="54"/></g>
+<path d="M26 96 53 34Q62 12 71 34L98 96" stroke="url(#leaf)" stroke-width="13" stroke-linecap="round"/>
+<path d="M20 78C49 38 55 112 89 62" stroke="#103535" stroke-width="15" stroke-linecap="round"/>
+<path d="M20 78C49 38 55 112 89 62" stroke="#f3fffb" stroke-width="9" stroke-linecap="round"/>
+<circle cx="99" cy="45" r="7" fill="#ffce71"/>
+</svg>
