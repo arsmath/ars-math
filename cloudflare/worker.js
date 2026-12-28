@@ -11,6 +11,7 @@
    5) POST /claim       — {initData, p}: проверить, что r<друг>z<подпись> выдан ботом именно этому пользователю,
       а i<id>z<подпись> — приглашение, по которому этот пользователь пришёл новичком (C7).
    Переменные (Settings → Variables and Secrets):
+      ADMIN_ID        — числовой ID владельца. ANALYTICS — отдельная привязка D1 для отчётов.
       BOT_TOKEN       — токен бота от @BotFather (тип Secret)
       CHANNEL         — канал без @, например arsinus_ege (бот должен быть админом канала)
       APP_URL         — адрес мини-приложения, например https://имя.github.io/
@@ -33,7 +34,8 @@ async function verify(initData, token) {
   const dcs = [...p.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([k, v]) => k + '=' + v).join('\n');
   const calc = hex(await hmac(await hmac('WebAppData', token), dcs));
   if (calc !== hash) return null;
-  if (Date.now() / 1000 - Number(p.get('auth_date') || 0) > 7 * 86400) return null; // старше недели — не верим
+  const age = Date.now()/1000 - Number(p.get('auth_date'));
+  if (!Number.isFinite(age) || age < -60 || age > 7*86400) return null;
   try { return JSON.parse(p.get('user') || 'null'); } catch (e) { return null; }
 }
 /* подписи ссылок: ключ выводится из токена бота, отдельный секрет не нужен */
@@ -74,6 +76,7 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
+    if (url.pathname === '/metrics' && req.method === 'GET') return json({version:1,enabled:REPORTS.enabled(env)});
     // настройка бота одной ссылкой: /setup?key=WEBHOOK_SECRET — вебхук, кнопка меню и проверка канала
     if (url.pathname === '/setup') {
       if (!env.WEBHOOK_SECRET || url.searchParams.get('key') !== env.WEBHOOK_SECRET) return new Response('forbidden', { status: 403 });
@@ -94,9 +97,10 @@ export default {
     }
     // вебхук бота
     if (url.pathname === '/tg') {
-      if (req.method !== 'POST' || req.headers.get('X-Telegram-Bot-Api-Secret-Token') !== env.WEBHOOK_SECRET) return new Response('forbidden', { status: 403 });
+      if (!env.WEBHOOK_SECRET || req.method !== 'POST' || req.headers.get('X-Telegram-Bot-Api-Secret-Token') !== env.WEBHOOK_SECRET) return new Response('forbidden', { status: 403 });
       const u = await req.json().catch(() => ({}));
       const m = u.message;
+      if (await REPORTS.command(env,m)) return new Response('ok');
       // новичок ли это: смотрим до того, как отметить (отмечаем при любом сообщении)
       const fromId = String((m && m.from && m.from.id) || '');
       const fresh = !!fromId && !(await known(env, fromId));
@@ -108,6 +112,10 @@ export default {
         let text = 'Привет! 👋 Это Arsinus — тренажёр ЕГЭ по профильной математике.\n\n• задания 1–19 с решениями и бесконечными аналогами\n• пробники с таймером 3:55\n• 3D-сечения, дуэли с друзьями и арсики за задания\n\nЖми кнопку и начинай 👇';
         let btn = '🚀 Открыть тренажёр';
         if (ok && arg[0] === 'd') { text = '⚔️ Тебя вызвали на дуэль по ЕГЭ!\n\n5 задач первой части, у вас одинаковые. Больше верных — победа, при равенстве решает время.'; btn = '⚔️ Принять вызов'; }
+        if (REPORTS.enabled(env) && m.chat.type==='private' && fromId===String(m.chat.id)) {
+          text+='\n\nВладелец видит имя, @ник, ID, активность и статистику заданий. Подробнее — /privacy, отключить и удалить статистику — /stopstats.';
+          await REPORTS.record(env,m.from,[{id:'start-'+u.update_id,kind:'start'}]).catch(()=>{});
+        }
         const inv = /^i(\d{3,15})(?:z([0-9a-f]{10}))?$/.exec(arg);
         if (inv) {
           const friend = fromId;
@@ -132,8 +140,9 @@ export default {
     const body = await req.json().catch(() => null);
     if (!body) return json({ error: 'bad json' }, 400);
     const user = await verify(String(body.initData || ''), env.BOT_TOKEN);
-    if (!user || !user.id) return json({ error: 'bad initData' }, 401);
+    if (!user || !Number.isSafeInteger(user.id) || user.id<=0) return json({ error: 'bad initData' }, 401);
     const uid = String(user.id);
+    if (url.pathname === '/metrics') return REPORTS.collect(env,user,body);
     await known(env, uid); // человек уже пользуется приложением — приглашение ему бонусов не даст
     // подпись своей ссылки: приглашение i<uid> или дуэль с зерном seed
     if (url.pathname === '/sign') {
@@ -181,3 +190,136 @@ export default {
     return json({ member: ['creator', 'administrator', 'member'].includes(s) || (s === 'restricted' && !!r.result.is_member) });
   },
 };
+
+// Private Telegram reports. Keep this file self-contained for the dashboard editor.
+const REPORTS = (() => {
+  const MSK = 3 * 3600000;
+  const dayOf = time => Math.floor((time + MSK) / 86400000);
+  const stamp = time => new Date(time + MSK).toISOString().slice(0, 16).replace('T', ' ');
+  const features = { num:'По номерам', exam:'Пробники', prog:'Прогресс', discovery:'Открытия',
+    formulas:'Формулы', game:'Награды', quiz:'Диагностика', run:'Марафон', duel:'Дуэль' };
+  const privacy = 'Для улучшения Arsinus владелец видит имя, @username, Telegram ID и время посещений. Учитываем запуск, разделы, номера заданий, верно ли решено и сдачу пробников. Тексты ответов и фото в статистику не попадают.\n\n/stopstats — удалить свои данные аналитики и отключить её. Для отключения останется ID в списке исключений. Учебный прогресс сохранится.\n/allowstats — включить снова.';
+  const owner = env => /^[1-9]\d{0,15}$/.test(String(env.ADMIN_ID || '')) ? String(env.ADMIN_ID) : '';
+  const enabled = env => !!(owner(env) && env.ANALYTICS);
+  const clean = (s, n) => String(s || '').replace(/[\p{C}\s]+/gu, ' ').trim().slice(0,n);
+  const ready = new WeakMap();
+  function init(db) {
+    if (!ready.has(db)) {
+      const statements = [
+        'CREATE TABLE IF NOT EXISTS excluded (uid TEXT PRIMARY KEY)',
+        'CREATE TABLE IF NOT EXISTS people (uid TEXT PRIMARY KEY, name TEXT, handle TEXT, search TEXT, first_ms INTEGER, last_ms INTEGER, first_day INTEGER, open_day INTEGER)',
+        'CREATE INDEX IF NOT EXISTS recent ON people(last_ms DESC, uid)',
+        'CREATE INDEX IF NOT EXISTS new_people ON people(first_day)',
+        'CREATE TABLE IF NOT EXISTS events (uid TEXT, eid TEXT, day INTEGER, kind TEXT, num INTEGER, hit INTEGER, PRIMARY KEY(uid,eid), FOREIGN KEY(uid) REFERENCES people(uid) ON DELETE CASCADE)',
+        'CREATE INDEX IF NOT EXISTS by_day ON events(day,kind,uid)',
+        'CREATE INDEX IF NOT EXISTS by_user ON events(uid,day,kind)'
+      ];
+      ready.set(db, db.batch(statements.map(s => db.prepare(s))).catch(e => { ready.delete(db); throw e; }));
+    }
+    return ready.get(db);
+  }
+  function valid(e) {
+    if (!e || typeof e.id !== 'string' || !/^[a-zA-Z0-9_-]{10,64}$/.test(e.id)) return false;
+    if (e.kind === 'answer') return Number.isInteger(e.n) && e.n >= 1 && e.n <= 19 && typeof e.ok === 'boolean';
+    return typeof e.kind === 'string' && (['open','paper'].includes(e.kind) || Object.hasOwn(features,e.kind));
+  }
+  async function record(env, user, events) {
+    const db = env.ANALYTICS, uid = String(user.id);
+    if (!enabled(env) || owner(env) === uid || user.is_bot) return;
+    await init(db);
+    const now = Date.now(), day = dayOf(now), name = clean(user.first_name,48), handle = clean(user.username,32);
+    const open = events.some(e => e.kind === 'open');
+    const person = db.prepare(`INSERT INTO people(uid,name,handle,search,first_ms,last_ms,first_day,open_day)
+      SELECT ?,?,?,?,?,?,?,? WHERE NOT EXISTS (SELECT 1 FROM excluded WHERE uid=?)
+      ON CONFLICT(uid) DO UPDATE SET name=excluded.name,handle=excluded.handle,search=excluded.search,
+      last_ms=max(people.last_ms,excluded.last_ms), open_day=coalesce(people.open_day,excluded.open_day)`)
+      .bind(uid,name,handle,(name+' '+handle+' '+uid).toLowerCase(),now,now,day,open?day:null,uid);
+    const add = db.prepare('INSERT OR IGNORE INTO events(uid,eid,day,kind,num,hit) SELECT uid,?,?,?,?,? FROM people WHERE uid=?');
+    await db.batch([person,...events.map(e => add.bind(e.id,day,e.kind,e.kind==='answer'?e.n:0,e.kind==='answer'?Number(e.ok):0,uid))]);
+  }
+  async function collect(env,user,body) {
+    if (!enabled(env)) return json({enabled:false});
+    if (body.version!==1 || !Array.isArray(body.events) || !body.events.length || body.events.length>24 || !body.events.every(valid))
+      return json({error:'invalid events'},400);
+    try {
+      await record(env,user,body.events);
+      return json({ok:true});
+    } catch { return json({error:'stats unavailable'},503); }
+  }
+  async function users(db, arg) {
+    const [,q,page] = /^(.*?)(?:\s*#(\d{1,6}))?$/.exec(arg.slice(0,80));
+    const needle = clean(q,48).replace(/^@/,'').toLowerCase(), index = Math.max(1,Number(page)||1);
+    const {results} = await db.prepare('SELECT uid,name,handle,first_ms,last_ms,open_day FROM people WHERE instr(search,?)>0 ORDER BY last_ms DESC,uid LIMIT 11 OFFSET ?')
+      .bind(needle,10*(index-1)).all();
+    const lines = results.slice(0,10).map(p => (p.name||'Ученик')+(p.handle?' @'+p.handle:'')+' · '+p.uid+
+      '\nВпервые '+stamp(p.first_ms)+'\nПоследняя активность '+stamp(p.last_ms)+(p.open_day==null?' · без входа в приложение':''));
+    return ['Пользователи · МСК · стр. '+index, ...lines, !lines.length?'Никого не нашёл.':'',
+      results.length>10?'Дальше → /users '+(needle?needle+' ':'')+'#'+(index+1):'',
+      'Поиск по имени, @нику или ID → /users Анна\n/admin'].filter(Boolean).join('\n\n');
+  }
+  async function report(db, todayOnly) {
+    const day = dayOf(Date.now()), start = todayOnly ? day : 0;
+    const sql = (s,...args) => db.prepare(s).bind(...args);
+    const results = await db.batch([
+      sql('SELECT count(*) total, count(CASE WHEN first_day=? THEN 1 END) fresh FROM people',day),
+      sql("SELECT kind, count(DISTINCT uid) users, count(*) amount, sum(hit) hits FROM events WHERE day>=? GROUP BY kind",start),
+      sql("SELECT count(DISTINCT uid) weekly, count(DISTINCT CASE WHEN day=? THEN uid END) daily FROM events WHERE day>=? AND kind!='start'",day,day-6),
+      sql("SELECT num, count(*) tries, sum(1-hit) mistakes FROM events WHERE kind='answer' AND day>=? GROUP BY num HAVING sum(1-hit)>0 ORDER BY mistakes DESC,num LIMIT 4",start),
+      sql('SELECT first_day d,count(*) c FROM people WHERE first_day>=? GROUP BY first_day',day-6),
+      ...[1,7].map(n=>sql("SELECT count(*) total, count(CASE WHEN EXISTS(SELECT 1 FROM events e WHERE e.uid=p.uid AND e.day=p.open_day+? AND kind!='start') THEN 1 END) back FROM people p WHERE p.open_day+?<?",n,n,day))
+    ]);
+    const [[p],rows,[a],errors,growth,...returns] = results.map(r=>r.results);
+    const row = k => rows.find(r=>r.kind===k) || {users:0,amount:0,hits:0};
+    const top = rows.filter(r=>Object.hasOwn(features,r.kind)).sort((x,y)=>y.users-x.users).slice(0,5);
+    const lines = [todayOnly?'Сегодня · '+stamp(Date.now()).slice(0,10)+' · МСК':'Arsinus · с начала учёта · МСК',
+      'Всего пользователей  '+p.total+'   ·   новых сегодня  '+p.fresh,
+      'Активны в приложении сегодня  '+a.daily+'   ·   за 7 дней  '+a.weekly,'',
+      'Люди по действиям'+(todayOnly?' за сегодня':''),
+      'Нажали /start  '+row('start').users,'Открыли приложение  '+row('open').users,
+      'Проверили задачу  '+row('answer').users,'Сдали пробник  '+row('paper').users,'',
+      'Проверок задач  '+row('answer').amount+'   ·   верно  '+row('answer').hits,
+      'Сдано пробников  '+row('paper').amount,
+      'Частые ошибки · ошибок / попыток',errors.map(e=>'№'+e.num+'   '+e.mistakes+'/'+e.tries).join('     ')||'Пока нет ошибок',
+      '', 'Разделы · уникальные ученики',top.map(r=>features[r.kind]+'  '+r.users).join('\n')||'Пока нет данных'];
+    if (!todayOnly) {
+      const max = Math.max(1,...growth.map(r=>r.c));
+      lines.push('','Новые за 7 дней');
+      for (let d=day-6; d<=day; d++) {
+        const c = growth.find(r=>r.d===d)?.c || 0;
+        lines.push(stamp(d*86400000).slice(5,10).split('-').reverse().join('.')+'  '+(c?'▰'.repeat(Math.ceil(10*c/max)):'·')+'  '+c);
+      }
+      lines.push('','Возврат после первого открытия · полные дни');
+      returns.forEach(([r],i)=>lines.push((i?'На 7-й день':'На следующий день')+'  '+(r.total?Math.round(100*r.back/r.total)+'% ('+r.back+'/'+r.total+')':'пока нет данных')));
+    }
+    return lines.concat('','Без владельца и отключивших аналитику.','/admin   /users   '+(todayOnly?'/stats':'/today')).join('\n');
+  }
+  async function command(env,m) {
+    const uid = String(m?.from?.id||'');
+    if (!uid || m?.chat?.type!=='private' || String(m.chat.id)!==uid || m.from.is_bot || typeof m.text!=='string') return false;
+    const [cmd,...args] = m.text.trim().split(/\s+/);
+    const db = env.ANALYTICS;
+    const send = text => tg(env,'sendMessage',{chat_id:m.chat.id,text,protect_content:true,link_preview_options:{is_disabled:true}});
+    if (cmd==='/myid') { await send('Твой Telegram ID — '+uid); return true; }
+    if (cmd==='/privacy') { await send(privacy); return true; }
+    const personal = ['/stopstats','/allowstats'].includes(cmd);
+    if (!personal && (!['/admin','/stats','/users','/today'].includes(cmd) || uid!==owner(env))) return false;
+    if (!enabled(env)) { await send('Статистика не подключена.'); return true; }
+    let text;
+    try {
+      await init(db);
+      if (cmd==='/stopstats') {
+        await db.batch([db.prepare('INSERT OR IGNORE INTO excluded(uid) VALUES(?)').bind(uid),
+          db.prepare('DELETE FROM events WHERE uid=?').bind(uid),db.prepare('DELETE FROM people WHERE uid=?').bind(uid)]);
+        text='Статистика удалена и отключена. Осталась только отметка об отказе. Твой прогресс в тренажёре сохранён. Вернуть участие → /allowstats';
+      } else if (cmd==='/allowstats') {
+        await db.prepare('DELETE FROM excluded WHERE uid=?').bind(uid).run();
+        text='Участие в статистике включено. /privacy';
+      } else if (cmd==='/users') text=await users(db,args.join(' '));
+      else if (cmd==='/admin') text='Arsinus · кабинет владельца\n\n/today — как проходит день\n/stats — рост, ошибки и возвраты\n/users — последние активные\n/users Анна — поиск по имени, @нику или ID\n\nВремя по Москве. Один человек считается один раз в каждом действии. Учитываются первые проверки в тренажёре, самопроверка на полный балл считается верной. Сдачи пробников считаются отдельно.';
+      else text=await report(db,cmd==='/today');
+    } catch { text='Статистика временно недоступна. Повтори команду позже.'; }
+    await send(text);
+    return true;
+  }
+  return {command,collect,record,enabled};
+})();

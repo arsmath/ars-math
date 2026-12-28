@@ -112,6 +112,7 @@ function checkCard(d,t){const inp=d.querySelector('input');const v=parse(inp.val
  const sol=d.querySelector('.sol');sol.hidden=false;sol.innerHTML=(ok?'':mistakeHint(v,t))+'<b>Решение.</b> '+t.sol;if(!ok&&typeof ERROR_COACH!=='undefined')ERROR_COACH.attach(d,t);if(!ok)detailLab.attach(d,t);tex(sol);countToday(t.n);if(!ok&&!t.srs)srsAdd(t);
  if(d.dataset.track&&!d.dataset.synced)doneSet(t.id,ok,inp.value.trim());
  if(d.dataset.retry){if(!t.gen){errs=errs.filter(x=>x!==t.id);if(!ok)errs.push(t.id)}save();renderProgress();renderPlan();prep.after(d,t.n);return ok}
+ globalThis.arsReport?.('answer',t.n,ok);
  const st=stats[t.n]||(stats[t.n]={ok:0,all:0});st.all++;if(ok)st.ok++;
  if(!t.gen){errs=errs.filter(x=>x!==t.id);if(!ok)errs.push(t.id)}
  if(window.ARS_HAPTIC)ARS_HAPTIC(ok);gameEv(ok?'ok':'bad',{n:t.n});
@@ -120,7 +121,7 @@ function checkCard(d,t){const inp=d.querySelector('input');const v=parse(inp.val
 function revealP2(d,t,record){if(d.dataset.done)return;d.dataset.done=1;const mx=t.max||MAXP[t.n];const sol=d.querySelector('.sol');sol.hidden=false;
  sol.innerHTML=`<div class="exam-sheet"><div class="exam-caption">${arsIcon('cards')} Развёрнутое решение · задание ${t.n}</div><div class="exam-work">${examSolution(t)}</div><div class="exam-answer"><b>Ответ</b><div>${t.ans}</div></div></div><div class="crit"><b class="crit-title">Ориентиры для самопроверки</b><p>Оцени полноту записи и обоснований. Это учебная памятка; точные критерии зависят от задания.</p>${(t.crit||[]).map(c=>`<div>${c}</div>`).join('')}</div>${record?`<div class="selfscore"><span>Сколько баллов ты бы себе поставил?</span><div class="chips">${Array.from({length:mx+1},(_,i)=>`<button type="button" class="chip" data-p="${i}">${i}</button>`).join('')}</div></div>`:''}`;
  if(record)sol.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=+b.dataset.p;sol.querySelectorAll('[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  const s=p2s[t.n]||(p2s[t.n]={sum:0,max:0});if(!b.closest('.selfscore').dataset.saved){s.sum+=p;s.max+=mx;countToday(t.n);b.closest('.selfscore').dataset.saved=1;sol.querySelectorAll('[data-p]').forEach(x=>x.disabled=true)}
+  const s=p2s[t.n]||(p2s[t.n]={sum:0,max:0});if(!b.closest('.selfscore').dataset.saved){globalThis.arsReport?.('answer',t.n,p===mx);s.sum+=p;s.max+=mx;countToday(t.n);b.closest('.selfscore').dataset.saved=1;sol.querySelectorAll('[data-p]').forEach(x=>x.disabled=true)}
   errs=errs.filter(x=>x!==t.id);if(p<mx)errs.push(t.id);save();renderProgress();renderPlan();prep.after(d,t.n);toast(p===mx?'Полный балл, красиво!':`Записал ${p} из ${mx}. Задача добавлена в работу над ошибками.`)});
  tex(sol)}
 
@@ -258,7 +259,7 @@ function runExam(id){const v=getVariant(id);const s=examState(id);if(!v||!s){ren
  else{const tick=()=>{const st=examState(id);const c=$('clock');if(!st||st.done||!c){clearInterval(exTimer);return}c.textContent='прошло '+hms(Date.now()-st.start)};tick();exTimer=setInterval(tick,1000)}
  $('trainer').scrollIntoView({behavior:reduce?'auto':'smooth'})}
 
-function finishExam(id){clearInterval(exTimer);const v=getVariant(id);const st=examState(id);st.done=true;st.end=Date.now();
+function finishExam(id){clearInterval(exTimer);const v=getVariant(id);const st=examState(id);if(!st||st.done)return;st.done=true;st.end=Date.now();
  let p1=0,first=0,attempted=0;
  v.tasks.forEach((t,i)=>{
   if(t.n>12||!String(st.ans[i]??'').trim())return;
@@ -266,7 +267,7 @@ function finishExam(id){clearInterval(exTimer);const v=getVariant(id);const st=e
   const a=parse(st.ans[i]);const ok=a!==null&&Math.abs(a-t.a)<1e-6;if(ok){p1++;first|=1<<(t.n-1)}
   const s=stats[t.n]||(stats[t.n]={ok:0,all:0});s.all++;if(ok)s.ok++;if(!t.gen){errs=errs.filter(x=>x!==t.id);if(!ok)errs.push(t.id)}});
  st.p1=p1;st.p2={};store.set(exKey(id),st);const time=v.ms?Math.min(v.ms,st.end-st.start):st.end-st.start;
- exams[id]={score:p1,p1,first,attempted,p2:0,time,date:st.end,custom:!!v.custom,max:maxOf(v.tasks)};save();gameEv('exam',{p1});showResults(id);if(typeof checkAch==='function')checkAch()}
+ exams[id]={score:p1,p1,first,attempted,p2:0,time,date:st.end,custom:!!v.custom,max:maxOf(v.tasks)};save();globalThis.arsReport?.('paper');gameEv('exam',{p1});showResults(id);if(typeof checkAch==='function')checkAch()}
 
 function showResults(id){const v=getVariant(id);const st=examState(id);if(!v||!st?.done||!exams[id]||exams[id].date!==st.end){renderExamTab();toast('Подробный разбор доступен на устройстве, где ты писал пробник.');return}const box=$('tab-exam');box.dataset.view='res';const tasks=v.tasks;const mx=maxOf(tasks);const full=!v.custom;
  box.innerHTML=`<div class="result"><div><div class="eyebrow">${v.title} · первичные баллы</div><div class="big"><span id="exTotal">0</span> / ${mx.p1+mx.p2}</div></div>${full?`<div><div class="eyebrow">≈ тестовые</div><div class="big red" id="exTest">0</div></div>`:''}${mx.p1?`<div><div class="eyebrow">часть 1</div><div class="big sm">${st.p1||0} / ${mx.p1}</div></div>`:''}${mx.p2?`<div><div class="eyebrow">часть 2</div><div class="big sm"><span id="exP2">0</span> / ${mx.p2}</div></div>`:''}<div><div class="eyebrow">время</div><div class="big sm">${hms((v.ms?Math.min(v.ms,(st.end||Date.now())-st.start):(st.end||Date.now())-st.start))}</div></div>
@@ -314,6 +315,7 @@ function renderProgress(reviewId){const box=$('tab-prog');if(!box)return;
     <p class="muted">${errs.length?`Задач на разбор: <b>${errs.length}</b>. ${pro?'Нажми, чтобы решить заново.':'В PRO они собраны в список: решаешь заново, пока не получится.'}`:'Ошибок пока нет. Решай задачи, и сюда попадут те, где ты ошибся.'}</p>
     <div class="elist${pro?'':' blur'}">${errList||''}</div>${pro||!errs.length?'':'<button class="btn sm red" type="button" data-topro>Разобрать ошибки</button>'}</div>
    <div class="pcard"><h3>История пробников</h3>${hist||'<p class="muted">Ещё не было. Попробуй бесплатный Пробник №1.</p>'}</div>
+   ${globalThis.arsReport?'<details class="pcard"><summary>Статистика и приватность</summary><p class="muted">Для улучшения Arsinus владелец видит имя, @ник, Telegram ID и время активности. Учитываются разделы, номера заданий, верно ли решено и сдача пробников. Ответы и фото в статистику не попадают. В чате с ботом отправь /privacy для подробностей или /stopstats для удаления и отключения статистики. Твой прогресс сохранится.</p></details>':''}
    ${ME?`<div class="pcard"><h3>Аккаунт</h3><p class="muted">Ты вошёл как <b>${esc(ME.name||'Ученик')}</b>. Удаление аккаунта сотрёт прогресс, статистику и подписки на уведомления. Отменить это нельзя.</p><button class="btn sm ghost" type="button" id="delAcc">Удалить аккаунт</button></div>`:''}
    <div class="pcard"><h3>Готовиться вместе веселее</h3>${ONLINE?`<p class="muted">Позови друга по личной ссылке: ему — ${(CONF.ref||{}).friendDays||7} дней PRO, тебе — ${(CONF.ref||{}).rewardDays||30} дней после его первой оплаты.</p><button class="btn sm red" type="button" data-toref>Пригласить друга</button>`:'<p class="muted">Вызови друга на дуэль: 5 одинаковых задач, побеждает тот, кто решит больше и быстрее.</p><button class="btn sm red" type="button" data-toduel>Вызвать на дуэль</button>'}</div>
   </div></div><div id="schoolBox"></div>`;
@@ -334,6 +336,7 @@ function setTab(k,reviewId){document.querySelectorAll('#ttabs button').forEach(b
  if(k==='duel')renderDuel();if(k==='quiz')renderQuiz();
  if(k==='run')renderRun();
  if(k==='exam'){const box=$('tab-exam');const active=BANK&&activeExam();if(active&&box.dataset.view!=='run')runExam(active);else if(box.dataset.view!=='run'&&box.dataset.view!=='res')renderExamTab()}
+ if(document.documentElement.dataset.arsPage==='trainer'&&['num','exam','prog','discovery','quiz','run','duel'].includes(k))globalThis.arsReport?.(k);
  if(k==='prog')renderProgress(reviewId)}
 document.querySelectorAll('#ttabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
 function refreshAccess(){if(!BANK)return;openNum(cur.n,cur.i);if($('tab-exam').dataset.view!=='run')renderExamTab();renderProgress()}
