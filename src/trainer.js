@@ -93,7 +93,7 @@ function showDone(d,t,r){const inp=d.querySelector('input'),sol=d.querySelector(
 function checkCard(d,t){const inp=d.querySelector('input');const v=parse(inp.value);if(v===null){inp.focus();toast(ansHint(inp.value));return null}
  if(d.dataset.track&&!d.dataset.retry&&doneGet(t.id)){toast('Эта задача уже зачтена на другом устройстве');showDone(d,t,doneGet(t.id));DRAFTS.drop(t);return null}
  const ok=Math.abs(v-t.a)<1e-6;DRAFTS.drop(t);d.dataset.done=1;d.classList.add(ok?'ok':'bad');inp.disabled=true;d.querySelector('.verdict').textContent=ok?'верно!':'ответ: '+fmt(t.a);
- const sol=d.querySelector('.sol');sol.hidden=false;sol.innerHTML=(ok?'':mistakeHint(v,t))+'<b>Решение.</b> '+t.sol;if(!ok&&typeof ERROR_COACH!=='undefined')ERROR_COACH.attach(d,t);tex(sol);countToday(t.n);if(!ok&&!t.srs)srsAdd(t);
+ const sol=d.querySelector('.sol');sol.hidden=false;sol.innerHTML=(ok?'':mistakeHint(v,t))+'<b>Решение.</b> '+t.sol;if(!ok&&typeof ERROR_COACH!=='undefined')ERROR_COACH.attach(d,t);if(d.classList.contains('bad'))detailLab.attach(d,t);tex(sol);countToday(t.n);if(!ok&&!t.srs)srsAdd(t);
  if(d.dataset.track)doneSet(t.id,ok,inp.value.trim());
  if(d.dataset.retry){if(!t.gen){errs=errs.filter(x=>x!==t.id);if(!ok)errs.push(t.id)}save();renderProgress();renderPlan();prep.after(d,t.n);return ok}
  const st=stats[t.n]||(stats[t.n]={ok:0,all:0});st.all++;if(ok)st.ok++;
@@ -128,19 +128,25 @@ function suggestPractice(){
   $('numTask').scrollIntoView({block:'start'});
  };
 }
+if($('fastProgress'))$('fastProgress').onclick=()=>{setTab('prog');$('trainer').scrollIntoView({block:'start'})};
+if($('oneDetail'))$('oneDetail').onclick=()=>detailLab.start();
 function renderNumPicker(){suggestPractice();const mk=(a,b)=>{let h='';for(let n=a;n<=b;n++){const s=stats[n],q=p2s[n];const pct=n<=12?(s&&s.all?Math.round(s.ok/s.all*100):0):(q&&q.max?Math.round(q.sum/q.max*100):0);
-  h+=`<button type="button" class="nb" data-n="${n}" aria-pressed="${n===cur.n}" title="${TOP[n]}"><b>${n}</b><small>${TOP[n]}</small><i style="width:${pct}%"></i></button>`}return h};
- $('numPick').innerHTML=`<div class="prow"><span class="eyebrow">Часть 1 · краткий ответ</span><div class="nbs">${mk(1,12)}</div></div><div class="prow"><span class="eyebrow">Часть 2 · развёрнутое решение</span><div class="nbs p2">${mk(13,19)}</div></div>`;
+  h+=`<button type="button" class="nb" aria-label="№${n}. ${TOP[n]}" data-n="${n}" aria-pressed="${n===cur.n}" title="${TOP[n]}"><b>${n}</b><small>${TOP[n]}</small><i style="width:${pct}%"></i></button>`}return h};
+ $('numPick').innerHTML=`<div class="pick-mode"><b>Выбери задание</b><button type="button" id="pickMode"></button></div><div class="prow"><span class="eyebrow">Часть 1 · краткий ответ</span><div class="nbs">${mk(1,12)}</div></div><div class="prow"><span class="eyebrow">Часть 2 · развёрнутое решение</span><div class="nbs p2">${mk(13,19)}</div></div>`;
+ const mode=()=>{$('pickMode').textContent=$('numPick').classList.contains('by-topic')?'Сетка':'По темам'};
+ mode();$('pickMode').onclick=()=>{$('numPick').classList.toggle('by-topic');mode()};
  $('numPick').querySelectorAll('.nb').forEach(b=>b.onclick=()=>{streak=0;openNum(+b.dataset.n,0);$('numHead').scrollIntoView({behavior:reduce?'auto':'smooth',block:matchMedia('(max-width:760px)').matches?'start':'nearest'})})}
 function openNum(n,i){if(!BANK)return;cur={n,i};const list=BY[n]||[];const fr=list.filter(t=>!locked(t)).length;
  $('numPick').querySelectorAll('.nb').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));
- $('numHead').innerHTML=`<div><div class="eyebrow">Задание ${n}${n>12?` · часть 2 · до ${MAXP[n]} баллов`:' · часть 1'}</div><h3>${TOP[n]}${NEW[n]?' <span class="pill wip">новое в 2027</span>':''}</h3>${theoryBtn(n)}<button type="button" id="numRecall" class="linkbtn">Формулы №${n}</button></div>
+ $('numHead').innerHTML=`<div><div class="eyebrow">Задание ${n}${n>12?` · часть 2 · до ${MAXP[n]} баллов`:' · часть 1'}</div><h3>${TOP[n]}${NEW[n]?' <span class="pill wip">новое в 2027</span>':''}</h3>${theoryBtn(n)}<button type="button" id="jumpPick">↑ Все номера</button><button type="button" id="numRecall" class="linkbtn">Формулы №${n}</button></div>
   <div class="dots" role="group" aria-label="Задачи банка">${list.map((t,k)=>`<button type="button" class="dot${locked(t)?' lk':''}" aria-pressed="${k===i}" aria-label="Задача ${k+1}${locked(t)?', PRO':''}">${locked(t)?arsIcon('lock'):k+1}</button>`).join('')}</div>
   <div class="bankinfo">В банке ${list.length} · доступно тебе ${fr}${fr===list.length?'':' · остальное в PRO'}</div>`;
  $('numRecall').onclick=()=>flash.forNumber(n);
+ $('jumpPick').onclick=()=>$('numPick').scrollIntoView({block:'start'});
  $('numHead').querySelectorAll('.dot').forEach((b,k)=>b.onclick=()=>openNum(n,k));
  {const ds=$('numHead').querySelector('.dots'),a=ds&&ds.children[i];if(a&&ds.scrollWidth>ds.clientWidth)ds.scrollLeft=a.offsetLeft-ds.clientWidth/2+a.offsetWidth/2}
  const t=list[i];$('numTask').innerHTML='';$('numTask').appendChild(locked(t)?lockedCard(n):taskCard(t,{track:1}));
+ const answered=$('numTask').querySelector('.task.bad');if(answered)detailLab.attach(answered,t);
  const an=n<=12;const left=isPro()?'∞':Math.max(0,anaLim()-analogsToday());
  $('numFoot').innerHTML=`<button class="btn ghost sm" id="prevT" type="button" ${i===0?'disabled':''}>← Назад</button><button class="btn sm" id="nextT" type="button" ${i>=list.length-1?'disabled':''}>Следующая →</button>${an?`<button class="btn sm red" id="anT" type="button">Аналог · ${left}</button>`:''}${n===13||n===15?'<button class="btn sm red" id="stepT" type="button">'+arsIcon('steps')+' Решить по шагам</button>':''}`;
  if($('stepT'))$('stepT').onclick=()=>{$('numHead').querySelectorAll('.dot').forEach(b=>b.setAttribute('aria-pressed','false'));stepTrainer(n,$('numTask'));$('numTask').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})};

@@ -2136,6 +2136,86 @@ header .logo{color:var(--ink);gap:10px}
 .review-sheet [data-resume]{margin-bottom:12px}
 #resP2>*{scroll-margin-top:100px}
 
+.detail-lab{position:fixed;inset:0;margin:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:clamp(16px,4vw,26px);width:min(440px,calc(100% - 24px));max-height:88vh;max-height:calc(100dvh - 100px);overscroll-behavior:contain;overflow:auto;box-shadow:0 25px 80px #06141c44;font-family:var(--f-body);text-align:left}
+.detail-lab::backdrop{background:rgba(3,14,23,.64);backdrop-filter:blur(6px)}
+body:has(.detail-lab[open]){overflow:hidden}
+.detail-title,.pick-mode{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.detail-title b{font-size:1.45rem;letter-spacing:-.04em}
+.detail-title button,.detail-lab select,.detail-answers button{font:600 1rem var(--f-body);color:var(--ink);background:var(--card-2);border:1px solid var(--line);min-height:46px;border-radius:14px;cursor:pointer}
+.detail-title button{font-size:1.4rem;width:46px}
+.detail-lab select{width:100%;margin-top:12px;padding:8px}
+.detail-stage p{line-height:1.5;margin:16px 0;font-size:1rem}
+.detail-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.detail-compare div{display:grid;grid-template-rows:auto 1fr auto;gap:10px;padding:14px 10px;background:var(--card-2);border-radius:16px;text-align:center;align-items:center;overflow-wrap:anywhere;line-height:1.35}
+.detail-compare div:last-child{background:linear-gradient(145deg,#133954,#104b47);color:#fff}
+.detail-compare small{font-size:.84rem;font-weight:550}
+.detail-compare strong{font-size:1.7rem;letter-spacing:-.04em}
+.detail-compare div:last-child strong{color:#caff90}
+.detail-stage h3{margin:18px 0 12px;font-size:1.1rem;color:inherit}
+.detail-answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-variant-numeric:tabular-nums}
+.detail-answers button{padding:10px 0;min-height:52px}
+.detail-answers button:disabled{opacity:.68}
+.detail-answers button.right{background:var(--action);color:var(--on-action);opacity:1}
+.detail-stage .btn,.detail-stage .linkbtn{width:100%;min-height:46px}
+.detail-stage .linkbtn,.again-step .linkbtn,.pick-mode button,#jumpPick{color:var(--pen);min-height:44px;font:600 .94rem var(--f-body);background:none;border:none;cursor:pointer}
+.again-step{border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px;padding-top:14px}
+.again-step button{white-space:normal;max-width:100%}
+#tab-num .study-tools{display:grid;grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#tab-num .study-tools #smartPractice,#oneDetail{grid-column:auto;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:16px;cursor:pointer;padding:12px 8px;min-height:56px;white-space:normal;line-height:1.25;font-weight:600}
+#tab-num .study-tools #smartPractice[hidden]{display:none}
+#tab-num .study-tools #smartPractice[hidden]+button{grid-column:1/-1}
+#oneDetail{font:600 1rem var(--f-body);background:linear-gradient(115deg,#11324b,#115753);border:1px solid #337577;color:white}
+#oneDetail svg{width:34px;flex:none;color:#bafa96}
+#oneDetail span{display:grid;text-align:left;gap:2px}
+#oneDetail small{font-size:.78rem;color:#c6eee9;font-weight:450}
+#tab-num .study-tools #smartPractice .ars-icon:last-child{display:none}
+.pick-mode{margin:-8px 0 10px}
+.pick-mode b{font-size:1.08rem;letter-spacing:-.02em}
+#numPick.by-topic .nbs{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));max-width:none;gap:8px}
+#numPick.by-topic .nb{display:flex;gap:10px;justify-content:flex-start;align-items:center;text-align:left;min-height:50px;padding:10px 12px}
+#numPick.by-topic .nb small{display:block;font:500 .92rem/1.3 var(--f-body);max-width:100%;white-space:normal;text-overflow:clip;color:inherit}
+#numPick.by-topic .nb b{width:24px;flex:none}
+#numPick,#numTask{scroll-margin-block:88px 112px}
+#numHead #jumpPick{margin-right:16px}
+#trainer .study-title{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#trainer #fastProgress{font:600 .9rem var(--f-body);min-height:44px;border-radius:12px;border:1px solid var(--line);color:inherit;background:transparent;padding:0 12px;cursor:pointer}
+#trainer .thead:has([data-tab="prog"]:not([hidden])) #fastProgress{display:none}
+@media(max-width:760px){
+ #trainer .thead{padding:12px;gap:8px}
+ #trainer .thead>div:first-child{width:100%}
+ #trainer .thead h2{margin-block:0!important;font-size:1.35rem}
+ #trainer .trainer-kicker,#trainer .trainer-facts{display:none}
+ #trainer #ttabs button{min-height:44px;font-size:.81rem;padding:6px 3px}
+ #tab-num .study-tools #smartPractice,#oneDetail{font-size:.9rem;min-height:60px}
+ #tab-num .study-tools #smartPractice .ars-icon{flex:none;width:19px}
+ #oneDetail svg{width:25px}
+ #tab-num #numPick{padding:14px}
+ #numPick:not(.by-topic) .nbs,#numPick:not(.by-topic) .nbs.p2{grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:6px}
+ #numPick:not(.by-topic) .nb{min-width:0;min-height:44px}
+ #numPick .prow+.prow{margin-top:14px;padding-top:14px}
+ .pick-mode{margin-bottom:4px}
+}
+@media(max-width:365px){#oneDetail svg,#smartPractice .ars-icon:first-child{display:none}#trainer #fastProgress{font-size:.8rem;padding:0 8px}}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-effects=off]) .detail-compare div:last-child{animation:swap-detail .32s ease-out}
+ html:not([data-effects=off]) .detail-lab[open]{animation:show-detail .22s ease-out}
+ @keyframes swap-detail{from{transform:translateX(-12px);opacity:.25}}
+ @keyframes show-detail{from{transform:translateY(12px);opacity:.3}}
+}
+@media(max-width:415px){
+ #numPick:not(.by-topic) .nbs,#numPick:not(.by-topic) .nbs.p2{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .pick-mode b{font-size:.98rem}
+ .pick-mode button{font-size:.86rem}
+}
+@media(max-height:700px){
+ .detail-lab{padding:10px 12px;max-height:calc(100dvh - 64px)}
+ .detail-stage p{font-size:.94rem;line-height:1.38;margin:10px 0}
+ .detail-stage h3{margin:12px 0 8px}
+ .detail-compare div{padding:10px 6px;gap:6px}
+ .detail-lab select{margin-top:8px}
+ .detail-answers button{min-height:46px}
+}
+
 </style>
 
 </head>
@@ -2256,7 +2336,7 @@ header .logo{color:var(--ink);gap:10px}
 
     <div>
       <div class="eyebrow trainer-kicker"><svg class="ars-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 3v17h17M6 16l5-6 4 3 6-9"/></svg> ЕГЭ · Профиль</div>
-      <h2 style="margin-top:8px">Тренажёр</h2>
+      <div class="study-title"><h2>Тренажёр</h2><button id="fastProgress" type="button">Прогресс ↗</button></div>
       <div class="trainer-facts"><span>19 номеров</span><span><b class="bankN">…</b> <span class="bankWord">задач</span></span><span><b class="varN">…</b> пробников</span></div>
     </div>
     <div class="modes" id="ttabs" role="group" aria-label="Режим тренажёра">
@@ -2269,7 +2349,8 @@ header .logo{color:var(--ink);gap:10px}
     </div>
   </div>
   <div id="tab-num">
-    <button id="smartPractice" class="btn" type="button" hidden></button>
+    <div class="study-tools"><button id="smartPractice" class="btn" type="button" hidden></button>
+    <button id="oneDetail" type="button"><svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="6" width="18" height="23" rx="4" transform="rotate(-12 13 18)"/><rect x="13" y="7" width="18" height="23" rx="4" transform="rotate(10 22 18)" fill="#164740"/><path d="M17 20l5-6 4 7z"/></svg><span>Одна деталь<small>Что изменится?</small></span></button></div>
     <button id="reviewJump" class="review-shortcut" type="button" hidden></button>
     <div id="daily"></div>
     <div id="srs"></div>
@@ -3360,7 +3441,7 @@ const DRAFTS={
 
 /* Проверенные ветки разбора конкретных задач. Выбор ученика, а не диагноз по одному ответу. */
 const ERROR_COACH=(()=>{
- const data={"1-1": {"q": "В треугольнике $ABC$ угол $A$ равен $37^\\circ$, стороны $AC$ и $BC$ равны. Найдите угол $C$. Ответ дайте в градусах.", "a": 106, "prompt": "Как ты использовал равенство сторон?", "choices": [{"label": "Взял второй угол при основании равным 37°", "why": "Этот шаг верен: напротив равных сторон лежат равные углы. Проверь, вычел ли ты из 180° оба угла по 37°."}, {"label": "Вычел из 180° только 37°", "why": "Так получится сумма двух оставшихся углов, а нужен один угол C. Здесь A = B = 37°, поэтому вычитаем оба: 180 − 37 − 37."}, {"label": "Разделил 180° на три", "why": "Равны только две стороны, а не все три. Треугольник равнобедренный; все углы по 60° были бы у равностороннего."}], "check": {"q": "Чему равна сумма углов A и B?", "choices": ["74°", "37°"], "correct": 0, "why": "Оба угла равны 37°, значит их сумма 74°."}}, "1-2": {"q": "В треугольнике $ABC$ $AD$ — биссектриса, угол $C$ равен $104^\\circ$, угол $CAD$ равен $5^\\circ$. Найдите угол $B$. Ответ дайте в градусах.", "a": 66, "prompt": "Что у тебя получилось после биссектрисы?", "choices": [{"label": "Угол A равен 5°", "why": "5° — только половина угла A. Биссектриса делит его пополам, поэтому весь угол A равен 10°."}, {"label": "Угол A равен 10°", "why": "Это верно. Дальше используй сумму углов треугольника: B = 180° − 104° − 10°."}, {"label": "Угол A равен 2,5°", "why": "Половина угла уже дана: CAD = 5°. Нужно восстановить весь угол умножением на два, а не делением."}], "check": {"q": "Чему равен весь угол A?", "choices": ["10°", "5°"], "correct": 0, "why": "A = 2 · 5° = 10°."}}, "4-1": {"q": "В сборнике билетов по математике всего $20$ билетов, в $16$ из них встречается вопрос по логарифмам. Найдите вероятность того, что в случайно выбранном на экзамене билете школьнику достанется вопрос по логарифмам.", "a": 0.8, "prompt": "Какую дробь ты составил?", "choices": [{"label": "16 / 20", "why": "Дробь составлена верно. Проверь перевод в десятичную: 16 / 20 = 8 / 10. В ответе нужна вероятность, а не процент."}, {"label": "20 / 16", "why": "В числителе должно быть число благоприятных билетов, а в знаменателе — число всех билетов. Здесь это 16 / 20. Вероятность не может превышать 1."}, {"label": "4 / 20", "why": "Это вероятность вытянуть билет без нужного вопроса. В условии спрашивается противоположное событие — билет с вопросом по комбинаторике."}], "check": {"q": "Сколько благоприятных билетов?", "choices": ["16", "4"], "correct": 0, "why": "В условии прямо дано 16 билетов с нужным вопросом."}}, "4-2": {"q": "В сборнике билетов по истории всего $50$ билетов, в $13$ из них встречается вопрос про Александра Второго. Найдите вероятность того, что в случайно выбранном на экзамене билете школьнику <b>не достанется</b> вопрос про Александра Второго.", "a": 0.74, "prompt": "Сколько благоприятных билетов ты посчитал?", "choices": [{"label": "13 билетов", "why": "13 билетов содержат нужный вопрос, а спрашивается билет без него. Сначала найди дополнение: 50 − 13."}, {"label": "37 билетов", "why": "Это верно. Теперь раздели благоприятные исходы на все: 37 / 50. Не оставляй в ответе число билетов."}, {"label": "50 билетов", "why": "50 — все билеты. Не все подходят: 13 содержат вопрос, которого не должно быть. Благоприятных 50 − 13."}], "check": {"q": "Какая дробь соответствует событию «без вопроса»?", "choices": ["37 / 50", "13 / 50"], "correct": 0, "why": "Благоприятных 50 − 13 = 37 из 50."}}, "6-1": {"q": "Найдите корень уравнения $\\dfrac29x=-3\\dfrac79$.", "a": -17, "prompt": "Какой переход есть в твоём решении?", "choices": [{"label": "−3 7/9 превратил в −20/9", "why": "Минус относится ко всему смешанному числу: −(3 + 7/9) = −34/9. Запись −3 + 7/9 даёт другое число."}, {"label": "−3 7/9 превратил в −34/9", "why": "Переход верен. Теперь деление на 2/9 замени умножением на обратную дробь 9/2."}, {"label": "Умножил −34/9 на 2/9", "why": "Чтобы убрать множитель 2/9 перед x, нужно разделить на него: умножить на обратную дробь 9/2."}], "check": {"q": "На что умножить обе части, чтобы получить x?", "choices": ["9 / 2", "2 / 9"], "correct": 0, "why": "(2/9) · (9/2) = 1, поэтому перед x останется единица."}}, "7-1": {"q": "Найдите значение выражения $\\left(5^4\\right)^6:5^{22}$.", "a": 25, "prompt": "Что у тебя получилось со степенями?", "choices": [{"label": "В числителе получил 5 в степени 10", "why": "При возведении степени в степень показатели перемножаются: 4 · 6 = 24. Складывают показатели при умножении степеней одного основания."}, {"label": "После деления получил 5 в степени 2", "why": "Это верно: 24 − 22 = 2. Но ответ — значение выражения, а не показатель степени. Осталось вычислить 5²."}, {"label": "После деления получил 5 в степени 46", "why": "При делении степеней одного основания показатели вычитаются: 24 − 22. Складывали бы при умножении."}], "check": {"q": "Чему равен показатель в (5⁴)⁶?", "choices": ["24", "10"], "correct": 0, "why": "При возведении степени в степень: 4 · 6 = 24."}}, "8-1": {"q": "Прямая $y=7x-5$ параллельна касательной к графику функции $y=x^2+6x-8$. Найдите абсциссу точки касания.", "a": 0.5, "prompt": "Какое равенство ты использовал?", "choices": [{"label": "2x + 6 = 7", "why": "Это верное условие: производная равна угловому коэффициенту касательной. Проверь перенос 6 и деление на 2: 2x = 1."}, {"label": "x² + 6x − 8 = 7x − 5", "why": "Равенство функций ищет общие точки с прямой. Для абсциссы касания здесь достаточно сравнить производную с угловым коэффициентом 7."}, {"label": "2x + 6 = −5", "why": "−5 — свободный член прямой, а не её наклон. Угловой коэффициент в y = 7x − 5 равен 7; именно ему равна производная в точке касания."}], "check": {"q": "Чему равен наклон прямой y = 7x − 5?", "choices": ["7", "−5"], "correct": 0, "why": "В y = kx + b угловой коэффициент — k."}}, "12-1": {"q": "Найдите наибольшее значение функции $y=x^3-12x+5$ на отрезке $[-3;0]$.", "a": 21, "prompt": "Какой результат есть в твоём решении?", "choices": [{"label": "Получил x = −2 и записал −2 в ответ", "why": "−2 — аргумент точки максимума. Спрашивают значение функции: нужно подставить x = −2 в исходную функцию и сравнить с концами отрезка."}, {"label": "Проверил только концы −3 и 0", "why": "Наибольшее значение может быть внутри отрезка. Найди нули производной: x = ±2. Внутри отрезка лежит −2 — его тоже нужно проверить."}, {"label": "Сравнил значения при −3, −2 и 0", "why": "Кандидаты выбраны верно. Проверь арифметику: y(−3) = 14, y(−2) = 21, y(0) = 5. Выбираем самое большое значение."}], "check": {"q": "Какое число нужно подставить в функцию кроме концов отрезка?", "choices": ["−2", "2"], "correct": 0, "why": "Из нулей производной ±2 только −2 лежит на отрезке [−3; 0]."}}};
+ const data={"1-1": {"q": "В треугольнике $ABC$ угол $A$ равен $37^\\circ$, стороны $AC$ и $BC$ равны. Найдите угол $C$. Ответ дайте в градусах.", "a": 106, "prompt": "Как ты использовал равенство сторон?", "choices": [{"label": "Взял второй угол при основании равным 37°", "why": "Этот шаг верен: напротив равных сторон лежат равные углы. Проверь, вычел ли ты из 180° оба угла по 37°."}, {"label": "Вычел из 180° только 37°", "why": "Так получится сумма двух оставшихся углов, а нужен один угол C. Здесь A = B = 37°, поэтому вычитаем оба: 180 − 37 − 37."}, {"label": "Разделил 180° на три", "why": "Равны только две стороны, а не все три. Треугольник равнобедренный; все углы по 60° были бы у равностороннего."}], "check": {"q": "Чему равна сумма углов A и B?", "choices": ["74°", "37°"], "correct": 0, "why": "Оба угла равны 37°, значит их сумма 74°."}}, "1-2": {"q": "В треугольнике $ABC$ $AD$ — биссектриса, угол $C$ равен $104^\\circ$, угол $CAD$ равен $5^\\circ$. Найдите угол $B$. Ответ дайте в градусах.", "a": 66, "prompt": "Что у тебя получилось после биссектрисы?", "choices": [{"label": "Угол A равен 5°", "why": "5° — только половина угла A. Биссектриса делит его пополам, поэтому весь угол A равен 10°."}, {"label": "Угол A равен 10°", "why": "Это верно. Дальше используй сумму углов треугольника: B = 180° − 104° − 10°."}, {"label": "Угол A равен 2,5°", "why": "Половина угла уже дана: CAD = 5°. Нужно восстановить весь угол умножением на два, а не делением."}], "check": {"q": "Чему равен весь угол A?", "choices": ["10°", "5°"], "correct": 0, "why": "A = 2 · 5° = 10°."}}, "4-1": {"q": "В сборнике билетов по математике всего $20$ билетов, в $16$ из них встречается вопрос по логарифмам. Найдите вероятность того, что в случайно выбранном на экзамене билете школьнику достанется вопрос по логарифмам.", "a": 0.8, "prompt": "Какую дробь ты составил?", "choices": [{"label": "16 / 20", "why": "Дробь составлена верно. Проверь перевод в десятичную: 16 / 20 = 8 / 10. В ответе нужна вероятность, а не процент."}, {"label": "20 / 16", "why": "В числителе должно быть число благоприятных билетов, а в знаменателе — число всех билетов. Здесь это 16 / 20. Вероятность не может превышать 1."}, {"label": "4 / 20", "why": "Это вероятность вытянуть билет без нужного вопроса. В условии спрашивается противоположное событие — билет с вопросом по логарифмам."}], "check": {"q": "Сколько благоприятных билетов?", "choices": ["16", "4"], "correct": 0, "why": "В условии прямо дано 16 билетов с нужным вопросом."}}, "4-2": {"q": "В сборнике билетов по истории всего $50$ билетов, в $13$ из них встречается вопрос про Александра Второго. Найдите вероятность того, что в случайно выбранном на экзамене билете школьнику <b>не достанется</b> вопрос про Александра Второго.", "a": 0.74, "prompt": "Сколько благоприятных билетов ты посчитал?", "choices": [{"label": "13 билетов", "why": "13 билетов содержат нужный вопрос, а спрашивается билет без него. Сначала найди дополнение: 50 − 13."}, {"label": "37 билетов", "why": "Это верно. Теперь раздели благоприятные исходы на все: 37 / 50. Не оставляй в ответе число билетов."}, {"label": "50 билетов", "why": "50 — все билеты. Не все подходят: 13 содержат вопрос, которого не должно быть. Благоприятных 50 − 13."}], "check": {"q": "Какая дробь соответствует событию «без вопроса»?", "choices": ["37 / 50", "13 / 50"], "correct": 0, "why": "Благоприятных 50 − 13 = 37 из 50."}}, "6-1": {"q": "Найдите корень уравнения $\\dfrac29x=-3\\dfrac79$.", "a": -17, "prompt": "Какой переход есть в твоём решении?", "choices": [{"label": "−3 7/9 превратил в −20/9", "why": "Минус относится ко всему смешанному числу: −(3 + 7/9) = −34/9. Запись −3 + 7/9 даёт другое число."}, {"label": "−3 7/9 превратил в −34/9", "why": "Переход верен. Теперь деление на 2/9 замени умножением на обратную дробь 9/2."}, {"label": "Умножил −34/9 на 2/9", "why": "Чтобы убрать множитель 2/9 перед x, нужно разделить на него: умножить на обратную дробь 9/2."}], "check": {"q": "На что умножить обе части, чтобы получить x?", "choices": ["9 / 2", "2 / 9"], "correct": 0, "why": "(2/9) · (9/2) = 1, поэтому перед x останется единица."}}, "7-1": {"q": "Найдите значение выражения $\\left(5^4\\right)^6:5^{22}$.", "a": 25, "prompt": "Что у тебя получилось со степенями?", "choices": [{"label": "В числителе получил 5 в степени 10", "why": "При возведении степени в степень показатели перемножаются: 4 · 6 = 24. Складывают показатели при умножении степеней одного основания."}, {"label": "После деления получил 5 в степени 2", "why": "Это верно: 24 − 22 = 2. Но ответ — значение выражения, а не показатель степени. Осталось вычислить 5²."}, {"label": "После деления получил 5 в степени 46", "why": "При делении степеней одного основания показатели вычитаются: 24 − 22. Складывали бы при умножении."}], "check": {"q": "Чему равен показатель в (5⁴)⁶?", "choices": ["24", "10"], "correct": 0, "why": "При возведении степени в степень: 4 · 6 = 24."}}, "8-1": {"q": "Прямая $y=7x-5$ параллельна касательной к графику функции $y=x^2+6x-8$. Найдите абсциссу точки касания.", "a": 0.5, "prompt": "Какое равенство ты использовал?", "choices": [{"label": "2x + 6 = 7", "why": "Это верное условие: производная равна угловому коэффициенту касательной. Проверь перенос 6 и деление на 2: 2x = 1."}, {"label": "x² + 6x − 8 = 7x − 5", "why": "Равенство функций ищет общие точки с прямой. Для абсциссы касания здесь достаточно сравнить производную с угловым коэффициентом 7."}, {"label": "2x + 6 = −5", "why": "−5 — свободный член прямой, а не её наклон. Угловой коэффициент в y = 7x − 5 равен 7; именно ему равна производная в точке касания."}], "check": {"q": "Чему равен наклон прямой y = 7x − 5?", "choices": ["7", "−5"], "correct": 0, "why": "В y = kx + b угловой коэффициент — k."}}, "12-1": {"q": "Найдите наибольшее значение функции $y=x^3-12x+5$ на отрезке $[-3;0]$.", "a": 21, "prompt": "Какой результат есть в твоём решении?", "choices": [{"label": "Получил x = −2 и записал −2 в ответ", "why": "−2 — аргумент точки максимума. Спрашивают значение функции: нужно подставить x = −2 в исходную функцию и сравнить с концами отрезка."}, {"label": "Проверил только концы −3 и 0", "why": "Наибольшее значение может быть внутри отрезка. Найди нули производной: x = ±2. Внутри отрезка лежит −2 — его тоже нужно проверить."}, {"label": "Сравнил значения при −3, −2 и 0", "why": "Кандидаты выбраны верно. Проверь арифметику: y(−3) = 14, y(−2) = 21, y(0) = 5. Выбираем самое большое значение."}], "check": {"q": "Какое число нужно подставить в функцию кроме концов отрезка?", "choices": ["−2", "2"], "correct": 0, "why": "Из нулей производной ±2 только −2 лежит на отрезке [−3; 0]."}}};
  function get(t){const c=t&&data[t.id];return c&&!t.gen&&t.n<=12&&t.q===c.q&&t.a===c.a?c:null}
  function attach(card,t){const c=get(t);if(!c)return;const sol=card.querySelector('.sol');if(!sol||sol.querySelector('.error-coach'))return;
   const panel=document.createElement('section');panel.className='error-coach';
@@ -3762,6 +3843,89 @@ const insights=(()=>{
  return {summarize,current,mount,graded};
 })();
 
+/* Paired examples. Change exactly one detail, keep all reasoning local. */
+const detailLab=(()=>{
+ function pair(n,i,reverse){
+  const a=i+2,b=i+3,d=20+i*3,k=i+1;
+  const [name,prompt,left,right,x,y,trap,why]=[
+   ['Углы','В равнобедренном треугольнике угол при основании равен '+d+'°. Найди угол…','при другом конце основания','при вершине',d,180-2*d,180-d,'Углы при основании равны. На вершину остаётся 180° − 2 × '+d+'° = '+(180-2*d)+'°.'],
+   ['Векторы','Даны векторы a = ('+a+'; 3) и b = (1; 2). Найди первую координату вектора…','a + b','a − b',a+1,a-1,a,'Первые координаты складываются или вычитаются отдельно. Получаем '+a+' + 1 и '+a+' − 1.'],
+   ['Объём','Найди объём куба, если его ребро равно…',a,2*a,a**3,(2*a)**3,2*a**3,'Объём равен ребру в кубе. Удвоение ребра увеличивает объём в 2³ = 8 раз.'],
+   ['Вероятность','Из 20 билетов '+a+' содержат вопрос о спорте. Случайно выбранный билет… Найди вероятность.','содержит вопрос о спорте','не содержит вопроса о спорте',a/20,(20-a)/20,1/20,'События противоположны. Для второго подходят '+(20-a)+' из 20 билетов. Сумма вероятностей равна 1.'],
+   ['Два события','Монету бросают два раза независимо. Вероятность орла в каждом броске равна 0,'+k+'. Найди вероятность, что орёл выпадет…','оба раза','хотя бы раз',k*k/100,(100-(10-k)**2)/100,k/10,'Два орла — произведение вероятностей. Для «хотя бы раз» вычти из единицы вероятность двух решек.'],
+   ['Уравнения','Найди корень уравнения.',`x + ${a} = 20`,`x − ${a} = 20`,20-a,20+a,20,'Чтобы оставить x, выполни обратную операцию с обеих сторон уравнения.'],
+   ['Степени','Вычисли значение выражения.',`2${"⁰¹²³⁴⁵⁶⁷⁸⁹"[a]} × 2²`,`2${"⁰¹²³⁴⁵⁶⁷⁸⁹"[a]} : 2²`,2**(a+2),2**(a-2),2**a,'При умножении степеней с одинаковым основанием показатели складываются, при делении — вычитаются.'],
+   ['Производная','Касательная к графику в точке x₀ задана уравнением ниже. Найди производную в x₀.',`y = ${a}x + 12`,`y = −${a}x + 12`,a,-a,12,'Производная равна угловому коэффициенту касательной. Число 12 отвечает за сдвиг по вертикали.'],
+   ['Формула пути','Путь в километрах равен s = vt. Скорость '+(6*a)+' км/ч. Сколько километров пройдено за…','10 минут','20 минут',a,2*a,6*a,'Время нужно перевести в часы. 10 минут — это 1/6 часа, а 20 минут — 1/3 часа.'],
+   ['Проценты','Цена товара '+(a*100)+' ₽. Найди новую цену в рублях после…','скидки 10%','повышения на 10%',a*90,a*110,a*10,'Десятая часть цены — '+(a*10)+' ₽. При скидке её вычитают, при повышении прибавляют.'],
+   ['Прямая','Найди ординату точки пересечения прямой с осью Oy.',`y = 12x + ${a}`,`y = 12x − ${a}`,a,-a,12,'На оси Oy координата x равна нулю. Поэтому остаётся только свободный член.'],
+   ['Экстремумы','Для функции f(x) = x² + '+k+' на отрезке [0; '+b+'] найди…','наименьшее значение','наибольшее значение',k,b*b+k,b,'Функция возрастает на этом отрезке. Сравни f(0) = '+k+' и f('+b+') = '+(b*b+k)+'.']
+  ][n-1];
+  return {name,prompt,from:reverse?right:left,to:reverse?left:right,was:reverse?y:x,answer:reverse?x:y,trap,why};
+ }
+ function similar(t,list,done,blocked){
+  if(!t.grp)return null;
+  return list.find(x=>x.id!==t.id&&x.n===t.n&&x.grp===t.grp&&x.q!==t.q&&!done[x.id]&&!blocked(x))||null;
+ }
+ function attach(card,t){
+  if(t.gen||t.n>12||!card.closest('#numTask'))return;
+  const sol=card.querySelector('.sol');
+  if(sol.querySelector('.again-step'))return;
+  const match=similar(t,BY[t.n]||[],doneAll(),locked);
+  const el=document.createElement('div');el.className='again-step';
+  if(match){
+   const b=document.createElement('button');b.type='button';b.className='btn ghost';b.textContent='Решить по той же теме';
+   b.onclick=()=>{openNum(t.n,BY[t.n].indexOf(match));$('numTask').scrollIntoView({block:'start'})};
+   el.append(b);
+  }
+  const quick=document.createElement('button');quick.type='button';quick.className='linkbtn';quick.textContent='Одна деталь · '+pair(t.n,0,false).name;
+  quick.onclick=()=>open(t.n);el.append(quick);sol.append(el);
+ }
+ function open(n){
+  const modal=document.createElement('dialog');modal.className='detail-lab ars-dialog';modal.setAttribute('aria-label','Одна деталь');
+  modal.innerHTML=`<div class="detail-title"><b>Одна деталь</b><button type="button" aria-label="Закрыть">×</button></div>
+   <select aria-label="Номер задания">${Array.from({length:12},(_,i)=>`<option value="${i+1}">№${i+1} · ${esc(pair(i+1,0,false).name)}</option>`).join('')}</select>
+   <div class="detail-stage"></div>`;
+  const select=modal.querySelector('select'),stage=modal.lastElementChild,back=document.activeElement;
+  let index=Math.floor(Math.random()*8),reverse=Math.random()<.5;
+  function paint(){
+   const p=pair(n,index,reverse);
+   const nums=[p.was,p.answer,p.trap];
+   for(let j=2;j>0;j--){const r=Math.floor(Math.random()*(j+1));[nums[j],nums[r]]=[nums[r],nums[j]]}
+   stage.innerHTML=`<p>${p.prompt}</p>
+    <div class="detail-compare"><div><small>Было</small><b>${p.from}</b><strong>${fmt(p.was)}</strong></div>
+    <div><small>Стало</small><b>${p.to}</b><strong>?</strong></div></div>
+    <h3>Какой теперь ответ?</h3>
+    <div class="detail-answers">${nums.map(v=>`<button type="button">${fmt(v)}</button>`).join('')}</div>
+    <div role="status"></div>`;
+   modal.scrollTop=0;
+   const buttons=stage.querySelectorAll('button'),result=stage.lastElementChild;
+   buttons.forEach((b,j)=>b.onclick=()=>{
+    const ok=nums[j]===p.answer;
+    buttons.forEach((btn,h)=>{btn.disabled=true;btn.classList.toggle('right',nums[h]===p.answer)});
+    stage.querySelector('.detail-compare div:last-child strong').textContent=fmt(p.answer);
+    result.innerHTML=`<p><b>${ok?'Верно.':'Ответ — '+fmt(p.answer)+'.'}</b> ${p.why}</p>
+     <button type="button" class="btn red">Ещё пример</button><button type="button" class="linkbtn">К задачам №${n}</button>`;
+    result.querySelector('.btn').onclick=()=>{index=(index+1)%8;reverse=!reverse;paint();stage.querySelector('button').focus({preventScroll:true})};
+    result.lastChild.onclick=()=>{modal.close();prep.launch(n)};
+    if(result.getBoundingClientRect().bottom>modal.getBoundingClientRect().bottom)modal.scrollTop=modal.scrollHeight;
+   });
+  }
+  select.value=String(n);select.onchange=()=>{n=+select.value;paint()};
+  modal.querySelector('button').onclick=()=>modal.close();
+  modal.addEventListener('ars:close',e=>{e.preventDefault();modal.close()});
+  modal.onclose=()=>{modal.remove();if(back?.isConnected)back.focus({preventScroll:true})};
+  paint();document.body.append(modal);
+  if(modal.showModal)modal.showModal();else{modal.setAttribute('open','');modal.close=()=>modal.onclose()}
+ }
+ function start(){
+  const p=store.get('ars-plan',null),focus=+p?.focus;
+  const weak=practice.weakest(stats,{}).find(n=>n<=12);
+  open(Number.isInteger(focus)&&focus>0&&focus<=12?focus:weak||1);
+ }
+ return {pair,similar,attach,start};
+})();
+
 /* =================== БАНК, ТРЕНАЖЁР, ПРОБНИКИ, ПРОГРЕСС =================== */
 /* ЕГЭ по профильной математике: 19 заданий. Часть 1 — 1–12 (краткий ответ), часть 2 — 13–19.
    Часть текстов писалась под проект 2027 года (20 номеров): to19 (src/hints.js) переводит такие словари в нумерацию ЕГЭ. */
@@ -3857,7 +4021,7 @@ function showDone(d,t,r){const inp=d.querySelector('input'),sol=d.querySelector(
 function checkCard(d,t){const inp=d.querySelector('input');const v=parse(inp.value);if(v===null){inp.focus();toast(ansHint(inp.value));return null}
  if(d.dataset.track&&!d.dataset.retry&&doneGet(t.id)){toast('Эта задача уже зачтена на другом устройстве');showDone(d,t,doneGet(t.id));DRAFTS.drop(t);return null}
  const ok=Math.abs(v-t.a)<1e-6;DRAFTS.drop(t);d.dataset.done=1;d.classList.add(ok?'ok':'bad');inp.disabled=true;d.querySelector('.verdict').textContent=ok?'верно!':'ответ: '+fmt(t.a);
- const sol=d.querySelector('.sol');sol.hidden=false;sol.innerHTML=(ok?'':mistakeHint(v,t))+'<b>Решение.</b> '+t.sol;if(!ok&&typeof ERROR_COACH!=='undefined')ERROR_COACH.attach(d,t);tex(sol);countToday(t.n);if(!ok&&!t.srs)srsAdd(t);
+ const sol=d.querySelector('.sol');sol.hidden=false;sol.innerHTML=(ok?'':mistakeHint(v,t))+'<b>Решение.</b> '+t.sol;if(!ok&&typeof ERROR_COACH!=='undefined')ERROR_COACH.attach(d,t);if(d.classList.contains('bad'))detailLab.attach(d,t);tex(sol);countToday(t.n);if(!ok&&!t.srs)srsAdd(t);
  if(d.dataset.track)doneSet(t.id,ok,inp.value.trim());
  if(d.dataset.retry){if(!t.gen){errs=errs.filter(x=>x!==t.id);if(!ok)errs.push(t.id)}save();renderProgress();renderPlan();prep.after(d,t.n);return ok}
  const st=stats[t.n]||(stats[t.n]={ok:0,all:0});st.all++;if(ok)st.ok++;
@@ -3892,19 +4056,25 @@ function suggestPractice(){
   $('numTask').scrollIntoView({block:'start'});
  };
 }
+if($('fastProgress'))$('fastProgress').onclick=()=>{setTab('prog');$('trainer').scrollIntoView({block:'start'})};
+if($('oneDetail'))$('oneDetail').onclick=()=>detailLab.start();
 function renderNumPicker(){suggestPractice();const mk=(a,b)=>{let h='';for(let n=a;n<=b;n++){const s=stats[n],q=p2s[n];const pct=n<=12?(s&&s.all?Math.round(s.ok/s.all*100):0):(q&&q.max?Math.round(q.sum/q.max*100):0);
-  h+=`<button type="button" class="nb" data-n="${n}" aria-pressed="${n===cur.n}" title="${TOP[n]}"><b>${n}</b><small>${TOP[n]}</small><i style="width:${pct}%"></i></button>`}return h};
- $('numPick').innerHTML=`<div class="prow"><span class="eyebrow">Часть 1 · краткий ответ</span><div class="nbs">${mk(1,12)}</div></div><div class="prow"><span class="eyebrow">Часть 2 · развёрнутое решение</span><div class="nbs p2">${mk(13,19)}</div></div>`;
+  h+=`<button type="button" class="nb" aria-label="№${n}. ${TOP[n]}" data-n="${n}" aria-pressed="${n===cur.n}" title="${TOP[n]}"><b>${n}</b><small>${TOP[n]}</small><i style="width:${pct}%"></i></button>`}return h};
+ $('numPick').innerHTML=`<div class="pick-mode"><b>Выбери задание</b><button type="button" id="pickMode"></button></div><div class="prow"><span class="eyebrow">Часть 1 · краткий ответ</span><div class="nbs">${mk(1,12)}</div></div><div class="prow"><span class="eyebrow">Часть 2 · развёрнутое решение</span><div class="nbs p2">${mk(13,19)}</div></div>`;
+ const mode=()=>{$('pickMode').textContent=$('numPick').classList.contains('by-topic')?'Сетка':'По темам'};
+ mode();$('pickMode').onclick=()=>{$('numPick').classList.toggle('by-topic');mode()};
  $('numPick').querySelectorAll('.nb').forEach(b=>b.onclick=()=>{streak=0;openNum(+b.dataset.n,0);$('numHead').scrollIntoView({behavior:reduce?'auto':'smooth',block:matchMedia('(max-width:760px)').matches?'start':'nearest'})})}
 function openNum(n,i){if(!BANK)return;cur={n,i};const list=BY[n]||[];const fr=list.filter(t=>!locked(t)).length;
  $('numPick').querySelectorAll('.nb').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));
- $('numHead').innerHTML=`<div><div class="eyebrow">Задание ${n}${n>12?` · часть 2 · до ${MAXP[n]} баллов`:' · часть 1'}</div><h3>${TOP[n]}${NEW[n]?' <span class="pill wip">новое в 2027</span>':''}</h3>${theoryBtn(n)}<button type="button" id="numRecall" class="linkbtn">Формулы №${n}</button></div>
+ $('numHead').innerHTML=`<div><div class="eyebrow">Задание ${n}${n>12?` · часть 2 · до ${MAXP[n]} баллов`:' · часть 1'}</div><h3>${TOP[n]}${NEW[n]?' <span class="pill wip">новое в 2027</span>':''}</h3>${theoryBtn(n)}<button type="button" id="jumpPick">↑ Все номера</button><button type="button" id="numRecall" class="linkbtn">Формулы №${n}</button></div>
   <div class="dots" role="group" aria-label="Задачи банка">${list.map((t,k)=>`<button type="button" class="dot${locked(t)?' lk':''}" aria-pressed="${k===i}" aria-label="Задача ${k+1}${locked(t)?', PRO':''}">${locked(t)?arsIcon('lock'):k+1}</button>`).join('')}</div>
   <div class="bankinfo">В банке ${list.length} · доступно тебе ${fr}${fr===list.length?'':' · остальное в PRO'}</div>`;
  $('numRecall').onclick=()=>flash.forNumber(n);
+ $('jumpPick').onclick=()=>$('numPick').scrollIntoView({block:'start'});
  $('numHead').querySelectorAll('.dot').forEach((b,k)=>b.onclick=()=>openNum(n,k));
  {const ds=$('numHead').querySelector('.dots'),a=ds&&ds.children[i];if(a&&ds.scrollWidth>ds.clientWidth)ds.scrollLeft=a.offsetLeft-ds.clientWidth/2+a.offsetWidth/2}
  const t=list[i];$('numTask').innerHTML='';$('numTask').appendChild(locked(t)?lockedCard(n):taskCard(t,{track:1}));
+ const answered=$('numTask').querySelector('.task.bad');if(answered)detailLab.attach(answered,t);
  const an=n<=12;const left=isPro()?'∞':Math.max(0,anaLim()-analogsToday());
  $('numFoot').innerHTML=`<button class="btn ghost sm" id="prevT" type="button" ${i===0?'disabled':''}>← Назад</button><button class="btn sm" id="nextT" type="button" ${i>=list.length-1?'disabled':''}>Следующая →</button>${an?`<button class="btn sm red" id="anT" type="button">Аналог · ${left}</button>`:''}${n===13||n===15?'<button class="btn sm red" id="stepT" type="button">'+arsIcon('steps')+' Решить по шагам</button>':''}`;
  if($('stepT'))$('stepT').onclick=()=>{$('numHead').querySelectorAll('.dot').forEach(b=>b.setAttribute('aria-pressed','false'));stepTrainer(n,$('numTask'));$('numTask').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})};
