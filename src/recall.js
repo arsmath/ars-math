@@ -178,12 +178,15 @@ const flash=(()=>{
    tex(face);face.setAttribute('aria-busy','false');
   },was&&!reduce?170:0);
  }
- function rate(ok){
-  if(last<0||face.getAttribute('aria-busy')==='true')return;
-  const id=queue.shift();
+ function mark(id,ok){
   if(ok){flags.delete(id);if(!known.includes(id))known.push(id)}
   else{flags.add(id);known=known.filter(n=>n!==id)}
   store.set('ars-hard-local',[...flags]);store.set('ars-known',known);sync();
+ }
+ function rate(ok){
+  if(last<0||face.getAttribute('aria-busy')==='true')return;
+  const id=queue.shift();
+  mark(id,ok);
   if(mode==='hard')pool=filter();
   if(!ok&&pool.length>1&&!queue.length)queue=shuffle(pool.filter(n=>n!==id));
   if(!ok)queue.splice(Math.min(4,queue.length),0,id);
@@ -203,9 +206,9 @@ const flash=(()=>{
  };
  choose('all');
  function forNumber(n){
-  picked.number=n;choose('number');
+  formulaSessions.close();picked.number=n;choose('number');
   $('cards').scrollIntoView({block:'start'});
  }
- return {reset,forNumber};
+ return {reset,forNumber,mark,selected:filter,hard:()=>[...flags]};
 })();
 function rebuild(){flash.reset()}

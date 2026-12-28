@@ -696,7 +696,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <div class="wrap adslot" hidden><div class="adlbl"><span>Реклама</span><a href="#price">Убрать рекламу — PRO</a></div><div class="adin"></div></div>
 <section id="cards" class="band"><div class="wrap">
- <h2>Повтори формулы</h2>
+ <div class="recall-heading"><h2 id="recallTitle">Повтори формулы</h2><button id="drillToggle" type="button" aria-expanded="false" aria-controls="drillMenu">Режимы</button></div>
+ <div id="drillMenu" hidden>
+  <button type="button" data-drill="trap">Антиловушки ЕГЭ<small>6 вопросов с разбором ошибок</small></button>
+  <button type="button" data-drill="oral">Устный зачёт<small>До 7 карточек из выбранной подборки</small></button>
+  <button type="button" data-drill="exam">Перед экзаменом<small>12 вопросов за 10 минут по твоим ошибкам</small></button>
+ </div>
+ <div id="drillPanel" hidden></div>
+ <div id="basicDeck">
  <div class="recall-mode" role="group" aria-label="Подборка карточек">
   <button type="button" id="cm-all">Все</button>
   <button type="button" id="cm-topic">По теме</button>
@@ -717,7 +724,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="decktools"><button class="btn ghost" id="cAgain" type="button">↺ Повторить</button><button class="btn red" id="cKnow" type="button">✓ Знаю</button></div>
   <div class="recall-links"><button class="linkbtn" id="cReset" type="button">Сбросить отметки</button><button class="linkbtn" id="cPractice" type="button" hidden></button></div>
  </div>
-</div></section>
+</div></div></section>
 
 <section id="formulas"><div class="wrap">
   <div class="eyebrow">Справочник</div>
@@ -1072,6 +1079,7 @@ C.push(
  ['Степени',T`$(a^m)^n$ при $a>0$`,T`$a^{mn}$`]
 );
 %%RECALL%%
+%%FORMULA_SESSIONS%%
 
 /* =================== АККАУНТ, ЛИМИТЫ, ОПЛАТА =================== */
 let ME=null,CONF={freePerDay:15,mentorFree:5,mentorPro:100,photoFree:1,photoPro:15,plans:{month:{price:290},season:{price:690}}},ONLINE=false,syncTimer=null;
