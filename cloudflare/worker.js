@@ -72,6 +72,15 @@ const tg = (env, method, body) => fetch(`https://api.telegram.org/bot${env.BOT_T
   method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
 }).then((r) => r.json());
 
+// Telegram profile texts are applied separately, never on a student's /start.
+const WELCOME = {
+  "short_description": "Профильный ЕГЭ по математике. Личный план, разбор ошибок, 3D-геометрия и пробники прямо в Telegram.",
+  "description": "Arsinus — подготовка к ЕГЭ по профильной математике прямо в Telegram.\n\nЕсть 10 минут? Выбери цель в баллах, и Арсинус подберёт задания на сегодня. Если ошибёшься, он предложит похожую задачу с новыми числами.\n\nВнутри — 761 задача по всем 19 номерам, 197 карточек с формулами и 9 пробников. Можно строить сечения куба в 3D и вызывать друзей на дуэль.\n\nНачни бесплатно. За решения получай арсики и открывай новые варианты.\n\nЖми «Старт» — первая задача уже ждёт.",
+  "start": "<b>Привет! Это Арсинус.</b> Давай начнём с одной задачи.\n\nРебро куба увеличили вдвое. Во сколько раз вырос объём — в 2, 4 или 8?\n\n<tg-spoiler>В 8 раз. Длина, ширина и высота удвоились, поэтому объём вырос в 2 × 2 × 2 = 8 раз.</tg-spoiler>\n<i>Нажми на спойлер, чтобы увидеть разбор.</i>\n\n<b>Что хочешь сделать сегодня?</b>\n\n🎯 <b>Подготовиться к своему баллу</b>\nНажми «Составить личный план» и выбери занятие на 10, 25 или 45 минут.\n\n🔎 <b>Разобраться в ошибке</b>\nВ режиме «Одна деталь» сравни две похожие задачи и найди, что меняет ответ.\n\n⏱ <b>Написать пробник</b>\nПройди полный вариант за 3 ч 55 мин или собери свой по темам, в которых чаще ошибаешься.",
+  "duel": "<b>Тебя вызывают на дуэль!</b>\n\nУ вас с другом одни и те же 5 задач первой части ЕГЭ. Победит тот, у кого больше верных ответов. При равном счёте решает время.",
+  "privacy": "<i>Автор видит имя, @ник, ID и статистику занятий. Подробнее — /privacy. Удалить и отключить статистику — /stopstats.</i>"
+};
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -104,16 +113,16 @@ export default {
       // новичок ли это: смотрим до того, как отметить (отмечаем при любом сообщении)
       const fromId = String((m && m.from && m.from.id) || '');
       const fresh = !!fromId && !(await known(env, fromId));
-      if (m && m.chat && typeof m.text === 'string' && m.text.startsWith('/start')) {
-        const arg = m.text.split(' ')[1] || '';
+      if (m && m.chat && typeof m.text === 'string' && /^\/start(?:@arsmath_bot)?(?:\s|$)/i.test(m.text)) {
+        const arg = m.text.split(/\s+/)[1] || '';
         const ok = /^[A-Za-z0-9_-]{1,64}$/.test(arg);
         const app = env.APP_URL + (ok ? '?tgWebAppStartParam=' + arg : '');
         const who = (m.from && m.from.first_name) || 'Друг';
-        let text = 'Привет! 👋 Это Arsinus — тренажёр ЕГЭ по профильной математике.\n\n• задания 1–19 с решениями и бесконечными аналогами\n• пробники с таймером 3:55\n• 3D-сечения, дуэли с друзьями и арсики за задания\n\nЖми кнопку и начинай 👇';
-        let btn = '🚀 Открыть тренажёр';
-        if (ok && arg[0] === 'd') { text = '⚔️ Тебя вызвали на дуэль по ЕГЭ!\n\n5 задач первой части, у вас одинаковые. Больше верных — победа, при равенстве решает время.'; btn = '⚔️ Принять вызов'; }
+        const duel = ok && arg[0] === 'd';
+        let text = duel ? WELCOME.duel : WELCOME.start;
+        const btn = duel ? 'Принять вызов' : 'Открыть тренажёр';
         if (REPORTS.enabled(env) && m.chat.type==='private' && fromId===String(m.chat.id)) {
-          text+='\n\nВладелец видит имя, @ник, ID, активность и статистику заданий. Подробнее — /privacy, отключить и удалить статистику — /stopstats.';
+          text+='\n\n'+WELCOME.privacy;
           await REPORTS.record(env,m.from,[{id:'start-'+u.update_id,kind:'start'}]).catch(()=>{});
         }
         const inv = /^i(\d{3,15})(?:z([0-9a-f]{10}))?$/.exec(arg);
@@ -132,7 +141,7 @@ export default {
             }).catch(() => null);
           }
         }
-        await tg(env, 'sendMessage', { chat_id: m.chat.id, text, reply_markup: { inline_keyboard: [[{ text: btn, web_app: { url: app } }]] } });
+        await tg(env, 'sendMessage', { chat_id: m.chat.id, text, parse_mode: 'HTML', reply_markup: { inline_keyboard: [[{ text: btn, web_app: { url: app } }]] } });
       }
       return new Response('ok');
     }

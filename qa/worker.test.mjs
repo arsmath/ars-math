@@ -23,6 +23,23 @@ const tagIA = j.tag;
 [s] = await post('sign', { initData: initData(A), kind: 'x' }); ok(s === 400, '/sign неизвестный вид → 400');
 [s, j] = await post('sign', { initData: initData(A), kind: 'd', seed: 4242 }); ok(s === 200 && j.tag, '/sign d'); const tagD = j.tag;
 
+// Profile limits and the real inline button for each entry point.
+const source = readFileSync(new URL('../cloudflare/worker.js', import.meta.url), 'utf8');
+const copy = JSON.parse(source.split('const WELCOME = ')[1].split('};')[0]+'}');
+ok(copy.description.length <= 512 && copy.short_description.length <= 120, 'описания Telegram укладываются в лимиты');
+const bank = JSON.parse(readFileSync(new URL('../bank/bank.json',import.meta.url),'utf8'));
+ok(copy.description.includes(String(bank.tasks.length)+' задач') && copy.description.includes(String(bank.variants.length)+' пробник'), 'количество задач и пробников в профиле');
+await start(7000001,'');
+const intro = sent.at(-1)[1];
+ok(intro.text===copy.start && intro.parse_mode==='HTML' && intro.text.includes('<tg-spoiler>В 8 раз.') && intro.text.includes('</tg-spoiler>'), 'обычный старт с разбором под спойлером');
+ok(intro.reply_markup.inline_keyboard[0][0].web_app.url===env.APP_URL, 'старт открывает главную с личным планом');
+const duelArg = 'd'+b64u('4242.1.1');
+await start(7000002,duelArg);
+const challenge = sent.at(-1)[1];
+ok(challenge.text===copy.duel && challenge.reply_markup.inline_keyboard[0][0].web_app.url===env.APP_URL+'?tgWebAppStartParam='+duelArg, 'дуэль открывает вызов без обычного приветствия');
+await start(7000003,'trainer');
+ok(sent.at(-1)[1].reply_markup.inline_keyboard[0][0].web_app.url.endsWith('=trainer'), 'прямой переход к тренажёру');
+
 // приглашение
 await start(6666661, 'i' + A + 'z0123456789'); ok(!sent.some(x => x[1].chat_id === String(A)), '/start с поддельной подписью: пригласившему не пишем');
 await start(6666662, 'i' + A); ok(!sent.some(x => x[1].chat_id === String(A)), '/start без подписи: пригласившему не пишем');
