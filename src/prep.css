@@ -1,0 +1,60 @@
+#tab-num>#plan{grid-column:1/-1;order:-1;min-width:0;scroll-margin-top:84px}
+#tab-num>#srs{grid-column:1/-1}
+#tab-num>#plan:has(.route-start){order:4}
+#routeSetup{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:580 .95rem var(--f-body);margin-top:5px;color:var(--pen);cursor:pointer;border:none;background:none;padding:0}
+#routeSetup[hidden],#myLesson[hidden],#intro.has-route .world-lead,#intro.has-route .world-footnote{display:none!important}
+#intro.has-route .launch-actions{margin-top:10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}
+#intro.has-route .launch-actions .btn{min-height:44px;padding:4px 2px;background:none;color:var(--pen);border:none;flex:0 1 auto;font-size:.86rem}
+#intro.has-route .world-copy h1{font-size:clamp(2rem,4.2vw,4.3rem);margin-bottom:10px}
+#myLesson{max-width:510px;margin-top:8px;text-align:left}
+.my-meta,.route-goal,.route-step>div,.route summary>span{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.my-meta{font-size:.92rem;font-weight:600;color:var(--pen);border-top:1px solid var(--line)}
+#myLesson .linkbtn,#plan .linkbtn{font:580 .9rem var(--f-body);color:var(--pen);min-height:44px;cursor:pointer}
+.my-line{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;gap:16px;margin:6px 0 18px}
+.my-line svg{width:100%;overflow:visible}
+.my-line circle{fill:none;stroke:var(--line);stroke-width:5}
+.my-line circle+circle{stroke:var(--pen);stroke-linecap:round}
+.my-line text{font:650 15px var(--f-body);fill:var(--ink);text-anchor:middle}
+.my-line b{font:620 clamp(1.15rem,2.1vw,1.56rem)/1.15 var(--f-display);letter-spacing:-.03em}
+#myLesson .my-line p{color:var(--muted);font-size:.94rem;margin:5px 0 0;line-height:1.32}
+#myLesson .btn,.route .btn{width:100%;min-height:49px;justify-content:center}
+.route-start,.route{background:var(--card);border-radius:20px;border:1px solid var(--line);color:var(--ink);width:100%;padding:0 18px;text-align:left;font:inherit}
+.route-start{cursor:pointer;min-height:52px;display:flex;justify-content:space-between;align-items:center}
+.route summary{cursor:pointer;list-style:none;padding:14px 0}
+.route summary::-webkit-details-marker{display:none}
+.route summary>span{justify-content:flex-start}
+.route summary small,.route-step small,#routeItems>small{color:var(--muted)}
+.route[open],#planF{padding-bottom:18px}
+.route-goal{border-top:1px solid var(--line);font-size:.94rem}
+#planF{display:grid;gap:14px;max-width:650px;margin:auto;padding-top:10px}
+#planF .route-goal{border:none}
+#planF fieldset{margin:0;padding:0;border:none;min-width:0}
+#planF legend,#planF label{font-size:.95rem;font-weight:550}
+#planF label{display:grid;min-width:0;gap:6px}
+#planF select,#planF input{width:100%;min-width:0;max-width:100%;height:46px;background:var(--paper);color:var(--ink);font:500 16px var(--f-body);border:1px solid var(--line);border-radius:13px;padding:8px 10px}
+.route-options,.route-days{display:flex;gap:5px;width:100%;margin-top:7px}
+#plan .route-options button,.route-days button{flex:1;min-width:0;min-height:46px;padding:6px 1px;background:var(--paper);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:600 .93rem var(--f-body);cursor:pointer}
+.route-days button{max-width:66px}
+.route-days small{display:block;font:480 .76rem var(--f-body);margin-bottom:3px}
+#plan .route-options button[aria-pressed=true],.route-days button[aria-pressed=true]{color:var(--on-action);background:var(--action);border-color:transparent}
+#routeItems p{color:var(--muted);font-size:.9rem;margin:14px 0 8px}
+.route-step{border-top:1px solid var(--line);padding-top:8px}
+.route-step .plit{width:100%;min-height:44px;text-align:left;padding:8px 0;background:none;border:0}
+.route-step .plit span{white-space:normal;color:var(--ink);font-size:1rem}
+.route-step>div{flex-wrap:nowrap}
+.route-step small{line-height:1.4}
+@media(max-width:760px){
+ #intro.has-route .world-subject,#intro.has-route .spin-note{display:none}
+ #intro.has-route .world-copy h1{font-size:1.65rem;line-height:1.1;margin:0}
+ #intro.has-route #signature{margin:6px 0}
+ #intro.has-route #signet{max-height:clamp(100px,18svh,155px)}
+ #myLesson{margin:0 auto;width:100%}
+ #intro.has-route .launch-actions{margin:4px auto 0;width:100%}
+ #intro.has-route .launch-actions .btn{font-size:.81rem}
+ .route{padding-inline:13px}
+ .route-days{gap:3px}
+ #planF{gap:10px}
+}
+@media(max-width:380px){#intro.has-route .launch-actions{justify-content:center}#intro.has-route .launch-actions .ars-icon{display:none}.my-line{grid-template-columns:50px 1fr;gap:10px}.route{padding-inline:10px}}
+
+.next-lesson{margin-top:14px;max-width:100%;white-space:normal}

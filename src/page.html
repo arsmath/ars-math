@@ -462,14 +462,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section id="intro" class="world-intro"><div class="wrap world-opening">
  <div class="world-copy">
    <p class="world-subject">Профильный ЕГЭ по математике</p>
-   <h1>Математика<br><em>по шагам.</em></h1>
+   <h1 id="lessonTitle">Математика<br><em>по шагам.</em></h1>
    <p class="world-lead">Решай задания, разбирай ошибки и проверяй себя на пробниках.</p>
  </div>
  <div id="signature">
    <canvas id="signet" width="800" height="620" role="button" tabindex="0" aria-label="Повернуть знак Arsinus"></canvas>
    <span class="spin-note">Проведи по знаку, чтобы повернуть</span>
  </div><div class="start-block">
+  <div id="myLesson" hidden></div>
   <div class="launch-actions"><a class="btn red" href="#trainer" data-tab-go="num">Начать тренировку %%ICON:arrow%%</a><a class="btn ghost" href="#trainer" data-tab-go="quiz">Узнать свой уровень</a></div>
+  <button type="button" id="routeSetup" hidden>Составить личный план %%ICON:arrow%%</button>
   <p class="world-footnote"><span class="bankFree">…</span> <span class="bankFreeWord">задачи</span> бесплатно</p>
  </div>
  </div>

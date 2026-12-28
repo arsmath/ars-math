@@ -14,39 +14,7 @@ function todayCnt(n){const c=store.get('ars-today',null);return c&&c.d===dayStr(
 /* наборы номеров совпадают с блоком «Цели» на главной (B15): 90+ — вариант без параметра */
 const P1A=[1,2,3,4,5,6,7,8,9,10,11,12];
 const PLAN_ON={40:[1,2,3,4,6,7,8,10],70:[...P1A,13],80:[...P1A,13,15,16,19],90:[...P1A,13,14,15,16,17]};
-function planCalc(p){const days=Math.max(0,Math.ceil((new Date(p.date+'T09:00:00')-new Date())/864e5));
- const on=PLAN_ON[p.goal]||PLAN_ON[70];const acc=n=>{const s=stats[n];return s&&s.all>=3?s.ok/s.all:null};
- const need=on.filter(n=>n<=12).map(n=>{const a=acc(n);return{n,a,w:a===null?.7:1-a}}).sort((x,y)=>y.w-x.w);
- const ready=Math.round(need.reduce((s,x)=>s+(x.a||0),0)/need.length*100);
- const per=days>180?6:days>60?9:12;
- // слабые темы первыми; каждый день набор немного меняется, чтобы повторять всё
- const weak=need.filter(x=>x.a===null||x.a<.85);const pool=weak.length>=3?weak:need;const k=Math.min(3,pool.length);
- const top=pool.slice(0,Math.min(pool.length,6));const sh=parseInt(dayStr().replace(/-/g,''),10)%Math.max(1,top.length);
- const pick=[];for(let i=0;i<k;i++)pick.push(top[(sh+i)%top.length]);
- const wsum=pick.reduce((s,x)=>s+x.w+.2,0);const items=pick.map(x=>({n:x.n,cnt:Math.max(2,Math.round(per*(x.w+.2)/wsum))}));
- const p2=on.filter(n=>n>12);let p2n=null;if(p2.length){const sc=n=>{const q=p2s[n];return q&&q.max?q.sum/q.max:0};p2n=p2.slice().sort((x,y)=>sc(x)-sc(y))[sh%Math.min(2,p2.length)]}
- return{days,ready,items,p2n,need}}
-function renderPlan(){const box=$('plan');if(!box)return;const p=store.get('ars-plan',null);
- if(!p){box.innerHTML=`<div class="plancard intro"><div><div class="eyebrow">План подготовки</div><b>Скажи цель и дату — посчитаю, что решать каждый день</b><p class="muted">План строится по твоим слабым номерам и пересчитывается сам, когда ты решаешь задачи.</p></div><button class="btn sm red" type="button" id="planGo">Составить план</button></div>`;$('planGo').onclick=()=>planForm();return}
- const c=planCalc(p);const doneAll=c.items.every(x=>todayCnt(x.n)>=x.cnt);
- if(doneAll&&store.get('ars-plan-last','')!==dayStr()){store.set('ars-plan-last',dayStr());store.set('ars-plan-days',(store.get('ars-plan-days',0)||0)+1);setTimeout(()=>{celebrate();toast('План на сегодня выполнен! 🎉');checkAch()},300)}
- box.innerHTML=`<div class="plancard${doneAll?' done':''}"><div class="plhead"><div><div class="eyebrow">Твой план · цель ${p.goal}+ · до ЕГЭ ${c.days} ${plural(c.days,'день','дня','дней')}</div><b>${doneAll?'План на сегодня выполнен 🎉':'Сегодня по плану'}</b></div><button class="linkbtn" type="button" id="planEdit">изменить</button></div>
-  <div class="plitems">${c.items.map(x=>{const d=Math.min(todayCnt(x.n),x.cnt);return`<button type="button" class="plit${d>=x.cnt?' ok':''}" data-n="${x.n}"><b>№${x.n}</b><span>${TOP[x.n]}</span><em>${d}/${x.cnt}</em><i style="width:${Math.round(d/x.cnt*100)}%"></i></button>`}).join('')}
-  ${c.p2n?`<button type="button" class="plit p2" data-n="${c.p2n}"><b>№${c.p2n}</b><span>${TOP[c.p2n]} · вторая часть</span><em>1 задача</em></button>`:''}</div>
-  <div class="plfoot"><span>Готовность первой части к цели: <b>${c.ready}%</b></span><div class="track"><i style="width:${c.ready}%" class="${c.ready>=80?'g':c.ready>=50?'y':'r'}"></i></div></div></div>`;
- box.querySelectorAll('.plit').forEach(b=>b.onclick=()=>{openNum(+b.dataset.n,0);$('numHead').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})});
- $('planEdit').onclick=()=>planForm()}
 function plural(n,a,b,c){n=Math.abs(n)%100;const m=n%10;return n>10&&n<20?c:m===1?a:m>=2&&m<=4?b:c}
-function planForm(){const p=store.get('ars-plan',null)||{goal:70,date:'2027-06-01'};const box=$('plan');
- box.innerHTML=`<form class="plancard" id="planF"><div class="eyebrow">План подготовки</div><b>На сколько баллов целишься?</b>
-  <div class="chips" id="planGoal">${[40,70,80,90].map(g=>`<button type="button" class="chip" data-g="${g}" aria-pressed="${g===p.goal}">${g}+</button>`).join('')}</div>
-  <label class="plrow">Дата экзамена <input type="date" id="planDate" value="${p.date}" required></label>
-  <p class="muted" style="margin:0">Точную дату смотри в расписании ЕГЭ на 2027 год, когда его опубликуют.</p>
-  <div class="ctas"><button class="btn sm red" type="submit">Сохранить план</button>${store.get('ars-plan',null)?'<button class="btn sm ghost" type="button" id="planDel">Удалить план</button>':''}</div></form>`;
- let goal=p.goal;$('planGoal').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{goal=+b.dataset.g;$('planGoal').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b))});
- $('planF').onsubmit=e=>{e.preventDefault();const d=$('planDate').value;if(!d||new Date(d)<new Date(dayStr())){toast('Выбери дату в будущем');return}store.set('ars-plan',{goal,date:d});renderPlan();toast('План готов! Он будет подстраиваться под твои результаты')};
- if($('planDel'))$('planDel').onclick=()=>{store.set('ars-plan',null);renderPlan()}}
-
 /* =================== ДУЭЛЬ ПО ССЫЛКЕ =================== */
 /* Ссылка #duel=зерно.счёт.секунды.имя — у друга те же 5 задач, сервер не нужен */
 let DUEL=null;

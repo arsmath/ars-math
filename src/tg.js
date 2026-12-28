@@ -85,7 +85,7 @@ if(TGM){const html=document.documentElement;html.classList.add('static'); // PRO
    Синхронизация: при запуске, при возвращении в приложение, через 2,5 с после правки, при сворачивании и когда
    возвращается связь. Полученный прогресс применяется без перезагрузки и замены открытого поля ответа. */
 const SYNC=(function(){
- const SKIP=['ars-sync-t','ars-sync-m','ars-sync-c','ars-sync-dev','ars-sync-slot','ars-install-hide','ars-drafts','ars-draft-view','ars-wallet-notices','ars-discovery-local','ars-history-local','ars-hard-local'];
+ const SKIP=['ars-sync-t','ars-sync-m','ars-sync-c','ars-sync-dev','ars-sync-slot','ars-install-hide','ars-drafts','ars-draft-view','ars-wallet-notices','ars-discovery-local','ars-history-local','ars-hard-local','ars-route-day'];
  const own=k=>!!k&&k.startsWith('ars-')&&!SKIP.includes(k);
  const P=v=>{try{return JSON.parse(v)}catch(e){return undefined}};
  const isO=o=>!!o&&typeof o==='object'&&!Array.isArray(o);

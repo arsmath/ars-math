@@ -12,7 +12,7 @@ gens += '\n' + open(os.path.join(D, 'src', 'figlib.js'), encoding='utf-8').read(
 gens += '\n' + open(os.path.join(D, 'src', 'gens2.js'), encoding='utf-8').read()
 icons = json.load(open(os.path.join(D, 'assets', 'icons.json'), encoding='utf-8'))
 trainer = open(os.path.join(D, 'src', 'vendor', 'motion-12.23.26.js'), encoding='utf-8').read() + ';\n' + 'const ARS_ICONS=' + json.dumps(icons, ensure_ascii=False) + ';\n'
-trainer += '\n'.join(open(os.path.join(D, 'src', f), encoding='utf-8').read() for f in ('icons.js', 'solutions.js', 'discovery-data.js', 'discovery-core.js', 'state.js', 'dialogs.js', 'drafts.js', 'error-coach.js', 'cube-view.js', 'practice.js', 'atelier.js', 'trainer.js', 'hints.js', 'extras.js', 'srs.js', 'steps.js', 'discovery.js', 'labs.js', 'viral.js', 'tg.js', 'theory.js', 'game.js', 'author.js', 'pages.js', 'studio.js', 'world-loader.js', 'hero-graph.js', 'crystal.js', 'signet.js'))
+trainer += '\n'.join(open(os.path.join(D, 'src', f), encoding='utf-8').read() for f in ('icons.js', 'solutions.js', 'discovery-data.js', 'discovery-core.js', 'state.js', 'dialogs.js', 'drafts.js', 'error-coach.js', 'cube-view.js', 'practice.js', 'atelier.js', 'trainer.js', 'hints.js', 'extras.js', 'prep.js', 'srs.js', 'steps.js', 'discovery.js', 'labs.js', 'viral.js', 'tg.js', 'theory.js', 'game.js', 'author.js', 'pages.js', 'studio.js', 'world-loader.js', 'hero-graph.js', 'crystal.js', 'signet.js'))
 # конспекты PDF (собираются отдельно: node theory/make.js)
 _tf = os.path.join(D, 'public', 'theory', 'index.json')
 THEORY = json.load(open(_tf, encoding='utf-8')) if os.path.exists(_tf) else []
@@ -30,6 +30,7 @@ skin += '\n' + open(os.path.join(D, 'src', 'recall.css'), encoding='utf-8').read
 skin += '\n' + open(os.path.join(D, 'src', 'formula-sessions.css'), encoding='utf-8').read()
 page = page.replace('%%FORMULA_SESSIONS%%', open(os.path.join(D, 'src', 'formula-sessions.js'), encoding='utf-8').read())
 page = page.replace('%%RECALL%%', open(os.path.join(D, 'src', 'recall.js'), encoding='utf-8').read())
+skin += '\n' + open(os.path.join(D, 'src', 'prep.css'), encoding='utf-8').read()
 coin = open(os.path.join(D, 'assets', 'arsik.svg'), encoding='utf-8').read()
 skin = skin.replace('%%ARSIK_COIN%%', quote(coin, safe=''))
 mark = open(os.path.join(D, 'assets', 'brand-mark.svg'), encoding='utf-8').read()

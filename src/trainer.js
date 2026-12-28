@@ -95,17 +95,17 @@ function checkCard(d,t){const inp=d.querySelector('input');const v=parse(inp.val
  const ok=Math.abs(v-t.a)<1e-6;DRAFTS.drop(t);d.dataset.done=1;d.classList.add(ok?'ok':'bad');inp.disabled=true;d.querySelector('.verdict').textContent=ok?'верно!':'ответ: '+fmt(t.a);
  const sol=d.querySelector('.sol');sol.hidden=false;sol.innerHTML=(ok?'':mistakeHint(v,t))+'<b>Решение.</b> '+t.sol;if(!ok&&typeof ERROR_COACH!=='undefined')ERROR_COACH.attach(d,t);tex(sol);countToday(t.n);if(!ok&&!t.srs)srsAdd(t);
  if(d.dataset.track)doneSet(t.id,ok,inp.value.trim());
- if(d.dataset.retry){if(!t.gen){errs=errs.filter(x=>x!==t.id);if(!ok)errs.push(t.id)}save();renderProgress();return ok}
+ if(d.dataset.retry){if(!t.gen){errs=errs.filter(x=>x!==t.id);if(!ok)errs.push(t.id)}save();renderProgress();renderPlan();prep.after(d,t.n);return ok}
  const st=stats[t.n]||(stats[t.n]={ok:0,all:0});st.all++;if(ok)st.ok++;
  if(!t.gen){errs=errs.filter(x=>x!==t.id);if(!ok)errs.push(t.id)}
  if(window.ARS_HAPTIC)ARS_HAPTIC(ok);gameEv(ok?'ok':'bad',{n:t.n});
- if(ok){streak++;if(streak%5===0){celebrate();toast(`${streak} верных подряд! 🔥`)}}else streak=0;save();renderNumPicker();renderProgress();renderPlan();updStat();dispatchEvent(new Event('ars-engaged'));return ok}
+ if(ok){streak++;if(streak%5===0){celebrate();toast(`${streak} верных подряд! 🔥`)}}else streak=0;save();renderNumPicker();renderProgress();renderPlan();prep.after(d,t.n);updStat();dispatchEvent(new Event('ars-engaged'));return ok}
 
 function revealP2(d,t,record){if(d.dataset.done)return;d.dataset.done=1;const mx=t.max||MAXP[t.n];const sol=d.querySelector('.sol');sol.hidden=false;
  sol.innerHTML=`<div class="exam-sheet"><div class="exam-caption">${arsIcon('cards')} Развёрнутое решение · задание ${t.n}</div><div class="exam-work">${examSolution(t)}</div><div class="exam-answer"><b>Ответ</b><div>${t.ans}</div></div></div><div class="crit"><b class="crit-title">Ориентиры для самопроверки</b><p>Оцени полноту записи и обоснований. Это учебная памятка; точные критерии зависят от задания.</p>${(t.crit||[]).map(c=>`<div>${c}</div>`).join('')}</div>${record?`<div class="selfscore"><span>Сколько баллов ты бы себе поставил?</span><div class="chips">${Array.from({length:mx+1},(_,i)=>`<button type="button" class="chip" data-p="${i}">${i}</button>`).join('')}</div></div>`:''}`;
  if(record)sol.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=+b.dataset.p;sol.querySelectorAll('[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  const s=p2s[t.n]||(p2s[t.n]={sum:0,max:0});if(!b.closest('.selfscore').dataset.saved){s.sum+=p;s.max+=mx;b.closest('.selfscore').dataset.saved=1}
-  errs=errs.filter(x=>x!==t.id);if(p<mx)errs.push(t.id);save();renderProgress();toast(p===mx?'Полный балл, красиво!':`Записал ${p} из ${mx}. Задача добавлена в работу над ошибками.`)});
+  const s=p2s[t.n]||(p2s[t.n]={sum:0,max:0});if(!b.closest('.selfscore').dataset.saved){s.sum+=p;s.max+=mx;countToday(t.n);b.closest('.selfscore').dataset.saved=1;sol.querySelectorAll('[data-p]').forEach(x=>x.disabled=true)}
+  errs=errs.filter(x=>x!==t.id);if(p<mx)errs.push(t.id);save();renderProgress();renderPlan();prep.after(d,t.n);toast(p===mx?'Полный балл, красиво!':`Записал ${p} из ${mx}. Задача добавлена в работу над ошибками.`)});
  tex(sol)}
 
 /* ---------- по номерам ---------- */
@@ -290,7 +290,7 @@ function renderProgress(){const box=$('tab-prog');if(!box)return;
  box.querySelectorAll('[data-topro]').forEach(b=>b.onclick=toPrice);
  if($('delAcc'))$('delAcc').onclick=async e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Точно удалить? Нажми ещё раз';b.classList.add('red');setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Удалить аккаунт';b.classList.remove('red')}},5000);return}
   b.disabled=true;const r=await api('/api/account',{method:'DELETE'}).catch(()=>null);
-  if(r&&r.ok){['ars-hard-local','ars-history-local','ars-stats','ars-p2','ars-errs','ars-exams','ars-known','ars-daily','ars-push','ars-run-best','ars-ach','ars-quiz','ars-blitz-best','ars-dmax','ars-plan','ars-plan-days','ars-duel-wins','ars-mist','ars-today','ars-srs','ars-srs-done','ars-done'].forEach(k=>store.set(k,null));stats={};p2s={};errs=[];exams={};ME=null;renderAcct();MENTOR.refresh();await loadBank();toast('Аккаунт удалён')}else{b.disabled=false;toast('Не получилось удалить аккаунт. Попробуй ещё раз.')}};
+  if(r&&r.ok){['ars-route-day','ars-hard-local','ars-history-local','ars-stats','ars-p2','ars-errs','ars-exams','ars-known','ars-daily','ars-push','ars-run-best','ars-ach','ars-quiz','ars-blitz-best','ars-dmax','ars-plan','ars-plan-days','ars-duel-wins','ars-mist','ars-today','ars-srs','ars-srs-done','ars-done'].forEach(k=>store.set(k,null));stats={};p2s={};errs=[];exams={};ME=null;renderAcct();MENTOR.refresh();await loadBank();toast('Аккаунт удалён')}else{b.disabled=false;toast('Не получилось удалить аккаунт. Попробуй ещё раз.')}};
  box.querySelectorAll('[data-toduel]').forEach(b=>b.onclick=()=>{setTab('duel');$('trainer').scrollIntoView({behavior:reduce?'auto':'smooth'})});
  box.querySelectorAll('[data-toref]').forEach(b=>b.onclick=()=>$('refBox').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}));
  if(pro)box.querySelectorAll('.erow').forEach(b=>b.onclick=()=>{const t=BANK.tasks.find(x=>x.id===b.dataset.id);setTab('num');openNum(t.n,t.idx);$('numHead').scrollIntoView({behavior:reduce?'auto':'smooth'})})}
@@ -409,7 +409,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.pm');if(!b)retu
 window.ARS_APPLY_PROGRESS=()=>{
  stats=store.get('ars-stats',{})||{};p2s=store.get('ars-p2',{})||{};errs=store.get('ars-errs',[])||[];exams=store.get('ars-exams',{})||{};
  known=store.get('ars-known',[])||[];rebuild();
- if(BANK){renderNumPicker();renderProgress();updStat()}
+ if(BANK){renderNumPicker();renderProgress();renderPlan();updStat()}
  if(typeof gLoad==='function'&&typeof GS!=='undefined'&&GS){gLoad();chipUpd();renderGame();gNotices()}
 };
 function restoreDraft(){const v=store.get('ars-draft-view',null);if(!v||!v.task||!DRAFTS.get(v.task)||v.n<1||v.n>12)return;

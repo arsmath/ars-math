@@ -2023,6 +2023,67 @@ header .logo{color:var(--ink);gap:10px}
 @media(max-width:370px){#cards .recall-heading h2{font-size:1.22rem}#drillToggle{font-size:.85rem;padding:6px 8px}}
 @media(max-height:745px){.recall-heading{margin-bottom:6px}.drill-q{padding:14px}.drill-option{min-height:50px;padding:10px}}
 
+#tab-num>#plan{grid-column:1/-1;order:-1;min-width:0;scroll-margin-top:84px}
+#tab-num>#srs{grid-column:1/-1}
+#tab-num>#plan:has(.route-start){order:4}
+#routeSetup{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:580 .95rem var(--f-body);margin-top:5px;color:var(--pen);cursor:pointer;border:none;background:none;padding:0}
+#routeSetup[hidden],#myLesson[hidden],#intro.has-route .world-lead,#intro.has-route .world-footnote{display:none!important}
+#intro.has-route .launch-actions{margin-top:10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}
+#intro.has-route .launch-actions .btn{min-height:44px;padding:4px 2px;background:none;color:var(--pen);border:none;flex:0 1 auto;font-size:.86rem}
+#intro.has-route .world-copy h1{font-size:clamp(2rem,4.2vw,4.3rem);margin-bottom:10px}
+#myLesson{max-width:510px;margin-top:8px;text-align:left}
+.my-meta,.route-goal,.route-step>div,.route summary>span{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.my-meta{font-size:.92rem;font-weight:600;color:var(--pen);border-top:1px solid var(--line)}
+#myLesson .linkbtn,#plan .linkbtn{font:580 .9rem var(--f-body);color:var(--pen);min-height:44px;cursor:pointer}
+.my-line{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;gap:16px;margin:6px 0 18px}
+.my-line svg{width:100%;overflow:visible}
+.my-line circle{fill:none;stroke:var(--line);stroke-width:5}
+.my-line circle+circle{stroke:var(--pen);stroke-linecap:round}
+.my-line text{font:650 15px var(--f-body);fill:var(--ink);text-anchor:middle}
+.my-line b{font:620 clamp(1.15rem,2.1vw,1.56rem)/1.15 var(--f-display);letter-spacing:-.03em}
+#myLesson .my-line p{color:var(--muted);font-size:.94rem;margin:5px 0 0;line-height:1.32}
+#myLesson .btn,.route .btn{width:100%;min-height:49px;justify-content:center}
+.route-start,.route{background:var(--card);border-radius:20px;border:1px solid var(--line);color:var(--ink);width:100%;padding:0 18px;text-align:left;font:inherit}
+.route-start{cursor:pointer;min-height:52px;display:flex;justify-content:space-between;align-items:center}
+.route summary{cursor:pointer;list-style:none;padding:14px 0}
+.route summary::-webkit-details-marker{display:none}
+.route summary>span{justify-content:flex-start}
+.route summary small,.route-step small,#routeItems>small{color:var(--muted)}
+.route[open],#planF{padding-bottom:18px}
+.route-goal{border-top:1px solid var(--line);font-size:.94rem}
+#planF{display:grid;gap:14px;max-width:650px;margin:auto;padding-top:10px}
+#planF .route-goal{border:none}
+#planF fieldset{margin:0;padding:0;border:none;min-width:0}
+#planF legend,#planF label{font-size:.95rem;font-weight:550}
+#planF label{display:grid;min-width:0;gap:6px}
+#planF select,#planF input{width:100%;min-width:0;max-width:100%;height:46px;background:var(--paper);color:var(--ink);font:500 16px var(--f-body);border:1px solid var(--line);border-radius:13px;padding:8px 10px}
+.route-options,.route-days{display:flex;gap:5px;width:100%;margin-top:7px}
+#plan .route-options button,.route-days button{flex:1;min-width:0;min-height:46px;padding:6px 1px;background:var(--paper);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:600 .93rem var(--f-body);cursor:pointer}
+.route-days button{max-width:66px}
+.route-days small{display:block;font:480 .76rem var(--f-body);margin-bottom:3px}
+#plan .route-options button[aria-pressed=true],.route-days button[aria-pressed=true]{color:var(--on-action);background:var(--action);border-color:transparent}
+#routeItems p{color:var(--muted);font-size:.9rem;margin:14px 0 8px}
+.route-step{border-top:1px solid var(--line);padding-top:8px}
+.route-step .plit{width:100%;min-height:44px;text-align:left;padding:8px 0;background:none;border:0}
+.route-step .plit span{white-space:normal;color:var(--ink);font-size:1rem}
+.route-step>div{flex-wrap:nowrap}
+.route-step small{line-height:1.4}
+@media(max-width:760px){
+ #intro.has-route .world-subject,#intro.has-route .spin-note{display:none}
+ #intro.has-route .world-copy h1{font-size:1.65rem;line-height:1.1;margin:0}
+ #intro.has-route #signature{margin:6px 0}
+ #intro.has-route #signet{max-height:clamp(100px,18svh,155px)}
+ #myLesson{margin:0 auto;width:100%}
+ #intro.has-route .launch-actions{margin:4px auto 0;width:100%}
+ #intro.has-route .launch-actions .btn{font-size:.81rem}
+ .route{padding-inline:13px}
+ .route-days{gap:3px}
+ #planF{gap:10px}
+}
+@media(max-width:380px){#intro.has-route .launch-actions{justify-content:center}#intro.has-route .launch-actions .ars-icon{display:none}.my-line{grid-template-columns:50px 1fr;gap:10px}.route{padding-inline:10px}}
+
+.next-lesson{margin-top:14px;max-width:100%;white-space:normal}
+
 </style>
 
 </head>
@@ -2044,14 +2105,16 @@ header .logo{color:var(--ink);gap:10px}
 <section id="intro" class="world-intro"><div class="wrap world-opening">
  <div class="world-copy">
    <p class="world-subject">Профильный ЕГЭ по математике</p>
-   <h1>Математика<br><em>по шагам.</em></h1>
+   <h1 id="lessonTitle">Математика<br><em>по шагам.</em></h1>
    <p class="world-lead">Решай задания, разбирай ошибки и проверяй себя на пробниках.</p>
  </div>
  <div id="signature">
    <canvas id="signet" width="800" height="620" role="button" tabindex="0" aria-label="Повернуть знак Arsinus"></canvas>
    <span class="spin-note">Проведи по знаку, чтобы повернуть</span>
  </div><div class="start-block">
+  <div id="myLesson" hidden></div>
   <div class="launch-actions"><a class="btn red" href="#trainer" data-tab-go="num">Начать тренировку <svg class="ars-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="btn ghost" href="#trainer" data-tab-go="quiz">Узнать свой уровень</a></div>
+  <button type="button" id="routeSetup" hidden>Составить личный план <svg class="ars-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
   <p class="world-footnote"><span class="bankFree">…</span> <span class="bankFreeWord">задачи</span> бесплатно</p>
  </div>
  </div>
@@ -3635,17 +3698,17 @@ function checkCard(d,t){const inp=d.querySelector('input');const v=parse(inp.val
  const ok=Math.abs(v-t.a)<1e-6;DRAFTS.drop(t);d.dataset.done=1;d.classList.add(ok?'ok':'bad');inp.disabled=true;d.querySelector('.verdict').textContent=ok?'верно!':'ответ: '+fmt(t.a);
  const sol=d.querySelector('.sol');sol.hidden=false;sol.innerHTML=(ok?'':mistakeHint(v,t))+'<b>Решение.</b> '+t.sol;if(!ok&&typeof ERROR_COACH!=='undefined')ERROR_COACH.attach(d,t);tex(sol);countToday(t.n);if(!ok&&!t.srs)srsAdd(t);
  if(d.dataset.track)doneSet(t.id,ok,inp.value.trim());
- if(d.dataset.retry){if(!t.gen){errs=errs.filter(x=>x!==t.id);if(!ok)errs.push(t.id)}save();renderProgress();return ok}
+ if(d.dataset.retry){if(!t.gen){errs=errs.filter(x=>x!==t.id);if(!ok)errs.push(t.id)}save();renderProgress();renderPlan();prep.after(d,t.n);return ok}
  const st=stats[t.n]||(stats[t.n]={ok:0,all:0});st.all++;if(ok)st.ok++;
  if(!t.gen){errs=errs.filter(x=>x!==t.id);if(!ok)errs.push(t.id)}
  if(window.ARS_HAPTIC)ARS_HAPTIC(ok);gameEv(ok?'ok':'bad',{n:t.n});
- if(ok){streak++;if(streak%5===0){celebrate();toast(`${streak} верных подряд! 🔥`)}}else streak=0;save();renderNumPicker();renderProgress();renderPlan();updStat();dispatchEvent(new Event('ars-engaged'));return ok}
+ if(ok){streak++;if(streak%5===0){celebrate();toast(`${streak} верных подряд! 🔥`)}}else streak=0;save();renderNumPicker();renderProgress();renderPlan();prep.after(d,t.n);updStat();dispatchEvent(new Event('ars-engaged'));return ok}
 
 function revealP2(d,t,record){if(d.dataset.done)return;d.dataset.done=1;const mx=t.max||MAXP[t.n];const sol=d.querySelector('.sol');sol.hidden=false;
  sol.innerHTML=`<div class="exam-sheet"><div class="exam-caption">${arsIcon('cards')} Развёрнутое решение · задание ${t.n}</div><div class="exam-work">${examSolution(t)}</div><div class="exam-answer"><b>Ответ</b><div>${t.ans}</div></div></div><div class="crit"><b class="crit-title">Ориентиры для самопроверки</b><p>Оцени полноту записи и обоснований. Это учебная памятка; точные критерии зависят от задания.</p>${(t.crit||[]).map(c=>`<div>${c}</div>`).join('')}</div>${record?`<div class="selfscore"><span>Сколько баллов ты бы себе поставил?</span><div class="chips">${Array.from({length:mx+1},(_,i)=>`<button type="button" class="chip" data-p="${i}">${i}</button>`).join('')}</div></div>`:''}`;
  if(record)sol.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=+b.dataset.p;sol.querySelectorAll('[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  const s=p2s[t.n]||(p2s[t.n]={sum:0,max:0});if(!b.closest('.selfscore').dataset.saved){s.sum+=p;s.max+=mx;b.closest('.selfscore').dataset.saved=1}
-  errs=errs.filter(x=>x!==t.id);if(p<mx)errs.push(t.id);save();renderProgress();toast(p===mx?'Полный балл, красиво!':`Записал ${p} из ${mx}. Задача добавлена в работу над ошибками.`)});
+  const s=p2s[t.n]||(p2s[t.n]={sum:0,max:0});if(!b.closest('.selfscore').dataset.saved){s.sum+=p;s.max+=mx;countToday(t.n);b.closest('.selfscore').dataset.saved=1;sol.querySelectorAll('[data-p]').forEach(x=>x.disabled=true)}
+  errs=errs.filter(x=>x!==t.id);if(p<mx)errs.push(t.id);save();renderProgress();renderPlan();prep.after(d,t.n);toast(p===mx?'Полный балл, красиво!':`Записал ${p} из ${mx}. Задача добавлена в работу над ошибками.`)});
  tex(sol)}
 
 /* ---------- по номерам ---------- */
@@ -3830,7 +3893,7 @@ function renderProgress(){const box=$('tab-prog');if(!box)return;
  box.querySelectorAll('[data-topro]').forEach(b=>b.onclick=toPrice);
  if($('delAcc'))$('delAcc').onclick=async e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Точно удалить? Нажми ещё раз';b.classList.add('red');setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Удалить аккаунт';b.classList.remove('red')}},5000);return}
   b.disabled=true;const r=await api('/api/account',{method:'DELETE'}).catch(()=>null);
-  if(r&&r.ok){['ars-hard-local','ars-history-local','ars-stats','ars-p2','ars-errs','ars-exams','ars-known','ars-daily','ars-push','ars-run-best','ars-ach','ars-quiz','ars-blitz-best','ars-dmax','ars-plan','ars-plan-days','ars-duel-wins','ars-mist','ars-today','ars-srs','ars-srs-done','ars-done'].forEach(k=>store.set(k,null));stats={};p2s={};errs=[];exams={};ME=null;renderAcct();MENTOR.refresh();await loadBank();toast('Аккаунт удалён')}else{b.disabled=false;toast('Не получилось удалить аккаунт. Попробуй ещё раз.')}};
+  if(r&&r.ok){['ars-route-day','ars-hard-local','ars-history-local','ars-stats','ars-p2','ars-errs','ars-exams','ars-known','ars-daily','ars-push','ars-run-best','ars-ach','ars-quiz','ars-blitz-best','ars-dmax','ars-plan','ars-plan-days','ars-duel-wins','ars-mist','ars-today','ars-srs','ars-srs-done','ars-done'].forEach(k=>store.set(k,null));stats={};p2s={};errs=[];exams={};ME=null;renderAcct();MENTOR.refresh();await loadBank();toast('Аккаунт удалён')}else{b.disabled=false;toast('Не получилось удалить аккаунт. Попробуй ещё раз.')}};
  box.querySelectorAll('[data-toduel]').forEach(b=>b.onclick=()=>{setTab('duel');$('trainer').scrollIntoView({behavior:reduce?'auto':'smooth'})});
  box.querySelectorAll('[data-toref]').forEach(b=>b.onclick=()=>$('refBox').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}));
  if(pro)box.querySelectorAll('.erow').forEach(b=>b.onclick=()=>{const t=BANK.tasks.find(x=>x.id===b.dataset.id);setTab('num');openNum(t.n,t.idx);$('numHead').scrollIntoView({behavior:reduce?'auto':'smooth'})})}
@@ -3949,7 +4012,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.pm');if(!b)retu
 window.ARS_APPLY_PROGRESS=()=>{
  stats=store.get('ars-stats',{})||{};p2s=store.get('ars-p2',{})||{};errs=store.get('ars-errs',[])||[];exams=store.get('ars-exams',{})||{};
  known=store.get('ars-known',[])||[];rebuild();
- if(BANK){renderNumPicker();renderProgress();updStat()}
+ if(BANK){renderNumPicker();renderProgress();renderPlan();updStat()}
  if(typeof gLoad==='function'&&typeof GS!=='undefined'&&GS){gLoad();chipUpd();renderGame();gNotices()}
 };
 function restoreDraft(){const v=store.get('ars-draft-view',null);if(!v||!v.task||!DRAFTS.get(v.task)||v.n<1||v.n>12)return;
@@ -4018,39 +4081,7 @@ function todayCnt(n){const c=store.get('ars-today',null);return c&&c.d===dayStr(
 /* наборы номеров совпадают с блоком «Цели» на главной (B15): 90+ — вариант без параметра */
 const P1A=[1,2,3,4,5,6,7,8,9,10,11,12];
 const PLAN_ON={40:[1,2,3,4,6,7,8,10],70:[...P1A,13],80:[...P1A,13,15,16,19],90:[...P1A,13,14,15,16,17]};
-function planCalc(p){const days=Math.max(0,Math.ceil((new Date(p.date+'T09:00:00')-new Date())/864e5));
- const on=PLAN_ON[p.goal]||PLAN_ON[70];const acc=n=>{const s=stats[n];return s&&s.all>=3?s.ok/s.all:null};
- const need=on.filter(n=>n<=12).map(n=>{const a=acc(n);return{n,a,w:a===null?.7:1-a}}).sort((x,y)=>y.w-x.w);
- const ready=Math.round(need.reduce((s,x)=>s+(x.a||0),0)/need.length*100);
- const per=days>180?6:days>60?9:12;
- // слабые темы первыми; каждый день набор немного меняется, чтобы повторять всё
- const weak=need.filter(x=>x.a===null||x.a<.85);const pool=weak.length>=3?weak:need;const k=Math.min(3,pool.length);
- const top=pool.slice(0,Math.min(pool.length,6));const sh=parseInt(dayStr().replace(/-/g,''),10)%Math.max(1,top.length);
- const pick=[];for(let i=0;i<k;i++)pick.push(top[(sh+i)%top.length]);
- const wsum=pick.reduce((s,x)=>s+x.w+.2,0);const items=pick.map(x=>({n:x.n,cnt:Math.max(2,Math.round(per*(x.w+.2)/wsum))}));
- const p2=on.filter(n=>n>12);let p2n=null;if(p2.length){const sc=n=>{const q=p2s[n];return q&&q.max?q.sum/q.max:0};p2n=p2.slice().sort((x,y)=>sc(x)-sc(y))[sh%Math.min(2,p2.length)]}
- return{days,ready,items,p2n,need}}
-function renderPlan(){const box=$('plan');if(!box)return;const p=store.get('ars-plan',null);
- if(!p){box.innerHTML=`<div class="plancard intro"><div><div class="eyebrow">План подготовки</div><b>Скажи цель и дату — посчитаю, что решать каждый день</b><p class="muted">План строится по твоим слабым номерам и пересчитывается сам, когда ты решаешь задачи.</p></div><button class="btn sm red" type="button" id="planGo">Составить план</button></div>`;$('planGo').onclick=()=>planForm();return}
- const c=planCalc(p);const doneAll=c.items.every(x=>todayCnt(x.n)>=x.cnt);
- if(doneAll&&store.get('ars-plan-last','')!==dayStr()){store.set('ars-plan-last',dayStr());store.set('ars-plan-days',(store.get('ars-plan-days',0)||0)+1);setTimeout(()=>{celebrate();toast('План на сегодня выполнен! 🎉');checkAch()},300)}
- box.innerHTML=`<div class="plancard${doneAll?' done':''}"><div class="plhead"><div><div class="eyebrow">Твой план · цель ${p.goal}+ · до ЕГЭ ${c.days} ${plural(c.days,'день','дня','дней')}</div><b>${doneAll?'План на сегодня выполнен 🎉':'Сегодня по плану'}</b></div><button class="linkbtn" type="button" id="planEdit">изменить</button></div>
-  <div class="plitems">${c.items.map(x=>{const d=Math.min(todayCnt(x.n),x.cnt);return`<button type="button" class="plit${d>=x.cnt?' ok':''}" data-n="${x.n}"><b>№${x.n}</b><span>${TOP[x.n]}</span><em>${d}/${x.cnt}</em><i style="width:${Math.round(d/x.cnt*100)}%"></i></button>`}).join('')}
-  ${c.p2n?`<button type="button" class="plit p2" data-n="${c.p2n}"><b>№${c.p2n}</b><span>${TOP[c.p2n]} · вторая часть</span><em>1 задача</em></button>`:''}</div>
-  <div class="plfoot"><span>Готовность первой части к цели: <b>${c.ready}%</b></span><div class="track"><i style="width:${c.ready}%" class="${c.ready>=80?'g':c.ready>=50?'y':'r'}"></i></div></div></div>`;
- box.querySelectorAll('.plit').forEach(b=>b.onclick=()=>{openNum(+b.dataset.n,0);$('numHead').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})});
- $('planEdit').onclick=()=>planForm()}
 function plural(n,a,b,c){n=Math.abs(n)%100;const m=n%10;return n>10&&n<20?c:m===1?a:m>=2&&m<=4?b:c}
-function planForm(){const p=store.get('ars-plan',null)||{goal:70,date:'2027-06-01'};const box=$('plan');
- box.innerHTML=`<form class="plancard" id="planF"><div class="eyebrow">План подготовки</div><b>На сколько баллов целишься?</b>
-  <div class="chips" id="planGoal">${[40,70,80,90].map(g=>`<button type="button" class="chip" data-g="${g}" aria-pressed="${g===p.goal}">${g}+</button>`).join('')}</div>
-  <label class="plrow">Дата экзамена <input type="date" id="planDate" value="${p.date}" required></label>
-  <p class="muted" style="margin:0">Точную дату смотри в расписании ЕГЭ на 2027 год, когда его опубликуют.</p>
-  <div class="ctas"><button class="btn sm red" type="submit">Сохранить план</button>${store.get('ars-plan',null)?'<button class="btn sm ghost" type="button" id="planDel">Удалить план</button>':''}</div></form>`;
- let goal=p.goal;$('planGoal').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{goal=+b.dataset.g;$('planGoal').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b))});
- $('planF').onsubmit=e=>{e.preventDefault();const d=$('planDate').value;if(!d||new Date(d)<new Date(dayStr())){toast('Выбери дату в будущем');return}store.set('ars-plan',{goal,date:d});renderPlan();toast('План готов! Он будет подстраиваться под твои результаты')};
- if($('planDel'))$('planDel').onclick=()=>{store.set('ars-plan',null);renderPlan()}}
-
 /* =================== ДУЭЛЬ ПО ССЫЛКЕ =================== */
 /* Ссылка #duel=зерно.счёт.секунды.имя — у друга те же 5 задач, сервер не нужен */
 let DUEL=null;
@@ -4155,6 +4186,179 @@ function extrasInit(){renderPlan();renderSrs();checkAch(true);adsInit();
  if(DISC.entry())return;
  if(duelRun()){setTab('duel');setTimeout(()=>{if(typeof window.ARS_PAGE==='function')window.ARS_PAGE('trainer');$('trainer').scrollIntoView({behavior:'instant'})},50)}}
 addEventListener('hashchange',()=>{const ch=duelFromHash();if(ch&&!(DUEL&&DUEL.play)){duelOpen(ch);setTab('duel');$('trainer').scrollIntoView({behavior:reduce?'auto':'smooth'})}});
+
+/* Today is a commitment. Future days are previews, recomputed from current results. */
+const prep=(()=>{
+ const key='ars-route-day',weekdays=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+ function settings(p){
+  return {goal:[40,70,80,90].includes(+p.goal)?+p.goal:70,
+   minutes:[10,25,45].includes(+p.minutes)?+p.minutes:25,
+   focus:Number.isInteger(+p.focus)&&+p.focus>0&&+p.focus<=19?+p.focus:0,
+   date:/^\d{4}-\d{2}-\d{2}$/.test(p.date)?p.date:''};
+ }
+ function rank(p,scores,longScores,due,mistakes,offset=0){
+  const pool=[...new Set([...(PLAN_ON[p.goal]||PLAN_ON[70]),...(p.focus?[p.focus]:[])])];
+  const dateIndex=Math.floor(Date.parse(dayStr())/864e5)+offset;
+  function order(n){
+   const size=n<=12?12:7,index=n<=12?n-1:n-13;
+   return (index+size-dateIndex%size)%size;
+  }
+  const sorted=pool.map(n=>{
+   const row=(n<=12?scores[n]:longScores[n])||{};
+   const all=n<=12?row.all:row.max,good=n<=12?row.ok:row.sum;
+   const pending=due.has(n),wrong=mistakes.has(n);
+   const priority=(n===p.focus?5:0)+(pending?2:0)+(wrong?1:0)+(all?1-(good+1)/(all+2):.52);
+   const reason=n===p.focus?'Ты выбрал этот номер для тренировки.':pending?'Пора вернуться к ошибке после перерыва.':wrong?'В этом номере остались ошибки.':all?(n<=12?'Верных ответов — ':'Баллов за самопроверку — ')+good+' из '+all+'.':'Пока нет попыток. Проверим, как даётся тема.';
+   return {n,priority,reason};
+  }).sort((a,b)=>b.priority-a.priority||order(a.n)-order(b.n));
+  const basics=sorted.filter(x=>x.n<=12),advanced=sorted.filter(x=>x.n>12);
+  const take=(x,cnt)=>({n:x.n,cnt,reason:x.reason});
+  if(p.minutes===10){
+   if(p.focus>12)return [take(advanced.find(x=>x.n===p.focus),1)];
+   return [take(basics[0],2)];
+  }
+  const includeLong=advanced.length&&(p.minutes===45||p.focus>12||dateIndex%2===1||advanced[0].priority>basics[0].priority);
+  const items=includeLong?[take(basics[0],p.minutes===45?3:1),take(advanced[0],1)]:[take(basics[0],3),take(basics[1],2)];
+  if(p.minutes===45)items.splice(1,0,take(basics[includeLong?1:2],includeLong?2:4));
+  if(p.focus>12)items.unshift(items.pop());
+  return items;
+ }
+ function snapshot(p){
+  const day=dayStr(),token=day+JSON.stringify(p);
+  const errors=new Set(errs.slice(-30));
+  const mistakes=new Set((BANK?.tasks||[]).filter(t=>errors.has(t.id)).map(t=>t.n));
+  const due=new Set(srsDue().map(x=>x.n));
+  const cache=store.get(key,null);
+  const pick=d=>rank(p,stats,p2s,due,mistakes,d);
+  const valid=cache?.token===token&&Array.isArray(cache.items)&&cache.items.length&&
+   cache.items.every(x=>x&&Number.isInteger(x.n)&&TOP[x.n]&&Number.isInteger(x.cnt)&&x.cnt>0&&typeof x.reason==='string');
+  const items=valid?cache.items:pick(0);
+  if(!valid)store.set(key,{token,items});
+  const total=items.reduce((sum,x)=>sum+x.cnt,0);
+  const completed=items.reduce((sum,x)=>sum+Math.min(x.cnt,todayCnt(x.n)),0);
+  const next=items.find(x=>todayCnt(x.n)<x.cnt);
+  return {items,total,completed,next,pick};
+ }
+ function gotoPlan(edit){
+  setTab('num');
+  if(edit)planForm();else{renderPlan();const sheet=$('plan').querySelector('details');if(sheet)sheet.open=true}
+  $('plan').scrollIntoView({block:'start'});
+ }
+ function launch(n){
+  const list=BY[n]||[],done=doneAll();
+  const available=list.filter(t=>!locked(t));
+  if(!available.length){toast('Для этого номера сейчас нет доступных задач');return}
+  const bad=list.find(t=>errs.includes(t.id)&&t.grp);
+  const unseen=available.filter(t=>!done[t.id]);
+  const task=(n>12?available[(Math.floor(Date.parse(dayStr())/864e5)+todayCnt(n))%available.length]:null)||unseen.find(t=>DRAFTS.get(t))||unseen.find(t=>bad&&t.grp===bad.grp&&t.id!==bad.id)||unseen[0]||available[todayCnt(n)%available.length];
+  setTab('num');openNum(n,list.indexOf(task));
+  if(n<=12&&done[task.id]){
+   const card=taskCard(task);card.dataset.retry=1;
+   $('numTask').replaceChildren(card);
+  }
+  $('numHead').scrollIntoView({block:'start'});
+ }
+ function hero(p,c){
+  const host=$('myLesson');if(!host)return;
+  host.hidden=!p;$('routeSetup').hidden=!!p;
+  $('routeSetup').onclick=()=>gotoPlan(true);
+  const intro=$('intro');
+  intro.classList.toggle('has-route',!!p);
+  $('lessonTitle').innerHTML=p?'Занятие <em>на сегодня</em>':'Математика<br><em>по шагам.</em>';
+  if(!p){host.replaceChildren();return}
+  const {next,completed,total}=c;
+  host.innerHTML=`<div class="my-meta"><span>Цель ${p.goal}+ · ${p.minutes} мин</span><button class="linkbtn" type="button" data-week>Мой план ↗</button></div>
+   <div class="my-line"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><circle cx="32" cy="32" r="28" pathLength="100" stroke-dasharray="${100*completed/total} 100" transform="rotate(-90 32 32)"/><text x="32" y="37">${completed}/${total}</text></svg>
+   <div><b>${next?'№'+next.n+' · '+TOP[next.n]:'План выполнен'}</b><p>${next?esc(next.reason):'На сегодня всё. Посмотри, как меняются результаты.'}</p></div></div>
+   <button class="btn red" type="button" data-begin>${next?(completed?'Продолжить':'Начать занятие'):'Мой прогресс'} ${arsIcon('arrow')}</button>`;
+  host.querySelector('[data-week]').onclick=()=>gotoPlan(false);
+  host.querySelector('[data-begin]').onclick=()=>{if(next)launch(next.n);else{setTab('prog');$('tab-prog').scrollIntoView({block:'start'})}};
+ }
+ function render(){
+  const box=$('plan');if(!box||!BANK)return;
+  const raw=store.get('ars-plan',null);
+  if(!raw){
+   hero(null);
+   box.innerHTML='<button class="route-start" id="planGo" type="button">Составить личный план <span>→</span></button>';
+   $('planGo').onclick=planForm;return;
+  }
+  const p=settings(raw),c=snapshot(p),day=dayStr();
+  hero(p,c);
+  if(!c.next&&store.get('ars-plan-last','')!==day){
+   store.set('ars-plan-last',day);store.set('ars-plan-days',(store.get('ars-plan-days',0)||0)+1);
+   setTimeout(()=>{toast('План на сегодня выполнен');checkAch()},300);
+  }
+  if($('planF'))return;
+  const days=p.date?Math.max(1,Math.min(7,1+Math.round((Date.parse(p.date)-Date.parse(day))/864e5))):7;
+  const opened=box.querySelector('details')?.open;
+  box.innerHTML=`<details class="route" ${opened?'open':''}><summary><span><b>${c.next?'Мой план':'План выполнен'}</b><small>${c.completed} из ${c.total} · ${p.minutes} мин</small></span></summary>
+   <div class="route-goal">Цель ${p.goal}+${p.date?' · до '+p.date.split('-').reverse().join('.'):''}<button class="linkbtn" type="button" id="planEdit">Изменить</button></div>
+   <div class="route-days" aria-label="Дни занятий">${Array.from({length:days},(_,i)=>{
+    const date=new Date(dayAdd(i)+'T12:00:00');
+    return `<button type="button" data-offset="${i}" aria-label="${i===0?'Сегодня':date.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}"><small>${weekdays[date.getDay()]}</small>${date.getDate()}</button>`
+   }).join('')}</div><div id="routeItems"></div></details>`;
+  const keys=box.querySelectorAll('[data-offset]');
+  function pick(i){
+   keys.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.offset===i)));
+   const list=i?c.pick(i):c.items;
+   $('routeItems').innerHTML=`<p>${i?'Предварительный план · обновится после занятий':p.date&&p.date<day?'Дата прошла. Обнови её в настройках.':'Сегодня'}</p>${list.map(x=>{
+    const d=i?0:Math.min(todayCnt(x.n),x.cnt);
+    return `<div class="route-step"><button class="plit ${x.n>12?'p2':''} ${d===x.cnt?'ok':''}" type="button" data-n="${x.n}"><b>№${x.n}</b><span>${TOP[x.n]}</span><em>${i?'×'+x.cnt:d+'/'+x.cnt}</em></button>
+    <div><small>${esc(x.reason)}</small><button class="linkbtn" type="button" data-form="${x.n}">Формулы</button></div></div>`
+   }).join('')}${i?'<small>Можно потренироваться сейчас. Завтрашний план это не закроет.</small>':''}`;
+   box.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>launch(+b.dataset.n));
+   box.querySelectorAll('[data-form]').forEach(b=>b.onclick=()=>flash.forNumber(+b.dataset.form));
+  }
+  keys.forEach(b=>b.onclick=()=>pick(+b.dataset.offset));
+  $('planEdit').onclick=planForm;pick(0);
+ }
+ function after(card,n){
+  if(!card.closest('#numTask'))return;
+  const raw=store.get('ars-plan',null);if(!raw)return;
+  const c=snapshot(settings(raw));
+  if(!c.items.some(x=>x.n===n))return;
+  const btn=document.createElement('button');btn.type='button';btn.className='btn ghost next-lesson';
+  btn.textContent=c.next?'Дальше по плану · №'+c.next.n:'План выполнен · Мой прогресс';
+  btn.onclick=()=>{if(c.next)launch(c.next.n);else{setTab('prog');$('tab-prog').scrollIntoView({block:'start'})}};
+  card.querySelector('.next-lesson')?.remove();card.append(btn);
+ }
+ return {settings,rank,snapshot,render,gotoPlan,launch,after};
+})();
+function renderPlan(){prep.render()}
+function planForm(){
+ const box=$('plan'),old=store.get('ars-plan',null),p=prep.settings(old||{});
+ const choices=(key,values,selected,suffix)=>`<div class="route-options">${values.map(v=>`<button type="button" class="chip" data-${key}="${v}" aria-pressed="${v===selected}">${v}${suffix}</button>`).join('')}</div>`;
+ box.innerHTML=`<form id="planF" class="route">
+  <div class="route-goal"><b>Мой план</b><button type="button" class="linkbtn" id="routeCancel">Отмена</button></div>
+  <fieldset><legend>Цель в баллах</legend>${choices('g',[40,70,80,90],p.goal,'+')}</fieldset>
+  <fieldset><legend>Сколько времени есть на занятие?</legend>${choices('minutes',[10,25,45],p.minutes,' мин')}</fieldset>
+  <label>На что сделать упор?
+  <select id="routeFocus"><option value="0">Подобрать по моим ошибкам</option>${Object.entries(TOP).map(([n,t])=>`<option value="${n}" ${+n===p.focus?'selected':''}>№${n} · ${t}</option>`).join('')}</select></label>
+  <label>Дата экзамена · необязательно<input id="planDate" type="date" min="${dayStr()}" value="${p.date}"></label>
+  <button class="btn red" type="submit">Сохранить план</button>
+  ${old?'<button class="linkbtn" id="planDel" type="button">Удалить план</button>':''}</form>`;
+ const form=$('planF');
+ for(const [attr,field] of [['g','goal'],['minutes','minutes']]){
+  const keys=form.querySelectorAll('[data-'+attr+']');
+  keys.forEach(b=>b.onclick=()=>{p[field]=+b.dataset[attr];keys.forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
+ }
+ function back(){
+  box.replaceChildren();renderPlan();
+  const el=box.querySelector('details');if(el)el.open=true;
+  box.scrollIntoView({block:'start'});
+ }
+ $('routeCancel').onclick=back;
+ form.onsubmit=e=>{
+  e.preventDefault();p.date=$('planDate').value;p.focus=+$('routeFocus').value;
+  store.set('ars-plan',p);store.set('ars-route-day',null);back();
+ };
+ if($('planDel'))$('planDel').onclick=async()=>{
+  if(await arsConfirm('Удалить план? Результаты задач сохранятся.','Удалить')){
+   store.set('ars-plan',null);store.set('ars-route-day',null);back();
+  }
+ };
+ box.scrollIntoView({block:'start'});
+}
 
 /* =================== УМНОЕ ПОВТОРЕНИЕ =================== */
 /* Ошибся — тот же тип задачи вернётся с новыми числами через 1, 3 и 7 дней. Три верных подряд в разные дни — тема закрыта. */
@@ -4905,7 +5109,7 @@ if(TGM){const html=document.documentElement;html.classList.add('static'); // PRO
    Синхронизация: при запуске, при возвращении в приложение, через 2,5 с после правки, при сворачивании и когда
    возвращается связь. Полученный прогресс применяется без перезагрузки и замены открытого поля ответа. */
 const SYNC=(function(){
- const SKIP=['ars-sync-t','ars-sync-m','ars-sync-c','ars-sync-dev','ars-sync-slot','ars-install-hide','ars-drafts','ars-draft-view','ars-wallet-notices','ars-discovery-local','ars-history-local','ars-hard-local'];
+ const SKIP=['ars-sync-t','ars-sync-m','ars-sync-c','ars-sync-dev','ars-sync-slot','ars-install-hide','ars-drafts','ars-draft-view','ars-wallet-notices','ars-discovery-local','ars-history-local','ars-hard-local','ars-route-day'];
  const own=k=>!!k&&k.startsWith('ars-')&&!SKIP.includes(k);
  const P=v=>{try{return JSON.parse(v)}catch(e){return undefined}};
  const isO=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
