@@ -40,7 +40,8 @@ const prep=(()=>{
   const mistakes=new Set((BANK?.tasks||[]).filter(t=>errors.has(t.id)).map(t=>t.n));
   const due=new Set(srsDue().map(x=>x.n));
   const cache=store.get(key,null);
-  const pick=d=>rank(p,stats,p2s,due,mistakes,d);
+  const {longScores}=insights.current();
+  const pick=d=>rank(p,stats,longScores,due,mistakes,d);
   const valid=cache?.token===token&&Array.isArray(cache.items)&&cache.items.length&&
    cache.items.every(x=>x&&Number.isInteger(x.n)&&TOP[x.n]&&Number.isInteger(x.cnt)&&x.cnt>0&&typeof x.reason==='string');
   const items=valid?cache.items:pick(0);

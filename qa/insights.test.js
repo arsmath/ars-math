@@ -1,0 +1,35 @@
+const assert=require('node:assert/strict'),fs=require('fs'),vm=require('vm');
+const trainer=fs.readFileSync('src/trainer.js','utf8');
+const constants=trainer.split('\n').filter(l=>/^const (MAXP|SCALE_OLD|toTest)=/.test(l)).join('\n');
+const summarize=vm.runInNewContext(constants+fs.readFileSync('src/insights.js','utf8')+';insights.summarize');
+const zero={13:0,14:0,15:0,16:0,17:0,18:0,19:0};
+const paper=(date,p1)=>({date,p1,p2map:{...zero}});
+const history={a:paper(1,8),b:paper(2,12),c:paper(3,10),custom:{...paper(5,1),custom:true}};
+const partial={date:4,p1:1,first:1,attempted:5,p2map:{13:1,14:0}};
+assert.equal(summarize({}, {}, {}).seen,0);
+assert.equal(summarize({a:history.a,b:history.b,partial}, {}, {}).estimate,null);
+const d=summarize({...history,partial},{2:{ok:1,all:2}},{13:{sum:2,max:2}});
+assert.equal(d.series.length,3);
+assert.equal(d.estimate.low,46);assert.equal(d.estimate.median,58);assert.equal(d.estimate.high,70);
+assert.equal(d.rows[12].ok,3);assert.equal(d.rows[12].max,10);
+assert.equal(d.longScores[14].max,12);
+assert.equal(d.pending.join(','),'15,16,17,18,19');
+assert.equal(d.loss[0].n,14);
+assert.equal(d.loss.find(x=>x.n===2).skipped,true);
+assert.equal(d.loss.find(x=>x.n===3).skipped,false);
+assert(!d.loss.some(x=>x.n===1));
+assert(!summarize(history,{},{}).loss.some(x=>x.n<=12));
+const many=Object.fromEntries(Array.from({length:7},(_,i)=>[i,paper(i+1,i+1)]));
+assert.equal(summarize(many,{},{}).series[0].date,3);
+const state={start:1,ans:{0:'42',1:' ',2:'5'}};
+const ctx={exTimer:1,clearInterval(){},getVariant:()=>({tasks:[1,2,3].map(n=>({n,a:42}))}),
+ examState:()=>state,parse:Number,stats:{},errs:[],exKey:id=>id,store:{set(){}},exams:{},
+ maxOf(){},save(){},gameEv(){},showResults(){}};
+vm.runInNewContext(trainer.slice(trainer.indexOf('function finishExam('),trainer.indexOf('function showResults('))+";finishExam('a')",ctx);
+assert.equal(ctx.stats[2],undefined);assert.equal(ctx.stats[3].all,1);
+assert.equal(ctx.exams.a.attempted,5);assert.equal(ctx.exams.a.first,1);assert.equal(ctx.exams.a.p1,1);
+console.log('PASS personal insights: skips, partial grading, score range, legacy attempts, latest five full exams');
+const older=summarize({...history,partial},{},{},'a');
+assert.equal(older.last.date,1);
+assert.equal(older.series.length,3);
+assert.equal(older.pending.length,0);

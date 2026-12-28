@@ -2,7 +2,7 @@ const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
 const extras=fs.readFileSync('src/extras.js','utf8');
 const goals=extras.slice(extras.indexOf('const P1A='),extras.indexOf('function plural'));
 let day='2026-12-31',counts={},memory={},due=[];
-const ctx={TOP:Object.fromEntries(Array.from({length:19},(_,i)=>[i+1,'topic'])),
+const ctx={insights:{current:()=>({longScores:ctx.p2s})},TOP:Object.fromEntries(Array.from({length:19},(_,i)=>[i+1,'topic'])),
  dayStr:()=>day,store:{get:(k,d)=>memory[k]??d,set:(k,v)=>memory[k]=v},
  errs:[],BANK:{tasks:[{id:'a',n:3}]},stats:{},p2s:{},srsDue:()=>due,todayCnt:n=>counts[n]||0};
 const api=vm.runInNewContext(goals+fs.readFileSync('src/prep.js','utf8')+';prep',ctx);

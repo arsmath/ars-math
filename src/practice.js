@@ -64,7 +64,7 @@ const practice=(()=>{
   return rank.sort((x,y)=>x.ratio-y.ratio||y.max-x.max).slice(0,3).map(x=>x.n);
  }
  function personal(box,cs){
-  const nums=weakest(stats,p2s),active=cs&&!cs.done;
+  const nums=weakest(stats,insights.current().longScores),active=cs&&!cs.done;
   const el=document.createElement('section');el.className='knowledge';
   el.innerHTML=`<h3>Персональный пробник</h3><p>${active?'Сначала закончи начатый вариант.':nums.length?'По две задачи на каждый из номеров с самой низкой точностью.':'Начни с диагностики по номерам 1, 6 и 12. После первых ответов подбор станет персональным.'}</p><button class="btn red">${active?'Продолжить вариант':'Начать · №'+(nums.length?nums:[1,6,12]).join(', ')}</button>`;
   el.lastChild.onclick=()=>{

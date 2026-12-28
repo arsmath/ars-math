@@ -66,16 +66,16 @@ const atelier=(()=>{
   modes[0].click();
  }
  const branches=[['Геометрия',1,2,3,14,17],['Вероятность',4,5],['Алгебра',6,7,13,15,18,19],['Функции',8,11,12],['Модели и задачи',9,10,16]];
- function map(box){
+ function map(box,rows){
   const node=document.createElement('section');node.className='knowledge';
   const results={};
   function point(n){
-   const s=(n<=12?stats[n]:p2s[n])||{},max=n<=12?s.all:s.max,ok=n<=12?s.ok:s.sum;
+   const {max,ok}=rows[n-1];
    const pct=max?Math.round(100*ok/max):null;
    results[n]=max?ok+' из '+max+(n<=12?' верных ответов':' баллов по самопроверке'):'Пока нет попыток';
    return `<button type="button" data-topic="${n}" aria-label="№${n}. ${esc(TOP[n])}. ${results[n]}" style="--pct:${pct||0}%"><b>${n}</b><small>${pct===null?'—':pct+'%'}</small></button>`;
   }
-  node.innerHTML=`<h3>Карта знаний</h3><p>Выбери номер, чтобы увидеть результат и перейти к практике.</p>${branches.map(([label,...nums])=>`<div class="branch"><b>${label}</b><div>${nums.map(point).join('')}</div></div>`).join('')}<div class="topic-info" aria-live="polite"></div>`;
+  node.innerHTML=`<h3>Карта знаний</h3><p>Часть 1 — точность ответов. Часть 2 — доля баллов по самопроверке. Нажми на номер для тренировки.</p>${branches.map(([label,...nums])=>`<div class="branch"><b>${label}</b><div>${nums.map(point).join('')}</div></div>`).join('')}<div class="topic-info" aria-live="polite"></div>`;
   const info=node.lastChild;
   const keys=node.querySelectorAll('[data-topic]');
   keys.forEach(b=>b.onclick=e=>{
@@ -84,9 +84,11 @@ const atelier=(()=>{
    b.closest('.branch').after(info);
    info.innerHTML=`<b>№${n} · ${esc(TOP[n])}</b><p>${results[n]}</p><button type="button" class="btn red">Тренировать №${n}</button>`;
    if(e.isTrusted)info.scrollIntoView({block:'nearest'});
-   info.lastChild.onclick=()=>{setTab('num');openNum(n,0);$('numHead').scrollIntoView({block:'start'})};
+   info.lastChild.onclick=()=>prep.launch(n);
+   const formulas=document.createElement('button');formulas.type='button';formulas.className='linkbtn';formulas.textContent='Формулы';
+   formulas.onclick=()=>flash.forNumber(n);info.append(formulas);
   });
-  box.prepend(node);keys[0].click();
+  box.prepend(node);
  }
  return {mount,map,branches,lessons,papers};
 })();

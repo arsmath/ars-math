@@ -171,7 +171,7 @@ function renderExamTab(){if(!BANK)return;const box=$('tab-exam');
  box.dataset.view='lobby';const pro=isPro();
  if(!cons.init){cons.nums=new Set(Array.from({length:pro?12:6},(_,k)=>k+1));cons.init=1}
  const cs=examState('custom'),cr=exams.custom;
- const vinfo=v=>{const s=examState(v.id),r=exams[v.id];return s&&!s.done?`идёт, осталось ${hms(s.start+EXAM_MS-Date.now())}`:r?`${r.score} из 32 · ≈${toTest(r.score)} тестовых`:'не начат'};
+ const vinfo=v=>{const s=examState(v.id),r=exams[v.id];return s&&!s.done?`идёт, осталось ${hms(s.start+EXAM_MS-Date.now())}`:r?`${r.score} из 32 · ${insights.graded(r)?'≈'+toTest(r.score)+' тестовых':'проверь часть 2'}`:'не начат'};
  if(!BANK.variants.some(v=>v.id===cons.vsel))cons.vsel=(BANK.variants.find(v=>{const s=examState(v.id);return s&&!s.done})||BANK.variants.find(v=>!exams[v.id]&&(varOpen(v)||pro))||BANK.variants[0]).id;
  box.innerHTML=`<div class="cons">
   <div class="cons-h"><div><div class="eyebrow">Конструктор</div><h3>Собери свой вариант</h3></div>${pro?'':'<span class="pill pro">до 12 задач бесплатно · в PRO без ограничений</span>'}</div>
@@ -190,7 +190,7 @@ function renderExamTab(){if(!BANK)return;const box=$('tab-exam');
   <div id="vCard"></div></div>`;
  const vcard=()=>{const v=BANK.variants.find(x=>x.id===cons.vsel),s=examState(v.id),r=exams[v.id],lk=!varOpen(v)&&!pro;
   const act=s&&!s.done?'Продолжить':r?'Решить заново':'Начать';
-  $('vCard').innerHTML=`<div class="vcard${lk?' lk':''}"><div class="vt"><b>${v.title}</b>${v.free?'<span class="pill done">бесплатно</span>':varOpen(v)?'<span class="pill done">открыт за арсики</span>':pro?'':'<span class="pill pro">PRO</span>'}</div><div class="vs">${r?`Результат: <b>${r.score} из 32</b> · ≈${toTest(r.score)} тестовых`:s&&!s.done?`Идёт · осталось ${hms(s.start+EXAM_MS-Date.now())}`:'Не начат'}</div>
+  $('vCard').innerHTML=`<div class="vcard${lk?' lk':''}"><div class="vt"><b>${v.title}</b>${v.free?'<span class="pill done">бесплатно</span>':varOpen(v)?'<span class="pill done">открыт за арсики</span>':pro?'':'<span class="pill pro">PRO</span>'}</div><div class="vs">${r?`Результат: <b>${r.score} из 32</b> · ${insights.graded(r)?'≈'+toTest(r.score)+' тестовых':'проверь часть 2'}`:s&&!s.done?`Идёт · осталось ${hms(s.start+EXAM_MS-Date.now())}`:'Не начат'}</div>
   <div class="ctas">${lk?'<button class="btn sm red" data-pro>Открыть в PRO</button>':`<button class="btn sm${s&&!s.done?' red':''}" data-start="${v.id}">${act}</button>${r?`<button class="btn sm ghost" data-res="${v.id}">Разбор</button>`:''}`}</div></div>`;
   $('vCard').querySelectorAll('[data-pro]').forEach(b=>b.onclick=()=>paywall('Пробники №3 и дальше доступны в PRO. Пробники №1 и №2 бесплатные, а любой другой можно открыть за арсики в «Наградах».'));
   $('vCard').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{const id=b.dataset.start,s=examState(id);if(!s||s.done)store.set(exKey(id),{start:Date.now(),ans:{},done:false});runExam(id)});
@@ -237,12 +237,16 @@ function runExam(id){const v=getVariant(id);const s=examState(id);if(!v||!s){ren
  $('trainer').scrollIntoView({behavior:reduce?'auto':'smooth'})}
 
 function finishExam(id){clearInterval(exTimer);const v=getVariant(id);const st=examState(id);st.done=true;st.end=Date.now();
- let p1=0;v.tasks.forEach((t,i)=>{if(t.n>12)return;const a=parse(st.ans[i]||'');const ok=a!==null&&Math.abs(a-t.a)<1e-6;if(ok)p1++;
+ let p1=0,first=0,attempted=0;
+ v.tasks.forEach((t,i)=>{
+  if(t.n>12||!String(st.ans[i]??'').trim())return;
+  attempted|=1<<(t.n-1);
+  const a=parse(st.ans[i]);const ok=a!==null&&Math.abs(a-t.a)<1e-6;if(ok){p1++;first|=1<<(t.n-1)}
   const s=stats[t.n]||(stats[t.n]={ok:0,all:0});s.all++;if(ok)s.ok++;if(!t.gen){errs=errs.filter(x=>x!==t.id);if(!ok)errs.push(t.id)}});
  st.p1=p1;st.p2={};store.set(exKey(id),st);const time=v.ms?Math.min(v.ms,st.end-st.start):st.end-st.start;
- exams[id]={score:p1,p1,p2:0,time,date:st.end,custom:!!v.custom,max:maxOf(v.tasks)};save();gameEv('exam',{p1});showResults(id);if(typeof checkAch==='function')checkAch()}
+ exams[id]={score:p1,p1,first,attempted,p2:0,time,date:st.end,custom:!!v.custom,max:maxOf(v.tasks)};save();gameEv('exam',{p1});showResults(id);if(typeof checkAch==='function')checkAch()}
 
-function showResults(id){const v=getVariant(id);const st=examState(id)||{ans:{},p2:{}};if(!v){renderExamTab();return}const box=$('tab-exam');box.dataset.view='res';const tasks=v.tasks;const mx=maxOf(tasks);const full=!v.custom;
+function showResults(id){const v=getVariant(id);const st=examState(id);if(!v||!st?.done||!exams[id]||exams[id].date!==st.end){renderExamTab();toast('Подробный разбор доступен на устройстве, где ты писал пробник.');return}const box=$('tab-exam');box.dataset.view='res';const tasks=v.tasks;const mx=maxOf(tasks);const full=!v.custom;
  box.innerHTML=`<div class="result"><div><div class="eyebrow">${v.title} · первичные баллы</div><div class="big"><span id="exTotal">0</span> / ${mx.p1+mx.p2}</div></div>${full?`<div><div class="eyebrow">≈ тестовые</div><div class="big red" id="exTest">0</div></div>`:''}${mx.p1?`<div><div class="eyebrow">часть 1</div><div class="big sm">${st.p1||0} / ${mx.p1}</div></div>`:''}${mx.p2?`<div><div class="eyebrow">часть 2</div><div class="big sm"><span id="exP2">0</span> / ${mx.p2}</div></div>`:''}<div><div class="eyebrow">время</div><div class="big sm">${hms((v.ms?Math.min(v.ms,(st.end||Date.now())-st.start):(st.end||Date.now())-st.start))}</div></div>
  <p>${mx.p2?'Оцени вторую часть по критериям: нажми, сколько баллов поставил бы эксперт. ':''}${full?'Тестовые баллы — перевод по шкале прошлых лет, официальная шкала на 2027 год может немного отличаться.':''}</p></div>
  ${mx.p1?`<div class="restable">${tasks.map((t,i)=>{if(t.n>12)return'';const a=st.ans[i]||'',pv=parse(a),ok=pv!==null&&Math.abs(pv-t.a)<1e-6;return`<div class="rr ${ok?'ok':'bad'}"><b>${t.n}</b><span>${a?esc(a):'—'}</span><span>${fmt(t.a)}</span><i>${ok?'✓':'✗'}</i></div>`}).join('')}</div>`:''}
@@ -251,9 +255,13 @@ function showResults(id){const v=getVariant(id);const st=examState(id)||{ans:{},
   ss.innerHTML=`<span>Баллы за задание ${t.n}:</span><div class="chips">${Array.from({length:m+1},(_,k)=>`<button type="button" class="chip" data-p="${k}" aria-pressed="${(st.p2||{})[i]===k}">${k}</button>`).join('')}</div>`;c.appendChild(ss);
   ss.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const s2=examState(id);s2.p2=s2.p2||{};s2.p2[i]=+b.dataset.p;store.set(exKey(id),s2);ss.querySelectorAll('[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));tot()});$('resP2').appendChild(c)});
  function tot(){const s2=examState(id)||{p2:{}};const p2=Object.values(s2.p2||{}).reduce((a,b)=>a+b,0);if($('exP2'))$('exP2').textContent=p2;$('exTotal').textContent=(s2.p1||0)+p2;if($('exTest'))$('exTest').textContent=toTest((s2.p1||0)+p2);
-  if(exams[id]){const byN={};Object.entries(s2.p2||{}).forEach(([i,p])=>{const t=tasks[+i];if(t)byN[t.n]=p});exams[id].p2=p2;exams[id].score=(s2.p1||0)+p2;exams[id].p2map=byN;save();renderProgress();if(typeof checkAch==='function')checkAch()}}
+  if(exams[id]?.date===s2.end&&s2.end===st.end){const byN={};Object.entries(s2.p2||{}).forEach(([i,p])=>{const t=tasks[+i];if(t)byN[t.n]=p});exams[id].p2=p2;exams[id].score=(s2.p1||0)+p2;exams[id].p2map=byN;save();renderProgress();renderPlan();if(typeof checkAch==='function')checkAch()}}
  tot();
- if(full){const sb=shareBtn('📸 Поделиться',()=>{const sc=+$('exTotal').textContent||0,ts=toTest(sc);return{kicker:v.title+' · пробник ЕГЭ',emoji:ts>=80?'🏆':ts>=60?'💪':'📝',big:ts+' баллов',sub:`${sc} первичных из 32 в пробнике с таймером 3:55`,text:`Написал пробник ЕГЭ по профилю на ${ts} баллов. Проверь себя:`,url:HOME+'?utm_source=exam#trainer'}});box.querySelector('.tfoot').appendChild(sb)}
+ if(full){
+  const review=document.createElement('button');review.type='button';review.className='btn ghost';review.textContent='Разобрать результат';
+  review.onclick=()=>{setTab('prog',id);$('tab-prog').scrollIntoView({block:'start'})};
+  box.querySelector('.tfoot').appendChild(review);
+  const sb=shareBtn('📸 Поделиться',()=>{const sc=+$('exTotal').textContent||0,ts=toTest(sc);return{kicker:v.title+' · пробник ЕГЭ',emoji:ts>=80?'🏆':ts>=60?'💪':'📝',big:ts+' баллов',sub:`${sc} первичных из 32 в пробнике с таймером 3:55`,text:`Написал пробник ЕГЭ по профилю на ${ts} баллов. Проверь себя:`,url:HOME+'?utm_source=exam#trainer'}});box.querySelector('.tfoot').appendChild(sb)}
  $('exBack').onclick=()=>{renderExamTab()};
  if($('exP1'))$('exP1').onclick=()=>{const w=$('resP1');if(w.childElementCount){w.innerHTML='';return}tasks.forEach((t,i)=>{if(t.n>12)return;const c=taskCard(t,{exam:true});const inp=c.querySelector('input');inp.value=st.ans[i]||'';const pv=parse(inp.value);const ok=pv!==null&&Math.abs(pv-t.a)<1e-6;
   c.classList.add(ok?'ok':'bad');inp.disabled=true;c.querySelector('.verdict').textContent=ok?'верно!':'ответ: '+fmt(t.a);const so=c.querySelector('.sol');so.hidden=false;so.innerHTML='<b>Решение.</b> '+t.sol;tex(so);w.appendChild(c)})};
@@ -266,17 +274,19 @@ function forecast(){let p1=0,miss=[];for(let n=1;n<=12;n++){const s=stats[n];if(
  let p2=0;for(let n=13;n<=19;n++){const s=p2s[n];let r=s&&s.max?s.sum/s.max:null;const ex=Object.values(exams).filter(e=>e.p2map&&e.p2map[n]!=null);if(ex.length){const er=ex.reduce((a,e)=>a+e.p2map[n],0)/(ex.length*MAXP[n]);r=r==null?er:(r+er)/2}if(r!=null)p2+=.85*r*MAXP[n]}
  const t=p1+p2,att=12-miss.length,err=Math.round(1+(12-att)*.3+Math.sqrt(Math.max(1,t)));
  return{p1:Math.round(p1),p2:Math.round(p2),total:Math.round(t),lo:toTest(Math.max(0,Math.round(t-err))),hi:toTest(Math.min(32,Math.round(t+err))),miss}}
-function renderProgress(){const box=$('tab-prog');if(!box)return;
- let bars='';for(let n=1;n<=19;n++){const s=n<=12?stats[n]:p2s[n];const pct=s?(n<=12?(s.all?s.ok/s.all:0):(s.max?s.sum/s.max:0)):0;const cnt=s?(n<=12?`${s.ok}/${s.all}`:`${s.sum}/${s.max} б.`):'—';
+function renderProgress(reviewId){const box=$('tab-prog');if(!box)return;
+ const data=insights.current(reviewId);
+ let bars='';for(const {n,ok,max} of data.rows){
+  const pct=max?ok/max:0,cnt=max?ok+'/'+max+(n>12?' б.':''):'—';
   bars+=`<div class="pbar"><b>${n}</b><span>${TOP[n]}</span><div class="track"><i style="width:${Math.round(pct*100)}%" class="${pct>=.8?'g':pct>=.5?'y':'r'}"></i></div><em>${cnt}</em></div>`}
  const f=forecast(),pro=isPro();
  const errList=errs.slice(-30).reverse().map(id=>{const t=BANK&&BANK.tasks.find(x=>x.id===id);return t?`<button type="button" class="erow" data-id="${id}"><b>${t.n}</b><span>${TOP[t.n]}</span><em>задача ${t.idx+1}</em></button>`:''}).join('');
- const hist=BANK?[...BANK.variants.filter(v=>exams[v.id]).map(v=>{const e=exams[v.id];return`<div class="hrow"><b>${v.title}</b><span>${new Date(e.date).toLocaleDateString('ru-RU')}</span><em>${e.score} / 32 · ≈${toTest(e.score)}</em></div>`}),exams.custom?`<div class="hrow"><b>Свой вариант</b><span>${new Date(exams.custom.date).toLocaleDateString('ru-RU')}</span><em>${exams.custom.score} / ${exams.custom.max?exams.custom.max.p1+exams.custom.max.p2:'—'}</em></div>`:''].join(''):'';
+ const hist=BANK?[...BANK.variants.filter(v=>exams[v.id]).map(v=>{const e=exams[v.id],done=insights.graded(e);return`<div class="hrow"><b>${v.title}</b><span>${new Date(e.date).toLocaleDateString('ru-RU')}</span><em>${e.score} / 32 · ${done?'≈'+toTest(e.score):'ждёт оценки'}</em></div>`}),exams.custom?`<div class="hrow"><b>Свой вариант</b><span>${new Date(exams.custom.date).toLocaleDateString('ru-RU')}</span><em>${exams.custom.score} / ${exams.custom.max?exams.custom.max.p1+exams.custom.max.p2:'—'}</em></div>`:''].join(''):'';
  box.innerHTML=`<div class="pgrid">
-  <div class="pcard"><h3>Точность по номерам</h3><p class="muted">Часть 1 — доля верных ответов, часть 2 — баллы по самопроверке.</p><div class="pbars">${bars}</div></div>
+  <details class="pcard"><summary>Точность по номерам</summary><p class="muted">Часть 1 — доля верных ответов, часть 2 — баллы по самопроверке.</p><div class="pbars">${bars}</div></details>
   <div class="pside">
-   <div class="pcard${pro?'':' locked'}"><h3>Прогноз первичного балла ${pro?'':'<span class="pill pro">PRO</span>'}</h3>
-    <div class="fc"><b>${pro?f.lo+'–'+f.hi:'??'}</b><span>тестовых · ≈${pro?f.total:'?'} из 32 первичных</span></div><p class="muted">${pro?`Часть 1: ≈${f.p1} из 12, часть 2: ≈${f.p2} из 20. Считаем по точности в тренажёре и пробниках с поправкой на волнение на экзамене.${f.miss.length?` Пока нет попыток по №${f.miss.join(', ')}: они считаются нерешёнными.`:''} Чем больше решаешь, тем уже коридор.`:'Считаем прогноз по твоей точности в каждом номере и результатам пробников.'}</p>
+   <div class="pcard${pro?'':' locked'}"><h3>Прогноз по тренировкам ${pro?'':'<span class="pill pro">PRO</span>'}</h3>
+    <div class="fc"><b>${pro?f.lo+'–'+f.hi:'??'}</b><span>тестовых · ≈${pro?f.total:'?'} из 32 первичных</span></div><p class="muted">${pro?`Часть 1: ≈${f.p1} из 12, часть 2: ≈${f.p2} из 20. Считаем по точности в тренажёре и пробниках с поправкой на волнение на экзамене.${f.miss.length?` Пока нет попыток по №${f.miss.join(', ')}: они считаются нерешёнными.`:''}`:'Считаем прогноз по твоей точности в каждом номере и результатам пробников.'}</p>
     ${pro?'':'<button class="btn sm red" type="button" data-topro>Открыть прогноз</button>'}</div>
    <div class="pcard${pro?'':' locked'}"><h3>Работа над ошибками ${pro?'':'<span class="pill pro">PRO</span>'}</h3>
     <p class="muted">${errs.length?`Задач на разбор: <b>${errs.length}</b>. ${pro?'Нажми, чтобы решить заново.':'В PRO они собраны в список: решаешь заново, пока не получится.'}`:'Ошибок пока нет. Решай задачи, и сюда попадут те, где ты ошибся.'}</p>
@@ -285,7 +295,7 @@ function renderProgress(){const box=$('tab-prog');if(!box)return;
    ${ME?`<div class="pcard"><h3>Аккаунт</h3><p class="muted">Ты вошёл как <b>${esc(ME.name||'Ученик')}</b>. Удаление аккаунта сотрёт прогресс, статистику и подписки на уведомления. Отменить это нельзя.</p><button class="btn sm ghost" type="button" id="delAcc">Удалить аккаунт</button></div>`:''}
    <div class="pcard"><h3>Готовиться вместе веселее</h3>${ONLINE?`<p class="muted">Позови друга по личной ссылке: ему — ${(CONF.ref||{}).friendDays||7} дней PRO, тебе — ${(CONF.ref||{}).rewardDays||30} дней после его первой оплаты.</p><button class="btn sm red" type="button" data-toref>Пригласить друга</button>`:'<p class="muted">Вызови друга на дуэль: 5 одинаковых задач, побеждает тот, кто решит больше и быстрее.</p><button class="btn sm red" type="button" data-toduel>Вызвать на дуэль</button>'}</div>
   </div></div><div id="schoolBox"></div>`;
- atelier.map(box);practice.timeline(box);
+ practice.timeline(box);atelier.map(box,data.rows);insights.mount(box,data);
  renderAch();renderSchools();
  box.querySelectorAll('[data-topro]').forEach(b=>b.onclick=toPrice);
  if($('delAcc'))$('delAcc').onclick=async e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Точно удалить? Нажми ещё раз';b.classList.add('red');setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Удалить аккаунт';b.classList.remove('red')}},5000);return}
@@ -296,13 +306,13 @@ function renderProgress(){const box=$('tab-prog');if(!box)return;
  if(pro)box.querySelectorAll('.erow').forEach(b=>b.onclick=()=>{const t=BANK.tasks.find(x=>x.id===b.dataset.id);setTab('num');openNum(t.n,t.idx);$('numHead').scrollIntoView({behavior:reduce?'auto':'smooth'})})}
 
 /* ---------- вкладки ---------- */
-function setTab(k){document.querySelectorAll('#ttabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===k));
+function setTab(k,reviewId){document.querySelectorAll('#ttabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===k));
  {const ex=k==='exam'||k==='prog';document.querySelectorAll('#ttabs button').forEach(b=>b.hidden=ex!==(b.dataset.tab==='exam'||b.dataset.tab==='prog'));const h=document.querySelector('#trainer .thead h2'),e=document.querySelector('#trainer .thead .eyebrow');if(h)h.textContent=({num:'По номерам',exam:'Пробники',prog:'Мой прогресс',run:'Марафон',duel:'Дуэль',discovery:'Открытия',quiz:'Твой уровень',hw:'Домашняя работа'})[k]||'Тренажёр';if(e)e.textContent='ЕГЭ · Профиль'}if(window.ARS_MARK)setTimeout(window.ARS_MARK,0);['num','run','duel','exam','prog','hw','quiz','discovery'].forEach(x=>{const el=$('tab-'+x);if(el)el.hidden=x!==k});
  if(typeof DISC!=='undefined'){if(k==='discovery')DISC.render();else{DISC.pause();DISC.leaveRoute()}}
  if(k==='duel')renderDuel();if(k==='quiz')renderQuiz();
  if(k==='run')renderRun();
  if(k==='exam'){const box=$('tab-exam');const active=BANK&&activeExam();if(active&&box.dataset.view!=='run')runExam(active);else if(box.dataset.view!=='run'&&box.dataset.view!=='res')renderExamTab()}
- if(k==='prog')renderProgress()}
+ if(k==='prog')renderProgress(reviewId)}
 document.querySelectorAll('#ttabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
 function refreshAccess(){if(!BANK)return;openNum(cur.n,cur.i);if($('tab-exam').dataset.view!=='run')renderExamTab();renderProgress()}
 

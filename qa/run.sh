@@ -22,6 +22,7 @@ node qa/release-syntax.test.js || fail=1
 node qa/atelier.test.js || fail=1
 node qa/practice.test.js || fail=1
 node qa/prep.test.js || fail=1
+node qa/insights.test.js || fail=1
 python3 qa/diagram-audit.py || fail=1
 python3 qa/bank-extension.test.py || fail=1
 node qa/worker-storage.test.mjs || fail=1
