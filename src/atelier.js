@@ -72,7 +72,7 @@ const atelier=(()=>{
   function point(n){
    const {max,ok}=rows[n-1];
    const pct=max?Math.round(100*ok/max):null;
-   results[n]=max?ok+' из '+max+(n<=12?' верных ответов':' баллов по самопроверке'):'Пока нет попыток';
+   results[n]=max?(n<=12?'Верно — ':'Баллы по самопроверке — ')+ok+' из '+max:'Пока нет попыток';
    return `<button type="button" data-topic="${n}" aria-label="№${n}. ${esc(TOP[n])}. ${results[n]}" style="--pct:${pct||0}%"><b>${n}</b><small>${pct===null?'—':pct+'%'}</small></button>`;
   }
   node.innerHTML=`<h3>Карта знаний</h3><p>Часть 1 — точность ответов. Часть 2 — доля баллов по самопроверке. Нажми на номер для тренировки.</p>${branches.map(([label,...nums])=>`<div class="branch"><b>${label}</b><div>${nums.map(point).join('')}</div></div>`).join('')}<div class="topic-info" aria-live="polite"></div>`;

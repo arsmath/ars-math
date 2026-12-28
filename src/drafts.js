@@ -1,5 +1,10 @@
 /* Черновики принадлежат устройству: облако не заменяет набираемый ответ другого устройства. */
 const DRAFTS={
+ position(view,list){
+  if(!list.length||view.task.n!==view.n)return -1;
+  if(view.task.gen)return Number.isInteger(view.i)&&list[view.i]?view.i:0;
+  return list.findIndex(t=>t.id===view.task.id&&t.q===view.task.q);
+ },
  get(t){const d=(store.get('ars-drafts',{})||{})[t.id];return d&&d.q===t.q&&Date.now()-d.at<30*864e5?d.answer:''},
  put(t,answer,view){const bag=store.get('ars-drafts',{})||{};
   if(answer)bag[t.id]={q:t.q,answer:String(answer).slice(0,20),at:Date.now()};else delete bag[t.id];

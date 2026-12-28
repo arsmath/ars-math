@@ -77,13 +77,26 @@ function taskCard(t,o={}){const n=t.n,p2=n>12;const d=document.createElement('ar
  btn('Разобрать с ментором','linkbtn mentor-link',()=>{const ans=d.querySelector('input')?d.querySelector('input').value.trim():'';MENTOR.open(`Задание ${n} (${TOP[n]}): ${plain(t.q)}${ans?' Мой ответ: '+ans+'.':''}`,ans?'Проверь мой ответ и помоги найти ошибку, не говоря сразу правильный ответ.':'С чего начать решение этой задачи?')});
  if(p2&&o.photo!==false&&(!o.exam||o.photo)&&!aiOff('photo'))btn('📷 Проверить фото (ИИ)','btn sm ai-btn',()=>aiPanel(d,t,o.onScore||(sc=>{revealP2(d,t,true);const c=d.querySelector('.selfscore [data-p="'+sc+'"]');if(c&&c.getAttribute('aria-pressed')!=='true')c.click()})));
  if(t.sec3d)btn('Открыть в 3D','linkbtn',()=>{SEC.load(t.sec3d.fig,t.sec3d.pts);document.getElementById('sections').scrollIntoView({behavior:reduce?'auto':'smooth'})});
- if(o.track&&!p2){d.dataset.track=1;const r=doneGet(t.id);if(r)showDone(d,t,r)}
+ if(o.track&&!p2){
+  d.dataset.track=1;
+  d.restoreAnswer=()=>restoreAnswer(d,t);
+  d.restoreAnswer();
+ }
  tex(d);return d}
 
 /* B2/B14: результат задачи банка и задачи дня запоминается; повторное открытие показывает его, повторная попытка — без зачёта */
 const doneAll=()=>store.get('ars-done',{})||{};
 const doneGet=id=>doneAll()[id]||null;
 function doneSet(id,ok,v){const m=doneAll(),td='day'+dayStr();for(const k in m)if(k.startsWith('day')&&k!==td)delete m[k];m[id]=[ok?1:0,String(v).slice(0,12)];store.set('ars-done',m)}
+// A late cloud response may arrive after the initial render. Leave work in progress intact.
+function restoreAnswer(card,t){
+ const input=card.querySelector('input.ans');
+ if(!input||card.dataset.done||card.dataset.retry||card.dataset.checking||input===document.activeElement||input.value)return;
+ const result=doneGet(t.id);
+ if(!result)return;
+ showDone(card,t,result);
+ if(!result[0])detailLab.attach(card,t);
+}
 function showDone(d,t,r){const inp=d.querySelector('input'),sol=d.querySelector('.sol'),vd=d.querySelector('.verdict');if(!inp)return;
  inp.value=r[1];inp.disabled=true;d.dataset.done=1;d.classList.add(r[0]?'ok':'bad');vd.textContent=(r[0]?'верно':'ответ: '+fmt(t.a))+' · уже решал';
  sol.hidden=false;sol.innerHTML='<b>Решение.</b> '+t.sol;if(!r[0]&&typeof ERROR_COACH!=='undefined')ERROR_COACH.attach(d,t);tex(sol);
@@ -91,10 +104,13 @@ function showDone(d,t,r){const inp=d.querySelector('input'),sol=d.querySelector(
  b.onclick=()=>{d.dataset.retry=1;delete d.dataset.done;d.classList.remove('ok','bad');inp.disabled=false;inp.value='';vd.textContent='тренировка, без зачёта';sol.hidden=true;sol.innerHTML='';b.remove();inp.focus()};
  d.querySelector('.tools').prepend(b)}
 function checkCard(d,t){const inp=d.querySelector('input');const v=parse(inp.value);if(v===null){inp.focus();toast(ansHint(inp.value));return null}
- if(d.dataset.track&&!d.dataset.retry&&doneGet(t.id)){toast('Эта задача уже зачтена на другом устройстве');showDone(d,t,doneGet(t.id));DRAFTS.drop(t);return null}
+ if(d.dataset.track&&!d.dataset.retry&&doneGet(t.id)){
+  // Compare the typed answer without awarding points twice.
+  d.dataset.synced=1;d.dataset.retry=1;toast('Уже зачтено на другом устройстве. Проверим без повторного начисления.');
+ }
  const ok=Math.abs(v-t.a)<1e-6;DRAFTS.drop(t);d.dataset.done=1;d.classList.add(ok?'ok':'bad');inp.disabled=true;d.querySelector('.verdict').textContent=ok?'верно!':'ответ: '+fmt(t.a);
- const sol=d.querySelector('.sol');sol.hidden=false;sol.innerHTML=(ok?'':mistakeHint(v,t))+'<b>Решение.</b> '+t.sol;if(!ok&&typeof ERROR_COACH!=='undefined')ERROR_COACH.attach(d,t);if(d.classList.contains('bad'))detailLab.attach(d,t);tex(sol);countToday(t.n);if(!ok&&!t.srs)srsAdd(t);
- if(d.dataset.track)doneSet(t.id,ok,inp.value.trim());
+ const sol=d.querySelector('.sol');sol.hidden=false;sol.innerHTML=(ok?'':mistakeHint(v,t))+'<b>Решение.</b> '+t.sol;if(!ok&&typeof ERROR_COACH!=='undefined')ERROR_COACH.attach(d,t);if(!ok)detailLab.attach(d,t);tex(sol);countToday(t.n);if(!ok&&!t.srs)srsAdd(t);
+ if(d.dataset.track&&!d.dataset.synced)doneSet(t.id,ok,inp.value.trim());
  if(d.dataset.retry){if(!t.gen){errs=errs.filter(x=>x!==t.id);if(!ok)errs.push(t.id)}save();renderProgress();renderPlan();prep.after(d,t.n);return ok}
  const st=stats[t.n]||(stats[t.n]={ok:0,all:0});st.all++;if(ok)st.ok++;
  if(!t.gen){errs=errs.filter(x=>x!==t.id);if(!ok)errs.push(t.id)}
@@ -424,13 +440,23 @@ document.addEventListener('click',e=>{const b=e.target.closest('.pm');if(!b)retu
 /* Облако обновляет данные и счётчики, не пересоздавая открытую задачу и её поле ответа. */
 window.ARS_APPLY_PROGRESS=()=>{
  stats=store.get('ars-stats',{})||{};p2s=store.get('ars-p2',{})||{};errs=store.get('ars-errs',[])||[];exams=store.get('ars-exams',{})||{};
- known=store.get('ars-known',[])||[];rebuild();
+ const previous=known;
+ known=store.get('ars-known',[])||[];
+ if(known.length!==previous.length||known.some((v,i)=>v!==previous[i])){
+  if(window.ARS_CUR?.()==='formulas')flash.refreshCount();else rebuild();
+ }
+ document.querySelectorAll('#numTask .task[data-track],#daily .task[data-track]').forEach(card=>card.restoreAnswer?.());
  if(BANK){renderNumPicker();renderProgress();renderPlan();updStat()}
  if(typeof gLoad==='function'&&typeof GS!=='undefined'&&GS){gLoad();chipUpd();renderGame();gNotices()}
 };
-function restoreDraft(){const v=store.get('ars-draft-view',null);if(!v||!v.task||!DRAFTS.get(v.task)||v.n<1||v.n>12)return;
+function restoreDraft(){const v=store.get('ars-draft-view',null);if(!v||!v.task||!DRAFTS.get(v.task)||!Number.isInteger(v.n)||v.n<1||v.n>12)return;
  if(location.hash.startsWith('#duel=')||location.hash==='#quiz'||new URLSearchParams(location.search).has('hw')||duelRun()||(typeof DISC!=='undefined'&&DISC.hasEntry()))return;
- const t=v.task;if(!t.gen&&doneGet(t.id)){DRAFTS.drop(t);return}setTab('num');openNum(v.n,v.i||0);
+ const t=v.task,list=BY[v.n]||[];
+ if(!t.gen&&doneGet(t.id)){DRAFTS.drop(t);return}
+ // Positions can change after a bank update. Never restore an unrelated question.
+ const position=DRAFTS.position(v,list);
+ if(position<0||(!t.gen&&locked(list[position])))return;
+ setTab('num');openNum(v.n,position);
  if(t.gen){$('numTask').innerHTML='';$('numTask').appendChild(taskCard(t));$('numHead').querySelectorAll('.dot').forEach(b=>b.setAttribute('aria-pressed','false'))}
  if(typeof window.ARS_PAGE==='function')window.ARS_PAGE('trainer');toast('Черновик ответа восстановлен');
 }

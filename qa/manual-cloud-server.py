@@ -8,11 +8,13 @@ SDK=r"""
 (function(){const events={},bb=[];let online=true;
 const call=(m,a,cb)=>{if(!online){cb&&cb('offline');return}fetch('/__cloud',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({m,a})}).then(r=>r.json()).then(v=>cb&&cb(null,v)).catch(e=>cb&&cb(String(e)))};
 window.Telegram={WebApp:{platform:'android',colorScheme:'dark',initData:'',initDataUnsafe:{},version:'8.0',
+isFullscreen:false,requestFullscreen(){this.isFullscreen=true;(events.fullscreenChanged||[]).forEach(f=>f())},
+exitFullscreen(){this.isFullscreen=false;(events.fullscreenChanged||[]).forEach(f=>f())},
 isVersionAtLeast:()=>true,ready(){},expand(){},disableVerticalSwipes(){},setHeaderColor(){},setBackgroundColor(){},setBottomBarColor(){},
 onEvent(n,f){(events[n]||(events[n]=[])).push(f)},openTelegramLink(){},openLink(){},HapticFeedback:{notificationOccurred(){}},
 BackButton:{show(){},hide(){},onClick(f){bb.push(f)}},
 CloudStorage:{getItems(ks,cb){call('get',[ks],cb)},getItem(k,cb){call('get',[[k]],(e,v)=>cb(e,v&&v[k]||''))},getKeys(cb){call('keys',[],cb)},removeItems(ks,cb){call('remove',[ks],cb)},setItem(k,v,cb){call('set',[k,v],cb)}}}};
-addEventListener('DOMContentLoaded',()=>{const bar=document.createElement('div');bar.id='qa-controls';bar.style='position:fixed;top:66px;right:8px;z-index:1000;background:#fff;color:#000;padding:6px;border:1px solid #000;font:14px Arial';
+addEventListener('DOMContentLoaded',()=>{const bar=document.createElement('details');bar.id='qa-controls';const labelQA=document.createElement('summary');labelQA.textContent='QA';bar.appendChild(labelQA);bar.style='position:fixed;top:66px;right:8px;max-width:80vw;z-index:1000;background:#fff;color:#000;padding:6px;border:1px solid #000;font:14px Arial';
 const label=document.createElement('span');label.textContent='Тест: облако включено ';bar.appendChild(label);
 const toggle=document.createElement('button');toggle.textContent='Отключить тестовое облако';toggle.onclick=()=>{online=!online;label.textContent=online?'Тест: облако включено ':'Тест: облако отключено ';toggle.textContent=online?'Отключить тестовое облако':'Включить тестовое облако';if(online)dispatchEvent(new Event('online'))};bar.appendChild(toggle);
 const seed=document.createElement('button');seed.textContent='Новый тестовый профиль: 1000 арсиков';seed.onclick=async()=>{await fetch('/__seed',{method:'POST'});for(const k of Object.keys(localStorage))if(k.startsWith('ars-'))localStorage.removeItem(k);location.reload()};bar.appendChild(seed);
@@ -51,9 +53,10 @@ class Handler(SimpleHTTPRequestHandler):
     k,v=body['a'];assert len(v.encode())<=4096;assert k in cloud or len(cloud)<1024;cloud[k]=v;result=True
   self.send(json.dumps(result,ensure_ascii=False).encode(),'application/json')
  def log_message(self,*args):pass
-servers=[ThreadingHTTPServer(('127.0.0.1',p),Handler) for p in (8780,8781,8782)]
+port=int(os.environ.get("ARS_QA_PORT","8780"))
+servers=[ThreadingHTTPServer(('127.0.0.1',p),Handler) for p in range(port,port+3)]
 for server in servers:threading.Thread(target=server.serve_forever,daemon=True).start()
-print('QA servers ready: 8780, 8781, 8782 (shared simulated cloud)',flush=True)
+print(f'QA servers ready: {port} through {port+2} (shared simulated cloud)',flush=True)
 try:threading.Event().wait()
 except KeyboardInterrupt:pass
 finally:

@@ -152,6 +152,13 @@ const flash=(()=>{
   face.setAttribute('aria-pressed',String(back));face.setAttribute('aria-describedby',back?'cBack':'cFront');
   $('cQuestion').setAttribute('aria-hidden',String(back));$('cAnswer').setAttribute('aria-hidden',String(!back));
  }
+ function refreshCount(){
+  if(!pool.length)return;
+  const count=pool.filter(id=>known.includes(id)).length;
+  $('cReset').hidden=count===0;
+  $('cDone').textContent=count;$('cTotal').textContent=pool.length;
+  $('cBar').style.width=Math.round(count/pool.length*100)+'%';
+ }
  function show(){
   clearTimeout(timer);
   const was=face.classList.contains('on');
@@ -162,10 +169,7 @@ const flash=(()=>{
   if(empty){last=-1;return}
   if(!queue.length){round++;queue=shuffle([...pool])}
   last=queue[0];
-  const count=pool.filter(id=>known.includes(id)).length;
-  $('cReset').hidden=count===0;
-  $('cDone').textContent=count;$('cTotal').textContent=pool.length;
-  $('cBar').style.width=Math.round(count/pool.length*100)+'%';
+  refreshCount();
   $('cRound').textContent='Круг '+round;
   $('cKnow').disabled=$('cAgain').disabled=false;
   const [topic,q,a]=C[last];
@@ -209,6 +213,6 @@ const flash=(()=>{
   formulaSessions.close();picked.number=n;choose('number');
   $('cards').scrollIntoView({block:'start'});
  }
- return {reset,forNumber,mark,selected:filter,hard:()=>[...flags]};
+ return {reset,refreshCount,forNumber,mark,selected:filter,hard:()=>[...flags]};
 })();
 function rebuild(){flash.reset()}

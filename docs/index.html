@@ -25,7 +25,7 @@
 <meta charset="utf-8">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>window.ARS_TG={"bot": "arsmath_bot", "channel": "arsmath", "check": "https://arsinus.arsenykudin.workers.dev/", "author": {"name": "Арсений", "handle": "snmbound", "role": "Репетитор по математике ОГЭ и ЕГЭ", "photo": "author.jpg", "photoFocus": "43% 56%", "ava": "author-ava.jpg", "title": "Я Арсений, четыре года готовлю к ЕГЭ по профилю", "lead": "Этот тренажёр я сделал для своих учеников. Если хочешь разбирать задачи вместе со мной, приходи на пробное занятие.", "results": [{"big": "80", "text": "средний балл моих учеников на ЕГЭ"}, {"big": "40+", "text": "учеников"}, {"big": "4 года", "text": "преподаю"}], "stories": [{"name": "Георгий, 11 класс", "from": "11", "to": "80", "time": "9 месяцев", "text": "Начинал с больших пробелов в геометрии и путался даже в первой части. Поступил в ВШЭ."}, {"name": "Алина, 11 класс", "from": "46", "to": "86", "time": "6 месяцев", "text": "Не решала вторую часть и часто ошибалась в первой. Сдала на 86 и прошла на бюджет в ИТМО."}], "how": "Два раза в неделю по полтора часа. На уроке разбираем тему и сразу решаем задачи, дома закрепляешь её на платформе. Раз в месяц пишем пробник, его проверяет эксперт ЕГЭ.", "trial": {"title": "Посмотрим твой уровень и найдём, где ты теряешь баллы", "text": "Напиши мне в Telegram, сколько сейчас набираешь на пробниках и сколько хочешь. После пробного пришлю все формулы по стереометрии. Запишешься в течение двух дней, будет скидка 25%."}, "friend": "Приведёшь друга: ему скидка 25% навсегда, а тебе бонус.", "channelNote": "Разборы заданий ЕГЭ, конспекты и полезные материалы", "card": "Мои ученики сдают ЕГЭ в среднем на 80. Запишись на пробное занятие.", "cta": "Записаться на пробное", "message": "Привет! Хочу на пробное. Сейчас на пробниках примерно … баллов, хочу …"}};</script>
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Arsinus — подготовка к ЕГЭ по профильной математике: тренажёр по всем 19 номерам, пробники с таймером 3:55, 3D-сечения и бесконечные аналоги задач.">
 <meta name="theme-color" content="#0b1020">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2998,10 +2998,10 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* конфетти за успехи */
-function celebrate(count=140){if(reduce)return;let cv=$('confetti');if(!cv){cv=document.createElement('canvas');cv.id='confetti';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv)}
- const dpr=devicePixelRatio||1,W=innerWidth,H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+function celebrate(count=140){if(reduce||document.documentElement.dataset.effects==='off'||document.hidden)return;let cv=$('confetti');if(!cv){cv=document.createElement('canvas');cv.id='confetti';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv)}
+ const dpr=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;const ctx=cv.getContext('2d');if(!ctx)return;ctx.setTransform(dpr,0,0,dpr,0,0);
  const C=['#7c5cff','#00c2ff','#2fd27a','#ffb020','#ff5c72'];const ps=Array.from({length:count},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,s:5+Math.random()*6,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:C[Math.floor(Math.random()*C.length)]}));
- let f=0;(function tick(){ctx.clearRect(0,0,W,H);ps.forEach(p=>{p.vy+=.45;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore()});if(++f<160)requestAnimationFrame(tick);else ctx.clearRect(0,0,W,H)})()}
+ let f=0;(function tick(){ctx.clearRect(0,0,W,H);ps.forEach(p=>{p.vy+=.45;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore()});if(++f<160&&!document.hidden&&document.documentElement.dataset.effects!=='off')requestAnimationFrame(tick);else ctx.clearRect(0,0,W,H)})()}
 
 /* theme */
 {const t=store.get('ars-theme',null);if(t)document.documentElement.dataset.theme=t}
@@ -3032,6 +3032,10 @@ const SEC=(function(){
  const NAMES=['K','L','M'];
  let touched=false,key='cube',F,pts=[],yaw=-.62,pitch=.38,auto=!reduce,lastUser=0,res=null;
  const cv=$('sec'),ctx=cv.getContext('2d');
+ if(!ctx){
+  cv.replaceWith(document.createTextNode('Не удалось показать чертёж. Сечения куба доступны в разделе «Открытия».'));
+  return {draw(){},load(){}};
+ }
 
  function build(k){key=k;const d=FIG[k];const c=Object.values(d.v).reduce((s,p)=>add(s,p),[0,0,0]).map(x=>x/Object.keys(d.v).length);
   const faces=d.f.map(f=>{const P=f.map(n=>d.v[n]);let n=norm(cross(sub(P[1],P[0]),sub(P[2],P[0])));const fc=mul(P.reduce((s,p)=>add(s,p),[0,0,0]),1/P.length);if(dot(n,sub(fc,c))<0)n=mul(n,-1);return{names:f,n,d:dot(n,P[0])}});
@@ -3106,13 +3110,26 @@ const SEC=(function(){
   const np=mkPt(best.ed.a,best.ed.b,t);if(pts.some(p=>len(sub(p.p,np.p))<1e-6))return;
   if(pts.length>=3)pts=[];pts.push(np);compute();draw()}
  function stop(){auto=false;lastUser=performance.now()}
- let vis=true;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(cv);
- let tPrev=0;function loop(t){if(!auto&&!reduce&&!down&&t-lastUser>9000)auto=true;if(auto&&vis&&!down&&document.documentElement.dataset.effects!=='off'){yaw+=(t-tPrev)*.00025;draw()}tPrev=t;requestAnimationFrame(loop)}
+ let vis=true,frame=0,tPrev=0;
+ function schedule(){
+  const enabled=vis&&!document.hidden&&document.documentElement.dataset.effects!=='off';
+  if(!enabled){cancelAnimationFrame(frame);frame=0;tPrev=0;return}
+  if(!frame&&!reduce)frame=requestAnimationFrame(loop);
+ }
+ function loop(t){
+  frame=0;
+  if(!auto&&!down&&t-lastUser>9000)auto=true;
+  if(auto&&!down&&tPrev){yaw+=Math.min(50,t-tPrev)*.00025;draw()}
+  tPrev=t;schedule();
+ }
+ if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;schedule()}).observe(cv);
+ document.addEventListener('visibilitychange',schedule);
+ addEventListener('ars-effects',schedule);
  $('secReset').onclick=()=>{pts=[];compute();draw()};
  $('secAsk').onclick=()=>{const fig=FIG[key];let c=`Фигура: ${fig.t} (${fig.note}). Точки: ${pts.map((p,i)=>NAMES[i]+' — '+p.desc).join('; ')||'не выбраны'}.`;
   if(res&&!res.err)c+=` Сечение: ${res.type.toLowerCase()}, площадь ≈ ${fmt(+res.area.toFixed(3))}.`;MENTOR.open(c,'Помоги понять, как построить это сечение по шагам и почему оно получается именно таким.')};
  window.addEventListener('resize',resize);
- build('cube');document.fonts&&document.fonts.ready.then(()=>draw());requestAnimationFrame(()=>{resize();requestAnimationFrame(loop)});
+ build('cube');document.fonts&&document.fonts.ready.then(()=>draw());requestAnimationFrame(()=>{resize();schedule()});
  function load(fig,pp){build(fig);pts=pp.map(([a,b2,t2])=>mkPt(a,b2,t2));touched=true;compute();stop();draw()}
  return{draw,load}})();
 
@@ -3431,6 +3448,11 @@ const arsCopyFallback=(message,text)=>arsDialog(message,text);
 
 /* Черновики принадлежат устройству: облако не заменяет набираемый ответ другого устройства. */
 const DRAFTS={
+ position(view,list){
+  if(!list.length||view.task.n!==view.n)return -1;
+  if(view.task.gen)return Number.isInteger(view.i)&&list[view.i]?view.i:0;
+  return list.findIndex(t=>t.id===view.task.id&&t.q===view.task.q);
+ },
  get(t){const d=(store.get('ars-drafts',{})||{})[t.id];return d&&d.q===t.q&&Date.now()-d.at<30*864e5?d.answer:''},
  put(t,answer,view){const bag=store.get('ars-drafts',{})||{};
   if(answer)bag[t.id]={q:t.q,answer:String(answer).slice(0,20),at:Date.now()};else delete bag[t.id];
@@ -3715,7 +3737,7 @@ const atelier=(()=>{
   function point(n){
    const {max,ok}=rows[n-1];
    const pct=max?Math.round(100*ok/max):null;
-   results[n]=max?ok+' из '+max+(n<=12?' верных ответов':' баллов по самопроверке'):'Пока нет попыток';
+   results[n]=max?(n<=12?'Верно — ':'Баллы по самопроверке — ')+ok+' из '+max:'Пока нет попыток';
    return `<button type="button" data-topic="${n}" aria-label="№${n}. ${esc(TOP[n])}. ${results[n]}" style="--pct:${pct||0}%"><b>${n}</b><small>${pct===null?'—':pct+'%'}</small></button>`;
   }
   node.innerHTML=`<h3>Карта знаний</h3><p>Часть 1 — точность ответов. Часть 2 — доля баллов по самопроверке. Нажми на номер для тренировки.</p>${branches.map(([label,...nums])=>`<div class="branch"><b>${label}</b><div>${nums.map(point).join('')}</div></div>`).join('')}<div class="topic-info" aria-live="polite"></div>`;
@@ -3814,7 +3836,7 @@ const insights=(()=>{
   const canResume=data.pending.length&&variant&&examState(variant.id)?.end===data.last.date&&!activeExam();
   const setup=!seen&&!plan&&!loss.length;
   const title=next?'Сегодня по плану':loss.length?'Вернись к пробнику':weak?'Стоит повторить':seen?'Следующий шаг':'Первая тренировка';
-  const why=next?.reason||(loss.length?`В пробнике от ${date(data.last.date)} здесь ${loss[0].got} из ${loss[0].max}.`:weak?`${weak.ok} из ${weak.max} ${n<=12?'верных ответов':'баллов по самопроверке'}.`:seen?'Проверь себя на новом материале.':'Выбери цель и время. План подстроится под твои ответы.');
+  const why=next?.reason||(loss.length?`В пробнике от ${date(data.last.date)} здесь ${loss[0].got} из ${loss[0].max}.`:weak?`${n<=12?'Верно':'Баллы по самопроверке'} — ${weak.ok} из ${weak.max}.`:seen?'Проверь себя на новом материале.':'Выбери цель и время. План подстроится под твои ответы.');
   const el=document.createElement('div');el.className='my-study';
   el.innerHTML=`<section class="study-heading"><div class="study-count">
     <svg viewBox="0 0 112 112" aria-hidden="true">${rows.map(({n,max})=>`<path d="M56 6V15" transform="rotate(${(n-1)*360/19} 56 56)" stroke="${max?'var(--pen)':'var(--line)'}" stroke-width="7" stroke-linecap="round"/>`).join('')}</svg>
@@ -4005,13 +4027,26 @@ function taskCard(t,o={}){const n=t.n,p2=n>12;const d=document.createElement('ar
  btn('Разобрать с ментором','linkbtn mentor-link',()=>{const ans=d.querySelector('input')?d.querySelector('input').value.trim():'';MENTOR.open(`Задание ${n} (${TOP[n]}): ${plain(t.q)}${ans?' Мой ответ: '+ans+'.':''}`,ans?'Проверь мой ответ и помоги найти ошибку, не говоря сразу правильный ответ.':'С чего начать решение этой задачи?')});
  if(p2&&o.photo!==false&&(!o.exam||o.photo)&&!aiOff('photo'))btn('📷 Проверить фото (ИИ)','btn sm ai-btn',()=>aiPanel(d,t,o.onScore||(sc=>{revealP2(d,t,true);const c=d.querySelector('.selfscore [data-p="'+sc+'"]');if(c&&c.getAttribute('aria-pressed')!=='true')c.click()})));
  if(t.sec3d)btn('Открыть в 3D','linkbtn',()=>{SEC.load(t.sec3d.fig,t.sec3d.pts);document.getElementById('sections').scrollIntoView({behavior:reduce?'auto':'smooth'})});
- if(o.track&&!p2){d.dataset.track=1;const r=doneGet(t.id);if(r)showDone(d,t,r)}
+ if(o.track&&!p2){
+  d.dataset.track=1;
+  d.restoreAnswer=()=>restoreAnswer(d,t);
+  d.restoreAnswer();
+ }
  tex(d);return d}
 
 /* B2/B14: результат задачи банка и задачи дня запоминается; повторное открытие показывает его, повторная попытка — без зачёта */
 const doneAll=()=>store.get('ars-done',{})||{};
 const doneGet=id=>doneAll()[id]||null;
 function doneSet(id,ok,v){const m=doneAll(),td='day'+dayStr();for(const k in m)if(k.startsWith('day')&&k!==td)delete m[k];m[id]=[ok?1:0,String(v).slice(0,12)];store.set('ars-done',m)}
+// A late cloud response may arrive after the initial render. Leave work in progress intact.
+function restoreAnswer(card,t){
+ const input=card.querySelector('input.ans');
+ if(!input||card.dataset.done||card.dataset.retry||card.dataset.checking||input===document.activeElement||input.value)return;
+ const result=doneGet(t.id);
+ if(!result)return;
+ showDone(card,t,result);
+ if(!result[0])detailLab.attach(card,t);
+}
 function showDone(d,t,r){const inp=d.querySelector('input'),sol=d.querySelector('.sol'),vd=d.querySelector('.verdict');if(!inp)return;
  inp.value=r[1];inp.disabled=true;d.dataset.done=1;d.classList.add(r[0]?'ok':'bad');vd.textContent=(r[0]?'верно':'ответ: '+fmt(t.a))+' · уже решал';
  sol.hidden=false;sol.innerHTML='<b>Решение.</b> '+t.sol;if(!r[0]&&typeof ERROR_COACH!=='undefined')ERROR_COACH.attach(d,t);tex(sol);
@@ -4019,10 +4054,13 @@ function showDone(d,t,r){const inp=d.querySelector('input'),sol=d.querySelector(
  b.onclick=()=>{d.dataset.retry=1;delete d.dataset.done;d.classList.remove('ok','bad');inp.disabled=false;inp.value='';vd.textContent='тренировка, без зачёта';sol.hidden=true;sol.innerHTML='';b.remove();inp.focus()};
  d.querySelector('.tools').prepend(b)}
 function checkCard(d,t){const inp=d.querySelector('input');const v=parse(inp.value);if(v===null){inp.focus();toast(ansHint(inp.value));return null}
- if(d.dataset.track&&!d.dataset.retry&&doneGet(t.id)){toast('Эта задача уже зачтена на другом устройстве');showDone(d,t,doneGet(t.id));DRAFTS.drop(t);return null}
+ if(d.dataset.track&&!d.dataset.retry&&doneGet(t.id)){
+  // Compare the typed answer without awarding points twice.
+  d.dataset.synced=1;d.dataset.retry=1;toast('Уже зачтено на другом устройстве. Проверим без повторного начисления.');
+ }
  const ok=Math.abs(v-t.a)<1e-6;DRAFTS.drop(t);d.dataset.done=1;d.classList.add(ok?'ok':'bad');inp.disabled=true;d.querySelector('.verdict').textContent=ok?'верно!':'ответ: '+fmt(t.a);
- const sol=d.querySelector('.sol');sol.hidden=false;sol.innerHTML=(ok?'':mistakeHint(v,t))+'<b>Решение.</b> '+t.sol;if(!ok&&typeof ERROR_COACH!=='undefined')ERROR_COACH.attach(d,t);if(d.classList.contains('bad'))detailLab.attach(d,t);tex(sol);countToday(t.n);if(!ok&&!t.srs)srsAdd(t);
- if(d.dataset.track)doneSet(t.id,ok,inp.value.trim());
+ const sol=d.querySelector('.sol');sol.hidden=false;sol.innerHTML=(ok?'':mistakeHint(v,t))+'<b>Решение.</b> '+t.sol;if(!ok&&typeof ERROR_COACH!=='undefined')ERROR_COACH.attach(d,t);if(!ok)detailLab.attach(d,t);tex(sol);countToday(t.n);if(!ok&&!t.srs)srsAdd(t);
+ if(d.dataset.track&&!d.dataset.synced)doneSet(t.id,ok,inp.value.trim());
  if(d.dataset.retry){if(!t.gen){errs=errs.filter(x=>x!==t.id);if(!ok)errs.push(t.id)}save();renderProgress();renderPlan();prep.after(d,t.n);return ok}
  const st=stats[t.n]||(stats[t.n]={ok:0,all:0});st.all++;if(ok)st.ok++;
  if(!t.gen){errs=errs.filter(x=>x!==t.id);if(!ok)errs.push(t.id)}
@@ -4352,13 +4390,23 @@ document.addEventListener('click',e=>{const b=e.target.closest('.pm');if(!b)retu
 /* Облако обновляет данные и счётчики, не пересоздавая открытую задачу и её поле ответа. */
 window.ARS_APPLY_PROGRESS=()=>{
  stats=store.get('ars-stats',{})||{};p2s=store.get('ars-p2',{})||{};errs=store.get('ars-errs',[])||[];exams=store.get('ars-exams',{})||{};
- known=store.get('ars-known',[])||[];rebuild();
+ const previous=known;
+ known=store.get('ars-known',[])||[];
+ if(known.length!==previous.length||known.some((v,i)=>v!==previous[i])){
+  if(window.ARS_CUR?.()==='formulas')flash.refreshCount();else rebuild();
+ }
+ document.querySelectorAll('#numTask .task[data-track],#daily .task[data-track]').forEach(card=>card.restoreAnswer?.());
  if(BANK){renderNumPicker();renderProgress();renderPlan();updStat()}
  if(typeof gLoad==='function'&&typeof GS!=='undefined'&&GS){gLoad();chipUpd();renderGame();gNotices()}
 };
-function restoreDraft(){const v=store.get('ars-draft-view',null);if(!v||!v.task||!DRAFTS.get(v.task)||v.n<1||v.n>12)return;
+function restoreDraft(){const v=store.get('ars-draft-view',null);if(!v||!v.task||!DRAFTS.get(v.task)||!Number.isInteger(v.n)||v.n<1||v.n>12)return;
  if(location.hash.startsWith('#duel=')||location.hash==='#quiz'||new URLSearchParams(location.search).has('hw')||duelRun()||(typeof DISC!=='undefined'&&DISC.hasEntry()))return;
- const t=v.task;if(!t.gen&&doneGet(t.id)){DRAFTS.drop(t);return}setTab('num');openNum(v.n,v.i||0);
+ const t=v.task,list=BY[v.n]||[];
+ if(!t.gen&&doneGet(t.id)){DRAFTS.drop(t);return}
+ // Positions can change after a bank update. Never restore an unrelated question.
+ const position=DRAFTS.position(v,list);
+ if(position<0||(!t.gen&&locked(list[position])))return;
+ setTab('num');openNum(v.n,position);
  if(t.gen){$('numTask').innerHTML='';$('numTask').appendChild(taskCard(t));$('numHead').querySelectorAll('.dot').forEach(b=>b.setAttribute('aria-pressed','false'))}
  if(typeof window.ARS_PAGE==='function')window.ARS_PAGE('trainer');toast('Черновик ответа восстановлен');
 }
@@ -5881,7 +5929,7 @@ if(TGM)renderAuthor();
   });
  });
  function stop(){if(running)running.stop();if(runningTarget){runningTarget.style.removeProperty('opacity');runningTarget.style.removeProperty('transform')}}
- reduced.addEventListener('change',()=>{if(reduced.matches)stop()});addEventListener('ars-effects',()=>{if(document.documentElement.dataset.effects==='off')stop()});
+ reduced.addEventListener?.('change',()=>{if(reduced.matches)stop()});addEventListener('ars-effects',()=>{if(document.documentElement.dataset.effects==='off')stop()});
 })();
 
 /* Visuals are optional: existing training, navigation and storage do not depend on them. */
@@ -5890,11 +5938,13 @@ if(TGM)renderAuthor();
  const canWebGL=(()=>{if(mobile.matches)return false;try{const c=document.createElement('canvas'),gl=c.getContext('webgl');if(!gl)return false;gl.getExtension('WEBGL_lose_context')?.loseContext();return true}catch{return false}})();
  let paused=false;try{paused=localStorage.getItem('arsinus-effects-paused')==='1'}catch{}
  function update(){root.dataset.effects=paused||reduceMotion.matches?'off':'on';const b=document.getElementById('effectsToggle');if(b){b.setAttribute('aria-pressed',String(root.dataset.effects==='off'));b.textContent=root.dataset.effects==='off'?'Эффекты: выкл.':'Эффекты: вкл.'}dispatchEvent(new Event('ars-effects'))}
- const toggle=document.getElementById('effectsToggle');if(toggle)toggle.onclick=()=>{paused=!paused;try{localStorage.setItem('arsinus-effects-paused',paused?'1':'0')}catch{}update()};reduceMotion.addEventListener('change',update);update();
+ const toggle=document.getElementById('effectsToggle');if(toggle)toggle.onclick=()=>{paused=!paused;try{localStorage.setItem('arsinus-effects-paused',paused?'1':'0')}catch{}update()};if(reduceMotion.addEventListener)reduceMotion.addEventListener('change',update);
+ else if(reduceMotion.addListener)reduceMotion.addListener(update);
+ update();
  function load(name){if(loaded.has(name)||!canWebGL)return;loaded.add(name);const script=document.createElement('script');script.src=new URL('vendor/world/'+name+'.js'+(name==='glass'?'?v=2':''),document.baseURI).href;script.async=true;script.onerror=()=>{root.dataset.visualFallback='true'};document.body.appendChild(script)}
  function observe(id,name){const target=document.getElementById(id);if(!target)return;if(!('IntersectionObserver'in window)){load(name);return}const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){load(name);observer.disconnect()}},{rootMargin:'160px'});observer.observe(target)}
  if(!mobile.matches)observe('liquid-brand','logo');
- function paint(){document.querySelectorAll('canvas.glass-base').forEach(canvas=>{const box=canvas.parentElement.getBoundingClientRect();if(!box.width)return;canvas.width=Math.ceil(box.width);canvas.height=Math.max(68,Math.ceil(box.height));const ctx=canvas.getContext('2d');const gradient=ctx.createLinearGradient(0,0,canvas.width,canvas.height);const dark=root.dataset.theme==='dark'||root.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches||canvas.parentElement.classList.contains('launch-actions');gradient.addColorStop(0,dark?'#1a3b30':'#eef4e2');gradient.addColorStop(.45,dark?'#385a43':'#e0e9d4');gradient.addColorStop(.65,dark?'#476b4b':'#f7faec');gradient.addColorStop(1,dark?'#254736':'#e6eedc');ctx.fillStyle=gradient;ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#f4ffce';ctx.globalAlpha=.08;ctx.beginPath();ctx.ellipse(canvas.width*.6,canvas.height*1.7,canvas.width*.5,canvas.height*1.2,-.18,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1})}
+ function paint(){document.querySelectorAll('canvas.glass-base').forEach(canvas=>{const box=canvas.parentElement.getBoundingClientRect();if(!box.width)return;canvas.width=Math.ceil(box.width);canvas.height=Math.max(68,Math.ceil(box.height));const ctx=canvas.getContext('2d');if(!ctx)return;const gradient=ctx.createLinearGradient(0,0,canvas.width,canvas.height);const dark=root.dataset.theme==='dark'||root.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches||canvas.parentElement.classList.contains('launch-actions');gradient.addColorStop(0,dark?'#1a3b30':'#eef4e2');gradient.addColorStop(.45,dark?'#385a43':'#e0e9d4');gradient.addColorStop(.65,dark?'#476b4b':'#f7faec');gradient.addColorStop(1,dark?'#254736':'#e6eedc');ctx.fillStyle=gradient;ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#f4ffce';ctx.globalAlpha=.08;ctx.beginPath();ctx.ellipse(canvas.width*.6,canvas.height*1.7,canvas.width*.5,canvas.height*1.2,-.18,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1})}
  if(canWebGL&&!mobile.matches){const start=()=>{paint();load('glass')};if('requestIdleCallback'in window)requestIdleCallback(start,{timeout:1600});else setTimeout(start,500)}
  document.addEventListener('click',event=>{if(event.target.closest('#theme'))requestAnimationFrame(()=>{paint();dispatchEvent(new Event('ars-glass-refresh'))})});addEventListener('resize',paint);addEventListener('ars-page',()=>requestAnimationFrame(paint));
  function markRail(){const page=root.dataset.arsPage,mode=document.querySelector('#ttabs [aria-pressed="true"]')?.dataset.tab;document.querySelectorAll('.world-rail a').forEach(a=>{const href=a.getAttribute('href'),on=page==='trainer'?href==='#trainer'&&a.dataset.tabGo===(['exam','prog','discovery'].includes(mode)?mode:'num'):page==='formulas'?href==='#cards':page==='game'?href==='#game':page==='author'?href==='#author':href==='#intro';a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
@@ -6041,11 +6091,22 @@ function drawArsinus(ctx,x,y,size,angle=0,light=false){
  ctx.fillStyle=gold;ctx.beginPath();ctx.arc(dx,-54,19,0,Math.PI*2);ctx.fill();ctx.restore();
 }
 (()=>{
- const c=$('signet'),ctx=c.getContext('2d');
+ const c=$('signet');
+ if(!c)return;
+ function fallback(){
+  if(!c.parentElement)return;
+  const host=c.parentElement;
+  host.innerHTML='<svg id="signet" viewBox="0 0 400 310" role="img" aria-label="Arsinus" style="cursor:default"><defs><linearGradient id="markFill" x2="1" y2="1"><stop stop-color="#03ada1"/><stop offset=".5" stop-color="#c1fb9d"/><stop offset="1" stop-color="#10a797"/></linearGradient></defs><g transform="translate(200 155)" fill="none" stroke-linecap="round"><path d="M-110 104 L-19 -100 Q0 -139 19 -100 L110 104" stroke="url(#markFill)" stroke-width="46"/><path d="M-140 48 C-70 -79 -34 150 84 1" stroke="var(--ink)" stroke-width="26"/><circle cx="124" cy="-54" r="19" fill="#ffc758"/></g></svg>';
+ }
+ let ctx;
+ try{ctx=c.getContext('2d')}catch{fallback();return}
+ if(!ctx||typeof Path2D==='undefined'){fallback();return}
+ c.addEventListener('contextlost',fallback,{once:true});
  let angle=-.23,drag,frame;
  const paint=()=>{
-  ctx.clearRect(0,0,c.width,c.height);
-  drawArsinus(ctx,400,310,610,angle,document.documentElement.dataset.theme==='light');
+  if(!c.parentElement)return;
+  try{ctx.clearRect(0,0,c.width,c.height);
+  drawArsinus(ctx,400,310,610,angle,document.documentElement.dataset.theme==='light')}catch{fallback()}
  };
  function spin(by){
   cancelAnimationFrame(frame);
@@ -6054,11 +6115,11 @@ function drawArsinus(ctx,x,y,size,angle=0,light=false){
   function tick(now){
    const t=Math.max(0,Math.min(1,(now-start)/910));
    angle=from+by*(1-(1-t)**3);paint();
-   if(t<1)frame=requestAnimationFrame(tick);
+   if(t<1&&c.parentElement)frame=requestAnimationFrame(tick);
   }
   frame=requestAnimationFrame(tick);
  }
- c.onpointerdown=e=>{if(!e.isPrimary)return;cancelAnimationFrame(frame);drag=[e.clientX,angle];c.setPointerCapture(e.pointerId)};
+ c.onpointerdown=e=>{if(!e.isPrimary)return;cancelAnimationFrame(frame);drag=[e.clientX,angle];try{c.setPointerCapture(e.pointerId)}catch{drag=null}};
  c.onpointermove=e=>{if(!drag||!e.isPrimary)return;angle=drag[1]+(e.clientX-drag[0])*.023;paint()};
  c.onpointerup=e=>{
   if(!drag)return;
@@ -6067,6 +6128,7 @@ function drawArsinus(ctx,x,y,size,angle=0,light=false){
  };
  c.onpointercancel=c.onlostpointercapture=()=>{if(drag){drag=null;spin(-angle%(Math.PI*2))}};
  c.onkeydown=e=>{if(['Enter',' ','ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();spin((e.key==='ArrowLeft'?-1:1)*2*Math.PI)}};
+ addEventListener('ars-effects',()=>{if(document.documentElement.dataset.effects==='off'){cancelAnimationFrame(frame);angle=0;paint()}});
  new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
  paint();spin(.23);
 })();
@@ -6284,6 +6346,13 @@ const flash=(()=>{
   face.setAttribute('aria-pressed',String(back));face.setAttribute('aria-describedby',back?'cBack':'cFront');
   $('cQuestion').setAttribute('aria-hidden',String(back));$('cAnswer').setAttribute('aria-hidden',String(!back));
  }
+ function refreshCount(){
+  if(!pool.length)return;
+  const count=pool.filter(id=>known.includes(id)).length;
+  $('cReset').hidden=count===0;
+  $('cDone').textContent=count;$('cTotal').textContent=pool.length;
+  $('cBar').style.width=Math.round(count/pool.length*100)+'%';
+ }
  function show(){
   clearTimeout(timer);
   const was=face.classList.contains('on');
@@ -6294,10 +6363,7 @@ const flash=(()=>{
   if(empty){last=-1;return}
   if(!queue.length){round++;queue=shuffle([...pool])}
   last=queue[0];
-  const count=pool.filter(id=>known.includes(id)).length;
-  $('cReset').hidden=count===0;
-  $('cDone').textContent=count;$('cTotal').textContent=pool.length;
-  $('cBar').style.width=Math.round(count/pool.length*100)+'%';
+  refreshCount();
   $('cRound').textContent='Круг '+round;
   $('cKnow').disabled=$('cAgain').disabled=false;
   const [topic,q,a]=C[last];
@@ -6341,7 +6407,7 @@ const flash=(()=>{
   formulaSessions.close();picked.number=n;choose('number');
   $('cards').scrollIntoView({block:'start'});
  }
- return {reset,forNumber,mark,selected:filter,hard:()=>[...flags]};
+ return {reset,refreshCount,forNumber,mark,selected:filter,hard:()=>[...flags]};
 })();
 function rebuild(){flash.reset()}
 

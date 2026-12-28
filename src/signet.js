@@ -23,11 +23,22 @@ function drawArsinus(ctx,x,y,size,angle=0,light=false){
  ctx.fillStyle=gold;ctx.beginPath();ctx.arc(dx,-54,19,0,Math.PI*2);ctx.fill();ctx.restore();
 }
 (()=>{
- const c=$('signet'),ctx=c.getContext('2d');
+ const c=$('signet');
+ if(!c)return;
+ function fallback(){
+  if(!c.parentElement)return;
+  const host=c.parentElement;
+  host.innerHTML='<svg id="signet" viewBox="0 0 400 310" role="img" aria-label="Arsinus" style="cursor:default"><defs><linearGradient id="markFill" x2="1" y2="1"><stop stop-color="#03ada1"/><stop offset=".5" stop-color="#c1fb9d"/><stop offset="1" stop-color="#10a797"/></linearGradient></defs><g transform="translate(200 155)" fill="none" stroke-linecap="round"><path d="M-110 104 L-19 -100 Q0 -139 19 -100 L110 104" stroke="url(#markFill)" stroke-width="46"/><path d="M-140 48 C-70 -79 -34 150 84 1" stroke="var(--ink)" stroke-width="26"/><circle cx="124" cy="-54" r="19" fill="#ffc758"/></g></svg>';
+ }
+ let ctx;
+ try{ctx=c.getContext('2d')}catch{fallback();return}
+ if(!ctx||typeof Path2D==='undefined'){fallback();return}
+ c.addEventListener('contextlost',fallback,{once:true});
  let angle=-.23,drag,frame;
  const paint=()=>{
-  ctx.clearRect(0,0,c.width,c.height);
-  drawArsinus(ctx,400,310,610,angle,document.documentElement.dataset.theme==='light');
+  if(!c.parentElement)return;
+  try{ctx.clearRect(0,0,c.width,c.height);
+  drawArsinus(ctx,400,310,610,angle,document.documentElement.dataset.theme==='light')}catch{fallback()}
  };
  function spin(by){
   cancelAnimationFrame(frame);
@@ -36,11 +47,11 @@ function drawArsinus(ctx,x,y,size,angle=0,light=false){
   function tick(now){
    const t=Math.max(0,Math.min(1,(now-start)/910));
    angle=from+by*(1-(1-t)**3);paint();
-   if(t<1)frame=requestAnimationFrame(tick);
+   if(t<1&&c.parentElement)frame=requestAnimationFrame(tick);
   }
   frame=requestAnimationFrame(tick);
  }
- c.onpointerdown=e=>{if(!e.isPrimary)return;cancelAnimationFrame(frame);drag=[e.clientX,angle];c.setPointerCapture(e.pointerId)};
+ c.onpointerdown=e=>{if(!e.isPrimary)return;cancelAnimationFrame(frame);drag=[e.clientX,angle];try{c.setPointerCapture(e.pointerId)}catch{drag=null}};
  c.onpointermove=e=>{if(!drag||!e.isPrimary)return;angle=drag[1]+(e.clientX-drag[0])*.023;paint()};
  c.onpointerup=e=>{
   if(!drag)return;
@@ -49,6 +60,7 @@ function drawArsinus(ctx,x,y,size,angle=0,light=false){
  };
  c.onpointercancel=c.onlostpointercapture=()=>{if(drag){drag=null;spin(-angle%(Math.PI*2))}};
  c.onkeydown=e=>{if(['Enter',' ','ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();spin((e.key==='ArrowLeft'?-1:1)*2*Math.PI)}};
+ addEventListener('ars-effects',()=>{if(document.documentElement.dataset.effects==='off'){cancelAnimationFrame(frame);angle=0;paint()}});
  new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
  paint();spin(.23);
 })();

@@ -76,7 +76,7 @@ const insights=(()=>{
   const canResume=data.pending.length&&variant&&examState(variant.id)?.end===data.last.date&&!activeExam();
   const setup=!seen&&!plan&&!loss.length;
   const title=next?'Сегодня по плану':loss.length?'Вернись к пробнику':weak?'Стоит повторить':seen?'Следующий шаг':'Первая тренировка';
-  const why=next?.reason||(loss.length?`В пробнике от ${date(data.last.date)} здесь ${loss[0].got} из ${loss[0].max}.`:weak?`${weak.ok} из ${weak.max} ${n<=12?'верных ответов':'баллов по самопроверке'}.`:seen?'Проверь себя на новом материале.':'Выбери цель и время. План подстроится под твои ответы.');
+  const why=next?.reason||(loss.length?`В пробнике от ${date(data.last.date)} здесь ${loss[0].got} из ${loss[0].max}.`:weak?`${n<=12?'Верно':'Баллы по самопроверке'} — ${weak.ok} из ${weak.max}.`:seen?'Проверь себя на новом материале.':'Выбери цель и время. План подстроится под твои ответы.');
   const el=document.createElement('div');el.className='my-study';
   el.innerHTML=`<section class="study-heading"><div class="study-count">
     <svg viewBox="0 0 112 112" aria-hidden="true">${rows.map(({n,max})=>`<path d="M56 6V15" transform="rotate(${(n-1)*360/19} 56 56)" stroke="${max?'var(--pen)':'var(--line)'}" stroke-width="7" stroke-linecap="round"/>`).join('')}</svg>

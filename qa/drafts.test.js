@@ -9,4 +9,12 @@ test('новая задача с тем же id не получает чужой
 test('удаление текста удаляет черновик',()=>{D.put(t,'',{n:1,i:0});assert.equal(D.get(t),'')});
 test('проверенный ответ очищает и черновик, и маршрут восстановления',()=>{D.put(t,'42',{n:1,i:0});D.drop(t);assert.equal(D.get(t),'');assert.equal(JSON.parse(values.get('ars-draft-view')),null)});
 test('количество черновиков ограничено',()=>{for(let i=0;i<50;i++)D.put({...t,id:'g'+i},'1');assert.equal(Object.keys(JSON.parse(values.get('ars-drafts'))).length,40)});
+test('обновление банка восстанавливает задачу по id, а не по позиции',()=>{
+ const task={id:'2-1',q:'Найди длину',n:2},v={task,n:2,i:0};
+ assert.equal(D.position(v,[{id:'2-new',q:task.q,n:2},task]),1);
+ assert.equal(D.position(v,[{...task,q:'Новое условие'}]),-1);
+ assert.equal(D.position(v,[]),-1);
+ assert.equal(D.position({...v,n:3},[task]),-1);
+ assert.equal(D.position({...v,i:29,task:{...task,gen:1}},[task]),0);
+});
 console.log(`ИТОГО ${n} PASS, 0 FAIL`);

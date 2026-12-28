@@ -23,5 +23,5 @@
   });
  });
  function stop(){if(running)running.stop();if(runningTarget){runningTarget.style.removeProperty('opacity');runningTarget.style.removeProperty('transform')}}
- reduced.addEventListener('change',()=>{if(reduced.matches)stop()});addEventListener('ars-effects',()=>{if(document.documentElement.dataset.effects==='off')stop()});
+ reduced.addEventListener?.('change',()=>{if(reduced.matches)stop()});addEventListener('ars-effects',()=>{if(document.documentElement.dataset.effects==='off')stop()});
 })();

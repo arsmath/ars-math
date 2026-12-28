@@ -125,8 +125,7 @@ head = re.sub(r'<link rel="(manifest|apple-touch-icon|apple-touch-startup-image)
 head = head.replace('<html lang="ru" class="no-mentor no-photo">','<html lang="ru" class="static no-mentor no-photo">')
 head = head.replace('<head>', '<head><script>' + open(os.path.join(D, 'src', 'boot-check.js'), encoding='utf-8').read() + '</script>')
 head = head.replace('<meta name="viewport"', '<script src="https://telegram.org/js/telegram-web-app.js"></script>\n<script>window.ARS_TG=%s;</script>\n<meta name="viewport"' % json.dumps({'bot': TG_BOT, 'channel': TG_CH, 'check': TG_CHECK, 'author': AUTHOR}, ensure_ascii=False).replace('</', '<\\/'))
-# в мини-приложении страница не должна сама приближаться при нажатии на поле ввода и по двойному тапу
-head = head.replace('content="width=device-width,initial-scale=1,viewport-fit=cover"', 'content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"')
+# Keep pinch zoom available. Inputs stay at least 16px to prevent automatic zoom.
 head = head.replace('</head>', '<style>html{touch-action:manipulation;-webkit-text-size-adjust:100%}input,select,textarea{font-size:max(16px,1em)}</style>\n</head>', 1) if '</head>' in head else head + '<style>html{touch-action:manipulation;-webkit-text-size-adjust:100%}input,select,textarea{font-size:max(16px,1em)}</style>\n'
 if os.path.isdir(DOCS): shutil.rmtree(DOCS)
 os.makedirs(DOCS)

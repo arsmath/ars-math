@@ -7,7 +7,10 @@ root=Path(__file__).resolve().parent.parent
 b=json.loads((root/'bank/bank.json').read_text(encoding='utf-8'))
 by={t['id']:t for t in b['tasks']}
 baseline=json.loads((root/'qa/bank-baseline.json').read_text(encoding='utf-8'))
-for key,digest in baseline.items():
+launch=json.loads((root/'qa/launch-baseline.json').read_text(encoding='utf-8'))
+assert len(by)==len(b['tasks']), 'Duplicate task ID'
+assert not (baseline.keys() & launch['extra'].keys())
+for key,digest in {**baseline,**launch['extra']}.items():
     t=by[key]
     actual=hashlib.sha256(json.dumps([t['q'],t.get('a'),t.get('ans')],ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
     assert actual==digest, f'Existing task identity changed: {key}'
@@ -52,9 +55,20 @@ assert sum([*range(1,10),35])==80
 example=[3,4,5,6,7,9,10,11,12,13]
 assert len(set(example))==10 and sum(example)==80 and max(example)==13
 assert sum(range(3,13))==75<80
-assert len(b['tasks'])==761 and len(b['variants'])==9
-assert b['variants'][-1]['tasks']==[new[n]['id'] for n in range(1,20)]
-print('PASS: 622 existing task identities, 8 existing variants, 19 new answers/proofs, new complete variant')
+papers={v['id']:v['tasks'] for v in b['variants']}
+assert len(papers)==len(b['variants']), 'Duplicate variant ID'
+for key,ids in launch['papers'].items():
+    assert papers[key]==ids, f'Published paper changed: {key}'
+for key,ids in papers.items():
+    assert [by[id]['n'] for id in ids]==list(range(1,20)), key
+    assert sum(by[id].get('max',1) for id in ids)==32, key
+for n in range(1,20):
+    rows=[row for row in b['tasks'] if row['n']==n]
+    assert [row['idx'] for row in rows]==list(range(len(rows))), n
+    assert any(row.get('free') for row in rows), n
+
+assert b['variants'][8]['tasks']==[new[n]['id'] for n in range(1,20)]
+print('PASS: 761 launch task identities, 9 fixed variants, 19 new answers/proofs, new complete variant')
 
 practice=[t for t in b['tasks'] if t.get('extension')=='practice']
 assert len(practice)==len(set(t['q'] for t in practice))==120
