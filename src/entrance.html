@@ -14,6 +14,9 @@ h1{font-size:clamp(28px,6vw,40px);line-height:1.08;letter-spacing:-.043em;margin
 p{color:var(--muted);max-width:33ch;margin:0 auto 28px;text-wrap:pretty}
 a,button{display:flex;align-items:center;justify-content:center;min-height:52px;background:var(--brand);color:var(--btn);border:1px solid transparent;text-decoration:none;width:100%;font:inherit;font-weight:650;border-radius:17px;padding:12px 14px;cursor:pointer;margin-top:12px}
 a+a,button{background:transparent;color:var(--ink);border-color:var(--line)}
+.primary{background:var(--brand);color:var(--btn);border-color:transparent}
+small{display:block;color:var(--muted);font-size:14px;line-height:1.45;margin:12px auto 0}
+button:disabled{opacity:.65;cursor:progress}#retry{border:0;color:var(--brand);min-height:44px}
 :focus-visible{outline:3px solid var(--brand);outline-offset:4px}[hidden]{display:none}
 @media(prefers-reduced-motion:no-preference){.orbit{animation:roll 12s linear infinite;transform-origin:90px 70px}@keyframes roll{to{transform:rotate(360deg)}}a,button{transition:transform .18s}a:active,button:active{transform:scale(.98)}}
 </style>
@@ -35,6 +38,12 @@ a+a,button{background:transparent;color:var(--ink);border-color:var(--line)}
 <div id="actions" hidden>
 <a href="https://t.me/%%BOT%%?start=notify">Уведомить о запуске</a>
 <a href="https://t.me/%%BOT%%?start=student" id="student">Я ученик Арсения</a>
+</div>
+<div id="inside" hidden>
+<button id="ask" type="button" class="primary">Я ученик · Запросить доступ</button>
+<small id="consent">Арсений увидит твоё имя и профиль Telegram.</small>
+<button id="bell" type="button">Уведомить о запуске</button>
+<small id="result" role="status"></small>
 </div>
 <button hidden type="button" id="retry">Проверить ещё раз</button>
 <noscript>Для входа нужен JavaScript. Открой @%%BOT%% в Telegram.</noscript>
@@ -58,7 +67,9 @@ a+a,button{background:transparent;color:var(--ink);border-color:var(--line)}
  }
  try{
    // Telegram may restore its session after the router has changed the fragment.
-   if(!data && (location.hash.includes('tgWebApp')||sessionStorage.getItem('__telegram__initParams')))await sdk();
+   let restore=false;
+   try{restore=!!sessionStorage.getItem('__telegram__initParams')}catch{}
+   if(!data && (location.hash.includes('tgWebApp')||restore))await sdk();
    const initData=data||window.Telegram?.WebApp?.initData||'';
    const r=await fetch('%%APP_URL%%',{method:'POST',cache:'no-store',credentials:'omit',redirect:'error',
       headers:{'Content-Type':'application/json'},body:JSON.stringify({initData})});
@@ -66,15 +77,40 @@ a+a,button{background:transparent;color:var(--ink);border-color:var(--line)}
      if(data&&!window.Telegram)await sdk();
      ready();
      el('title').textContent='Арсинус скоро откроется';
-     el('note').textContent='Пока тренажёр доступен ученикам Арсения. После Нового года присоединиться сможет каждый.';
-     el('actions').hidden=false;
-     if(!initData){el('student').href='https://t.me/%%BOT%%?start=trainer';el('student').textContent='Войти через Telegram'}
-     else el('retry').hidden=false;
-     for(const a of document.querySelectorAll('a'))a.onclick=e=>{
-       const app=window.Telegram?.WebApp;
-       if(!initData||!app?.openTelegramLink)return;
-       e.preventDefault();app.openTelegramLink(a.href);
+     el('note').textContent='Сейчас войти могут ученики Арсения и друзья по их приглашениям.';
+     if(!initData){
+       el('actions').hidden=false;
+       el('student').href='https://t.me/%%BOT%%?start=trainer';el('student').textContent='Войти через Telegram';
+       return;
+     }
+     const ask=el('ask'),bell=el('bell'),result=el('result');
+     let busy=false,state={};
+     const update=async action=>{
+       if(busy)return;
+       busy=true;ask.disabled=bell.disabled=true;
+       const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),10000);
+       try{
+         const res=await fetch(new URL('entrance','%%APP_URL%%'),{method:'POST',signal:ctl.signal,cache:'no-store',credentials:'omit',redirect:'error',
+           headers:{'Content-Type':'application/json'},body:JSON.stringify({initData,action})});
+         if(!res.ok)throw Error();
+         state=await res.json();
+         if(state.allowed){location.reload();return}
+         const pending=state.state==='pending',declined=state.state==='declined';
+         el('title').textContent=pending?'Заявка отправлена':declined?'Заявка не подтверждена':'Арсинус скоро откроется';
+         el('note').textContent=pending?'Когда Арсений подтвердит доступ, бот пришлёт кнопку входа в этот чат.':declined?'Если ты учишься у Арсения, напиши ему лично. Повторить заявку можно через сутки.':'Сейчас войти могут ученики Арсения и друзья по их приглашениям.';
+         ask.hidden=declined;el('consent').hidden=pending||declined;
+         ask.textContent=pending?'Отменить заявку':'Я ученик · Запросить доступ';
+         ask.classList.toggle('primary',!pending);
+         bell.textContent=state.waiting?'Отменить уведомление':'Уведомить о запуске';
+         result.textContent=state.waiting?'Бот напишет один раз при общем запуске.':action==='unnotify'?'Уведомление отключено.':'';
+         el('inside').hidden=false;
+       }catch{result.textContent='Не удалось обновить статус. Проверь подключение и повтори попытку.';if(el('inside').hidden)el('note').textContent=result.textContent}
+       finally{clearTimeout(timeout);ask.disabled=bell.disabled=busy=false;el('retry').hidden=false}
      };
+     ask.onclick=()=>update(state.state==='pending'?'cancel':'request');
+     bell.onclick=()=>update(state.waiting?'unnotify':'notify');
+     document.addEventListener('visibilitychange',()=>{if(!document.hidden)update('status')});
+     await update('status');
      return;
    }
    if(r.status===401)return showError('Закрой мини-приложение и открой его заново через /start в Telegram.');
@@ -82,7 +118,7 @@ a+a,button{background:transparent;color:var(--ink);border-color:var(--line)}
    const page=await r.text();
    if(!page.startsWith('<!doctype html>')||!page.includes('window.ARS_TG='))throw Error();
    clearTimeout(timer);
-   document.open();document.write(page);document.close();
+   document.open();window.ARS_ROLE=r.headers.get('X-Arsinus-Role')||'public';document.write(page);document.close();
  }catch{showError('Проверь подключение и повтори попытку.')}
 })();
 </script>

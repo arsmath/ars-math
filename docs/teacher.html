@@ -12,6 +12,12 @@ nav{margin:14px 0;gap:4px;padding:4px;background:var(--paper);border-radius:17px
 .hero{background:#103642;color:#f5ffff;border:0;position:relative;overflow:hidden;padding:18px}.hero p,.hero small{color:#c6e1e4}.hero svg{position:absolute;right:-5px;bottom:-6px;opacity:.85;width:114px;pointer-events:none}.hero strong{font-size:32px;letter-spacing:-1px;color:var(--mint);line-height:1.1}.hero .date{padding-right:86px}
 .row>*{flex:1}.row>.fit{flex:none}.unit{border-top:1px solid var(--line);padding-top:12px}.unit b{display:block}.row small{display:block}.pill{font-size:13px;font-weight:700;color:var(--green)}.pre{white-space:pre-wrap;background:var(--bg);border-radius:14px;padding:14px}.total{font-weight:750;font-size:25px}input[type=checkbox]{width:21px;min-height:21px;accent-color:#096b5e}.toggle{display:flex;align-items:center;gap:8px}.alert{padding:12px 14px;border-radius:14px;background:var(--tint);margin:10px 0;color:var(--green);font-weight:600}.alert:empty{display:none}.alert.bad{color:var(--warn);background:var(--paper)}
 :focus-visible{outline:3px solid #00a78c;outline-offset:2px}@media(max-width:420px){.groups{display:grid;grid-template-columns:1fr}.groups button{min-height:44px}.hero .date{padding-right:70px}}@media(max-width:370px){nav button{font-size:12px}nav button:nth-child(2){flex:1.55}section{padding:12px}.row button{padding-inline:7px}.hero svg{width:83px}.hero strong{font-size:28px}.hero .date{padding-right:50px}}@media(prefers-reduced-motion:reduce){button{transition:none}button:active{transform:none}}
+.inbox{display:flex;align-items:center;text-align:left;gap:12px;width:100%;padding:14px;background:var(--tint);color:var(--green);border:none}
+.inbox span{flex:1}.inbox small{display:block;font-weight:450;margin-top:3px}.inbox i{font-style:normal;font-size:23px}
+.identity{display:flex;gap:12px;align-items:center}.identity span{width:44px;height:44px;border-radius:50%;background:var(--tint);color:var(--green);font-weight:750;display:grid;place-items:center;flex:none}
+.identity b,.identity small{display:block}.identity a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.decide{display:grid;grid-template-columns:1fr auto;gap:8px}.decide button{padding-inline:10px}
+summary{cursor:pointer;min-height:44px;padding-block:10px;font-weight:650}details[open] summary{margin-bottom:8px}
 </style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script></head><body>
 <header><b>arsinus<span>.</span></b><small>Уроки · МСК</small><button id="refresh" aria-label="Обновить"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle"><path d="M20 5v6h-6M20 11a8 8 0 1 0-2 7"/></svg></button></header>
@@ -32,7 +38,7 @@ const label=p=>esc(p.name||'Ученик')+(p.handle?' · @'+esc(p.handle):'');
 const button=(id,text,style='')=>`<button type="button" class="${style}" data-action="${esc(id)}">${text}</button>`;
 const option=(k,label,chosen)=>`<option value="${esc(k)}" ${String(k)===String(chosen)?'selected':''}>${esc(label)}</option>`;
 const selectGroup=id=>`<label>Группа<select id="pick">${data.groups.map(g=>option(g.id,g.title,id)).join('')}</select></label>`;
-let data,gid='',view='schedule',pending=false,actions={};
+let data,gid='',view='schedule',pending=false,actions={},reviewing=new URLSearchParams(location.search).get('requests')==='1';
 function status(text,bad=false){el('status').className='alert'+(bad?' bad':'');el('status').textContent=text}
 function show(html,handlers={}){
  actions=handlers;root.innerHTML=html;status('');scrollTo(0,0);
@@ -51,7 +57,8 @@ async function guard(fn){
 async function load(msg=''){
  if(!data)root.innerHTML='';
  data=await post({action:'view'});
- if(!data.groups.length){show('<section><h1>Группы и занятия</h1><p>Создай первую группу, чтобы добавить учеников.</p>'+button('new','Создать группу','primary')+'</section>',{new:()=>editor()});return}
+ if(reviewing&&data.requests){accessPage();status(msg);return}
+ if(!data.groups.length){show(accessLink()+'<section><h1>Группы и занятия</h1><p>Создай первую группу, чтобы добавить учеников.</p>'+button('new','Создать группу','primary')+'</section>',{new:()=>editor(),access:accessPage});return}
  if(!group(gid))gid=data.groups[0].id;
  home();status(msg);
 }
@@ -65,6 +72,55 @@ root.onclick=e=>{
  guard(()=>actions[k]?actions[k](v):k==='back'?home():null);
 };
 const orbit=`<svg aria-hidden="true" viewBox="0 0 120 92" fill="none" stroke="#95f2dd"><g transform="rotate(-32 60 46)">${[0,15,30,45,60,75].map((r,i)=>`<ellipse cx="60" cy="46" rx="50" ry="17" opacity="${.28+i*.115}" transform="rotate(${r} 60 46)"/>`).join('')}</g><circle cx="87" cy="23" r="5" stroke="none" fill="#ffcf74"/></svg>`;
+function accessLink(){
+ if(!data.requests)return '';
+ return '<button class="inbox" data-action="access"><span>Доступ учеников'+(data.requests.length?' · Заявки '+data.requests.length:'')+'<small>Добавить по ID · Личные ссылки</small></span><i aria-hidden="true">→</i></button>';
+}
+async function personalLink(uid){
+ const {url}=await post({action:'personal',uid});
+ let copied=false;
+ try{await navigator.clipboard.writeText(url);copied=true}catch{}
+ const panel=el('link-'+uid);
+ panel.hidden=false;
+ panel.innerHTML='<label>'+(copied?'Ссылка скопирована':'Выдели и скопируй ссылку')+'<input readonly value="'+esc(url)+'"></label><small>Только для аккаунта '+esc(uid)+'</small>';
+ panel.querySelector('input').onclick=e=>e.target.select();
+ panel.scrollIntoView({block:'nearest'});
+}
+const personalButton=uid=>button('link:'+uid,'Личная ссылка','tint')+'<div id="link-'+esc(uid)+'" hidden></div>';
+function identity(p){
+ const nick=/^[a-zA-Z0-9_]{1,32}$/.test(p.handle||'')?'<a href="https://t.me/'+p.handle+'" target="_blank" rel="noopener noreferrer">@'+p.handle+'</a> · ':'';
+ return '<div class="identity"><span aria-hidden="true">'+esc(Array.from(p.name||'У')[0])+'</span><div><b>'+esc(p.name||'Ученик')+'</b><small>'+nick+'ID '+esc(p.uid)+'</small></div></div>';
+}
+function accessPage(){
+ reviewing=true;
+ let html='<div class="row">'+button('close','← Занятия','fit')+'<b>Доступ к тренажёру</b></div>'+
+   '<section class="hero"><small>'+(data.publicAccess?'Открыто для всех':'Закрытый запуск · ждут '+data.waiting)+'</small><h1>Мои ученики</h1><p>'+(data.publicAccess?'Бесплатный PRO у учеников из списка и групп.':'Ученики могут приглашать друзей. Бесплатный PRO включится только у учеников при общем запуске.')+'</p></section>'+
+   '<section><label>Добавить по Telegram ID<textarea id="ids" rows="3" maxlength="2200" placeholder="По одному ID на строку или через запятую"></textarea></label><small>До 100 за раз. Узнать свой ID можно через /myid. Сообщения не отправятся.</small>'+button('bulk','Добавить учеников','primary')+'</section>';
+ if(data.requests.length){
+   html+='<h2>Заявки · '+data.requests.length+'</h2><p>Подтверждай только своих учеников. Бот пришлёт им кнопку входа.</p>';
+   for(const p of data.requests)html+='<section>'+identity(p)+'<div class="decide">'+button('allow:'+p.uid,'Подтвердить','primary')+button('decline:'+p.uid,'Отклонить','bad')+'</div></section>';
+ }
+ html+='<section><h2>Личный доступ · '+data.personal.length+'</h2><p>Ученики из групп добавляются автоматически. Их ссылки есть в карточках учеников.</p>';
+ for(const p of data.personal)html+='<div class="unit stack">'+identity(p)+personalButton(p.uid)+button('revoke:'+p.uid,'Отозвать личный доступ','bad')+'</div>';
+ html+='</section>';
+ async function review(uid,decision){
+   const row=data.requests.find(p=>p.uid===uid);
+   if(!row)return;
+   const r=await post({action:'review',uid,token:row.token,decision});
+   await load(decision==='decline'?'Заявка отклонена.':r.notified?'Доступ открыт. Telegram принял сообщение.':'Доступ открыт. Уведомить не удалось, ученик может войти через /start.');
+ }
+ show(html,{close:()=>{reviewing=false;home()},allow:id=>review(id,'allow'),decline:id=>review(id,'decline'),
+   link:personalLink,bulk:async()=>{
+     const r=await post({action:'admitMany',ids:el('ids').value});
+     await load('Добавлено учеников · '+r.added+' из '+r.total+'. Можно входить через /start.');
+   },
+   revoke:async uid=>{
+     const p=data.personal.find(x=>x.uid===uid);
+     if(!p||!confirm('Отозвать личный доступ у '+(p.name||uid)+'? Если ученика нет в группе, его друзья потеряют ранний вход. Прогресс сохранится.'))return;
+     const r=await post({action:'revokeAccess',uid});
+     await load(r.stillAllowed?'Личный доступ снят. Вход по группе или через общий запуск остаётся.':'Доступ отозван.');
+   }});
+}
 function home(){
  if(!data.groups.length)return load();
  const g=group(gid),members=data.pupils.filter(p=>p.gid===gid),requests=data.pupils.filter(p=>!p.gid);
@@ -91,7 +147,7 @@ function home(){
  }else{
    html+=`<section><h2>Последние отправки</h2><p>Статус показывает, принял ли Telegram сообщение. Прочтение не отслеживается.</p>${data.log.filter(x=>x.gid===gid).map(x=>`<div class="unit"><b>${esc(x.name)} · ${esc(x.kind)}</b><small>${date(x.at)} ${time(x.at)} · ${{sent:'Отправлено',pending:'Отправка начата',unknown:'Доставка не подтверждена',failed:'Ошибка Telegram'}[x.status]}</small></div>`).join('')||'<p>Пока нет отправок.</p>'}</section>`;
  }
- show(html,{new:()=>editor(),edit:()=>editor(g),change:i=>change(lessons[i]),tab:k=>{view=k;home()},student:id=>student(person(id)),
+ show(accessLink()+html,{access:accessPage,new:()=>editor(),edit:()=>editor(g),change:i=>change(lessons[i]),tab:k=>{view=k;home()},student:id=>student(person(id)),
  invite:()=>save({action:'invite',uid:el('invite').value.trim()},'После /joinlessons ученик попадёт в эту группу.'),
  remove, enroll:uid=>enroll(uid,gid),task:()=>compose('task'),note:()=>compose('note')});
  el('group').onchange=e=>{gid=e.target.value;home()};
@@ -140,7 +196,7 @@ function student(p){
  const info=data.progress.find(x=>x.uid===p.uid);
  show(`${back()}<section><h1>${label(p)}</h1><p>ID ${p.uid} · ${esc(group(gid).title)}</p>
  <p>${p.consent?(info?'За 30 дней · верных ответов '+info.hits+' из '+info.attempts+' · пробников '+info.papers:'За 30 дней нет данных.'):'Результаты скрыты. Ученик может открыть их через /shareprogress.'}</p>
- <div class="row">${button('note','Сообщение')}${button('task','Задать ДЗ')}</div></section>
+ ${personalButton(p.uid)}<div class="row">${button('note','Сообщение')}${button('task','Задать ДЗ')}</div></section>
  <section><h2>Условия оплаты</h2>
  <label>Тариф<select id="mode">${Object.entries(tariffs).map(([k,[name,value]])=>option(k,name+' · '+money(value),p.mode)).join('')}</select></label>
  <label>Цена до скидки, ₽<input type="number" id="base" inputmode="numeric" min="0" value="${p.base||tariffs[p.mode][1]}"></label>
@@ -153,7 +209,7 @@ function student(p){
  ${button('billing','Сохранить условия','primary')}${button('bill','Посмотреть напоминание','tint')}
  <p>Напоминание доступно после сохранения условий, если оплата ещё не отмечена.</p></section>
  <section>${selectGroup(gid)}${button('move','Перевести в группу')}${button('delete','Удалить ученика','bad')}</section>`,{
-   note:()=>compose('note',p.uid),task:()=>compose('task',p.uid),
+   link:personalLink,note:()=>compose('note',p.uid),task:()=>compose('task',p.uid),
    move:()=>enroll(p.uid,el('pick').value),delete:()=>remove(p.uid),
    billing:async()=>{
      await post({gid,uid:p.uid,action:'billing',mode:el('mode').value,base:num('base'),unit:el('unit').value,discount:num('discount'),period:el('period').value,balance:num('balance'),paid:el('paid').checked});

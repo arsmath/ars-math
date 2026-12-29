@@ -21,7 +21,7 @@ const gBuy=()=>store.get('ars-game',{})||{};
 const gPro=()=>(gBuy().proUntil||0)>Date.now();
 const varOpen=v=>!!(v.free||(gBuy().vars||[]).includes(v.id));
 const anaLim=()=>{const a=gBuy().ana;return 10+(a&&a.d===dayStr()?a.n:0)};
-const isPro=()=>!!((typeof ME!=='undefined'&&ME&&ME.premium)||DEMO_PRO||gPro());
+const isPro=()=>!!(globalThis.ARS_ROLE==='student-pro'||(typeof ME!=='undefined'&&ME&&ME.premium)||DEMO_PRO||gPro());
 /* бесплатно: первая треть задач каждого номера (не меньше 3) */
 const freeN=n=>Math.max(3,Math.ceil(((BY&&BY[n])||[]).length/3));
 const locked=t=>!t||t.locked||(!t.free&&!t.gen&&!isPro()&&!gBuy().items?.['topic_'+t.n]&&!((t.idx|0)<freeN(t.n)));

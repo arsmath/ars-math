@@ -110,14 +110,15 @@ export default {
       if (!env.WEBHOOK_SECRET || req.method !== 'POST' || req.headers.get('X-Telegram-Bot-Api-Secret-Token') !== env.WEBHOOK_SECRET) return new Response('forbidden', { status: 403 });
       const u = await req.json().catch(() => ({}));
       const m = u.message;
-      if (await SCHOOL.accessCommand(env,m,u.update_id)) return new Response('ok');
+      const access=await SCHOOL.accessCommand(env,m,u.update_id);
+      if (access===true) return new Response('ok');
       if (await SCHOOL.command(env,m)) return new Response('ok');
       if (await REPORTS.command(env,m)) return new Response('ok');
       // новичок ли это: смотрим до того, как отметить (отмечаем при любом сообщении)
       const fromId = String((m && m.from && m.from.id) || '');
       const fresh = !!fromId && !(await known(env, fromId));
       if (m && m.chat && typeof m.text === 'string' && /^\/start(?:@arsmath_bot)?(?:\s|$)/i.test(m.text)) {
-        const arg = m.text.split(/\s+/)[1] || '';
+        const arg = access?.referral || m.text.split(/\s+/)[1] || '';
         const ok = /^[A-Za-z0-9_-]{1,64}$/.test(arg);
         const app = env.APP_URL + (ok ? '?tgWebAppStartParam=' + arg : '');
         const who = (m.from && m.from.first_name) || 'Друг';
@@ -160,9 +161,17 @@ export default {
     const uid = String(user.id);
     if (url.pathname === '/teacher') return SCHOOL.api(env,user,body);
     try {
+      if(url.pathname==='/entrance')return json(await SCHOOL.entrance(env,user,body.action));
+      if(url.pathname==='/invite'){
+        const link=await SCHOOL.links(env,uid);
+        return link?json({friend:link.friend}):json({closed:true},403);
+      }
+      if(url.pathname==='/app'){
+        const role=await SCHOOL.role(env,uid);
+        return role?trainingPage(role):json({closed:true},403);
+      }
       if(!await SCHOOL.allowed(env,uid))return json({closed:true},403);
     }catch{return json({error:'unavailable'},503)}
-    if(url.pathname==='/app')return trainingPage();
     if (url.pathname === '/metrics') return REPORTS.collect(env,user,body);
     await known(env, uid); // человек уже пользуется приложением — приглашение ему бонусов не даст
     // подпись своей ссылки: приглашение i<uid> или дуэль с зерном seed
@@ -367,8 +376,14 @@ const SCHOOL = (() => {
     'CREATE INDEX IF NOT EXISTS notice_time ON notices(at DESC)',
     'CREATE TABLE IF NOT EXISTS invitations(uid TEXT PRIMARY KEY, gid TEXT)',
     'CREATE TABLE IF NOT EXISTS early_access(uid TEXT PRIMARY KEY)',
+    'CREATE VIEW IF NOT EXISTS arsinus_students AS SELECT uid FROM early_access UNION SELECT p.uid FROM pupils p JOIN classes c ON c.id=p.gid',
+    'CREATE TABLE IF NOT EXISTS student_links(uid TEXT PRIMARY KEY, personal TEXT UNIQUE NOT NULL, friend TEXT UNIQUE NOT NULL)',
+    'CREATE TABLE IF NOT EXISTS guest_access(uid TEXT PRIMARY KEY, host TEXT NOT NULL)',
+    'CREATE INDEX IF NOT EXISTS by_host ON guest_access(host)',
     'CREATE TABLE IF NOT EXISTS launch_queue(uid TEXT PRIMARY KEY, state TEXT NOT NULL)',
     'CREATE TABLE IF NOT EXISTS launch_state(id INTEGER PRIMARY KEY, opened INTEGER NOT NULL)',
+    'CREATE TABLE IF NOT EXISTS access_requests(uid TEXT PRIMARY KEY, name TEXT, handle TEXT, token TEXT UNIQUE, at INTEGER, state TEXT)',
+    'CREATE TABLE IF NOT EXISTS request_alert(id INTEGER PRIMARY KEY, at INTEGER)',
   ];
   async function init(db){
     if(!ready.has(db))ready.set(db,db.batch(schema.map(s=>db.prepare(s))).catch(e=>{ready.delete(db);throw e}));
@@ -415,13 +430,13 @@ const SCHOOL = (() => {
     await tg(env,'sendMessage',{chat_id:m.chat.id,text,protect_content:true,...(cmd==='/teacher'?button(env):{})});
     return true;
   }
-  function button(env){
+  function button(env,access=false){
     const base=new URL(env.APP_URL);
     if(!base.pathname.endsWith('/')&&!base.pathname.endsWith('.html'))base.pathname+='/';
-    return {reply_markup:{inline_keyboard:[[{text:'Группы и занятия',web_app:{url:new URL('teacher.html',base).href}}]]}};
+    return {reply_markup:{inline_keyboard:[[{text:access?'Посмотреть заявки':'Группы и занятия',web_app:{url:new URL(access?'teacher.html?requests=1':'teacher.html',base).href}}]]}};
   }
   async function remove(db,uid){
-    await db.batch(['invitations','pupils','notices'].map(table=>db.prepare('DELETE FROM '+table+' WHERE uid=?').bind(uid)));
+    await db.batch([...['invitations','pupils','notices'].map(table=>db.prepare('DELETE FROM '+table+' WHERE uid=?').bind(uid)),...dropLinks(db,uid)]);
   }
   function slots(g,exceptions,from,to){
     const changes=exceptions.filter(x=>x.gid===g.id),rules=JSON.parse(g.rules),out=[];
@@ -473,16 +488,19 @@ const SCHOOL = (() => {
   }
   async function overview(db){
     const t=now();
-    const [groups,changes,pupils,log,progress,invites]=(await db.batch([
+    const [groups,changes,pupils,log,progress,invites,requests,personal,waiting]=(await db.batch([
       db.prepare('SELECT * FROM classes ORDER BY title'),
       db.prepare('SELECT * FROM exceptions WHERE original>=? OR moved>=?').bind(t,t),
       db.prepare('SELECT * FROM pupils ORDER BY name,uid'),
       db.prepare('SELECT n.*,p.name FROM notices n JOIN pupils p ON p.uid=n.uid ORDER BY n.at DESC,n.rowid DESC LIMIT 50'),
       db.prepare("SELECT e.uid,count(CASE WHEN kind='answer' THEN 1 END) attempts,sum(hit) hits,count(CASE WHEN kind='paper' THEN 1 END) papers FROM events e JOIN pupils p ON p.uid=e.uid WHERE p.consent=1 AND p.gid<>'' AND day>=? GROUP BY e.uid").bind(Math.floor((t+MSK)/DAY)-29),
-      db.prepare('SELECT i.*,p.name,p.handle FROM invitations i JOIN people p ON p.uid=i.uid')
+      db.prepare('SELECT i.*,p.name,p.handle FROM invitations i JOIN people p ON p.uid=i.uid'),
+      db.prepare("SELECT uid,name,handle,token,at FROM access_requests WHERE state='pending' ORDER BY at,uid LIMIT 100"),
+      db.prepare('SELECT a.uid,coalesce(r.name,p.name) name,coalesce(r.handle,p.handle) handle FROM early_access a LEFT JOIN access_requests r ON a.uid=r.uid LEFT JOIN people p ON p.uid=a.uid ORDER BY name,a.uid'),
+      db.prepare("SELECT count(*) n FROM launch_queue WHERE state='waiting'")
     ])).map(r=>r.results);
     const lessons=groups.flatMap(g=>slots(g,changes,t,t+28*DAY)).sort((a,b)=>a.time-b.time);
-    return {groups,lessons,pupils,log,progress,invites};
+    return {groups,lessons,pupils,log,progress,invites,requests,personal,waiting:waiting[0].n};
   }
   function message(env,g,p,b){
     if(b.type==='payment'){
@@ -506,7 +524,39 @@ const SCHOOL = (() => {
     const fail=(error='Проверь поля и обнови кабинет.')=>json({error},400);
     try{
       await REPORTS.init(db);await init(db);
-      if(action==='view')return json(await overview(db));
+      if(action==='view')return json({...await overview(db),publicAccess:await opened(env)});
+      if(action==='admitMany'){
+        const ids=[...new Set(String(b.ids||'').trim().split(/[\s,;]+/).filter(Boolean))];
+        if(!ids.length||ids.length>100||ids.some(i=>!/^[1-9]\d{0,15}$/.test(i)||!Number.isSafeInteger(+i)||i===String(env.ADMIN_ID)))
+          return fail('Укажи от 1 до 100 числовых Telegram ID учеников без своего ID. Список не изменён.');
+        const list=JSON.stringify(ids);
+        const [added]=await db.batch([
+          query(db,'INSERT OR IGNORE INTO early_access(uid) SELECT value FROM json_each(?) WHERE value NOT IN (SELECT uid FROM arsinus_students) RETURNING uid',list),
+          query(db,"UPDATE access_requests SET state='allowed' WHERE state='pending' AND uid IN (SELECT value FROM json_each(?))",list)]);
+        return json({ok:true,added:added.results.length,total:ids.length});
+      }
+      if(action==='personal'){
+        const link=await links(env,uid);
+        if(!link)return fail('Ученик не найден. Обнови список.');
+        return json({url:'https://t.me/arsmath_bot?start=p'+link.personal});
+      }
+      if(action==='review'){
+        if(!['allow','decline'].includes(b.decision)||!/^[1-9]\d{0,15}$/.test(uid)||typeof b.token!=='string')return fail();
+        const accept=b.decision==='allow';
+        const ops=[];
+        if(accept)ops.push(query(db,"INSERT OR IGNORE INTO early_access(uid) SELECT uid FROM access_requests WHERE uid=? AND token=? AND state='pending'",uid,b.token));
+        ops.push(query(db,"UPDATE access_requests SET state=?,at=? WHERE uid=? AND token=? AND state='pending' RETURNING uid",accept?'allowed':'declined',now(),uid,b.token));
+        const result=await db.batch(ops);
+        if(!result.at(-1).results.length)return fail('Эта заявка уже закрыта. Обнови список.');
+        if(!accept)return json({ok:true});
+        let notified=false;
+        try{notified=!!(await tg(env,'sendMessage',{chat_id:uid,text:'Арсений подтвердил заявку. Можно начинать тренировку!',reply_markup:{inline_keyboard:[[{text:'Открыть тренажёр',web_app:{url:env.APP_URL}}]]}})).ok}catch{}
+        return json({ok:true,notified});
+      }
+      if(action==='revokeAccess'&&uid){
+        await revoke(db,uid);
+        return json({ok:true,stillAllowed:await allowed(env,uid)});
+      }
       const g=gid?await one(db,'SELECT * FROM classes WHERE id=?',gid):null;
       const p=uid?await one(db,'SELECT * FROM pupils WHERE uid=?',uid):null;
       if(action==='group'){
@@ -529,8 +579,9 @@ const SCHOOL = (() => {
       }else if(action==='remove'&&uid){
         await remove(db,uid);
       }else if(action==='enroll'&&p&&g){
-        await run(db,'UPDATE pupils SET gid=? WHERE uid=?',gid,uid);
-        await run(db,'DELETE FROM invitations WHERE uid=?',uid);
+        await db.batch([query(db,'UPDATE pupils SET gid=? WHERE uid=?',gid,uid),
+          query(db,'DELETE FROM invitations WHERE uid=?',uid),
+          query(db,"DELETE FROM access_requests WHERE uid=? AND state='pending'",uid)]);
       }else if(action==='billing'&&p&&g&&p.gid===gid){
         const amount=finalAmount(b.base,b.discount,b.unit);
         if(amount===null||!int(b.balance,0,500)||!['once','week','month','pack'].includes(b.mode)||typeof b.paid!=='boolean')return fail('Проверь цену, скидку и остаток занятий.');
@@ -562,26 +613,95 @@ const SCHOOL = (() => {
     await init(env.ANALYTICS);
     return !!(await one(env.ANALYTICS,'SELECT id FROM launch_state WHERE id=1 AND opened=1'));
   }
+  async function role(env,uid,checkPro=true){
+    const live=await opened(env);
+    if(live&&!checkPro)return 'public';
+    if(uid && uid===String(env.ADMIN_ID))return live?'public':'owner';
+    if(!uid||!REPORTS.enabled(env))return live?'public':'';
+    const db=env.ANALYTICS;
+    await init(db);
+    if(await one(db,'SELECT uid FROM arsinus_students WHERE uid=?',uid))return live?'student-pro':'student';
+    if(live)return 'public';
+    return await one(db,'SELECT g.uid FROM guest_access g JOIN arsinus_students s ON s.uid=g.host WHERE g.uid=?',uid)?'guest':'';
+  }
   async function allowed(env,uid){
-    if(uid && uid===String(env.ADMIN_ID))return true;
-    if(await opened(env))return true;
-    if(!uid||!REPORTS.enabled(env))return false;
-    return !!await one(env.ANALYTICS,
-      'SELECT uid FROM early_access WHERE uid=? UNION ALL SELECT p.uid FROM pupils p JOIN classes c ON c.id=p.gid WHERE p.uid=? LIMIT 1',uid,uid);
+    return !!(uid&&uid===String(env.ADMIN_ID)||await role(env,uid,false));
+  }
+  async function links(env,uid){
+    if(!REPORTS.enabled(env))return;
+    const db=env.ANALYTICS,token=()=>crypto.randomUUID().replaceAll('-','');
+    await init(db);
+    const [,row]=await db.batch([
+      query(db,'INSERT OR IGNORE INTO student_links SELECT uid,?,? FROM arsinus_students WHERE uid=?',token(),token(),uid),
+      query(db,'SELECT personal,friend FROM student_links WHERE uid=?',uid)]);
+    return row.results[0];
+  }
+  function dropLinks(db,uid){
+    return [query(db,'DELETE FROM student_links WHERE uid=? AND uid NOT IN (SELECT uid FROM arsinus_students)',uid),
+      query(db,'DELETE FROM guest_access WHERE host=? AND host NOT IN (SELECT uid FROM arsinus_students)',uid)];
+  }
+  async function revoke(db,uid){
+    await db.batch([query(db,'DELETE FROM early_access WHERE uid=?',uid),
+      query(db,"DELETE FROM access_requests WHERE uid=? AND state='allowed'",uid),...dropLinks(db,uid)]);
+  }
+  async function entrance(env,user,action){
+    const db=env.ANALYTICS,uid=String(user.id);
+    if(await allowed(env,uid))return {allowed:true};
+    if(!REPORTS.enabled(env))throw Error('offline');
+    const t=now();
+    if(action==='request'){
+      const request=await one(db,"INSERT INTO access_requests(uid,name,handle,token,at,state) VALUES(?,?,?,?,?,'pending') ON CONFLICT(uid) DO UPDATE SET name=excluded.name,handle=excluded.handle,token=excluded.token,at=excluded.at,state='pending' WHERE access_requests.state='declined' AND access_requests.at<=? RETURNING uid",
+        uid,clean([user.first_name,user.last_name].filter(Boolean).join(' '),60),clean(user.username,32),crypto.randomUUID(),t,t-1440);
+      // Alert the owner only once per burst, even if a Telegram update is retried.
+      if(request&&await one(db,'INSERT INTO request_alert VALUES(1,?) ON CONFLICT(id) DO UPDATE SET at=excluded.at WHERE request_alert.at<=? RETURNING id',t,t-5)){
+        await tg(env,'sendMessage',{chat_id:env.ADMIN_ID,text:'Новая заявка в Арсинус. Проверь ученика перед выдачей доступа.',protect_content:true,...button(env,true)}).catch(()=>{});
+      }
+    }else if(action==='cancel'){
+      await run(db,"DELETE FROM access_requests WHERE uid=? AND state='pending'",uid);
+    }else if(action==='notify'){
+      await run(db,"INSERT OR IGNORE INTO launch_queue(uid,state) SELECT ?,'waiting' WHERE NOT EXISTS(SELECT 1 FROM launch_state WHERE opened=1)",uid);
+    }else if(action==='unnotify'){
+      await run(db,'DELETE FROM launch_queue WHERE uid=?',uid);
+    }
+    const row=await one(db,"SELECT (SELECT count(*) FROM launch_queue WHERE uid=? AND state='waiting') waiting,(SELECT state FROM access_requests WHERE uid=? AND (state='pending' OR at>?)) state",uid,uid,t-1440);
+    return {waiting:!!row.waiting,state:row.state||''};
   }
   async function accessCommand(env,m,update){
     const raw=typeof m?.text==='string'?m.text.trim():'';
-    const [cmd,arg]=raw.replace(/^\/start@arsmath_bot\b/i,'/start').split(/\s+/);
+    const ask='Я ученик · Запросить доступ',bell='Уведомить о запуске';
+    const shortcut=raw===ask||raw===bell;
+    const [cmd,arg]=(raw===ask?'/request':raw===bell?'/notify':raw.replace(/^\/start@arsmath_bot\b/i,'/start')).split(/\s+/);
     const start=cmd?.toLowerCase()==='/start';
-    if(!start && !['/access','/admit','/revoke','/openall','/notify','/unnotify'].includes(cmd))return false;
+    if(!start && !['/access','/admit','/revoke','/openall','/notify','/unnotify','/request','/cancelrequest'].includes(cmd))return false;
     if(!privateChat(m))return true;
     const uid=String(m.from.id),db=env.ANALYTICS,owner=uid===String(env.ADMIN_ID);
-    const send=(text,extra={})=>tg(env,'sendMessage',{chat_id:m.chat.id,text,protect_content:true,...extra});
+    const send=(text,extra={})=>tg(env,'sendMessage',{chat_id:m.chat.id,text,protect_content:true,...(shortcut?{reply_markup:{remove_keyboard:true}}:{}),...extra});
     const notify=cmd==='/notify'||(start&&arg==='notify');
-    const lesson=start&&arg==='student';
-    if(!start&&!notify&&cmd!=='/unnotify'&&!owner)return true;
+    if(!start&&!notify&&!['/unnotify','/request','/cancelrequest'].includes(cmd)&&!owner)return true;
     try{
-      if(start&&!notify&&!lesson && await allowed(env,uid))return false;
+      if(start&&/^[pf][a-f0-9]{32}$/.test(arg||'')&&REPORTS.enabled(env)){
+        await init(db);
+        const code=arg.slice(1);
+        if(arg[0]==='p'){
+          if(!await one(db,'SELECT uid FROM student_links WHERE personal=? AND uid=?',code,uid)){
+            await send('Личная ссылка привязана к аккаунту ученика. Попроси ссылку для друзей или нажми /start.');
+            return true;
+          }
+        }else{
+          const host=await one(db,'SELECT l.uid FROM student_links l JOIN arsinus_students s ON s.uid=l.uid WHERE l.friend=?',code);
+          if(host&&host.uid!==uid&&!owner){
+            if(!await opened(env)){
+              const [grant]=await db.batch([
+                query(db,'INSERT OR IGNORE INTO guest_access(uid,host) SELECT ?,uid FROM student_links WHERE friend=? AND ? NOT IN (SELECT uid FROM arsinus_students) RETURNING uid',uid,code,uid),
+                query(db,"DELETE FROM access_requests WHERE state='pending' AND uid=? AND uid IN (SELECT uid FROM guest_access)",uid)]);
+              if(!grant.results.length&& !await allowed(env,uid))return true;
+              if(!grant.results.length)return false;
+            }
+            return {referral:'i'+host.uid+'z'+await tag(env,'i'+host.uid)};
+          }
+        }
+      }
+      if(start&&!notify && await allowed(env,uid))return false;
       if(!REPORTS.enabled(env))throw Error('offline');
       await init(db);
       if(cmd==='/unnotify'){
@@ -593,33 +713,35 @@ const SCHOOL = (() => {
           await run(db,"INSERT OR IGNORE INTO launch_queue(uid,state) SELECT ?,'waiting' WHERE NOT EXISTS(SELECT 1 FROM launch_state WHERE opened=1)",uid);
           await send(await opened(env)?'Арсинус уже открыт! Войти — /start.':'Напишу один раз, когда Арсинус откроется для всех. Отменить — /unnotify.');
         }
-      }else if(lesson){
-        await send('Твой Telegram ID — '+uid+'. Отправь его Арсению в личном чате. После подтверждения снова нажми /start.\n\nДля записи в группу с напоминаниями — /lessons.');
+      }else if(cmd==='/request'||cmd==='/cancelrequest'){
+        const state=await entrance(env,m.from,cmd.slice(1)==='request'?'request':'cancel');
+        await send(state.allowed?'У тебя уже есть доступ. Войти — /start.':state.state==='pending'?'Заявка у Арсения. Когда он подтвердит доступ, здесь появится кнопка входа.\n\nОтменить — /cancelrequest.':state.state==='declined'?'Заявка отклонена. Если это ошибка, напиши Арсению.':'Заявка отменена.');
       }else if(start){
         await REPORTS.record(env,m.from,[{id:'start-'+update,kind:'start'}]).catch(()=>{});
-        await send('<b>Арсинус скоро откроется</b>\n\nПока тренажёр доступен ученикам Арсения. После Нового года присоединиться сможет каждый.\n\nУчишься у Арсения? Нажми «Я ученик», чтобы узнать, как войти.\n\n<i>Автор видит активность · /privacy</i>',{parse_mode:'HTML',reply_markup:{inline_keyboard:[
-          [{text:'Уведомить о запуске',url:'https://t.me/arsmath_bot?start=notify'}],
-          [{text:'Я ученик',url:'https://t.me/arsmath_bot?start=student'}]
-        ]}});
+        const current=await entrance(env,m.from,'status');
+        const pending=current.state==='pending',declined=current.state==='declined';
+        const info=pending?'Арсений уже получил твою заявку. Отменить — /cancelrequest.':declined?'Заявка не подтверждена. Если это ошибка, напиши Арсению.':'Учишься у Арсения? Нажми «Запросить доступ». Арсений увидит твоё имя и профиль Telegram. После подтверждения я пришлю кнопку входа.';
+        const buttons=[...(!pending&&!declined?[[{text:ask}]]:[]),...(!current.waiting?[[{text:bell}]]:[])];
+        await send('<b>Арсинус скоро откроется</b>\n\nСейчас войти могут ученики Арсения и друзья по их приглашениям.\n\n'+info+(current.waiting?'\n\nУведомление о запуске включено. Отменить — /unnotify.':'')+'\n\n<i>Автор видит активность · /privacy</i>',{parse_mode:'HTML',reply_markup:buttons.length?{keyboard:buttons,resize_keyboard:true,one_time_keyboard:true}:{remove_keyboard:true}});
       }else if(cmd==='/access'){
         const total=await one(db,"SELECT count(*) n FROM launch_queue WHERE state='waiting'");
         const roster=await one(db,'SELECT count(*) n FROM (SELECT uid FROM early_access UNION SELECT p.uid FROM pupils p JOIN classes c ON c.id=p.gid)');
         await send((await opened(env)?'Доступ открыт для всех':'Закрытый доступ · учеников '+roster.n)+'\nЖдут запуска · '+total.n+
-          '\n\n/admit ID — дать доступ без напоминаний\n/revoke ID — убрать личный доступ\n/teacher — управлять группами\n/openall — условия открытия для всех');
+          '\n\nПодтверждай заявки в кабинете. Для групп — /teacher.\n/openall — условия открытия для всех',button(env,true));
       }else if(cmd==='/openall'){
         if(await opened(env))await send('Уже открыто для всех.');
-        else if(raw!=='/openall ОТКРЫТЬ')await send('Это откроет тренажёр для всех и запустит разовое уведомление подписавшимся. Для подтверждения отправь вручную /openall ОТКРЫТЬ');
+        else if(raw!=='/openall ОТКРЫТЬ')await send('Тренажёр откроется для всех. Ученики получат бесплатный PRO, а подписавшиеся — разовое уведомление. Для подтверждения отправь вручную /openall ОТКРЫТЬ');
         else{
           await run(db,'INSERT OR IGNORE INTO launch_state(id,opened) VALUES(1,1)');
-          await send('Доступ открыт. Уведомления подписавшимся отправятся по очереди.');
+          await send('Доступ открыт. У учеников включится PRO при следующем входе. Уведомления подписавшимся отправятся по очереди.');
         }
       }else if(!/^[1-9]\d{0,15}$/.test(arg||'')||!Number.isSafeInteger(Number(arg))||uid===arg){
         await send('Укажи числовой ID ученика после команды. Его можно узнать через /myid.');
       }else if(cmd==='/admit'){
-        await run(db,'INSERT OR IGNORE INTO early_access(uid) VALUES(?)',arg);
+        await db.batch([query(db,'INSERT OR IGNORE INTO early_access(uid) VALUES(?)',arg),query(db,'DELETE FROM access_requests WHERE uid=?',arg)]);
         await send('Личный доступ открыт для '+arg+'. Попроси ученика нажать /start.');
       }else{
-        await run(db,'DELETE FROM early_access WHERE uid=?',arg);
+        await revoke(db,arg);
         await send('Личный доступ для '+arg+' снят.'+(await allowed(env,arg)?' Вход остаётся доступен через группу или общий запуск.':''));
       }
     }catch{await send('Не удалось проверить доступ. Попробуй ещё раз через минуту.')}
@@ -638,17 +760,17 @@ const SCHOOL = (() => {
       else await run(db,"UPDATE launch_queue SET state='failed' WHERE uid=? AND state='sending'",uid);
     }
   }
-  return {api,command,tick,button,unshare,allowed,accessCommand,notifyLaunch};
+  return {api,command,tick,button,unshare,allowed,role,links,accessCommand,notifyLaunch,entrance};
 })();
 
 // build.py inserts the compressed private page only in the deployable Worker.
-function trainingPage(){
+function trainingPage(role='public'){
   const packed='%%PRIVATE_APP%%';
   if(packed.startsWith('%'))return json({error:'not built'},503);
   const raw=atob(packed),bytes=new Uint8Array(raw.length);
   for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
   return new Response(new Response(bytes).body.pipeThrough(new DecompressionStream('gzip')),{
-    headers:{...CORS,'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}
+    headers:{...CORS,'Access-Control-Expose-Headers':'X-Arsinus-Role','X-Arsinus-Role':role,'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}
   });
 }
 

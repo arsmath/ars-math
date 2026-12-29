@@ -89,6 +89,14 @@
 .topic-buy select{max-width:100%;width:100%;min-width:0;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit}
 #gameHub .gitem{display:flex;align-items:center;gap:12px}
 #gameHub .gi-t{flex:1;min-width:0;overflow-wrap:anywhere}
+#gameHub button[data-buy]{min-height:46px;font-variant-numeric:tabular-nums}
+#gameHub .gitem button[data-buy]{min-width:86px;padding-inline:12px}
+#gameHub button[data-buy]:not(.affordable){background:transparent;color:var(--muted);border:1px solid var(--line);box-shadow:none}
+#gameHub button[data-buy].affordable{background:var(--pen);color:var(--on-action);border:1px solid var(--pen);box-shadow:inset 0 1px 0 #ffffff42,0 3px 12px #00a68826}
+#gameHub button[data-buy].affordable:active{transform:scale(.97)}
+#gameHub button[data-buy]:disabled{border-color:transparent;cursor:default;transform:none;opacity:1;font-size:13px}
+@media(max-width:370px){#gameHub .gitem{gap:8px}#gameHub .gitem button[data-buy]{min-width:72px;padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){#gameHub button[data-buy].affordable:active{transform:none}}
 .shm .shbox{min-width:0;max-height:calc(100dvh - 40px);overscroll-behavior:contain}
 .shm .shbox img{max-height:48dvh;object-fit:contain;user-select:auto;-webkit-touch-callout:default}
 .shm .ctas{display:grid;width:100%;gap:7px}

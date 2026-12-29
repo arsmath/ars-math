@@ -47,8 +47,15 @@ async function invLink(){const u=window.TG_UID;if(!u)return gLink('i'+GS.id);let
  if(!t&&typeof tgSign==='function'){t=await tgSign('i');if(t)store.set('ars-sig-i',{u,t})}return gLink('i'+u+(t?'z'+t:''))}
 function gLink(p){return TGM&&TGM.bot?'https://t.me/'+TGM.bot+'?start='+p:HOME+'?s='+p}
 function gSeed(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^(h>>>15),2246822507);h=Math.imul(h^(h>>>13),3266489909);return((h^=h>>>16)>>>0)/4294967296}}
-function gDay(){const d=dayStr();if(GS.day&&GS.day.d===d)return GS.day;
- const r=gSeed(d+GS.id),pool=QPOOL.slice(),q=[];while(q.length<3){const it=pool.splice(Math.floor(r()*pool.length),1)[0];q.push({id:it[0],n:it[0]==='num'?1+Math.floor(r()*12):0})}
+function canInvite(){return !['guest','owner'].includes(globalThis.ARS_ROLE)}
+function gDay(){const d=dayStr();if(GS.day&&GS.day.d===d){
+ if(!canInvite()){
+  const unavailable=GS.day.q.find(q=>q.id==='invite'&&!q.c&&!q.p);
+  if(unavailable){unavailable.id=['ok10','daily','run5'].find(id=>!GS.day.q.some(q=>q.id===id));gSave(true)}
+ }
+ return GS.day;
+}
+ const r=gSeed(d+GS.id),pool=QPOOL.filter(q=>q[0]!=='invite'||canInvite()),q=[];while(q.length<3){const it=pool.splice(Math.floor(r()*pool.length),1)[0];q.push({id:it[0],n:it[0]==='num'?1+Math.floor(r()*12):0})}
  GS.day={d,ans:0,q:q.map(x=>({...x,p:0,c:0})),chest:0};gSave(true);return GS.day}
 function gAdd(sum,why,quiet,key){if(!TGM||!sum||!GS)return;gSave();const l0=gLevel(GS.xp),r=ARS_STATE.wallet.grant(GS,sum,ARS_STATE.actor(),key||{});GS=r.game;sum=r.added;if(!sum)return;gSave();chipUpd(sum);
  const l1=gLevel(GS.xp);if(l1>l0){celebrate(90);toast(`🎉 Новый уровень ${l1}: «${GLVL[Math.min(l1-1,GLVL.length-1)]}»!`)}
@@ -99,6 +106,12 @@ function authorPopup(){const k='ars-adpop',last=store.get(k,0)||0;if(Date.now()-
 /* монетки в шапке */
 function chipUpd(plus){const c=$('coinChip');if(!c||!GS)return;c.hidden=false;c.querySelector('b').textContent=GS.bal;
  if(plus){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');const f=document.createElement('span');f.className='coinfly';f.textContent='+'+plus;c.appendChild(f);setTimeout(()=>f.remove(),900)}}
+const topicPrice=220;
+function shopPrice(id,name,cost,sold=false){
+ const available=!sold&&GS.bal>=cost;
+ const label=sold?'Все пробники открыты':name+' · '+arsiks(cost)+(available?' · Можно купить':' · Не хватает '+arsiks(cost-GS.bal));
+ return `<button type="button" class="btn ghost${id==='topic'?'':' sm'}${available?' affordable':''}" data-buy="${id}" aria-label="${esc(label)}"${sold?' disabled':''}>${sold?'Открыто':(id==='topic'?'Открыть за ':'')+arsikAmount(cost)}</button>`;
+}
 function renderGame(){const box=$('gameHub');if(!box||!GS)return;const D=gDay(),R=GAME_CFG.reward;
  const lv=gLevel(GS.xp),a=gNeed(lv-1),b=gNeed(lv),pct=Math.round((GS.xp-a)/(b-a)*100);
  const qs=D.q.map((q,i)=>{const P=QPOOL.find(x=>x[0]===q.id),goal=P[2],done=q.p>=goal;
@@ -107,29 +120,43 @@ function renderGame(){const box=$('gameHub');if(!box||!GS)return;const D=gDay(),
  const allDone=D.q.every(q=>q.c);
  const unlocked=Object.keys(GS.items).filter(k=>k.startsWith('topic_')&&GS.items[k]>0).map(k=>+k.slice(6));
  const topics=Array.from({length:19},(_,i)=>i+1).filter(n=>!unlocked.includes(n));
- const special=topics.length?'<div class="topic-buy"><b>Открыть номер навсегда</b><p>Все задачи выбранного номера в тренажёре</p><select aria-label="Выбери номер для открытия">'+topics.map(n=>'<option value="'+n+'">№'+n+' · '+esc(TOP[n])+'</option>').join('')+'</select><button class="btn red" data-buy="topic">Открыть за '+arsikAmount(220)+'</button></div>':'Все номера открыты';
- const shop=SHOP.map(([id,e,name,desc,cost])=>{if(id.startsWith('pro')&&(GS.proUntil||0)>Date.now())desc+=` Сейчас активно до ${new Date(GS.proUntil).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}.`;
-  if(id==='var'&&typeof BANK!=='undefined'&&BANK&&!BANK.variants.some(v=>!varOpen(v)))desc='Все пробники уже открыты.';const cnt=GS.items[id]||0;
-  return `<div class="gitem"><div class="gi-t"><b>${name}${cnt?' ×'+cnt:''}</b><span>${desc}</span></div><button class="btn sm ghost" type="button" data-buy="${id}">${arsikAmount(cost)}</button></div>`}).join('');
+ const pupilPro=globalThis.ARS_ROLE==='student-pro',early=globalThis.ARS_ROLE==='student';
+ const special=pupilPro?'<p><b>PRO для учеников активен</b><br>Все номера, пробники и аналоги уже открыты.</p>':topics.length?'<div class="topic-buy"><b>Открыть номер навсегда</b><p>Все задачи выбранного номера в тренажёре</p><select aria-label="Выбери номер для открытия">'+topics.map(n=>'<option value="'+n+'">№'+n+' · '+esc(TOP[n])+'</option>').join('')+'</select>'+shopPrice('topic','Открыть номер',topicPrice)+'</div>':'Все номера открыты';
+ const shop=SHOP.filter(([id])=>!pupilPro||!['hour','pro1','pro7','var','ana5'].includes(id)).map(([id,e,name,desc,cost])=>{if(id.startsWith('pro')&&(GS.proUntil||0)>Date.now())desc+=` Сейчас активно до ${new Date(GS.proUntil).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}.`;
+  const sold=id==='var'&&typeof BANK!=='undefined'&&BANK&&!BANK.variants.some(v=>!varOpen(v));
+  if(sold)desc='Все пробники уже открыты.';const cnt=GS.items[id]||0;
+  return `<div class="gitem"><div class="gi-t"><b>${name}${cnt?' ×'+cnt:''}</b><span>${desc}</span></div>${shopPrice(id,name,cost,sold)}</div>`}).join('');
  box.innerHTML=`<div class="ghead"><div class="glv"><div class="glv-n">${lv}</div><div><div class="eyebrow">Уровень ${lv}</div><b>${GLVL[Math.min(lv-1,GLVL.length-1)]}</b><div class="gbar xp"><i style="width:${pct}%"></i></div><small>${GS.xp-a} / ${b-a} опыта до ${lv+1} уровня</small></div></div>
   <div class="gbal" aria-label="${arsiks(GS.bal)}">${arsCoin()}<b>${GS.bal}</b><small>Арсики на счету</small></div></div>
  <div class="ggrid">
   <div class="pcard"><h3>Задания на сегодня</h3><p class="muted">Каждый день новые. Выполни все три — получишь бонус.</p>${qs}
    <div class="gchest${allDone?' open':''}">${D.chest?'🎁 Бонус получен':allDone?`<button class="btn red" type="button" id="gChest">Забрать бонус · ${arsikAmount(R.chest,'+')}</button>`:'Бонус за все три задания'}</div></div>
   <div class="pcard"><h3>Магазин</h3><p class="muted">Выбери, на что потратить монеты.</p>${special}<div class="gshop">${shop}</div></div>
-  <div class="pcard"><h3>Позови друзей — получи бонус</h3><p class="muted">Отправь другу ссылку. Он получит <b>${arsikAmount(R.invited,'+')}</b>, а тебе бот пришлёт <b>${arsikAmount(R.inviter,'+')}</b>, как только друг зайдёт.</p>
-   <div class="gref"><div><b>${GS.refs.length}</b><span>${GS.refs.length?plural(GS.refs.length,'друг пришёл','друга пришли','друзей пришли'):'друзей пока нет'}</span></div><button class="btn red" type="button" id="gInv">Пригласить друга</button></div>
-   ${GS.inv?'<div class="gthx"><span>🎁 Ты пришёл по приглашению друга: бонус '+arsikAmount(R.invited,'+')+' уже у тебя.</span></div>':''}</div>
+  ${canInvite()?`<div class="pcard"><h3>${early?'Пригласи друзей в Арсинус':'Позови друзей — получи бонус'}</h3>
+   <p class="muted">${early?'По одной ссылке войдёт сколько угодно друзей. У каждого будет обычный доступ.<br>':''}За первый вход<br><b>Новичку&nbsp;${arsikAmount(R.invited,'+')}</b> · <b>Тебе&nbsp;${arsikAmount(R.inviter,'+')}</b></p>
+   <div class="gref"><div><b>${GS.refs.length}</b><span>${GS.refs.length?plural(GS.refs.length,'друг пришёл','друга пришли','друзей пришли'):'друзей пока нет'}</span></div><button class="btn red" type="button" id="gInv">${early?'Ссылка для друзей':'Пригласить друга'}</button></div>
+   ${GS.inv?'<div class="gthx"><span>🎁 Ты пришёл по приглашению друга: бонус '+arsikAmount(R.invited,'+')+' уже у тебя.</span></div>':''}</div>`:''}
   ${GAME_CFG.channel?`<div class="pcard gch"><h3>Канал @${esc(GAME_CFG.channel)}</h3><p class="muted">${esc(AUTH.channelNote||'Разборы задач и новости тренажёра')}.</p>${GS.ch===2?'<b class="ok">✓ Ты подписан, '+arsikAmount(R.channel,'+')+' получено</b>':GS.ch===1?`<button class="btn red" type="button" id="gChOk">Я подписался · ${arsikAmount(R.channel,'+')}</button>`:`<button class="btn red" type="button" id="gCh">Подписаться · ${arsikAmount(R.channel,'+')}</button>`}</div>`:''}
  </div><div id="achBoxG"></div>${typeof CLOUD!=='undefined'&&CLOUD?'<p class="gsync">☁️ Прогресс и баланс сохраняются в твоём Telegram: открой бота на телефоне, планшете или компьютере, и всё будет на месте.</p>':'<p class="gsync">💡 Открывай тренажёр через Telegram-бота: тогда прогресс и баланс сохранятся на всех твоих устройствах.</p>'}${authorAd()}`;
  if(typeof renderAch==='function')renderAch();
  box.querySelectorAll('[data-q]').forEach(btn=>btn.onclick=()=>{const q=GS.day.q[+btn.dataset.q];if(q.c)return;q.c=1;const date=GS.day.d;gSave();gAdd(QPOOL.find(x=>x[0]===q.id)[3],'задание выполнено',false,{once:'quest:'+date+':'+q.id})});
  if($('gChest'))$('gChest').onclick=()=>{GS.day.chest=1;const date=GS.day.d;gSave();celebrate(160);gAdd(R.chest,'бонус за задания',false,{once:'chest:'+date})};
- $('gInv').onclick=async()=>{const l=await invLink();await shareCard({kind:'invite',kicker:'Приглашение',big:'Решаем вместе?',sub:'Задачи, пробники и дуэли по профильной математике. Бонус за старт — '+arsiks(R.invited)+'.',text:'Давай готовиться к ЕГЭ вместе в Arsinus',url:l,onShare:()=>gameEv('invite')});};
+ if($('gInv'))$('gInv').onclick=async e=>{
+  const btn=e.currentTarget;btn.disabled=true;
+  try{
+   let l;
+   if(early){
+    const j=await tgPost('invite',{});
+    if(!/^[a-f0-9]{32}$/.test(j?.friend||'')){toast('Не удалось получить ссылку. Открой тренажёр заново.');return}
+    l=gLink('f'+j.friend);
+   }else l=await invLink();
+   await shareCard({kind:'invite',kicker:'Приглашение',big:'Решаем вместе?',sub:'Задачи, пробники и дуэли по профильной математике. Бонус за старт — '+arsiks(R.invited)+'.',text:'Давай готовиться к ЕГЭ вместе в Arsinus',url:l,onShare:()=>gameEv('invite')});
+  }finally{btn.disabled=false}
+ };
  if($('gCh'))$('gCh').onclick=()=>{gOpen('https://t.me/'+GAME_CFG.channel);GS.ch=1;gSave();setTimeout(renderGame,600)};
  if($('gChOk'))$('gChOk').onclick=()=>{if(SUBGATE){SUBGATE.recheck();return}GS.ch=2;gSave();gAdd(R.channel,'подписка на канал',false,{once:'channel'})};
  box.querySelectorAll('[data-buy]').forEach(btn=>btn.onclick=()=>{const num=Number(box.querySelector('.topic-buy select')?.value);
-  const it=btn.dataset.buy==='topic'?['topic_'+num,'','Номер '+num, '',220]:SHOP.find(x=>x[0]===btn.dataset.buy);gSave();
+  const it=btn.dataset.buy==='topic'?['topic_'+num,'','Номер '+num, '',topicPrice]:SHOP.find(x=>x[0]===btn.dataset.buy);gSave();
   if(GS.bal<it[4]){arsikToast(it[4]-GS.bal,'Не хватает ','. Решай задачи и выполняй задания!');return}
   const id=it[0],data={day:dayStr()};
   if(id==='var'){const v=typeof BANK!=='undefined'&&BANK&&BANK.variants.find(v=>!varOpen(v));if(!v){toast('Все пробники уже открыты');return}data.variant=v.id}
