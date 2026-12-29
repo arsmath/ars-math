@@ -44,13 +44,6 @@
       const config=await r.json();
       if(config.version!==1 || !config.enabled) return;
       enabled=true;
-      const key='arsinus-privacy-v1-'+window.TG_UID;
-      try{
-        if(!localStorage.getItem(key)){
-          toast('Статистика для автора · подробнее и отключение — /privacy в боте');
-          localStorage.setItem(key,'1');
-        }
-      }catch{}
       flush();
     }catch{}finally{probeBusy=false}
   }

@@ -78,7 +78,7 @@ const WELCOME = {
   "description": "Arsinus — подготовка к ЕГЭ по профильной математике прямо в Telegram.\n\nЕсть 10 минут? Выбери цель в баллах, и Арсинус подберёт задания на сегодня. Если ошибёшься, он предложит похожую задачу с новыми числами.\n\nВнутри — 761 задача по всем 19 номерам, 197 карточек с формулами и 9 пробников. Можно строить сечения куба в 3D и вызывать друзей на дуэль.\n\nНачни бесплатно. За решения получай арсики и открывай новые варианты.\n\nЖми «Старт» — первая задача уже ждёт.",
   "start": "<b>Привет! Это Арсинус.</b> Давай начнём с одной задачи.\n\nРебро куба увеличили вдвое. Во сколько раз вырос объём — в 2, 4 или 8?\n\n<tg-spoiler>В 8 раз. Длина, ширина и высота удвоились, поэтому объём вырос в 2 × 2 × 2 = 8 раз.</tg-spoiler>\n<i>Нажми на спойлер, чтобы увидеть разбор.</i>\n\n<b>Что хочешь сделать сегодня?</b>\n\n🎯 <b>Подготовиться к своему баллу</b>\nНажми «Составить личный план» и выбери занятие на 10, 25 или 45 минут.\n\n🔎 <b>Разобраться в ошибке</b>\nВ режиме «Одна деталь» сравни две похожие задачи и найди, что меняет ответ.\n\n⏱ <b>Написать пробник</b>\nПройди полный вариант за 3 ч 55 мин или собери свой по темам, в которых чаще ошибаешься.",
   "duel": "<b>Тебя вызывают на дуэль!</b>\n\nУ вас с другом одни и те же 5 задач первой части ЕГЭ. Победит тот, у кого больше верных ответов. При равном счёте решает время.",
-  "privacy": "<i>Автор видит имя, @ник, ID и статистику занятий. Подробнее — /privacy. Удалить и отключить статистику — /stopstats.</i>"
+  "privacy": "<i>Автор видит активность · /privacy</i>"
 };
 
 export default {
@@ -261,12 +261,18 @@ const REPORTS = (() => {
   async function users(db, arg) {
     const [,q,page] = /^(.*?)(?:\s*#(\d{1,6}))?$/.exec(arg.slice(0,80));
     const needle = clean(q,48).replace(/^@/,'').toLowerCase(), index = Math.max(1,Number(page)||1);
-    const {results} = await db.prepare('SELECT uid,name,handle,first_ms,last_ms,open_day FROM people WHERE instr(search,?)>0 ORDER BY last_ms DESC,uid LIMIT 11 OFFSET ?')
-      .bind(needle,10*(index-1)).all();
-    const lines = results.slice(0,10).map(p => (p.name||'Ученик')+(p.handle?' @'+p.handle:'')+' · '+p.uid+
+    const [count,pageRows] = await db.batch([
+      db.prepare('SELECT count(*) total FROM people WHERE instr(search,?)>0').bind(needle),
+      db.prepare('SELECT uid,name,handle,first_ms,last_ms,open_day FROM people WHERE instr(search,?)>0 ORDER BY last_ms DESC,uid LIMIT 10 OFFSET ?')
+        .bind(needle,10*(index-1))
+    ]);
+    const total=count.results[0].total, pages=Math.max(1,Math.ceil(total/10)), results=pageRows.results;
+    const link=n=>'/users '+(needle?needle+' ':'')+'#'+n;
+    if(index>pages)return 'Найдено: '+total+'. Последняя страница → '+link(pages);
+    const lines = results.map(p => (p.name||'Ученик')+(p.handle?' @'+p.handle:'')+' · '+p.uid+
       '\nВпервые '+stamp(p.first_ms)+'\nПоследняя активность '+stamp(p.last_ms)+(p.open_day==null?' · без входа в приложение':''));
-    return ['Пользователи · МСК · стр. '+index, ...lines, !lines.length?'Никого не нашёл.':'',
-      results.length>10?'Дальше → /users '+(needle?needle+' ':'')+'#'+(index+1):'',
+    return [(needle?'Найдено':'Пользователей')+' · '+total+' · стр. '+index+' из '+pages+' · МСК', ...lines, !lines.length?'Никого не нашёл.':'',
+      index>1?'Назад → '+link(index-1):'',index<pages?'Дальше → '+link(index+1):'',
       'Поиск по имени, @нику или ID → /users Анна\n/admin'].filter(Boolean).join('\n\n');
   }
   async function report(db, todayOnly) {
@@ -312,7 +318,7 @@ const REPORTS = (() => {
     const db = env.ANALYTICS;
     const send = text => tg(env,'sendMessage',{chat_id:m.chat.id,text,protect_content:true,link_preview_options:{is_disabled:true}});
     if (cmd==='/myid') { await send('Твой Telegram ID — '+uid); return true; }
-    if (cmd==='/privacy') { await send(privacy); return true; }
+    if (cmd==='/privacy') { await send(privacy+'\n\nРасписание и учёт оплат в группе хранятся отдельно. Выйти из группы и удалить карточку ученика — /stoplessons.'); return true; }
     const personal = ['/stopstats','/allowstats'].includes(cmd);
     if (!personal && (!['/admin','/stats','/users','/today'].includes(cmd) || uid!==owner(env))) return false;
     if (!enabled(env)) { await send('Статистика не подключена.'); return true; }
