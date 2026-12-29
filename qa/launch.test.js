@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const read=f=>fs.readFileSync(f,'utf8');
-const page=read('docs/index.html');
+const page=read('.release/app.html');
 assert(!page.includes('user-scalable=no'));
 assert(page.includes('window.ARS_TG=')&&page.includes('window.arsStarted=true'));
 assert(!page.includes('/sdk.js')&&!page.includes('__cloud'));

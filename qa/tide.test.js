@@ -1,7 +1,7 @@
 // Regression: the white lab cards must never inherit the pale section foreground.
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const css=fs.readFileSync('src/tide.css','utf8'),page=fs.readFileSync('src/page.html','utf8');
-const built=fs.readFileSync('docs/index.html','utf8');
+const built=fs.readFileSync('.release/app.html','utf8');
 function luminance(hex){
  const c=hex.length===3?hex.replace(/./g,'$&$&'):hex;
  return c.match(/../g).reduce((sum,pair,i)=>{

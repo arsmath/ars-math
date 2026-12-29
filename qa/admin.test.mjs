@@ -3,8 +3,7 @@ import {DatabaseSync} from 'node:sqlite';
 import {createHmac} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
-const source = readFileSync('cloudflare/worker.js','utf8');
-const worker=(await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'))).default;
+const worker=(await import('../.release/worker.mjs')).default;
 const sql=new DatabaseSync(':memory:');
 const db={
   prepare(text, params=[]){
@@ -18,7 +17,7 @@ const db={
   }
 };
 const owner=4321956789,student=3211111111;
-const env={BOT_TOKEN:'test',WEBHOOK_SECRET:'secret',ADMIN_ID:String(owner),ANALYTICS:db,APP_URL:'https://test.invalid/'};
+const env={ACCESS_MODE:'public',BOT_TOKEN:'test',WEBHOOK_SECRET:'secret',ADMIN_ID:String(owner),ANALYTICS:db,APP_URL:'https://test.invalid/'};
 const sent=[];
 globalThis.fetch=async (url,options)=>{sent.push(JSON.parse(options.body));return Response.json({ok:true})};
 let updates=0;
@@ -200,3 +199,51 @@ for(let i=1;i<=19;i++){
  assert.equal(top.length,3);assert.ok(top.every(t=>!t.locked && (t.idx|0)<3));
 }
 console.log('PASS teacher page syntax and 57 open homework links');
+
+// Exercise the packed release, with public-mode overrides removed.
+delete env.ACCESS_MODE;
+const app=(id,auth=id?sign(id):'',path='app')=>worker.fetch(new Request('https://test.invalid/'+path,
+ {method:'POST',body:JSON.stringify({initData:auth,kind:'i'})}),env);
+const full=async id=>{
+ const r=await app(id);
+ assert.equal(r.status,200);assert.match(r.headers.get('Cache-Control'),/no-store/);
+ assert.equal((await r.text())===readFileSync('.release/app.html','utf8'),true);
+};
+assert.equal((await app()).status,403);
+assert.equal((await app(student,'untrusted')).status,401);
+assert.equal((await app(student,sign(student).replace(String(student),String(owner)))).status,401);
+await full(owner);await full(student+1);
+assert.equal((await app(student)).status,403);
+assert.equal((await send(student,[open])).status,403);
+for(const path of ['sign','duel','claim',''])assert.equal((await app(student,sign(student),path)).status,403);
+assert.match(await chat(student,'/start dabc'),/скоро откроется/);
+assert.equal(sent[0].reply_markup.inline_keyboard[0][0].url,'https://t.me/arsmath_bot?start=notify');
+assert.equal(sent.length,1);
+assert.match(await chat(student,'/start student'),new RegExp(uid));
+await chat(student,'/joinlessons');
+assert.equal((await app(student)).status,403);
+for(const cmd of ['/admit '+uid,'/openall ОТКРЫТЬ']){
+ assert.equal(await chat(student,cmd),'');
+ assert.equal(await chat(owner,cmd,'group'),'');
+ assert.equal(await chat(owner,cmd,'private',student),'');
+ assert.equal((await app(student)).status,403);
+}
+assert.match(await chat(owner,'/admit '+uid),/открыт/);
+await full(student);
+await chat(owner,'/revoke '+uid);
+assert.equal((await app(student)).status,403);
+await teach({action:'enroll',gid,uid});await full(student);
+await teach({action:'remove',uid});assert.equal((await app(student)).status,403);
+assert.match(await chat(student,'/start notify'),/один раз/);
+await chat(student,'/notify');await chat(student+3,'/notify');await chat(student+3,'/unnotify');
+assert.match(await chat(owner,'/access'),/Ждут запуска · 1/);
+assert.match(await chat(owner,'/openall'),/подтверждения/);
+assert.equal((await app()).status,403);
+env.ANALYTICS=null;assert.equal((await app(student)).status,403);env.ANALYTICS=db;
+await chat(owner,'/openall ОТКРЫТЬ');
+await full(student);await full(null);
+sent.length=0;
+await Promise.all([worker.scheduled({},env),worker.scheduled({},env)]);
+assert.equal(sent.filter(m=>m.text.startsWith('Арсинус открыт!')).length,1);
+assert.equal(sent.find(m=>m.text.startsWith('Арсинус открыт!')).chat_id,uid);
+console.log('PASS private release, owner, group, revocation, invitations, waiting list and confirmed launch');

@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync } from 'fs';
 import { createHmac } from 'crypto';
 writeFileSync(new URL('./.worker.tmp.mjs', import.meta.url), readFileSync(new URL('../cloudflare/worker.js', import.meta.url), 'utf8'));
 const W = (await import(new URL('./.worker.tmp.mjs', import.meta.url).href)).default;
-const env = { BOT_TOKEN: '123:ABC', APP_URL: 'https://app.test/', WEBHOOK_SECRET: 'sek', CHANNEL: 'arsmath' };
+const env = { ACCESS_MODE:'public', BOT_TOKEN: '123:ABC', APP_URL: 'https://app.test/', WEBHOOK_SECRET: 'sek', CHANNEL: 'arsmath' };
 const sent = []; let member = 'member';
 globalThis.fetch = async (u, o) => { const m = String(u).split('/').pop(); const b = JSON.parse(o.body || '{}'); sent.push([m, b]);
   if (m === 'getChatMember') return new Response(JSON.stringify({ ok: true, result: { status: member } }));
@@ -12,7 +12,7 @@ const initData = (id) => { const p = new URLSearchParams({ auth_date: String(Mat
   const sk = createHmac('sha256', 'WebAppData').update(env.BOT_TOKEN).digest();
   p.set('hash', createHmac('sha256', sk).update(dc).digest('hex')); return p.toString(); };
 const post = async (path, body) => { const r = await W.fetch(new Request('https://w.test/' + path, { method: 'POST', body: JSON.stringify(body) }), env); return [r.status, await r.json().catch(() => null)]; };
-const start = async (from, arg) => { sent.length = 0; const r = await W.fetch(new Request('https://w.test/tg', { method: 'POST', headers: { 'X-Telegram-Bot-Api-Secret-Token': 'sek' }, body: JSON.stringify({ message: { chat: { id: from }, from: { id: from, first_name: 'F' }, text: '/start ' + arg } }) }), env); return r.status; };
+const start = async (from, arg) => { sent.length = 0; const r = await W.fetch(new Request('https://w.test/tg', { method: 'POST', headers: { 'X-Telegram-Bot-Api-Secret-Token': 'sek' }, body: JSON.stringify({ message: { chat: { type:'private', id: from }, from: { id: from, first_name: 'F' }, text: '/start ' + arg } }) }), env); return r.status; };
 let pass = 0, fail = 0; const ok = (c, m) => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + m); };
 const b64u = s => Buffer.from(s).toString('base64url');
 const A = 1111111, B = 2222222, C = 3333333;

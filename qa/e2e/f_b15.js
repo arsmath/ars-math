@@ -1,6 +1,6 @@
 // B15: номера в плане совпадают с блоком «Цели»
 const {chromium,open,ok,done}=require('./h.js');
-const fs=require('fs');const html=fs.readFileSync(require('path').join(__dirname,'../../docs/index.html'),'utf8');
+const fs=require('fs');const html=fs.readFileSync(require('path').join(__dirname,'../../.release/app.html'),'utf8');
 const P1=[1,2,3,4,5,6,7,8,9,10,11,12];
 // из блока «Цели»: G2[g].on, для 70/80/90 плюс вся первая часть
 const g2=html.slice(html.indexOf('const G2={'));const goalSet=g=>{const m=new RegExp((g==='40'?'\\{':'\\s')+g+':\\{on:\\{([^}]*)\\}').exec(g2);const on=m[1].split(',').map(x=>+x.split(':')[0]);return g==='40'?on:[...P1,...on]};

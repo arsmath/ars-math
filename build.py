@@ -137,5 +137,17 @@ _av = AUTHOR.get('ava') or ''  # квадратная аватарка для к
 if _av and os.path.exists(os.path.join(D, _av)): shutil.copy(os.path.join(D, _av), os.path.join(DOCS, os.path.basename(_av)))
 teacher = open(os.path.join(D, 'src', 'teacher.html'), encoding='utf-8').read()
 open(os.path.join(DOCS, 'teacher.html'), 'w', encoding='utf-8').write(teacher.replace('%%TEACHER_URL%%', TG_CHECK.rstrip('/') + '/teacher'))
-open(os.path.join(DOCS, 'index.html'), 'w', encoding='utf-8').write(full(page.replace('%%BANK%%', embed).replace(MJ_CDN, 'vendor/mathjax/tex-svg.js'), head))
+import base64, gzip
+from pathlib import Path
+if not TG_CHECK or not TG_BOT: raise ValueError('Missing Telegram release settings')
+out = Path(D) / '.release'
+out.mkdir(exist_ok=True)
+app = full(page.replace('%%BANK%%', embed).replace(MJ_CDN, 'vendor/mathjax/tex-svg.js'), head)
+(out / 'app.html').write_bytes(app.encode())
+packed = base64.b64encode(gzip.compress(app.encode(), mtime=0)).decode('ascii')
+worker = (Path(D) / 'cloudflare/worker.js').read_text(encoding='utf-8')
+assert worker.count('%%PRIVATE_APP%%') == 1
+(out / 'worker.mjs').write_bytes(worker.replace('%%PRIVATE_APP%%', packed).encode())
+entrance = (Path(D) / 'src/entrance.html').read_text(encoding='utf-8')
+(Path(DOCS) / 'index.html').write_bytes(entrance.replace('%%APP_URL%%', TG_CHECK.rstrip('/') + '/app').replace('%%BOT%%', TG_BOT).encode())
 print('собрано: public/index.html, preview.html и docs/ (Telegram Mini App, бот: %s)' % (('@' + TG_BOT) if TG_BOT else 'не указан'))
