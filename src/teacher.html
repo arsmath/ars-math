@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Арсинус · Группы и занятия</title>
+<style>
+:root{color-scheme:light;--bg:#edf4f5;--paper:#fff;--line:#d6e5e6;--ink:#112f39;--sub:#48626b;--green:#00695d;--warn:#a4322b;--tint:#d3f5ea;--mint:#93f2dd}
+:root.dark{color-scheme:dark;--bg:#0b1925;--paper:#132c3b;--line:#284757;--ink:#eff9ff;--sub:#b3cbd6;--green:#95f5df;--warn:#ffaca2;--tint:#18453f}
+*{box-sizing:border-box;min-width:0}body{margin:0 auto;max-width:680px;background:var(--bg);color:var(--ink);font:16px/1.43 system-ui,sans-serif;overflow-wrap:anywhere;padding:16px 14px calc(38px + env(safe-area-inset-bottom))}
+header,.row,nav{display:flex;align-items:center;gap:8px;justify-content:space-between}header{margin:2px 2px 18px;font-weight:750}header b,header button{flex:none;white-space:nowrap}header b{font-size:22px;letter-spacing:-1px}header b span{color:var(--green)}small,p{color:var(--sub);font-size:14px}h1,h2,p{margin:0}h1{font-size:26px;letter-spacing:-.7px;line-height:1.16}h2{font-size:18px}button,input,textarea,select{font:inherit;color:inherit;padding:11px 12px;min-height:46px;border:1px solid var(--line);border-radius:14px;background:var(--paper);max-width:100%}button{cursor:pointer;font-size:15px;font-weight:650;transition:transform .16s}button:active{transform:scale(.97)}button:disabled{opacity:.55;cursor:default}
+.primary{border:0;background:var(--mint);color:#082e32}.tint{background:var(--tint);color:var(--green);border:none}.bad{color:var(--warn)}.wide,input,select,textarea{width:100%}label{display:grid;gap:5px;font-weight:600;font-size:14px}input,select,textarea{font-weight:400;font-size:16px}textarea{resize:vertical}
+nav{margin:14px 0;gap:4px;padding:4px;background:var(--paper);border-radius:17px}nav button{flex:1;white-space:nowrap;padding:8px 2px;font-size:14px;border:0}nav [aria-pressed=true]{background:var(--tint);color:var(--green)}
+.stack,main,section,form{display:grid;gap:12px}section{border-radius:21px;padding:16px;background:var(--paper);border:1px solid var(--line)}
+.hero{background:#103642;color:#f5ffff;border:0;position:relative;overflow:hidden;padding:18px}.hero p,.hero small{color:#c6e1e4}.hero svg{position:absolute;right:-5px;bottom:-6px;opacity:.85;width:114px;pointer-events:none}.hero strong{font-size:32px;letter-spacing:-1px;color:var(--mint);line-height:1.1}.hero .date{padding-right:86px}
+.row>*{flex:1}.row>.fit{flex:none}.unit{border-top:1px solid var(--line);padding-top:12px}.unit b{display:block}.row small{display:block}.pill{font-size:13px;font-weight:700;color:var(--green)}.pre{white-space:pre-wrap;background:var(--bg);border-radius:14px;padding:14px}.total{font-weight:750;font-size:25px}input[type=checkbox]{width:21px;min-height:21px;accent-color:#096b5e}.toggle{display:flex;align-items:center;gap:8px}.alert{padding:12px 14px;border-radius:14px;background:var(--tint);margin:10px 0;color:var(--green);font-weight:600}.alert:empty{display:none}.alert.bad{color:var(--warn);background:var(--paper)}
+:focus-visible{outline:3px solid #00a78c;outline-offset:2px}@media(max-width:420px){.groups{display:grid;grid-template-columns:1fr}.groups button{min-height:44px}.hero .date{padding-right:70px}}@media(max-width:370px){nav button{font-size:12px}nav button:nth-child(2){flex:1.55}section{padding:12px}.row button{padding-inline:7px}.hero svg{width:83px}.hero strong{font-size:28px}.hero .date{padding-right:50px}}@media(prefers-reduced-motion:reduce){button{transition:none}button:active{transform:none}}
+</style>
+<script src="https://telegram.org/js/telegram-web-app.js"></script></head><body>
+<header><b>arsinus<span>.</span></b><small>Уроки · МСК</small><button id="refresh" aria-label="Обновить"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle"><path d="M20 5v6h-6M20 11a8 8 0 1 0-2 7"/></svg></button></header>
+<div id="status" role="status" class="alert"></div><main id="root"><section>Открываю кабинет…</section></main>
+<script>
+'use strict';
+const app=window.Telegram?.WebApp, el=id=>document.getElementById(id),root=el('root');
+function theme(){document.documentElement.classList.toggle('dark',app?.colorScheme==='dark')}
+theme();app?.ready();app?.expand();app?.onEvent('themeChanged',theme);
+const money=n=>new Intl.NumberFormat('ru-RU',{minimumFractionDigits:Number.isInteger(n)?0:2}).format(n)+' ₽', num=id=>Number(el(id).value);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const days=['вс','пн','вт','ср','чт','пт','сб'], pad=v=>String(v).padStart(2,'0'), clock=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+const stamp=m=>new Date((m+180)*60000).toISOString(), time=m=>stamp(m).slice(11,16);
+const date=m=>days[new Date(stamp(m)).getUTCDay()]+', '+stamp(m).slice(5,10).split('-').reverse().join('.');
+const tariffs={once:['За занятие',1125],week:['За неделю',2250],month:['За месяц',9000],pack:['За абонемент',9000]};
+const group=id=>data.groups.find(g=>g.id===id), person=id=>data.pupils.find(p=>p.uid===id);
+const label=p=>esc(p.name||'Ученик')+(p.handle?' · @'+esc(p.handle):'');
+const button=(id,text,style='')=>`<button type="button" class="${style}" data-action="${esc(id)}">${text}</button>`;
+const option=(k,label,chosen)=>`<option value="${esc(k)}" ${String(k)===String(chosen)?'selected':''}>${esc(label)}</option>`;
+const selectGroup=id=>`<label>Группа<select id="pick">${data.groups.map(g=>option(g.id,g.title,id)).join('')}</select></label>`;
+let data,gid='',view='schedule',pending=false,actions={};
+function status(text,bad=false){el('status').className='alert'+(bad?' bad':'');el('status').textContent=text}
+function show(html,handlers={}){
+ actions=handlers;root.innerHTML=html;status('');scrollTo(0,0);
+}
+function back(){return button('back','← Назад')}
+async function post(body){
+ if(!app?.initData)throw Error('Для входа отправь /teacher в личном чате с ботом и нажми «Группы и занятия».');
+ const r=await fetch('%%TEACHER_URL%%',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({...body,initData:app.initData})});
+ const d=await r.json();if(!r.ok||d.error)throw Error(d.error||'Не удалось выполнить действие.');return d;
+}
+async function guard(fn){
+ if(pending)return;pending=true;root.inert=true;el('refresh').disabled=true;
+ try{await fn()}catch(err){status(err.message||'Ошибка соединения',true);scrollTo(0,0)}
+ finally{pending=false;root.inert=false;el('refresh').disabled=false}
+}
+async function load(msg=''){
+ if(!data)root.innerHTML='';
+ data=await post({action:'view'});
+ if(!data.groups.length){show('<section><h1>Группы и занятия</h1><p>Создай первую группу, чтобы добавить учеников.</p>'+button('new','Создать группу','primary')+'</section>',{new:()=>editor()});return}
+ if(!group(gid))gid=data.groups[0].id;
+ home();status(msg);
+}
+async function save(fields,msg='Сохранено'){
+ const r=await post({gid,...fields});if(r.id)gid=r.id;await load(msg);
+}
+el('refresh').onclick=()=>guard(()=>load());
+root.onclick=e=>{
+ const b=e.target.closest('button[data-action]');if(!b)return;
+ const [k,v]=b.dataset.action.split(':');
+ guard(()=>actions[k]?actions[k](v):k==='back'?home():null);
+};
+const orbit=`<svg aria-hidden="true" viewBox="0 0 120 92" fill="none" stroke="#95f2dd"><g transform="rotate(-32 60 46)">${[0,15,30,45,60,75].map((r,i)=>`<ellipse cx="60" cy="46" rx="50" ry="17" opacity="${.28+i*.115}" transform="rotate(${r} 60 46)"/>`).join('')}</g><circle cx="87" cy="23" r="5" stroke="none" fill="#ffcf74"/></svg>`;
+function home(){
+ if(!data.groups.length)return load();
+ const g=group(gid),members=data.pupils.filter(p=>p.gid===gid),requests=data.pupils.filter(p=>!p.gid);
+ const lessons=data.lessons.filter(l=>l.gid===gid),next=lessons[0],nav={schedule:'Уроки',list:'Ученики',pay:'Оплаты',log:'Журнал'};
+ let html=`<div class="row groups"><select id="group" aria-label="Группа">${data.groups.map(x=>option(x.id,x.title,gid)).join('')}</select>${button('new','+ Группа','fit')}</div>
+ <section class="hero"><small>${g.active?'За 30 минут':'Уведомления на паузе'} · Учеников в группе — ${members.length}</small>
+ <div class="date"><h1>${next?date(next.time):'Нет занятий'}</h1>${next?`<strong>${time(next.time)}–${time(next.time+next.duration)}</strong>`:''}</div>
+ <p>${next&&g.active?'Напоминание в '+time(next.time-30):'Время по Москве'}</p>${orbit}</section>
+ <nav>${Object.entries(nav).map(([k,v])=>`<button data-action="tab:${k}" aria-pressed="${view===k}">${v}${k==='list'&&requests.length?' · '+requests.length:''}</button>`).join('')}</nav>`;
+ if(view==='schedule'){
+   html+=`<section><div class="row"><h2>Расписание</h2>${button('edit','Настроить','fit tint')}</div>
+   <p>${JSON.parse(g.rules).map(([d,m,t])=>days[d]+' '+clock(m)+'–'+clock(m+t)).join(' · ')}</p>
+   <p>${g.url?'Ссылка на урок добавлена':'Ссылку на урок можно добавить в настройках.'}</p>
+   ${members.length?`<div class="row">${button('note','Объявление')}${button('task','Задать ДЗ','primary')}</div>`:button('tab:list','Добавить учеников','primary')}
+   </section><section><h2>Ближайшие 4 недели</h2>${lessons.map((s,i)=>`<div class="unit row"><div><b>${date(s.time)}${s.time!==s.original?' · перенос':''}</b><small>${time(s.time)}–${time(s.time+s.duration)}</small></div>${button('change:'+i,'Изменить','fit')}</div>`).join('')}</section>`;
+ }else if(view==='list'){
+   html+=`<section><h2>Добавить ученика</h2><p>Попроси ученика отправить /lessons боту, затем /joinlessons. Подтверди его заявку здесь. Можно заранее выбрать ученика по ID из /users. Сообщение ему не отправится.</p>
+   <label>Telegram ID<input id="invite" inputmode="numeric" placeholder="Из списка /users"></label>${button('invite','Привязать после согласия','tint')}
+   ${data.invites.filter(i=>i.gid===gid).map(p=>`<div class="row unit"><div>${label(p)}<small>Ждём согласия</small></div>${button('remove:'+p.uid,'Отменить','fit')}</div>`).join('')}</section>`;
+   if(requests.length)html+=`<section><h2>Заявки · все группы</h2>${requests.map(p=>`<div class="unit"><b>${label(p)}</b><small>ID ${p.uid}</small></div><div class="row">${button('remove:'+p.uid,'Отклонить')}${button('enroll:'+p.uid,'В эту группу','primary')}</div>`).join('')}</section>`;
+   html+=`<section><h2>В группе · ${members.length}</h2>${members.map(p=>`<div class="unit row"><div><b>${label(p)}</b><small>ID ${p.uid}</small></div>${button('student:'+p.uid,'Карточка','fit')}</div>`).join('')||'<p>Подтверждённых учеников пока нет.</p>'}</section>`;
+ }else if(view==='pay'){
+   html+=`<section><h2>Оплаты группы</h2><p>Условия индивидуальны. Отметки об оплате ведёшь вручную. Бот не списывает деньги.</p>${members.map(p=>`<div class="unit row"><div><b>${label(p)}</b><small>${p.amount?`${tariffs[p.mode][0]} · ${money(p.amount)}<br>${esc(p.period)} · ${p.paid?'Оплачено':'Ждём оплату'}`:'Тариф не выбран'}</small></div>${button('student:'+p.uid,'Открыть','fit')}</div>`).join('')||button('tab:list','Добавить учеников','tint')}</section>`;
+ }else{
+   html+=`<section><h2>Последние отправки</h2><p>Статус показывает, принял ли Telegram сообщение. Прочтение не отслеживается.</p>${data.log.filter(x=>x.gid===gid).map(x=>`<div class="unit"><b>${esc(x.name)} · ${esc(x.kind)}</b><small>${date(x.at)} ${time(x.at)} · ${{sent:'Отправлено',pending:'Отправка начата',unknown:'Доставка не подтверждена',failed:'Ошибка Telegram'}[x.status]}</small></div>`).join('')||'<p>Пока нет отправок.</p>'}</section>`;
+ }
+ show(html,{new:()=>editor(),edit:()=>editor(g),change:i=>change(lessons[i]),tab:k=>{view=k;home()},student:id=>student(person(id)),
+ invite:()=>save({action:'invite',uid:el('invite').value.trim()},'После /joinlessons ученик попадёт в эту группу.'),
+ remove, enroll:uid=>enroll(uid,gid),task:()=>compose('task'),note:()=>compose('note')});
+ el('group').onchange=e=>{gid=e.target.value;home()};
+}
+function remove(uid){
+ if(confirm('Удалить привязку и карточку ученика вместе с учётом оплат? Учебный прогресс сохранится.'))return save({action:'remove',uid});
+}
+function enroll(uid,id){
+ if(confirm('Добавить '+(person(uid)?.name||uid)+' в «'+group(id).title+'»? Напоминания будут приходить по расписанию группы.')){
+ gid=id;return save({action:'enroll',uid});
+ }
+}
+function minutes(v){return /^\d\d:\d\d$/.test(v)?Number(v.slice(0,2))*60+Number(v.slice(3)):NaN}
+function editor(g){
+ const rules=g?JSON.parse(g.rules):[[1,1020,90]];
+ show(`${back()}<section><h1>${g?'Настройки группы':'Новая группа'}</h1><label>Название<input id="title" maxlength="60" value="${esc(g?.title)}"></label><label>Ссылка на урок · необязательно<input id="url" type="url" placeholder="https://" value="${esc(g?.url)}"></label>
+ <h2>Каждую неделю · МСК</h2><div class="stack" id="rules"></div>${button('plus','+ День недели')}
+ <label class="toggle"><input id="active" type="checkbox" ${!g||g.active?'checked':''}>Напомнить за 30 минут</label>
+ <p>Изменения затронут всю серию. Разовые переносы сохранятся. Для изменения одного урока вернись к списку дат.</p>
+ ${button('save','Сохранить расписание','primary')}</section>`,{
+ plus:()=>add([2,1020,90]),drop:i=>el('r'+i).remove(),
+ save:()=>save({action:'group',gid:g?.id||'',title:el('title').value,url:el('url').value,active:el('active').checked,rules:[...el('rules').children].map(r=>{const [d,a,b]=r.querySelectorAll('select,input');return [+d.value,minutes(a.value),minutes(b.value)-minutes(a.value)]})})
+ });
+ let count=0;
+ function add([d,a,b]){
+ const i=count++;el('rules').insertAdjacentHTML('beforeend',`<div class="stack unit" id="r${i}"><div class="row"><select aria-label="День недели">${[1,2,3,4,5,6,0].map(k=>option(k,days[k],d)).join('')}</select>${button('drop:'+i,'Убрать','fit')}</div><div class="row"><label>Начало<input type="time" value="${clock(a)}"></label><label>Конец<input type="time" value="${clock(a+b)}"></label></div></div>`);
+ }
+ rules.forEach(add);
+}
+function change(s){
+ show(`${back()}<section><h1>Урок ${date(s.time)}</h1><label>Новая дата и время · МСК<input id="when" type="datetime-local" value="${stamp(s.time).slice(0,16)}"></label><label>Длительность, мин<input type="number" id="duration" value="${s.duration}"></label>
+ <p>Изменится только этот урок. Напоминание придёт за 30 минут до нового времени. Если осталось меньше 30 минут, отправь отдельное объявление.</p>${button('move','Перенести урок','primary')}${button('cancel','Отменить этот урок','bad')}</section>`,{
+ move:()=>save({action:'change',original:s.original,moved:Date.parse(el('when').value+'+03:00')/60000,duration:num('duration')},'Урок перенесён. Сообщи группе об изменении.'),
+ cancel:()=>confirm('Отменить только это занятие?')&&save({action:'change',original:s.original,moved:0,duration:s.duration},'Урок отменён. Сообщи группе об изменении.')
+ });
+}
+
+function finalAmount(base,discount,unit){
+  if(!Number.isInteger(base)||base<1||base>1000000||!Number.isInteger(discount)||discount<0)return null;
+  if(unit==='rub' && discount<=base)return base-discount;
+  if(unit==='pct' && discount<=100)return base*(100-discount)/100;
+  return null;
+}
+
+function student(p){
+ const info=data.progress.find(x=>x.uid===p.uid);
+ show(`${back()}<section><h1>${label(p)}</h1><p>ID ${p.uid} · ${esc(group(gid).title)}</p>
+ <p>${p.consent?(info?'За 30 дней · верных ответов '+info.hits+' из '+info.attempts+' · пробников '+info.papers:'За 30 дней нет данных.'):'Результаты скрыты. Ученик может открыть их через /shareprogress.'}</p>
+ <div class="row">${button('note','Сообщение')}${button('task','Задать ДЗ')}</div></section>
+ <section><h2>Условия оплаты</h2>
+ <label>Тариф<select id="mode">${Object.entries(tariffs).map(([k,[name,value]])=>option(k,name+' · '+money(value),p.mode)).join('')}</select></label>
+ <label>Цена до скидки, ₽<input type="number" id="base" inputmode="numeric" min="0" value="${p.base||tariffs[p.mode][1]}"></label>
+ <div class="row"><label>Скидка<input id="discount" type="number" inputmode="numeric" min="0" value="${p.discount}"></label>
+ <label>В чём<select id="unit">${option('rub','Рубли',p.unit)}${option('pct','Проценты',p.unit)}</select></label></div>
+ <div class="total" id="total" aria-live="polite"></div><label>За какой период<input id="period" maxlength="60" placeholder="Например, 11–17 января" value="${esc(p.period)}"></label>
+ <label>Осталось оплаченных уроков<input type="number" min="0" id="balance" value="${p.balance}" inputmode="numeric"></label>
+ <p>Остаток меняется вручную. Скидка действует до следующего изменения.</p>
+ <label class="toggle"><input id="paid" type="checkbox" ${p.paid?'checked':''}>Оплата получена</label>
+ ${button('billing','Сохранить условия','primary')}${button('bill','Посмотреть напоминание','tint')}
+ <p>Напоминание доступно после сохранения условий, если оплата ещё не отмечена.</p></section>
+ <section>${selectGroup(gid)}${button('move','Перевести в группу')}${button('delete','Удалить ученика','bad')}</section>`,{
+   note:()=>compose('note',p.uid),task:()=>compose('task',p.uid),
+   move:()=>enroll(p.uid,el('pick').value),delete:()=>remove(p.uid),
+   billing:async()=>{
+     await post({gid,uid:p.uid,action:'billing',mode:el('mode').value,base:num('base'),unit:el('unit').value,discount:num('discount'),period:el('period').value,balance:num('balance'),paid:el('paid').checked});
+     await load();if(person(p.uid))student(person(p.uid));status('Условия сохранены');
+   },
+   bill:()=>preview({type:'payment',uid:p.uid,gid})
+ });
+ const form=el('base').closest('section');
+ function total(changed){
+  const base=num('base'),discount=num('discount'),sum=finalAmount(base,discount,el('unit').value);
+  el('total').textContent=sum===null?'Проверь цену и скидку':'К оплате '+money(sum);
+  form.querySelector('[data-action=bill]').disabled=changed||!!p.paid||!p.amount||!p.period;
+ }
+ el('period').oninput=()=>{el('paid').checked=false};
+ el('mode').onchange=()=>{el('base').value=tariffs[el('mode').value][1];el('paid').checked=false;total(true)};
+ form.oninput=()=>total(true);total(false);
+}
+function compose(type,uid='',saved={}){
+ const task=type==='task';
+ show(`${back()}<section><h1>${task?'Домашнее задание':'Объявление'}</h1>
+ <label>Кому<select id="target">${option('','Вся группа · '+group(gid).title,uid)}${data.pupils.filter(p=>p.gid===gid).map(p=>option(p.uid,p.name+' · '+(p.handle||p.uid),uid)).join('')}</select></label>
+ ${task?`<div class="row"><label>Номер ЕГЭ<select id="n">${Array.from({length:19},(_,i)=>option(i+1,'№ '+(i+1),saved.n)).join('')}</select></label><label>Задача<select id="index">${[1,2,3].map(i=>option(i,i,saved.index)).join('')}</select></label></div><p>Одна из трёх открытых задач каждого номера. Ученик получит кнопку для перехода к ней.</p>`:''}
+ <label>${task?'Комментарий или срок':'Текст'}<textarea id="note" rows="5" maxlength="700">${esc(saved.note)}</textarea></label>
+ ${button('preview','Проверить отправку','primary')}</section>`,{
+ preview:()=>preview({gid,type,uid:el('target').value,n:task?num('n'):0,index:task?num('index'):0,note:el('note').value})
+ });
+}
+async function preview(body){
+ const r=await post({...body,action:'preview'});
+ const p=body.type==='payment'?person(body.uid):null;
+ show(`<section><h1>Проверка отправки</h1><small>Личные сообщения · ${r.targets.length}</small>
+ ${r.targets.map(([id,n,h])=>`<div><b>${esc(n)} ${h?'@'+esc(h):''}</b><small> · ${esc(id)}</small></div>`).join('')}
+ ${p?`<p>Цена ${money(p.base)} · скидка ${money(p.base-p.amount)} · итог ${money(p.amount)}</p>`:''}
+ <div class="pre">${esc(r.text)}\n\n/stoplessons — отключить сообщения</div>${body.type==='task'?'<p>Кнопка «Открыть задачу»</p>':''}
+ ${button('send','Отправить · '+r.targets.length,'primary')}${button('edit','Вернуться без отправки')}</section>`,{
+ edit:()=>p?student(p):compose(body.type,body.uid,body),
+ send:async()=>{
+  const b=root.querySelector('[data-action=send]');b.disabled=true;b.textContent='Отправляю…';
+  const {result}=await post({...body,action:'send',expires:r.expires,proof:r.proof});
+  view='log';await load('Telegram принял '+result.filter(x=>x==='sent').length+' из '+result.length+'. Проверь журнал перед повторной отправкой.');
+ }
+ });
+}
+guard(()=>load());
+</script></body></html>

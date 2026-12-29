@@ -4000,7 +4000,7 @@ async function loadBank(){
  document.querySelectorAll('.bankWord').forEach(e=>e.textContent=plural(total,'задача','задачи','задач'));
  document.querySelectorAll('.bankDesc').forEach(e=>e.textContent=plural(total,'задача','задачи','задач')+' в банке по прототипам ФИПИ');
  document.querySelectorAll('.varN').forEach(e=>e.textContent=BANK.variants.length);document.querySelectorAll('.typeN').forEach(e=>e.textContent=Object.values(GT).reduce((s,x)=>s+x.length,0));
- renderNumPicker();openNum(cur.n,cur.i);renderExamTab();renderProgress();renderDaily();if(!loadBank.once){loadBank.once=1;extrasInit();restoreDraft()}}
+ renderNumPicker();openNum(cur.n,cur.i);renderExamTab();renderProgress();renderDaily();if(!loadBank.once){loadBank.once=1;if(!openAssignedTask()) {extrasInit();restoreDraft()}else{renderPlan();renderSrs();checkAch(true);adsInit()}}}
 
 /* ---------- карточка задачи ---------- */
 function lockedCard(n){const d=document.createElement('article');d.className='task lockcard';
@@ -4402,6 +4402,12 @@ window.ARS_APPLY_PROGRESS=()=>{
  if(BANK){renderNumPicker();renderProgress();renderPlan();updStat()}
  if(typeof gLoad==='function'&&typeof GS!=='undefined'&&GS){gLoad();chipUpd();renderGame();gNotices()}
 };
+function openAssignedTask(){
+ const match=/^([1-9]|1\d)-([1-3])$/.exec(new URLSearchParams(location.search).get('arsTask')||'');
+ if(!match||!BY[match[1]]?.[+match[2]-1])return false;
+ setTab('num');openNum(+match[1],+match[2]-1);
+ window.ARS_PAGE?.('trainer');requestAnimationFrame(()=>$('numHead').scrollIntoView({block:'start'}));return true;
+}
 function restoreDraft(){const v=store.get('ars-draft-view',null);if(!v||!v.task||!DRAFTS.get(v.task)||!Number.isInteger(v.n)||v.n<1||v.n>12)return;
  if(location.hash.startsWith('#duel=')||location.hash==='#quiz'||new URLSearchParams(location.search).has('hw')||duelRun()||(typeof DISC!=='undefined'&&DISC.hasEntry()))return;
  const t=v.task,list=BY[v.n]||[];

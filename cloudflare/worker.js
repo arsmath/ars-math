@@ -82,6 +82,7 @@ const WELCOME = {
 };
 
 export default {
+  async scheduled(event,env){ await SCHOOL.tick(env); },
   async fetch(req, env) {
     const url = new URL(req.url);
     if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
@@ -109,6 +110,7 @@ export default {
       if (!env.WEBHOOK_SECRET || req.method !== 'POST' || req.headers.get('X-Telegram-Bot-Api-Secret-Token') !== env.WEBHOOK_SECRET) return new Response('forbidden', { status: 403 });
       const u = await req.json().catch(() => ({}));
       const m = u.message;
+      if (await SCHOOL.command(env,m)) return new Response('ok');
       if (await REPORTS.command(env,m)) return new Response('ok');
       // новичок ли это: смотрим до того, как отметить (отмечаем при любом сообщении)
       const fromId = String((m && m.from && m.from.id) || '');
@@ -151,6 +153,7 @@ export default {
     const user = await verify(String(body.initData || ''), env.BOT_TOKEN);
     if (!user || !Number.isSafeInteger(user.id) || user.id<=0) return json({ error: 'bad initData' }, 401);
     const uid = String(user.id);
+    if (url.pathname === '/teacher') return SCHOOL.api(env,user,body);
     if (url.pathname === '/metrics') return REPORTS.collect(env,user,body);
     await known(env, uid); // человек уже пользуется приложением — приглашение ему бонусов не даст
     // подпись своей ссылки: приглашение i<uid> или дуэль с зерном seed
@@ -319,6 +322,7 @@ const REPORTS = (() => {
       if (cmd==='/stopstats') {
         await db.batch([db.prepare('INSERT OR IGNORE INTO excluded(uid) VALUES(?)').bind(uid),
           db.prepare('DELETE FROM events WHERE uid=?').bind(uid),db.prepare('DELETE FROM people WHERE uid=?').bind(uid)]);
+        await SCHOOL.unshare(db,uid);
         text='Статистика удалена и отключена. Осталась только отметка об отказе. Твой прогресс в тренажёре сохранён. Вернуть участие → /allowstats';
       } else if (cmd==='/allowstats') {
         await db.prepare('DELETE FROM excluded WHERE uid=?').bind(uid).run();
@@ -327,8 +331,219 @@ const REPORTS = (() => {
       else if (cmd==='/admin') text='Arsinus · кабинет владельца\n\n/today — как проходит день\n/stats — рост, ошибки и возвраты\n/users — последние активные\n/users Анна — поиск по имени, @нику или ID\n\nВремя по Москве. Один человек считается один раз в каждом действии. Учитываются первые проверки в тренажёре, самопроверка на полный балл считается верной. Сдачи пробников считаются отдельно.';
       else text=await report(db,cmd==='/today');
     } catch { text='Статистика временно недоступна. Повтори команду позже.'; }
-    await send(text);
+    if(cmd==='/admin')await tg(env,'sendMessage',{chat_id:m.chat.id,text:text+'\n\n/teacher — группы и занятия',protect_content:true,...SCHOOL.button(env)});
+    else await send(text);
     return true;
   }
-  return {command,collect,record,enabled};
+  return {command,collect,record,enabled,init};
 })();
+
+// Classroom. Times are integer minutes since epoch, calendars use UTC+3.
+const SCHOOL = (() => {
+  const MSK=180, DAY=1440, now=()=>Math.floor(Date.now()/60000);
+  const hhmm=m=>new Date((m+MSK)*60000).toISOString().slice(11,16);
+  const date=m=>new Date((m+MSK)*60000).toISOString().slice(0,10).split('-').reverse().join('.');
+  const ready=new WeakMap();
+  const schema=[
+    'CREATE TABLE IF NOT EXISTS classes(id TEXT PRIMARY KEY, title TEXT NOT NULL, url TEXT NOT NULL, active INTEGER NOT NULL, rules TEXT NOT NULL)',
+    "CREATE TABLE IF NOT EXISTS pupils(uid TEXT PRIMARY KEY, name TEXT, handle TEXT, gid TEXT DEFAULT '', consent INTEGER DEFAULT 0, amount REAL DEFAULT 0, base INTEGER DEFAULT 0, discount INTEGER DEFAULT 0, unit TEXT DEFAULT 'rub', mode TEXT DEFAULT 'once', paid INTEGER DEFAULT 0, balance INTEGER DEFAULT 0, period TEXT DEFAULT '', joined INTEGER NOT NULL)",
+    'CREATE TABLE IF NOT EXISTS exceptions(gid TEXT, original INTEGER, moved INTEGER, duration INTEGER, PRIMARY KEY(gid,original))',
+    'CREATE TABLE IF NOT EXISTS notices(token TEXT PRIMARY KEY, uid TEXT, gid TEXT, kind TEXT, at INTEGER, status TEXT)',
+    'CREATE INDEX IF NOT EXISTS notice_time ON notices(at DESC)',
+    'CREATE TABLE IF NOT EXISTS invitations(uid TEXT PRIMARY KEY, gid TEXT)',
+  ];
+  async function init(db){
+    if(!ready.has(db))ready.set(db,db.batch(schema.map(s=>db.prepare(s))).catch(e=>{ready.delete(db);throw e}));
+    await ready.get(db);
+  }
+  const query=(db,s,...args)=>args.length?db.prepare(s).bind(...args):db.prepare(s);
+  const all=async(db,s,...args)=>(await query(db,s,...args).all()).results;
+  const one=async(...args)=>(await all(...args))[0];
+  const run=(db,s,...args)=>query(db,s,...args).run();
+  const clean=(s,n)=>String(s||'').replace(/[\p{C}\s]+/gu,' ').trim().slice(0,n);
+  const privateChat=m=>m?.chat?.type==='private' && m.from?.id && !m.from.is_bot && m.from.id===m.chat.id;
+  const studentInfo='Уроки с Арсением\n\nПо команде /joinlessons ты разрешаешь передать преподавателю имя, @ник и ID для группы и получать в личке напоминания за 30 минут, задания, объявления и сообщения об оплате. Преподаватель ведёт учёт занятий и оплат. Доступ к результатам включается отдельно.\n\n/joinlessons — подать заявку\n/lessons — расписание\n/shareprogress — показать статистику заданий и пробников за последние 30 дней\n/hideprogress — скрыть её\n/stoplessons — выйти и удалить карточку ученика';
+  async function command(env,m){
+    if(!privateChat(m)||!REPORTS.enabled(env)||typeof m.text!=='string')return false;
+    const cmd=m.text.trim().split(/\s+/)[0],uid=String(m.from.id),db=env.ANALYTICS;
+    if(!['/lessons','/joinlessons','/stoplessons','/shareprogress','/hideprogress','/teacher'].includes(cmd))return false;
+    if(cmd==='/teacher' && uid!==String(env.ADMIN_ID))return false;
+    let text=studentInfo;
+    try{
+      await init(db);
+      if(cmd==='/teacher')text='Кабинет преподавателя · МСК\nГруппы, расписание, оплаты и задания.';
+      else if(cmd==='/stoplessons'){
+        await remove(db,uid);
+        text='Напоминания выключены. Карточка ученика удалена. Тренажёр работает как обычно.';
+      }else if(cmd==='/joinlessons'){
+        const invite=await one(db,'SELECT gid FROM invitations WHERE uid=?',uid);
+        await run(db,"INSERT OR IGNORE INTO pupils(uid,name,handle,gid,joined) VALUES(?,?,?,?,?)",uid,clean(m.from.first_name,48),clean(m.from.username,32),invite?.gid||'',now());
+        await run(db,'DELETE FROM invitations WHERE uid=?',uid);
+        text='Запись подтверждена. Расписание появится после добавления в группу. Посмотреть — /lessons. Отключить — /stoplessons.';
+      }else{
+        const p=await one(db,'SELECT p.*,c.title,c.rules,c.active FROM pupils p LEFT JOIN classes c ON c.id=p.gid WHERE uid=?',uid);
+        if(p && cmd!=='/lessons'){
+          const share=cmd==='/shareprogress';
+          await run(db,'UPDATE pupils SET consent=? WHERE uid=?',Number(share),uid);
+          text=share?'Преподавателю доступна сводка за 30 дней, если включена статистика. Отключить — /hideprogress.':'Сводка скрыта.';
+        }else if(p?.title){
+          const exceptions=await all(db,'SELECT * FROM exceptions WHERE gid=?',p.gid);
+          const next=slots({...p,id:p.gid},exceptions,now(),now()+14*DAY).slice(0,4);
+          text=p.title+' · МСК\n'+(next.map(s=>date(s.time)+' · '+hhmm(s.time)+'–'+hhmm(s.time+s.duration)).join('\n')||'На ближайшие две недели занятий нет.')+
+            (p.active?'':'\nНапоминания приостановлены.')+'\n\n'+studentInfo;
+        }else if(p) text='Заявка у преподавателя.\n\n'+studentInfo;
+      }
+    }catch{text='Пока не удалось обновить данные. Повтори команду позже.'}
+    await tg(env,'sendMessage',{chat_id:m.chat.id,text,protect_content:true,...(cmd==='/teacher'?button(env):{})});
+    return true;
+  }
+  function button(env){
+    const base=new URL(env.APP_URL);
+    if(!base.pathname.endsWith('/')&&!base.pathname.endsWith('.html'))base.pathname+='/';
+    return {reply_markup:{inline_keyboard:[[{text:'Группы и занятия',web_app:{url:new URL('teacher.html',base).href}}]]}};
+  }
+  async function remove(db,uid){
+    await db.batch(['invitations','pupils','notices'].map(table=>db.prepare('DELETE FROM '+table+' WHERE uid=?').bind(uid)));
+  }
+  function slots(g,exceptions,from,to){
+    const changes=exceptions.filter(x=>x.gid===g.id),rules=JSON.parse(g.rules),out=[];
+    for(let i=Math.floor((from+MSK)/DAY);i<=Math.floor((to+MSK)/DAY);i++){
+      for(const [dow,start,duration] of rules){
+        const time=i*DAY+start-MSK;
+        if((i+4)%7===dow && time>=from && time<=to && !changes.some(x=>x.original===time))out.push({gid:g.id,original:time,time,duration});
+      }
+    }
+    for(const x of changes)if(x.moved>0 && x.moved>=from && x.moved<=to)out.push({gid:g.id,original:x.original,time:x.moved,duration:x.duration});
+    return out.sort((a,b)=>a.time-b.time);
+  }
+  // One atomic claim per recipient. An ambiguous timeout never causes an automatic duplicate.
+  async function deliver(env,uid,gid,token,kind,text,markup){
+    const db=env.ANALYTICS;
+    const claimed=await one(db,"INSERT OR IGNORE INTO notices(token,uid,gid,kind,at,status) SELECT ?,uid,gid,?,?,'pending' FROM pupils WHERE uid=? AND gid=? AND gid<>'' RETURNING token",token,kind,now(),uid,gid);
+    if(!claimed)return 'skipped';
+    let status='unknown';
+    try{
+      const r=await tg(env,'sendMessage',{chat_id:uid,text:text+'\n\n/stoplessons — отключить сообщения',protect_content:true,link_preview_options:{is_disabled:true},...markup});
+      status=r.ok?'sent':'failed';
+    }catch{}
+    await run(db,'UPDATE notices SET status=? WHERE token=?',status,token);
+    return status;
+  }
+  async function tick(env){
+    if(!REPORTS.enabled(env))return;
+    const db=env.ANALYTICS,at=now();
+    await init(db);
+    const groups=await all(db,'SELECT * FROM classes WHERE active=1');
+    const changes=await all(db,'SELECT * FROM exceptions WHERE original>=? OR moved>=?',at,at);
+    for(const g of groups){
+      for(const s of slots(g,changes,at+26,at+30)){
+        const key='lesson:'+g.id+':'+s.time+':';
+        const recipients=await all(db,'SELECT uid FROM pupils WHERE gid=? AND NOT EXISTS(SELECT 1 FROM notices WHERE token=?||pupils.uid) LIMIT 12',g.id,key);
+        const body='Занятие через '+(s.time-at)+' мин · '+g.title+'\n\n'+date(s.time)+' с '+hhmm(s.time)+' до '+hhmm(s.time+s.duration)+' МСК.\nПодготовь тетрадь и вопросы по домашней работе.';
+        const markup=g.url?{reply_markup:{inline_keyboard:[[{text:'Подключиться к уроку',url:g.url}]]}}:{};
+        for(const p of recipients)await deliver(env,p.uid,g.id,key+p.uid,'Урок',body,markup);
+      }
+    }
+    if(at%DAY===0)await run(db,'DELETE FROM notices WHERE at<?',at-90*DAY);
+  }
+  const int=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
+  function validLink(s){try{const u=new URL(s);return u.protocol==='https:'&&!!u.hostname&&!u.username&&!u.password}catch{return false}}
+  function validRules(rules){
+    return Array.isArray(rules)&&rules.length>0&&rules.length<=10&&rules.every((r,i)=>
+      Array.isArray(r)&&r.length===3&&int(r[0],0,6)&&int(r[1],0,1439)&&int(r[2],5,300)&&r[1]+r[2]<=1440&&
+      rules.every((q,j)=>i===j||q[0]!==r[0]||q[1]+q[2]<=r[1]||r[1]+r[2]<=q[1]));
+  }
+  async function overview(db){
+    const t=now();
+    const [groups,changes,pupils,log,progress,invites]=(await db.batch([
+      db.prepare('SELECT * FROM classes ORDER BY title'),
+      db.prepare('SELECT * FROM exceptions WHERE original>=? OR moved>=?').bind(t,t),
+      db.prepare('SELECT * FROM pupils ORDER BY name,uid'),
+      db.prepare('SELECT n.*,p.name FROM notices n JOIN pupils p ON p.uid=n.uid ORDER BY n.at DESC,n.rowid DESC LIMIT 50'),
+      db.prepare("SELECT e.uid,count(CASE WHEN kind='answer' THEN 1 END) attempts,sum(hit) hits,count(CASE WHEN kind='paper' THEN 1 END) papers FROM events e JOIN pupils p ON p.uid=e.uid WHERE p.consent=1 AND p.gid<>'' AND day>=? GROUP BY e.uid").bind(Math.floor((t+MSK)/DAY)-29),
+      db.prepare('SELECT i.*,p.name,p.handle FROM invitations i JOIN people p ON p.uid=i.uid')
+    ])).map(r=>r.results);
+    const lessons=groups.flatMap(g=>slots(g,changes,t,t+28*DAY)).sort((a,b)=>a.time-b.time);
+    return {groups,lessons,pupils,log,progress,invites};
+  }
+  function message(env,g,p,b){
+    if(b.type==='payment'){
+      if(!p || p.paid || !p.amount || !p.period)return null;
+      const units={once:'занятие',week:'неделю',month:'месяц',pack:'абонемент'};
+      return {kind:'Оплата',text:'Напоминание об оплате · '+g.title+'\n\nЗа '+units[p.mode]+' · '+p.period+(p.discount?'\nЦена — '+p.base.toLocaleString('ru-RU')+' ₽. Скидка — '+p.discount+(p.unit==='pct'?'%':' ₽')+'.':'')+'\nК оплате — '+p.amount.toLocaleString('ru-RU',{minimumFractionDigits:Number.isInteger(p.amount)?0:2})+' ₽.\n\nЕсли уже оплатили, спасибо! Сообщите об этом преподавателю.'};
+    }
+    const note=String(b.note||'').trim();
+    if(note.length>700)return null;
+    if(b.type==='task'&&int(b.n,1,19)&&int(b.index,1,3)){
+      const url=new URL(env.APP_URL);url.searchParams.set('arsTask',b.n+'-'+b.index);
+      return {kind:'Домашнее задание',text:'Домашнее задание · '+g.title+'\n№'+b.n+' · задача '+b.index+(note?'\n\n'+note:''),
+        markup:{reply_markup:{inline_keyboard:[[{text:'Открыть задачу',web_app:{url:url.href}}]]}}};
+    }
+    if(b.type==='note'&&note)return {kind:'Объявление',text:g.title+'\n\n'+note};
+  }
+  async function api(env,user,b){
+    if(!REPORTS.enabled(env)||String(user.id)!==String(env.ADMIN_ID)||Date.now()/1000-Number(new URLSearchParams(b.initData).get('auth_date'))>3600)
+      return json({error:'Открой кабинет заново через /teacher с аккаунта владельца.'},403);
+    const db=env.ANALYTICS,uid=String(b.uid||''),gid=String(b.gid||''),action=b.action;
+    const fail=(error='Проверь поля и обнови кабинет.')=>json({error},400);
+    try{
+      await REPORTS.init(db);await init(db);
+      if(action==='view')return json(await overview(db));
+      const g=gid?await one(db,'SELECT * FROM classes WHERE id=?',gid):null;
+      const p=uid?await one(db,'SELECT * FROM pupils WHERE uid=?',uid):null;
+      if(action==='group'){
+        const title=clean(b.title,60),url=String(b.url||'').trim(),id=g?.id||crypto.randomUUID();
+        if((gid&&!g)||!title||!validRules(b.rules)||typeof b.active!=='boolean')return fail('Проверь название и время. Уроки не должны пересекаться.');
+        if(url && (url.length>800||!/^https:\/\/[^/\s]+/i.test(url)||!validLink(url)))return fail('Нужна полная ссылка https://');
+        await run(db,'INSERT INTO classes VALUES(?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET title=excluded.title,url=excluded.url,active=excluded.active,rules=excluded.rules',id,title,url,Number(b.active),JSON.stringify(b.rules));
+        return json({ok:true,id});
+      }else if(action==='change'&&g){
+        if(!int(b.original,1,99999999)||!int(b.moved,0,99999999)||!int(b.duration,5,300))return fail();
+        const t=now(),changes=await all(db,'SELECT * FROM exceptions WHERE gid=?',gid);
+        const plan=slots(g,changes,t,t+28*DAY);
+        if(!plan.some(s=>s.original===b.original))return fail('Это занятие уже изменилось.');
+        if(b.moved && (b.moved<=t || b.moved>t+28*DAY || (b.moved+MSK)%DAY+b.duration>DAY ||
+          plan.some(s=>s.original!==b.original&&s.time<b.moved+b.duration&&s.time+s.duration>b.moved)))return fail('Выбери свободное время в следующие 28 дней.');
+        await run(db,'INSERT OR REPLACE INTO exceptions VALUES(?,?,?,?)',gid,b.original,b.moved,b.duration);
+      }else if(action==='invite'&&g&&!p){
+        if(!await one(db,'SELECT uid FROM people WHERE uid=?',uid))return fail('Нужен ID ученика из /users. Можно также попросить его отправить /lessons.');
+        await run(db,'INSERT OR REPLACE INTO invitations VALUES(?,?)',uid,gid);
+      }else if(action==='remove'&&uid){
+        await remove(db,uid);
+      }else if(action==='enroll'&&p&&g){
+        await run(db,'UPDATE pupils SET gid=? WHERE uid=?',gid,uid);
+        await run(db,'DELETE FROM invitations WHERE uid=?',uid);
+      }else if(action==='billing'&&p&&g&&p.gid===gid){
+        const amount=finalAmount(b.base,b.discount,b.unit);
+        if(amount===null||!int(b.balance,0,500)||!['once','week','month','pack'].includes(b.mode)||typeof b.paid!=='boolean')return fail('Проверь цену, скидку и остаток занятий.');
+        await run(db,'UPDATE pupils SET mode=?,base=?,discount=?,unit=?,amount=?,balance=?,paid=?,period=? WHERE uid=? AND gid=?',b.mode,b.base,b.discount,b.unit,amount,b.balance,Number(b.paid),clean(b.period,60),uid,gid);
+      }else if(['preview','send'].includes(action)&&g){
+        const msg=message(env,g,p,b);
+        if(!msg || (uid&&p?.gid!==gid))return fail('Укажи ученика, сумму и период. Оплаченные занятия напоминаний не требуют.');
+        const people=uid?[p]:await all(db,'SELECT uid,name,handle FROM pupils WHERE gid=? ORDER BY uid',gid);
+        if(!people.length||people.length>12)return fail('Выбери от 1 до 12 учеников за раз.');
+        const targets=people.map(x=>[x.uid,x.name,x.handle]);
+        const expires=action==='preview'?now()+5:b.expires;
+        const proof=hex(await hmac(env.BOT_TOKEN,'school:'+JSON.stringify([gid,targets,msg,expires])));
+        if(action==='preview')return json({text:msg.text,targets,expires,proof});
+        if(!int(expires,now(),now()+5)||proof!==b.proof)return fail('Данные изменились. Проверь сообщение ещё раз.');
+        const result=[];
+        for(const [id] of targets){
+          const status=await deliver(env,id,gid,'manual:'+proof+':'+id,msg.kind,msg.text,msg.markup||{});
+          result.push(status);
+        }
+        return json({result});
+      }else return fail();
+      return json({ok:true});
+    }catch{return json({error:'Не удалось завершить операцию. Обнови кабинет и проверь журнал.'},503)}
+  }
+  async function unshare(db,uid){await init(db);await run(db,'UPDATE pupils SET consent=0 WHERE uid=?',uid)}
+  return {api,command,tick,button,unshare};
+})();
+
+function finalAmount(base,discount,unit){
+  if(!Number.isInteger(base)||base<1||base>1000000||!Number.isInteger(discount)||discount<0)return null;
+  if(unit==='rub' && discount<=base)return base-discount;
+  if(unit==='pct' && discount<=100)return base*(100-discount)/100;
+  return null;
+}

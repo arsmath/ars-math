@@ -135,5 +135,7 @@ if os.path.isdir(os.path.join(D, 'public', 'theory')): shutil.copytree(os.path.j
 if _ph and not _ph.startswith('http') and os.path.exists(os.path.join(D, _ph)): shutil.copy(os.path.join(D, _ph), os.path.join(DOCS, os.path.basename(_ph)))
 _av = AUTHOR.get('ava') or ''  # квадратная аватарка для кружков
 if _av and os.path.exists(os.path.join(D, _av)): shutil.copy(os.path.join(D, _av), os.path.join(DOCS, os.path.basename(_av)))
+teacher = open(os.path.join(D, 'src', 'teacher.html'), encoding='utf-8').read()
+open(os.path.join(DOCS, 'teacher.html'), 'w', encoding='utf-8').write(teacher.replace('%%TEACHER_URL%%', TG_CHECK.rstrip('/') + '/teacher'))
 open(os.path.join(DOCS, 'index.html'), 'w', encoding='utf-8').write(full(page.replace('%%BANK%%', embed).replace(MJ_CDN, 'vendor/mathjax/tex-svg.js'), head))
 print('собрано: public/index.html, preview.html и docs/ (Telegram Mini App, бот: %s)' % (('@' + TG_BOT) if TG_BOT else 'не указан'))

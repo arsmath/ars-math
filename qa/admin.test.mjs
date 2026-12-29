@@ -106,3 +106,88 @@ assert.deepEqual(sentEvents.map(x=>x.kind),['open','answer','formulas']);
 assert.deepEqual(Object.keys(sentEvents[1]),['id','kind','n','ok']);
 const plain={};vm.runInNewContext(client,{window:plain,TGW:null});assert.equal(plain.arsReport,undefined);
 console.log('PASS telemetry payload, dedup and outside Telegram');
+
+// Private classroom routes. All outgoing Telegram calls are mocked at the top of this file.
+env.ADMIN_ID=String(owner);env.ANALYTICS=db;
+now=Date.parse('2027-01-11T13:29:00Z'); // Monday 16:29 MSK
+const teach=async(body,id=owner,auth=sign(id))=>{
+ const r=await worker.fetch(new Request('https://test.invalid/teacher',{method:'POST',body:JSON.stringify({...body,initData:auth})}),env);
+ return {status:r.status,...await r.json()};
+};
+const view=async()=>teach({action:'view'});
+assert.equal((await teach({action:'view'},student)).status,403);
+assert.equal((await teach({action:'view'},owner,'invalid')).status,401);
+assert.equal(await chat(student,'/teacher'),'');
+await chat(owner,'/admin');assert.equal(sent[0].reply_markup.inline_keyboard[0][0].web_app.url,'https://test.invalid/teacher.html');
+assert.match(await chat(owner,'/teacher'),/Кабинет/);
+assert.match(await chat(student,'/lessons'),/joinlessons/);
+const firstGroup=await teach({action:'group',title:'Тестовая группа',active:true,rules:[[1,1020,90],[5,1020,90]]});
+assert.ok(firstGroup.id);
+const initial=await view(),gid=firstGroup.id,uid=String(student);
+assert.equal(initial.groups[0].title,'Тестовая группа');
+assert.equal(initial.lessons[0].time,now/60000+31);
+assert.equal(initial.lessons[1].time,initial.lessons[0].time+4*1440);
+assert.equal(initial.lessons[0].duration,90);
+assert.equal((await teach({action:'invite',gid,uid})).ok,true);
+assert.equal((await view()).pupils.length,0);
+await chat(student,'/joinlessons');await chat(student+1,'/joinlessons');
+assert.match(await chat(student,'/lessons'),/17:00–18:30/);
+sent.length=0;await worker.scheduled({},env);assert.equal(sent.length,0);
+now+=60000;await Promise.all([worker.scheduled({},env),worker.scheduled({},env)]);
+assert.equal(sent.length,1);assert.equal(sent[0].chat_id,uid);
+assert.match(sent[0].text,/30 мин/);assert.match(sent[0].text,/17:00 до 18:30/);
+assert.equal((await view()).log[0].status,'sent');
+const friday=initial.lessons[1].time;
+assert.ok((await teach({action:'change',gid,original:friday,moved:friday+60,duration:90})).ok);
+now=(friday-30)*60000;await worker.scheduled({},env);assert.equal(sent.length,1);
+now+=3600000;await worker.scheduled({},env);assert.equal(sent.length,2);
+assert.match(sent[1].text,/18:00 до 19:30/);
+const monday=initial.lessons[2].time;
+assert.ok((await teach({action:'change',gid,original:monday,moved:0,duration:90})).ok);
+now=(monday-30)*60000;await worker.scheduled({},env);assert.equal(sent.length,2);
+console.log('PASS Moscow schedule, consent, owner access, duplicate scheduler, reschedule and cancellation');
+const charge={action:'billing',uid,gid,amount:1,balance:5,paid:false,period:'январь'};
+for(const [mode,base,discount,unit,expected] of [['month',9000,0,'rub',9000],['week',2250,250,'rub',2000],['once',1125,10,'pct',1012.5]]){
+ const bill={...charge,mode,base,discount,unit};
+ assert.ok((await teach(bill)).ok);
+ const studentRow=(await view()).pupils.find(p=>p.uid===uid);
+ assert.equal(studentRow.amount,expected);
+ assert.equal((await teach({...bill,discount:base+1})).status,400);
+}
+sent.length=0;
+const pay={action:'preview',type:'payment',uid,gid};
+const preview=await teach(pay);assert.equal(sent.length,0);
+assert.match(preview.text,/10%/);assert.match(preview.text,/1.012,5/);
+const confirmPay={...pay,action:'send',expires:preview.expires,proof:preview.proof};
+assert.equal((await teach({...confirmPay,proof:'bad'})).status,400);
+assert.deepEqual((await teach(confirmPay)).result,['sent']);
+assert.deepEqual((await teach(confirmPay)).result,['skipped']);
+assert.equal(sent.length,1);assert.equal(sent[0].chat_id,uid);
+await teach({...charge,mode:'month',base:9000,discount:0,unit:'pct',paid:true});
+assert.equal((await teach(confirmPay)).status,400);
+assert.equal((await teach(pay)).status,400);
+assert.equal((await teach({...pay,uid:''})).status,400);
+const task={action:'preview',type:'task',gid,n:19,index:3,note:'Задание к пятнице'};
+const assign=await teach(task);assert.equal(assign.targets.length,1);
+const sendTask={...task,action:'send',proof:assign.proof,expires:assign.expires};
+await teach({action:'enroll',gid,uid:String(student+1)});
+assert.equal((await teach(sendTask)).status,400);
+const changed=await teach(task);
+assert.deepEqual((await teach({...sendTask,proof:changed.proof})).result,['sent','sent']);
+assert.match(sent.at(-1).reply_markup.inline_keyboard[0][0].web_app.url,/arsTask=19-3/);
+assert.equal((await view()).progress.length,0);
+await chat(student,'/shareprogress');await send(student,[{...answer,id:'school-1234567'}]);
+assert.equal((await view()).progress[0].attempts,1);
+await chat(student,'/hideprogress');assert.equal((await view()).progress.length,0);
+await chat(student,'/stoplessons');assert.equal((await view()).pupils.some(p=>p.uid===uid),false);
+const oldSign=sign(owner);now+=3601000;assert.equal((await teach({action:'view'},owner,oldSign)).status,403);
+console.log('PASS three tariffs, rubles and percent, paid guard, confirmation, recipients, homework and revoke');
+const ui=readFileSync('docs/teacher.html','utf8');
+assert.ok(!ui.includes('%%TEACHER_URL%%')&&ui.includes('workers.dev/teacher'));
+new vm.Script(ui.split('<script>').pop().split('</script>')[0]);
+const bank=JSON.parse(readFileSync('bank/bank.json','utf8'));
+for(let i=1;i<=19;i++){
+ const top=bank.tasks.filter(t=>t.n===i).slice(0,3);
+ assert.equal(top.length,3);assert.ok(top.every(t=>!t.locked && (t.idx|0)<3));
+}
+console.log('PASS teacher page syntax and 57 open homework links');
