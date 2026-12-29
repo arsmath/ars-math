@@ -4,7 +4,7 @@
   "title": "Все формулы в одном файле",
   "file": "spravka-vse.pdf",
   "pages": 7,
-  "kb": 1718,
+  "kb": 1690,
   "kind": "spravka"
  },
  {
@@ -12,7 +12,7 @@
   "title": "Планиметрия",
   "file": "spravka-01.pdf",
   "pages": 3,
-  "kb": 1560,
+  "kb": 1521,
   "kind": "spravka"
  },
  {
@@ -20,7 +20,7 @@
   "title": "Векторы",
   "file": "spravka-02.pdf",
   "pages": 1,
-  "kb": 295,
+  "kb": 267,
   "kind": "spravka"
  },
  {
@@ -28,7 +28,7 @@
   "title": "Стереометрия",
   "file": "spravka-03.pdf",
   "pages": 4,
-  "kb": 1599,
+  "kb": 1562,
   "kind": "spravka"
  },
  {
@@ -36,7 +36,7 @@
   "title": "Теория вероятностей",
   "file": "spravka-04-05.pdf",
   "pages": 1,
-  "kb": 366,
+  "kb": 338,
   "kind": "spravka"
  },
  {
@@ -44,7 +44,7 @@
   "title": "Теория вероятностей",
   "file": "spravka-04-05.pdf",
   "pages": 1,
-  "kb": 366,
+  "kb": 338,
   "kind": "spravka"
  },
  {
@@ -52,7 +52,7 @@
   "title": "Уравнения",
   "file": "spravka-06.pdf",
   "pages": 1,
-  "kb": 304,
+  "kb": 275,
   "kind": "spravka"
  },
  {
@@ -60,7 +60,7 @@
   "title": "Вычисления",
   "file": "spravka-07.pdf",
   "pages": 2,
-  "kb": 657,
+  "kb": 629,
   "kind": "spravka"
  },
  {
@@ -68,7 +68,7 @@
   "title": "Производная",
   "file": "spravka-08.pdf",
   "pages": 1,
-  "kb": 495,
+  "kb": 467,
   "kind": "spravka"
  },
  {
@@ -76,7 +76,7 @@
   "title": "Прикладные задачи",
   "file": "spravka-09.pdf",
   "pages": 1,
-  "kb": 369,
+  "kb": 341,
   "kind": "spravka"
  },
  {
@@ -84,7 +84,7 @@
   "title": "Текстовые задачи",
   "file": "spravka-10.pdf",
   "pages": 1,
-  "kb": 348,
+  "kb": 319,
   "kind": "spravka"
  },
  {
@@ -92,7 +92,7 @@
   "title": "Графики функций",
   "file": "spravka-11.pdf",
   "pages": 4,
-  "kb": 1912,
+  "kb": 1884,
   "kind": "spravka"
  },
  {
@@ -100,7 +100,7 @@
   "title": "Исследование функции",
   "file": "spravka-12.pdf",
   "pages": 1,
-  "kb": 301,
+  "kb": 273,
   "kind": "spravka"
  },
  {
@@ -108,7 +108,7 @@
   "title": "Уравнения",
   "file": "spravka-13.pdf",
   "pages": 2,
-  "kb": 649,
+  "kb": 621,
   "kind": "spravka"
  },
  {
@@ -116,7 +116,7 @@
   "title": "Стереометрия",
   "file": "spravka-14.pdf",
   "pages": 1,
-  "kb": 842,
+  "kb": 814,
   "kind": "spravka"
  },
  {
@@ -124,7 +124,7 @@
   "title": "Неравенства",
   "file": "spravka-15.pdf",
   "pages": 1,
-  "kb": 370,
+  "kb": 341,
   "kind": "spravka"
  },
  {
@@ -132,7 +132,7 @@
   "title": "Экономическая задача",
   "file": "spravka-16.pdf",
   "pages": 1,
-  "kb": 315,
+  "kb": 287,
   "kind": "spravka"
  },
  {
@@ -140,7 +140,7 @@
   "title": "Планиметрия",
   "file": "spravka-17.pdf",
   "pages": 5,
-  "kb": 2505,
+  "kb": 2466,
   "kind": "spravka"
  },
  {
@@ -148,7 +148,7 @@
   "title": "Теория чисел",
   "file": "spravka-19.pdf",
   "pages": 5,
-  "kb": 490,
+  "kb": 461,
   "kind": "spravka"
  }
 ]

@@ -3,7 +3,7 @@
 # фон в клетку, фирменные цвета (тёмно-синий текст, жёлтые разделы, лавандовые подписи),
 # заголовки шрифтом Manrope, логотип Arsinus и подвал со ссылкой на автора.
 # Результат: public/theory/spravka-NN.pdf и public/theory/spravka.json (его читает build.py).
-import json, os, re
+import json, os, re, hashlib, math
 import numpy as np
 import pymupdf as fitz
 
@@ -14,16 +14,14 @@ F_SB = os.path.join(D, 'fonts', 'Manrope-SemiBold.ttf')
 F_HAND = os.path.join(D, 'fonts', 'Caveat-Bold.ttf')
 LOGO = open(os.path.join(D, 'arsinus-logo.png'), 'rb').read()
 
-INK = (0.106, 0.102, 0.227)       # #1b1a3a
-MUTED = (0.357, 0.353, 0.471)
-PEN = (0.357, 0.239, 0.961)       # фиолетовые пометки
-YEL = (1, 0.875, 0.239)           # #ffdf3d
-PAPER = (0.984, 0.98, 1)
-GRID = (0.918, 0.906, 0.984)
-# что на что меняем в векторной части (цвета из исходника Word)
-RECOLOR = [('0.204 0.196 0.204', '0.106 0.102 0.227'),   # тёмно-серый текст и линии → тёмно-синий
-           ('0.922 0.969 1', '1 0.875 0.239'),             # голубые полосы разделов → жёлтые
-           ('0.996 1 0.906', '0.937 0.929 0.992')]         # бледно-жёлтые подписи → лавандовые
+INK = (.067,.184,.251)
+MUTED = (.25,.36,.41)
+PEN = (0,.43,.39)
+YEL = (.68,.94,.87)
+PAPER = (1,1,1)
+RECOLOR = [('0.204 0.196 0.204', '0.067 0.184 0.251'),   # тёмно-серый текст и линии → тёмно-синий
+           ('0.922 0.969 1', '0.64 0.93 0.86'),             # голубые полосы разделов → жёлтые
+           ('0.996 1 0.906', '0.89 0.96 0.95')]         # бледно-жёлтые подписи → лавандовые
 
 TOPICS = {1: 'Планиметрия', 2: 'Векторы', 3: 'Стереометрия', 4: 'Теория вероятностей', 6: 'Уравнения', 7: 'Вычисления',
           8: 'Производная', 9: 'Прикладные задачи', 10: 'Текстовые задачи', 11: 'Графики функций', 12: 'Исследование функции',
@@ -36,9 +34,36 @@ def recolor_stream(s):
         pat = r'\s+'.join('0?' + re.escape(v.lstrip('0')) if v.startswith('0.') else re.escape(v) for v in a.split())
         s = re.sub(r'(?<![\d.])' + pat + r'\s+(rg|RG)\b', b + r' \1', s)
     # чёрные рамки таблиц
-    s = re.sub(r'(?<![\d.])0 g\b', '0.106 0.102 0.227 rg', s)
-    s = re.sub(r'(?<![\d.])0 G\b', '0.106 0.102 0.227 RG', s)
+    s = re.sub(r'(?<![\d.])0 g\b', '0.067 0.184 0.251 rg', s)
+    s = re.sub(r'(?<![\d.])0 G\b', '0.067 0.184 0.251 RG', s)
     return s
+
+
+def correct_triangle(pix, out):
+    key = hashlib.sha256(pix.samples).hexdigest()
+    angle = key == '72f1bd7b30e7432a35b5442aac16bb13521b9a5bd2024faee40460fcd470174f'
+    if not angle and key != 'bd5a0b91abf25aedfbe07d1b31e8ae51f75d706cfa0d1df1319917ec1093dbfd':
+        return
+    with fitz.open() as tile:
+        pg = tile.new_page(width=320, height=190 if angle else 249)
+        pg.insert_font(fontname='msb',fontfile=F_SB)
+        def label(x,y,t):
+            pg.insert_text((x,y),t,fontname='msb',fontsize=23,color=PEN)
+        x,y,w = (44,173,254) if angle else (46,201,245)
+        top = y-w/math.sqrt(3) if angle else 23
+        pg.draw_polyline([(x,top),(x,y),(x+w,y),(x,top)],width=3,color=INK)
+        pg.draw_polyline([(x,y-16),(x+16,y-16),(x+16,y)],width=2,color=PEN)
+        if angle:
+            pg.draw_line((x,y),(x,top),color=PEN,width=4)
+            pg.draw_polyline([(x+w-44*math.cos(i*math.pi/180),y-44*math.sin(i*math.pi/180)) for i in range(31)],color=PEN,width=3)
+            label(16,111,'a')
+            label(180,88,'2a')
+            label(174,158,'30°')
+        else:
+            label(15,35,'A')
+            label(287,232,'B')
+            label(20,232,'C')
+        out[63:63+int(pg.rect.height),1:321] = np.frombuffer(pg.get_pixmap().samples,dtype=np.uint8).reshape(-1,320,3)
 
 
 def recolor_image(pix):
@@ -48,11 +73,12 @@ def recolor_image(pix):
     r, g, b = a[..., 0], a[..., 1], a[..., 2]
     grey = (np.abs(r - g) < 10) & (np.abs(g - b) < 10)
     t = np.clip((255 - (r + g + b) / 3) / 203.0, 0, 1)[..., None]       # 0 — белый, 1 — тёмный
-    ink = np.array([27, 26, 58]); white = np.array([255, 255, 255])
+    ink = np.array([17, 47, 64]); white = np.array([255, 255, 255])
     out[grey] = (white * (1 - t) + ink * t)[grey]
     yel = (np.abs(r - 254) < 6) & (np.abs(g - 255) < 6) & (np.abs(b - 231) < 10)
-    out[yel] = [239, 237, 253]
+    out[yel] = [227, 245, 242]
     out = np.clip(out, 0, 255).astype(np.uint8)
+    correct_triangle(pix, out)
     return fitz.Pixmap(fitz.csRGB, pix.width, pix.height, out.tobytes(), False)
 
 
@@ -115,14 +141,7 @@ def build(name):
         sh = pg.new_shape()
         sh.draw_rect(pg.rect); sh.finish(fill=PAPER, color=None)
         step = 17.0
-        x = step
-        while x < W:
-            sh.draw_line((x, 0), (x, H)); x += step
-        y = step
-        while y < H:
-            sh.draw_line((0, y), (W, y)); y += step
-        sh.finish(color=GRID, width=0.5)
-        sh.commit()
+        pg.draw_rect((0,0,W,5),fill=PEN,color=None)
         pg.show_pdf_page(fitz.Rect(X0, Y0, X0 + W * s, Y0 + H * s), src, pno)
         pg.insert_font(fontname='mxb', fontfile=F_XB)
         pg.insert_font(fontname='msb', fontfile=F_SB)
@@ -154,13 +173,7 @@ def build(name):
             sh.finish(fill=YEL, color=None); sh.commit()
             pg.insert_text((x0, base), t1, fontname='mxb', fontsize=sz, color=INK)
             pg.insert_text((x0 + w1, base), label, fontname='mxb', fontsize=sz, color=INK)
-            note = 'распечатай и держи под рукой'
-            fh = fitz.Font(fontfile=F_HAND)
-            nx = x0 + w1 + w2 + 12
-            if nx + fh.text_length(note, fontsize=13) < W - X0 - 108:
-                pg.insert_text((nx, base - 1), note, fontname='hand', fontsize=13, color=PEN)
-            lh = 22
-            pg.insert_image(fitz.Rect(W - X0 - 12 - lh * 1040 / 272, base - 17, W - X0 - 12, base - 17 + lh), stream=LOGO)
+            pg.insert_text((W-100,base),'arsinus.',fontname='mxb',fontsize=17,color=PEN)
         # подвал
         fy = H - 13
         left = 'Arsinus · справочные материалы ' + label
