@@ -1,19 +1,19 @@
 // B4 + B6: клиент + настоящий код воркера (подписи, /claim, /duel)
 const {chromium}=require(process.env.PLAYWRIGHT||'playwright');
 const fs=require('fs'),path=require('path'),{createHmac}=require('crypto');const DOCS=require('path').join(__dirname,'../../docs');
-const env={BOT_TOKEN:'123:ABC',APP_URL:'https://app.test/',WEBHOOK_SECRET:'sek',CHANNEL:'arsmath'};
+const env={ACCESS_MODE:'public',BOT_TOKEN:'123:ABC',APP_URL:'https://app.test/',WEBHOOK_SECRET:'sek',CHANNEL:'arsmath'};
 const initData=id=>{const p=new URLSearchParams({auth_date:String(Math.floor(Date.now()/1000)),user:JSON.stringify({id,first_name:'U'+id})});
  const dc=[...p.entries()].sort().map(([k,v])=>k+'='+v).join('\n');const sk=createHmac('sha256','WebAppData').update(env.BOT_TOKEN).digest();
  p.set('hash',createHmac('sha256',sk).update(dc).digest('hex'));return p.toString()};
 let fails=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++};
 const tgSent=[];
-(async()=>{fs.writeFileSync(__dirname+'/.worker.tmp.mjs',fs.readFileSync(require('path').join(__dirname,'../../cloudflare/worker.js'),'utf8'));
- const W=(await import(__dirname+'/.worker.tmp.mjs?'+Date.now())).default;
+(async()=>{
+ const W=(await import('../../.release/worker.mjs')).default;
  const realFetch=globalThis.fetch;
  globalThis.fetch=async(x,o)=>{const m=String(x).split('/').pop(),b=JSON.parse(o.body||'{}');tgSent.push([m,b]);
    return new Response(JSON.stringify(m==='getChatMember'?{ok:true,result:{status:'member'}}:{ok:true,result:{}}))};
  const wcall=async(r,u)=>{  const res=await W.fetch(new Request('https://w.test'+u.pathname,{method:r.request().method(),body:r.request().method()==='POST'?r.request().postData():undefined}),env);
-  return r.fulfill({status:res.status,contentType:'application/json',body:await res.text()})};
+  return r.fulfill({status:res.status,headers:Object.fromEntries(res.headers),body:await res.text()})};
  const fake=(uid,sp)=>`window.__calls=[];const C=n=>(...a)=>{__calls.push([n,...a.map(x=>typeof x==='function'?'fn':x)])};
 window.Telegram={WebApp:{platform:'ios',colorScheme:'light',initData:${JSON.stringify(initData(uid))},initDataUnsafe:{user:{id:${uid},first_name:'U'},start_param:${JSON.stringify(sp)}},version:'8.0',
 isVersionAtLeast:v=>true,ready:C('r'),expand:C('e'),disableVerticalSwipes:C('d'),setHeaderColor:C('s'),setBackgroundColor:C('s'),setBottomBarColor:C('s'),
@@ -42,7 +42,7 @@ BackButton:{show:C('b'),hide:C('b'),onClick:C('b')},CloudStorage:null}};`;
  ok(ip&&ip[1]==='i'+A+'z'+s.t,'ссылка-приглашение содержит подпись: '+(ip&&ip[1]));
 
  // 2. Пришедший: +50 только по подписанной ссылке. Как в жизни: ссылка t.me/бот?start=… — сначала /start у бота, потом приложение
- await W.fetch(new Request('https://w.test/tg',{method:'POST',headers:{'X-Telegram-Bot-Api-Secret-Token':'sek'},body:JSON.stringify({message:{chat:{id:B},from:{id:B,first_name:'B'},text:'/start i'+A+'z'+s.t}})}),env);
+ await W.fetch(new Request('https://w.test/tg',{method:'POST',headers:{'X-Telegram-Bot-Api-Secret-Token':'sek'},body:JSON.stringify({message:{chat:{type:'private',id:B},from:{id:B,first_name:'B'},text:'/start i'+A+'z'+s.t}})}),env);
  let pb=await page(B,'i'+A+'z'+s.t);const g0=await pb.evaluate(()=>JSON.parse(localStorage.getItem('ars-game')||'{}'));
  ok(g0.inv===String(A),'подписанное приглашение: бонус пришедшему засчитан (inv='+g0.inv+')');
  let pc=await page(C,'i'+A+'z0123456789');const gc=await pc.evaluate(()=>JSON.parse(localStorage.getItem('ars-game')||'{}'));

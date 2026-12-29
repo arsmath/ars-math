@@ -89,3 +89,4 @@ member = 'left'; [s, j] = await post('', { initData: initData(A) }); ok(j.member
 let r = await W.fetch(new Request('https://w.test/tg', { method: 'POST', body: '{}' }), env); ok(r.status === 403, '/tg без секрета → 403');
 r = await W.fetch(new Request('https://w.test/setup?key=bad'), env); ok(r.status === 403, '/setup с неверным ключом → 403');
 console.log(`ИТОГО ${pass} PASS, ${fail} FAIL`);
+if(fail)process.exitCode=1;

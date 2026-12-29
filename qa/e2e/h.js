@@ -10,6 +10,12 @@ async function open(b,o={}){const ctx=await b.newContext({viewport:o.vp||{width:
  const p=await ctx.newPage();const errs=[];p.errs=errs;p.on('pageerror',e=>errs.push(e.message));p.on('dialog',d=>d.dismiss());
  await p.route('**/*',async r=>{const u=new URL(r.request().url());
   if(u.hostname==='telegram.org')return o.noTG?r.abort():r.fulfill({contentType:'text/javascript',body:fakeTG(o)});
+  if(u.hostname==='arsinus.arsenykudin.workers.dev'&&u.pathname==='/app'){
+   const headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'Content-Type','Access-Control-Allow-Methods':'POST, OPTIONS'};
+   if(r.request().method()==='OPTIONS')return r.fulfill({status:204,headers});
+   if(o.guest)return r.fulfill({status:403,headers,body:'{"closed":true}'});
+   return r.fulfill({headers,contentType:'text/html; charset=utf-8',body:fs.readFileSync(path.join(DOCS,'../.release/app.html'))});
+  }
   if(o.worker&&u.hostname==='arsinus.arsenykudin.workers.dev')return o.worker(r,u);
   if(u.hostname==='pages.test'){let f=path.join(DOCS,u.pathname.slice(10)||'index.html');if(f.endsWith('/'))f+='index.html';
    if(fs.existsSync(f))return r.fulfill({body:fs.readFileSync(f),contentType:f.endsWith('.html')?'text/html':f.endsWith('.pdf')?'application/pdf':'application/octet-stream'});return r.fulfill({status:404,body:''})}
