@@ -14,14 +14,27 @@ const page = (n, title, body, kind) => `<!doctype html><html lang="ru"><head><me
 <script>
 // шапка и подвал на каждой странице
 document.querySelectorAll('.page').forEach((p,i,all)=>{
- p.insertAdjacentHTML('afterbegin','<div class="top"><strong class="word">arsinus<span>.</span></strong><span>ЕГЭ · профиль · задание ${n}</span></div>');
- p.insertAdjacentHTML('beforeend','<div class="foot"><span><b>${title}</b> · ${kind === 'full' ? 'полная теория' : 'конспект'} к заданию ${n}</span><span><a href="https://t.me/arsmath_bot">@arsmath_bot</a>　 /　'+(i+1)+' / '+all.length+'</span></div>')});
+ p.id='page-'+(i+1);
+ p.insertAdjacentHTML('afterbegin','<header class="top"><a href="https://t.me/arsmath_bot" class="word"><img src="../../assets/brand-mark.svg" width="44" height="44">arsinus<span>.</span></a><svg viewBox="0 0 220 50" fill="none" aria-hidden="true"><path d="M0 25H220M110 2V48" stroke="#3b6373" stroke-dasharray="3 4"/><path d="M0 25Q27 -17 55 25T110 25T165 25T220 25" stroke="#78e5ce" stroke-width="2.2"/><circle cx="137.5" cy="4" r="4" fill="#ffce71"/></svg><div class="edition">${kind==='full'?'Полная теория':'Конспект'}<b>Задание ${n}</b></div></header>');
+ p.insertAdjacentHTML('beforeend','<footer class="foot"><a href="#page-1">${title}</a><span class="meter"><i style="width:'+((i+1)*100/all.length)+'%"></i></span><span>'+(i?'<a href="#page-'+i+'">Назад</a>　':'')+(i+1)+' / '+all.length+(i+1<all.length?'　<a href="#page-'+(i+2)+'">Далее</a>':'　<a href="https://t.me/arsmath_bot">В бот</a>')+'</span></footer>');
+});
 </script></body></html>`;
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync(TMP, { recursive: true });
   const files = fs.readdirSync(path.join(D, 'src')).filter(f => /^\d+(-full)?\.html$/.test(f)).sort();
   const browser = await chromium.launch({executablePath:process.env.PDF_BROWSER});
+  // Export the shared SVG mark for the PDF compositor (MuPDF lacks SVG gradients).
+  const art=await browser.newPage();
+  const svg=fs.readFileSync(path.join(D,'..','assets','brand-mark.svg')).toString('base64');
+  const png=await art.evaluate(async data=>{
+    const img=new Image();img.src='data:image/svg+xml;base64,'+data;await img.decode();
+    const c=document.createElement('canvas');c.width=c.height=256;
+    const g=c.getContext('2d');g.beginPath();g.roundRect(0,0,256,256,58);g.clip();g.drawImage(img,0,0,256,256);
+    return c.toDataURL('image/png').split(',')[1];
+  },svg);
+  fs.writeFileSync(path.join(D,'mark.png'),Buffer.from(png,'base64'));
+  await art.close();
   const index = [];
   for (const f of files) {
     const src = fs.readFileSync(path.join(D, 'src', f), 'utf8');
@@ -47,21 +60,34 @@ document.querySelectorAll('.page').forEach((p,i,all)=>{
     const over = await p.evaluate(() => [...document.querySelectorAll('.page')].map((s, i) => s.scrollHeight > s.clientHeight + 1 ? i + 1 : 0).filter(Boolean));
     if (over.length) console.warn('  внимание: ' + f + ' — не помещается страница ' + over.join(', ') + ' (лишних px: ' + (await p.evaluate(() => [...document.querySelectorAll('.page')].map(s => s.scrollHeight - s.clientHeight).filter(x => x > 1).join(','))) + ')');
     await p.evaluate(()=>{
+      if([...document.querySelectorAll('.word img')].some(el=>!el.naturalWidth))throw Error('Missing mark');
       if(document.querySelector('mjx-merror,[data-mjx-error]'))throw Error('MathJax error');
       for(const page of document.querySelectorAll('.page')){
         const foot=page.querySelector('.foot').getBoundingClientRect();
-        const blocks=[...page.children].filter(e=>!e.matches('.foot,style,script'));
+        const blocks=[...page.children].filter(e=>!e.matches('.foot,.top,style,script'));
         const bottom=Math.max(...blocks.map(e=>e.getBoundingClientRect().bottom));
         if(bottom>foot.top-10){
 
           const wrap=document.createElement('div');
-          page.prepend(wrap);wrap.append(...blocks);
+          page.querySelector('.top').after(wrap);wrap.append(...blocks);
           const y=wrap.getBoundingClientRect().top;
           wrap.style.transformOrigin='top center';
           wrap.style.transform='scale('+((foot.top-y-12)/(bottom-y))+')';
         }
       }
     });
+    const issues=await p.evaluate(()=>[...document.querySelectorAll('.page')].flatMap((page,i)=>{
+      const foot=page.querySelector('.foot').getBoundingClientRect();
+      const bounds=page.getBoundingClientRect();
+      const errors=[];
+      for(const node of page.querySelectorAll('h1,h2,h3,h4,p,li,.card,.r,svg:not(.top svg),.ans,table')){
+        const r=node.getBoundingClientRect();
+        if(r.bottom>foot.top+1 || r.right>bounds.right-4 || r.left<bounds.left+4)
+          errors.push([i+1,node.tagName,node.textContent.trim().slice(0,30)]);
+      }
+      return errors;
+    }));
+    if(issues.length)console.warn(f,JSON.stringify(issues.slice(0,6)));
     const pages = await p.evaluate(() => document.querySelectorAll('.page').length);
     await p.pdf({ path: path.join(OUT, file), format: 'A4', printBackground: true, preferCSSPageSize: true });
     await p.close();

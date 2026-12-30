@@ -43,21 +43,49 @@ table.cheat tr:last-child td{border-bottom:0}
 table.cheat td:nth-child(2){font-weight:800;width:34mm;text-align:center}
 table.cheat td:nth-child(3){font-size:9pt;text-align:right}
 
-:root{--ink:#112f40;--pen:#006e63;--muted:#415d68;--paper:#f6faf9;--yel:#b9f1e2;--ok:#bcf5dc;--bad:#ffe2d6}
-.page{background-image:none;border-top:2mm solid #006e63}
-.top{border-bottom:1px solid #bfdad7;padding-bottom:2mm;margin-bottom:6mm}
-.word{font:800 21pt/1 Manrope;letter-spacing:-.06em;text-transform:none;color:var(--ink)}
-.word span,.foot a{color:var(--pen);text-decoration:none}
-.page :is(.r,.card,.tasks li:after,.ans){box-shadow:none;border:1.4px solid #b1ccc9;border-radius:12px}
-.page .card.yel{background:#d9f6ec;border-color:#94d6c6}
-.page .r h4,.page h3{color:var(--pen)}
+
+/* Arsinus · print system */
+:root{--ink:#102e41;--pen:#00665f;--muted:#415d68;--paper:#f5f8fa;--yel:#b6f3df;--ok:#baf3df;--bad:#ffe2dc}
+.page{background:var(--paper);padding:0 13mm 18mm}
+.page .top{height:21mm;margin:0 -13mm 7mm;padding:0 13mm;background:linear-gradient(112deg,#0b2031,#102f42 53%,#104148);border:0;color:#fff}
+.top .word{display:flex;align-items:center;font:800 21pt/1 Manrope;letter-spacing:-.06em;text-transform:none;text-decoration:none;color:white}
+.word img{margin-right:3mm;border-radius:3mm}
+.word span{color:#86ecd7}.top svg{width:53mm}
+.edition{font-size:8pt;text-align:right;color:#9be9dd;letter-spacing:.11em}
+.edition b{display:block;color:white;text-transform:none;font-size:13pt;letter-spacing:-.02em}
+.page h1{font-size:28pt;line-height:1.04;letter-spacing:-.04em}
+.page h2{font-size:20pt;letter-spacing:-.035em;margin-bottom:4mm}
 .page mark{background:transparent;color:var(--pen);padding:0}
-.page .foot{border-color:#bfdad7}
-.page svg [stroke="#5b3df5"]{stroke:var(--pen)}
+.page .lead{max-width:none;position:relative;font-size:11pt;line-height:1.38;color:var(--ink);font-weight:600;background:#fff2d6;padding:3.2mm 5mm 3.2mm 29mm;border-radius:3mm;margin-top:4mm}
+.page .lead::before{content:'Главное';position:absolute;left:4mm;top:3.2mm;font-weight:800;color:#704300}
+.page .card,.page .r,.page .ans,.page .tasks li:after{box-shadow:none;border:1.3px solid #c5d6df;border-radius:13px}
+.page .card.yel{background:#d7f6ed;border-color:#94d6c6}
+.page .r h4,.page h3{color:var(--pen);letter-spacing:-.01em}
+.page .r h4{font-size:10pt;text-transform:none;border-bottom:1px solid #dfece9;padding-bottom:1mm}
+.page .f{color:#113f5e}
+.page p b,.page li b{font-weight:800}
+.page .steps li>b:first-child{font-family:Manrope;font-size:12pt;font-weight:800;color:#00665f}
+.page .ans{background:#113348;color:#aff7e5;border:0;padding:1.2mm 3mm}
+.page .tasks li:after{border:1.4px solid #81a5af}
+.page .foot{bottom:7mm;left:13mm;right:13mm;color:#425564;border-color:#bfd2d9;font-size:8.5pt;align-items:center}
+.foot a{color:var(--pen);text-decoration:none;font-weight:800}
+.meter{height:1.3mm;width:30mm;border-radius:8px;background:#d7e3e7}
+.meter i{display:block;height:100%;border-radius:8px;background:#008678}
+.page svg [stroke="#5b3df5"]{stroke:#00796e}
 .page svg [stroke="#1b1a3a"]{stroke:var(--ink)}
+.page svg [fill="#5b3df5"]{fill:var(--pen)}
+.page svg [fill="#b9acff"],.page svg [fill="#cfc6ff"]{fill:#8ee4ce}
+.page svg [fill="#8d7bff"]{fill:#189888}
 .page svg text{paint-order:stroke;stroke:white;stroke-width:1px;stroke-linejoin:round}
 .page table.dice th{background:#e6f4f2}
-
 .page .practice-links{display:flex!important;justify-content:space-between;padding:4mm 6mm}
 .practice-links a{font-weight:800;color:#005d54;text-decoration:none}
-.page .tasks li:after{box-shadow:none;border:1.5px solid #6c9896}
+.page .route-table{padding:1mm 5mm}
+.route-table p{display:grid;grid-template-columns:57mm 1fr;gap:4mm;align-items:center;padding:2.6mm 0;font-size:10pt}
+.route-table p+p{border-top:1px solid #cde0e0}
+.route-table p b{color:var(--pen)}
+
+.route-table p span{min-width:0}
+.page .g2>.card{padding:4mm;font-size:10pt;line-height:1.42}
+.g2>.card .steps{margin-top:2mm;gap:1.5mm}
+.g2>.card .steps li{grid-template-columns:7mm minmax(0,1fr)}

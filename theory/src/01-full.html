@@ -16,13 +16,13 @@ svg.pic text{font-family:Manrope;font-weight:700;font-size:10px;fill:#1b1a3a}
 
 <section class="page">
  <h1>Планиметрия:<br><mark>полная теория</mark></h1>
- <p class="lead">Здесь вся теория к заданию 1 из моих тетрадей: каждое правило с картинкой. Короткий конспект — шпаргалка перед экзаменом, а эта версия, чтобы разобраться с нуля.</p>
+ <p class="lead">Сначала отметь равные углы и отрезки. Для площади ищи высоту, а для окружности — дугу, на которую опирается угол.</p>
 
  <h2 class="sec">Углы и <mark>параллельные прямые</mark></h2>
  <div class="g3">
   <div class="r"><h4>Накрест лежащие</h4>
    <svg class="pic" viewBox="0 0 100 50"><path d="M5 12H95M5 40H95M20 46L80 6" stroke="#1b1a3a" stroke-width="1.6" fill="none"/><path d="M62 12A9 9 0 0 0 63.51 16.99" stroke="#5b3df5" stroke-width="2" fill="none"/><path d="M38 40A9 9 0 0 0 36.49 35.01" stroke="#5b3df5" stroke-width="2" fill="none"/></svg>
-   <p>Если прямые параллельны, накрест лежащие углы <b>равны</b>. И наоборот: равны углы, значит прямые параллельны.</p></div>
+   <p>Если прямые параллельны, накрест лежащие углы <b>равны</b>. Обратно, равенство накрест лежащих углов доказывает параллельность.</p></div>
   <div class="r"><h4>Соответственные</h4>
    <svg class="pic" viewBox="0 0 100 50"><path d="M5 12H95M5 40H95M20 46L80 6" stroke="#1b1a3a" stroke-width="1.6" fill="none"/><path d="M78 12A7 7 0 0 0 76.82 8.12" stroke="#5b3df5" stroke-width="2" fill="none"/><path d="M36 40A7 7 0 0 0 34.82 36.12" stroke="#5b3df5" stroke-width="2" fill="none"/></svg>
    <p>При параллельных прямых соответственные углы <b>равны</b>.</p></div>
@@ -30,13 +30,13 @@ svg.pic text{font-family:Manrope;font-weight:700;font-size:10px;fill:#1b1a3a}
    <svg class="pic" viewBox="0 0 100 50"><path d="M5 12H95M5 40H95M20 46L80 6" stroke="#1b1a3a" stroke-width="1.6" fill="none"/><path d="M78 12A7 7 0 0 1 65.18 15.88" stroke="#5b3df5" stroke-width="2" fill="none"/><path d="M36 40A7 7 0 0 0 34.82 36.12" stroke="#5b3df5" stroke-width="2" fill="none"/></svg>
    <p>При параллельных прямых односторонние углы в сумме дают <b>\(180^\circ\)</b>.</p></div>
   <div class="r"><h4>Смежные и вертикальные</h4>
-   <svg class="pic" viewBox="0 0 100 50"><path d="M5 28H95M25 5L75 51" stroke="#1b1a3a" stroke-width="1.6" fill="none"/></svg>
+   <svg class="pic" viewBox="0 0 100 50"><path d="M5 25H95M28 3L72 47" stroke="#1b1a3a" stroke-width="1.6" fill="none"/><path d="M37 25A13 13 0 0 1 40.808 15.808M63 25A13 13 0 0 1 59.192 34.192" stroke="#00796e" stroke-width="1.8" fill="none"/><path d="M43.636 18.636A9 9 0 0 1 59 25" stroke="#c77d22" fill="none" stroke-width="1.8"/><text x="21" y="21">α</text><text x="68" y="36">α</text><text x="54" y="13">β</text></svg>
    <p>Смежные: \(\alpha+\beta=180^\circ\). Вертикальные углы равны.</p></div>
   <div class="r"><h4>Сумма углов</h4>
    <p class="f">треугольник: \(180^\circ\)<br>четырёхугольник: \(360^\circ\)<br>\(n\)-угольник: \(180^\circ(n-2)\)</p>
    <p style="margin-top:1mm">У пятиугольника \(540^\circ\), у шестиугольника \(720^\circ\).</p></div>
   <div class="r"><h4>Внешний угол</h4>
-   <svg class="pic" viewBox="0 0 100 50"><path d="M8 42H95M8 42L45 8L72 42" stroke="#1b1a3a" stroke-width="1.6" fill="none"/><path d="M80 42a8 8 0 0 0 -4 -6" stroke="#5b3df5" stroke-width="2" fill="none"/></svg>
+   <svg class="pic" viewBox="0 0 100 50"><path d="M8 42H95M8 42L45 8L72 42" stroke="#1b1a3a" stroke-width="1.6" fill="none"/><path d="M82 42A10 10 0 0 0 65.781 34.169" stroke="#5b3df5" stroke-width="2" fill="none"/></svg>
    <p>Внешний угол = \(180^\circ-\)внутренний = сумма двух других углов треугольника.</p></div>
  </div>
 
@@ -54,7 +54,7 @@ svg.pic text{font-family:Manrope;font-weight:700;font-size:10px;fill:#1b1a3a}
  <h2>Треугольник: <mark>площадь и теоремы</mark></h2>
  <div class="g2" style="margin-top:4mm">
   <div class="r"><h4>Через высоту</h4>
-   <svg class="pic" viewBox="0 0 120 50"><path d="M10 45H110L40 5Z" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M40 5V45" stroke="#5b3df5" stroke-width="1.6" stroke-dasharray="3 2"/><text x="60" y="44" dy="-2">a</text><text x="43" y="28">h</text></svg>
+   <svg class="pic" viewBox="0 0 120 50"><path d="M10 45H110L40 5Z" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M40 5V45" stroke="#5b3df5" stroke-width="1.6" stroke-dasharray="3 2"/><text x="59" y="38">a</text><text x="43" y="28">h</text></svg>
    <p class="f">\(S=\frac12 a\cdot h_a\)</p></div>
   <div class="r"><h4>Через синус угла</h4>
    <svg class="pic" viewBox="0 0 120 50"><path d="M10 45H110L50 5Z" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M48 13a8 8 0 0 0 7 -2" stroke="#5b3df5" stroke-width="2" fill="none"/><text x="22" y="25">a</text><text x="84" y="25">c</text><text x="48" y="22">α</text></svg>
@@ -102,7 +102,7 @@ svg.pic text{font-family:Manrope;font-weight:700;font-size:10px;fill:#1b1a3a}
    <svg class="pic" viewBox="0 0 100 50"><path d="M15 45H84.282L15 5Z" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M15 5V45" stroke="#5b3df5" stroke-width="2.5"/><path d="M15 39H21V45 M69.282 45A15 15 0 0 1 71.292 37.5" stroke="#007569" fill="none"/><text x="43" y="41" style="font-size:8px">30°</text></svg>
    <p>Равен <b>половине гипотенузы</b>.</p></div>
   <div class="r"><h4>Медиана к гипотенузе</h4>
-   <svg class="pic" viewBox="0 0 100 50"><path d="M15 45H84.282L15 5Z" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M15 45L52 25" stroke="#5b3df5" stroke-width="2"/></svg>
+   <svg class="pic" viewBox="0 0 100 50"><path d="M15 45H84.282L15 5Z" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M15 45L49.641 25" stroke="#5b3df5" stroke-width="2"/></svg>
    <p>Равна <b>половине гипотенузы</b>: \(CM=AM=BM\).</p></div>
   <div class="r"><h4>Окружности</h4>
    <p>Описанная: центр — середина гипотенузы, \(R=\frac c2\).</p>
@@ -142,11 +142,11 @@ svg.pic text{font-family:Manrope;font-weight:700;font-size:10px;fill:#1b1a3a}
 
  <div class="g2" style="margin-top:3.5mm">
   <div class="r"><h4>Параллелограмм</h4>
-   <svg class="pic" viewBox="0 0 120 46"><path d="M10 42H85L110 6H35Z" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M35 6V42" stroke="#5b3df5" stroke-width="1.6" stroke-dasharray="3 2"/><text x="38" y="28">h</text><text x="60" y="44" dy="-2">a</text></svg>
+   <svg class="pic" viewBox="0 0 120 46"><path d="M10 42H85L110 6H35Z" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M35 6V42" stroke="#5b3df5" stroke-width="1.6" stroke-dasharray="3 2"/><text x="38" y="28">h</text><text x="59" y="38">a</text></svg>
    <p class="f">\(S=a\cdot h_a=a\cdot b\cdot\sin\alpha\)</p>
    <p style="margin-top:1mm">Противоположные стороны и углы равны. Сумма углов, прилежащих к одной стороне, \(180^\circ\). Диагонали делятся точкой пересечения пополам. Биссектриса угла отсекает равнобедренный треугольник.</p></div>
   <div class="r"><h4>Трапеция</h4>
-   <svg class="pic" viewBox="0 0 120 46"><path d="M8 42H112L85 6H35Z" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M21 24H99" stroke="#5b3df5" stroke-width="2"/><path d="M35 6V42" stroke="#1b1a3a" stroke-width="1.2" stroke-dasharray="3 2"/></svg>
+   <svg class="pic" viewBox="0 0 120 46"><path d="M8 42H112L85 6H35Z" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M21.5 24H98.5" stroke="#5b3df5" stroke-width="2"/><path d="M35 6V42" stroke="#1b1a3a" stroke-width="1.2" stroke-dasharray="3 2"/></svg>
    <p class="f">\(S=\dfrac{a+b}{2}\cdot h\), средняя линия \(m=\dfrac{a+b}2\)</p>
    <p style="margin-top:1mm">Углы при боковой стороне в сумме \(180^\circ\). В <b>равнобедренной</b> углы при основании равны, а высота из вершины отсекает от большего основания отрезок \(\frac{a-b}2\).</p></div>
  </div>
@@ -161,37 +161,37 @@ svg.pic text{font-family:Manrope;font-weight:700;font-size:10px;fill:#1b1a3a}
  <h2><mark>Окружность</mark></h2>
  <div class="g3" style="margin-top:4mm">
   <div class="r"><h4>Центральный угол</h4>
-   <svg class="pic" viewBox="0 0 100 50"><circle cx="50" cy="25" r="22" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M30 34L50 25L70 34" stroke="#5b3df5" stroke-width="1.8" fill="none"/></svg>
+   <svg class="pic" viewBox="0 0 100 50"><circle cx="50" cy="25" r="22" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M30.3226 34.8387L50 25L69.6774 34.8387" stroke="#5b3df5" stroke-width="1.8" fill="none"/></svg>
    <p>Равен дуге, на которую опирается.</p></div>
   <div class="r"><h4>Вписанный угол</h4>
-   <svg class="pic" viewBox="0 0 100 50"><circle cx="50" cy="25" r="22" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M30 34L50 3L70 34" stroke="#5b3df5" stroke-width="1.8" fill="none"/></svg>
+   <svg class="pic" viewBox="0 0 100 50"><circle cx="50" cy="25" r="22" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M30.3226 34.8387L50 3L69.6774 34.8387" stroke="#5b3df5" stroke-width="1.8" fill="none"/></svg>
    <p>Равен <b>половине</b> дуги. Вписанный вдвое меньше центрального на ту же дугу.</p></div>
   <div class="r"><h4>Опирается на диаметр</h4>
-   <svg class="pic" viewBox="0 0 100 50"><circle cx="50" cy="25" r="22" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M28 25L64 8L72 25Z" stroke="#5b3df5" stroke-width="1.8" fill="none"/></svg>
+   <svg class="pic" viewBox="0 0 100 50"><circle cx="50" cy="25" r="22" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M28 25L63.2 7.4L72 25Z" stroke="#5b3df5" stroke-width="1.8" fill="none"/></svg>
    <p>Вписанный угол на диаметр — <b>прямой</b>. Вписанные углы на одну дугу равны.</p></div>
   <div class="r"><h4>Касательная</h4>
    <svg class="pic" viewBox="0 0 100 50"><circle cx="45" cy="22" r="17" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M5 39H95M45 22V39" stroke="#5b3df5" stroke-width="1.6"/></svg>
    <p>Перпендикулярна радиусу в точке касания.</p></div>
   <div class="r"><h4>Отрезки касательных</h4>
-   <svg class="pic" viewBox="0 0 100 50"><circle cx="35" cy="25" r="17" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M41 9L92 25L41 41M35 25H92" stroke="#5b3df5" stroke-width="1.5" fill="none"/></svg>
+   <svg class="pic" viewBox="0 0 100 50"><circle cx="35" cy="25" r="17" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M40.0702 8.7737L92 25L40.0702 41.2263M35 25H92" stroke="#5b3df5" stroke-width="1.5" fill="none"/></svg>
    <p>Из одной точки <b>равны</b> и образуют равные углы с прямой через центр.</p></div>
   <div class="r"><h4>Касательная и хорда</h4>
-   <svg class="pic" viewBox="0 0 100 50"><circle cx="50" cy="22" r="19" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M5 41H95M50 41L66 12" stroke="#5b3df5" stroke-width="1.6"/></svg>
-   <p>Угол между ними равен <b>половине дуги</b> внутри угла.</p></div>
+   <svg class="pic" viewBox="0 0 100 50"><circle cx="50" cy="22" r="19" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M5 41H95M50 41L66.4545 12.5" stroke="#5b3df5" stroke-width="1.6"/></svg>
+   <p>Угол равен <b>половине градусной меры</b> дуги внутри него.</p></div>
  </div>
 
  <div class="g2" style="margin-top:3.5mm">
   <div class="r"><h4>Вписанный четырёхугольник</h4>
-   <svg class="pic" viewBox="0 0 120 46"><circle cx="60" cy="23" r="20" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M42 14L72 5L78 30L50 41Z" fill="none" stroke="#5b3df5" stroke-width="1.6"/></svg>
+   <svg class="pic" viewBox="0 0 120 46"><circle cx="60" cy="23" r="20" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M44 11L72 7L76 35L48 39Z" fill="none" stroke="#5b3df5" stroke-width="1.6"/></svg>
    <p>Суммы <b>противоположных углов</b> равны \(180^\circ\): \(\angle A+\angle C=\angle B+\angle D=180^\circ\).</p></div>
   <div class="r"><h4>Описанный четырёхугольник</h4>
-   <svg class="pic" viewBox="0 0 120 46"><circle cx="60" cy="24" r="15" fill="none" stroke="#5b3df5" stroke-width="1.6"/><path d="M35 9H85L82 39H38Z" fill="none" stroke="#1b1a3a" stroke-width="1.6"/></svg>
+   <svg class="pic" viewBox="0 0 120 46"><circle cx="60" cy="24" r="15" fill="none" stroke="#5b3df5" stroke-width="1.6"/><path d="M40 9H80L71.25 39H48.75Z" fill="none" stroke="#1b1a3a" stroke-width="1.6"/></svg>
    <p>Суммы <b>противоположных сторон</b> равны: \(a+c=b+d\).</p></div>
   <div class="r"><h4>Длина и площадь</h4>
    <p class="f">\(C=2\pi R\), \(S=\pi R^2\)</p>
    <p style="margin-top:1mm">Дуга в \(\alpha^\circ\): \(l=\frac{\alpha}{360}\cdot2\pi R\). Сектор: \(S=\frac{\alpha}{360}\cdot\pi R^2\).</p></div>
   <div class="r"><h4>Правильный шестиугольник</h4>
-   <svg class="pic" viewBox="0 0 120 46" style="height:18mm"><path d="M45 4H75L90 23L75 42H45L30 23Z" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M60 23L90 23" stroke="#5b3df5" stroke-width="1.6"/></svg>
+   <svg class="pic" viewBox="0 0 120 46" style="height:18mm"><path d="M49 3.947H71L82 23L71 42.053H49L38 23Z" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M60 23L82 23" stroke="#5b3df5" stroke-width="1.6"/></svg>
    <p>Описанная: \(R=a\). Вписанная: \(r=\frac{\sqrt3\,a}{2}\). Угол \(120^\circ\).</p></div>
  </div>
 </section>
