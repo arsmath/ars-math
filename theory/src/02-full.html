@@ -32,7 +32,7 @@ svg.pic text{font-family:Manrope;font-weight:700;font-size:10px;fill:#1b1a3a}
  <h2 class="sec">Координаты <mark>вектора</mark></h2>
  <div class="g2">
   <div class="r"><h4>Устно, по клеткам</h4>
-   <svg class="pic" viewBox="0 0 120 50"><path d="M20 5V45M40 5V45M60 5V45M80 5V45M10 15H90M10 25H90M10 35H90" stroke="#ddd"/><path d="M40 35L60 15" stroke="#5b3df5" stroke-width="2.2"/><path d="M60 15l-9 2 5 5z" fill="#5b3df5"/><path d="M40 37H60M62 35V15" stroke="#1b1a3a" stroke-dasharray="2 2"/><text x="94" y="20">(2; 2)</text></svg>
+   <svg class="pic" viewBox="0 0 120 50"><path d="M20 5V45M30 5V45M40 5V45M50 5V45M60 5V45M70 5V45M80 5V45M10 15H90M10 25H90M10 35H90" stroke="#ddd"/><path d="M40 35L60 15" stroke="#5b3df5" stroke-width="2.2"/><path d="M60 15l-9 2 5 5z" fill="#5b3df5"/><path d="M40 37H60M62 35V15" stroke="#1b1a3a" stroke-dasharray="2 2"/><text x="94" y="20">(2; 2)</text></svg>
    <p>Считаем, на сколько клеток сдвинулись <b>вправо</b> (это \(x\)) и <b>вверх</b> (это \(y\)). Влево и вниз — с минусом.</p></div>
   <div class="r"><h4>По формуле</h4>
    <p>Если \(A(x_1;y_1)\), \(B(x_2;y_2)\), то</p>
@@ -43,7 +43,7 @@ svg.pic text{font-family:Manrope;font-weight:700;font-size:10px;fill:#1b1a3a}
  <h2 class="sec">Длина <mark>вектора</mark></h2>
  <div class="g2">
   <div class="r"><h4>По рисунку</h4>
-   <svg class="pic" viewBox="0 0 120 50"><path d="M40 44L60 6" stroke="#5b3df5" stroke-width="2.2"/><path d="M60 6l-8 4 5 4z" fill="#5b3df5"/><path d="M40 44H60V6" stroke="#1b1a3a" fill="none" stroke-dasharray="3 2"/><text x="47" y="50">1</text><text x="64" y="28">2</text></svg>
+   <svg class="pic" viewBox="0 -4 120 60" style="height:27mm"><path d="M40 44L60 4" stroke="#5b3df5" stroke-width="2.2"/><path d="M60 4l-8 4 5 4z" fill="#5b3df5"/><path d="M40 44H60V4" stroke="#1b1a3a" fill="none" stroke-dasharray="3 2"/><text x="47" y="50">1</text><text x="64" y="28">2</text><path d="M55 44v-5h5" stroke="#08796e" stroke-width="1" fill="none"/></svg>
    <p>Вектор — гипотенуза, сдвиги по клеткам — катеты. \(|\vec a|=\sqrt{1^2+2^2}=\sqrt5\).</p></div>
   <div class="r"><h4>По формуле</h4>
    <p class="f">\(\vec a(x;y)\;\Rightarrow\;|\vec a|=\sqrt{x^2+y^2}\)</p>
@@ -58,7 +58,7 @@ svg.pic text{font-family:Manrope;font-weight:700;font-size:10px;fill:#1b1a3a}
    <svg class="pic" viewBox="0 0 120 50"><path d="M15 44L45 10" stroke="#1b1a3a" stroke-width="2"/><path d="M45 10L100 30" stroke="#1b1a3a" stroke-width="2"/><path d="M15 44L100 30" stroke="#5b3df5" stroke-width="2.4"/><path d="M100 30l-9 -3 1 7z" fill="#5b3df5"/><text x="20" y="22">a</text><text x="74" y="15">b</text><text x="52" y="48">a+b</text></svg>
    <p>Конец \(\vec a\) совмещаем с началом \(\vec b\). Сумма идёт из начала первого в конец второго.</p></div>
   <div class="r"><h4>Сложение: правило параллелограмма</h4>
-   <svg class="pic" viewBox="0 0 120 50"><path d="M15 44L40 8M15 44L85 40M40 8L110 4M85 40L110 4" stroke="#1b1a3a" stroke-width="1.6" fill="none" stroke-dasharray="0"/><path d="M15 44L110 4" stroke="#5b3df5" stroke-width="2.4"/></svg>
+   <svg class="pic" viewBox="0 -5 120 64" style="height:27mm"><path d="M15 44L40 8M15 44L85 40M40 8L110 4M85 40L110 4" stroke="#1b1a3a" stroke-width="1.6" fill="none" stroke-dasharray="0"/><path d="M15 44L110 4" stroke="#5b3df5" stroke-width="2.4"/><path d="M33 12L40 8L39 16M78 37L85 40L78 44M100 4L110 4L103 11" stroke="#08796e" stroke-width="1" fill="none"/><text x="19" y="23" text-anchor="middle" style="font-size:7.3px">a</text><text x="52" y="52" text-anchor="middle" style="font-size:7.3px">b</text><text x="72" y="17" text-anchor="middle" style="font-size:7.3px">a+b</text></svg>
    <p>Откладываем оба вектора из одной точки. Сумма — диагональ параллелограмма из этой точки.</p></div>
   <div class="r"><h4>Сложение по формуле</h4>
    <p class="f">\(\vec a+\vec b=(x_1+x_2;\;y_1+y_2)\)</p>

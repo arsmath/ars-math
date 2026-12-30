@@ -22,6 +22,10 @@ for name, pages in entries.items():
             assert abs(page.rect.width-595)<2 and abs(page.rect.height-842)<2, ref
             pix = page.get_pixmap(matrix=pdf.Matrix(.5,.5), colorspace=pdf.csGRAY)
             assert sum(v<150 for v in pix.samples)>500, ref
+            if name.startswith('spravka-'):
+                header_text = page.get_text(clip=pdf.Rect(0,44,595,82))
+                assert 'Пример' in header_text and 'Главное' in header_text, ref
+                assert len(header_text.splitlines()) >= 4 and '\ufffd' not in header_text, ref
             links = page.get_links()
             assert any(l.get('uri')=='https://t.me/arsmath_bot' for l in links), ref
             targets = {l.get('page') for l in links if l['kind'] in (pdf.LINK_GOTO,pdf.LINK_NAMED)}

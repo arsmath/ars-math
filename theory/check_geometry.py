@@ -61,3 +61,24 @@ for name in ['01-full','03-full']:
     for start,end in edges([(x,y),(b,y),(c,d),(e,f),(g,f),(h,i)]):
         check(math.dist(start,end),b-x)
 print('OK: median, 30 degrees, tangency, cyclic vertices and regular hexagons')
+
+for name in ['01-full','01','17','17-full']:
+    endpoints=[]
+    for title,expected in [('Центральный угол',120),('Вписанный угол',60),('Опирается на диаметр',90)]:
+        svg=drawing(title,name)
+        center,r=circle(svg)
+        x,y,u,v,a,b=numbers(svg)
+        for point in [(x,y),(a,b)]:
+            check(math.dist(point,center),r)
+        check(math.dist((u,v),center),0 if expected==120 else r)
+        cosine=((x-u)*(a-u)+(y-v)*(b-v))/(math.dist((x,y),(u,v))*math.dist((a,b),(u,v)))
+        check(math.degrees(math.acos(cosine)),expected)
+        labels={el.text for el in svg.findall('text')}
+        assert {'A','B','O' if expected==120 else 'C'}<=labels
+        assert any(p.get('fill')=='#ffdb87' for p in svg.findall('path'))
+        if expected!=90:
+            endpoints.append((x,y,a,b))
+            assert str(expected)+'°' in labels
+            assert any(p.get('stroke')=='#db7600' for p in svg.findall('path'))
+    assert endpoints[0]==endpoints[1]
+print('OK: 120, 60 and 90 degrees, common arc, labels and markers in 4 PDFs')

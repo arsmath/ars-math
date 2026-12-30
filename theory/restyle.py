@@ -50,6 +50,40 @@ TIPS = {
 }
 
 
+EXAMPLES = {
+    0:'Для дроби сначала исключи нули знаменателя. Например, при x = 3 дробь 1/(x − 3) не определена.',
+    1:'При катетах 6 и 8 гипотенуза равна 10, а медиана к ней равна 5.',
+    2:'Из A(−2; 3) в B(4; 1) сдвиг на 6 вправо и на 2 вниз. Координаты вектора AB равны (6; −2).',
+    3:'Ребро куба увеличили вдвое. Площадь поверхности выросла в 4 раза, объём в 8 раз.',
+    4:'У честного кубика три чётные грани из шести. Вероятность чётного результата равна 3/6 = 0,5.',
+    6:'Если квадратный корень равен x − 2, сразу требуем x ≥ 2. Иначе правая часть отрицательна.',
+    7:'При x = −5 модуль x равен 5. Арифметический квадратный корень из 25 тоже равен 5.',
+    8:'Если производная меняет знак с плюса на минус, в этой точке непрерывная функция имеет максимум.',
+    9:'Для скорости в м/с переведи километры в метры, а часы в секунды. 72 км/ч = 72 : 3,6 = 20 м/с.',
+    10:'По отдельности работу выполняют за 6 и 3 часа. Вместе за час сделают 1/6 + 1/3 = 1/2, всего за 2 часа.',
+    11:'Прямая через (0; 2) и (3; 8) имеет наклон (8 − 2) : 3 = 2. Подстановка даёт 8 = 2 · 3 + 2.',
+    12:'Для квадрата x на отрезке от −2 до 1 минимум равен 0 при x = 0, максимум равен 4 при x = −2.',
+    13:'На отрезке от 0° до 360° синус равен нулю трижды. В ответ входят 0°, 180° и 360°.',
+    14:'Если направляющие векторы образуют угол 120°, угол между прямыми равен 180° − 120° = 60°.',
+    15:'Из −2x > 6 получаем x < −3. Подставь −4 для проверки. Получится 8 > 6.',
+    16:'Долг 100 000 после начисления 10 % стал 110 000. После платежа 30 000 осталось 80 000.',
+    17:'Если вершины лежат по разные стороны хорды, вписанные углы на эту хорду в сумме дают 180°.',
+    19:'Для целых x и y с суммой 10 произведение не больше 25, так как (x − y)² ≥ 0. При x = y = 5 оно равно 25.'
+}
+# Pair a local rule with a worked example on each geometry sheet.
+LOCAL = {
+ (1,0):('Медиана прямоугольного треугольника, проведённая к гипотенузе, равна её половине.',EXAMPLES[1]),
+ (1,1):('В равностороннем треугольнике центр делит высоту в отношении 2 к 1 от вершины.','Высота равна 9. Радиус описанной окружности равен 6, вписанной равен 3.'),
+ (1,2):(TIPS[1],'Если дуга AB без вершины C равна 120°, то вписанный угол ACB равен 60°.'),
+ (3,1):('Объём пирамиды равен трети произведения площади основания на высоту.','Площадь основания 18, высота 5. Объём равен 18 · 5 : 3 = 30.'),
+ (3,3):('Правильный шестиугольник разбивается из центра на шесть равносторонних треугольников.','Если площадь шестиугольника равна 42, площадь каждого такого треугольника равна 7.'),
+ (17,0):('Внешний угол треугольника равен сумме двух внутренних углов, не смежных с ним.','Если внешний угол равен 115°, а один из этих двух углов равен 48°, то второй равен 67°.'),
+ (17,1):('Биссектриса внутреннего угла делит противоположную сторону пропорционально прилежащим сторонам.','Если AB : AC = 2 : 3 и AD — биссектриса, то BD : DC = 2 : 3. При BC = 15 получаем BD = 6 и DC = 9.'),
+ (17,2):('Диагонали параллелограмма точкой пересечения делятся пополам.','Диагонали AC и BD пересекаются в O. Если AO = 7 и BO = 5, то AC = 14 и BD = 10.'),
+ (17,3):('Сумма внутренних углов выпуклого многоугольника с n сторонами равна (n − 2) · 180°.','Для шестиугольника получаем 720°. У правильного шестиугольника каждый угол равен 120°.')
+}
+
+
 def recolor_stream(s):
     for a, b in RECOLOR:
         # после очистки файла числа пишутся без нуля впереди: .204 вместо 0.204
@@ -99,8 +133,90 @@ def equilateral(out,kind):
         out[start:end,1:320]=np.frombuffer(pg.get_pixmap().samples,dtype=np.uint8).reshape(-1,319,3)
 
 
+def circle_tile(out, index):
+    # Reuse the exact constructions from the long course in the legacy table cells.
+    import xml.etree.ElementTree as ET
+    from pathlib import Path
+    html = (Path(D)/'src/01-full.html').read_text(encoding='utf8')
+    heading = ['Вписанный угол','Центральный угол','Касательная','Отрезки касательных',
+               'Касательная и хорда','Описанный четырёхугольник','Вписанный четырёхугольник'][index]
+    fragment=html.split('<h4>'+heading+'</h4>',1)[1]
+    svg=ET.fromstring(re.search(r'<svg.*?</svg>',fragment,re.S).group())
+    top,bottom=[(32,270),(32,270),(32,255),(63,301),(63,301),(63,300),(63,300)][index]
+    x,y,w,h=map(float,svg.attrib['viewBox'].split())
+    labels=svg.findall('text')
+    for el in labels:
+        svg.remove(el)
+    svg.attrib={'width':str(w),'height':str(h),'viewBox':svg.attrib['viewBox'],'xmlns':'http://www.w3.org/2000/svg'}
+    data=ET.tostring(svg).replace(b'#5b3df5',b'#00796e').replace(b'#1b1a3a',b'#112f40')
+    with fitz.open(stream=data,filetype='svg') as art, fitz.open() as tile, fitz.open(stream=art.convert_to_pdf(),filetype='pdf') as vec:
+        pg=tile.new_page(width=318,height=bottom-top)
+        k=min(318/w,(bottom-top)/h)
+        left=(318-k*w)/2
+        up=(bottom-top-k*h)/2
+        pg.show_pdf_page(pg.rect,vec,0)
+        font=fitz.Font(fontfile=F_XB)
+        pg.insert_font(fontname='bold',fontfile=F_XB)
+        for el in labels:
+            label=el.text
+            if index==4 and label=='60°': label='α'
+            px=left+(float(el.get('x'))-x)*k
+            py=up+(float(el.get('y'))-y)*k
+            pg.insert_text((px-font.text_length(label,fontsize=7*k)/2,py),label,fontsize=7*k,fontname='bold',color=INK)
+        out[top:bottom,2:320]=np.frombuffer(pg.get_pixmap().samples,dtype=np.uint8).reshape(-1,318,3)
+
+
+def secants(out,index):
+    start,end=[(63,305),(32,272),(32,272)][index]
+    with fitz.open() as tile:
+        pg=tile.new_page(width=318,height=end-start)
+        pg.insert_font(fontname='bold',fontfile=F_XB)
+        cx,cy,r=195,116,82
+        pg.draw_circle((cx,cy),r,color=INK,width=3)
+        def label(x,y,t):
+            pg.insert_text((x,y),t,fontname='bold',fontsize=21,color=INK)
+        def segment(a,b,c=PEN):
+            pg.draw_line(a,b,color=c,width=3)
+            for point in (a,b):
+                pg.draw_circle(point,4,fill=INK,color=None)
+        if index==0:
+            a=(31,198)
+            segment(a,(cx,198))
+            segment(a,(cx+2*r/math.sqrt(5),cy-r/math.sqrt(5)))
+            pg.draw_circle((cx-2*r/math.sqrt(5),cy+r/math.sqrt(5)),4,fill=INK,color=None)
+            label(15,225,'A')
+            label(94,149,'B')
+            label(275,70,'C')
+            label(188,225,'D')
+        elif index==1:
+            a=(29,116)
+            slope=.3
+            root=math.sqrt((1+slope**2)*r*r-(cx-a[0])**2*slope**2)
+            near,far=[(cx-a[0]+v)/(1+slope**2) for v in (-root,root)]
+            for sign in (-1,1):
+                segment(a,(a[0]+far,cy+sign*slope*far))
+                pg.draw_circle((a[0]+near,cy+sign*slope*near),4,fill=INK,color=None)
+            for x,y,t in [(6,124,'A'),(101,78,'B'),(265,45,'C'),(101,171,'D'),(265,201,'E')]:
+                label(x,y,t)
+        else:
+            dx,dy=math.sqrt(r*r-20**2),math.sqrt(r*r-25**2)
+            segment((cx-dx,96),(cx+dx,96))
+            segment((170,cy-dy),(170,cy+dy),(.72,.34,.02))
+            pg.draw_circle((170,96),4,fill=INK,color=None)
+            for x,y,t in [(141,87,'a'),(216,87,'b'),(148,145,'c'),(181,69,'d')]:
+                label(x,y,t)
+        out[start:end,2:320]=np.frombuffer(pg.get_pixmap().samples,dtype=np.uint8).reshape(-1,318,3)
+
+
 def correct_triangle(pix, out):
     key = hashlib.sha256(pix.samples).hexdigest()
+    circles=['bc751397a9177f26','8d6491b7aec31408','8814e5ea420a20cc','36ec6cd2ad624d2b',
+             'd1926fc85c88aef0','bf9e7f4789e47745','af8f4da394e44469']
+    extra=['0e014c8f48e207fe','efcf52355a2adc22','a70e1fe56bb35b34']
+    if key[:16] in extra:
+        return secants(out,extra.index(key[:16]))
+    if key[:16] in circles:
+        return circle_tile(out,circles.index(key[:16]))
     kinds=['0e7a1efcdd267ee8','f67498ca0ffdeaa1','d4ad05c4d7ef583d','46183e4b59075b31']
     if key[:16] in kinds:
         return equilateral(out,kinds.index(key[:16]))
@@ -209,8 +325,8 @@ def build(name):
     for pno in range(total):
         pg = doc.new_page(width=W, height=H)
         # Page one already reserves space for the original Word heading.
-        s = 0.953 if pno == 0 else 0.905
-        X0, Y0 = (W - W * s) / 2, 20 if pno == 0 else 61
+        s = 0.931 if pno == 0 else 0.883
+        X0, Y0 = (W - W * s) / 2, 39 if pno == 0 else 79
         pg.show_pdf_page(fitz.Rect(X0, Y0, X0 + W * s, Y0 + H * s), src, pno)
         pg.insert_font(fontname='mxb', fontfile=F_XB)
         pg.insert_font(fontname='msb', fontfile=F_SB)
@@ -246,7 +362,11 @@ def build(name):
         fs = fitz.Font(fontfile=F_SB)
         pg.draw_rect((0,45,W,65),fill=(1,.95,.84),color=None)
         pg.insert_text((24,58),'Главное',fontname='mxb',fontsize=9,color=(.45,.24,.05))
-        tip=TIPS[nums[0] if nums else 0]
+        number=nums[0] if nums else 0
+        tip,example=LOCAL.get((number,pno),(TIPS[number],EXAMPLES[number]))
+        pg.draw_rect((0,65,W,82),fill=(.9,.97,.96),color=None)
+        pg.insert_text((24,77),'Пример',fontname='mxb',fontsize=9,color=PEN)
+        pg.insert_text((78,77),example,fontname='msb',fontsize=min(9.3,485/fs.text_length(example,fontsize=1)),color=INK)
         pg.insert_text((78,58),tip,fontname='msb',fontsize=min(9.3,485/fs.text_length(tip,fontsize=1)),color=INK)
         # PDF viewers that support internal links allow moving between sheets.
         pg.draw_line((25,818),(W-25,818),color=(.76,.84,.85),width=.6)

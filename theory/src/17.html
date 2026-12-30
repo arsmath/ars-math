@@ -23,11 +23,17 @@
 </section>
 
 <section class="page">
- <h2>Окружность</h2>
+ <h2>Окружность</h2><div class="geo-row"><div class="r"><h4>Центральный угол</h4>
+   <svg class="pic" viewBox="0 -7 100 65" style="height:27mm"><circle cx="50" cy="25" r="22" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M30.9474 36L50 25L69.0526 36" stroke="#5b3df5" stroke-width="1.8" fill="none"/><path d="M30.9474 36A22 22 0 0 0 69.0526 36" stroke="#db7600" stroke-width="2.4" fill="none"/><circle cx="30.9474" cy="36" r="1.25" fill="#122f41"/><circle cx="69.0526" cy="36" r="1.25" fill="#122f41"/><path d="M50 25L43.072 29A8 8 0 0 0 56.928 29Z" stroke="#af5800" stroke-width="1" fill="#ffdb87"/><circle cx="50" cy="25" r="1.25" fill="#122f41"/><text x="25" y="40" text-anchor="middle" style="font-size:7.3px">A</text><text x="75" y="40" text-anchor="middle" style="font-size:7.3px">B</text><text x="50" y="21" text-anchor="middle" style="font-size:7.3px">O</text><text x="50" y="42" text-anchor="middle" style="font-size:7.3px">120°</text></svg>
+   <p>Вершина в центре \(O\). Дуга \(AB\) равна \(120^\circ\), значит, \(\angle AOB=120^\circ\).</p></div><div class="r"><h4>Вписанный угол</h4>
+   <svg class="pic" viewBox="0 -7 100 65" style="height:27mm"><circle cx="50" cy="25" r="22" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M30.9474 36L50 3L69.0526 36" stroke="#5b3df5" stroke-width="1.8" fill="none"/><path d="M30.9474 36A22 22 0 0 0 69.0526 36" stroke="#db7600" stroke-width="2.4" fill="none"/><circle cx="30.9474" cy="36" r="1.25" fill="#122f41"/><circle cx="69.0526" cy="36" r="1.25" fill="#122f41"/><path d="M50 3L44 13.392A12 12 0 0 0 56 13.392Z" stroke="#af5800" stroke-width="1" fill="#ffdb87"/><circle cx="50" cy="3" r="1.25" fill="#122f41"/><text x="25" y="40" text-anchor="middle" style="font-size:7.3px">A</text><text x="75" y="40" text-anchor="middle" style="font-size:7.3px">B</text><text x="50" y="0" text-anchor="middle" style="font-size:7.3px">C</text><text x="50" y="29" text-anchor="middle" style="font-size:7.3px">60°</text></svg>
+   <p>Вершина \(C\) на окружности. Берём дугу \(AB\) без \(C\). \(\angle ACB=120^\circ:2=60^\circ\).</p></div><div class="r"><h4>Опирается на диаметр</h4>
+   <svg class="pic" viewBox="0 -7 100 65" style="height:27mm"><circle cx="50" cy="25" r="22" fill="none" stroke="#1b1a3a" stroke-width="1.6"/><path d="M28 25L63.2 7.4L72 25Z" stroke="#5b3df5" stroke-width="1.8" fill="none"/><path d="M63.2 7.4l-4.8 3.6 3.6 4.8 4.8 -3.6Z" stroke="#af5800" stroke-width="1" fill="#ffdb87"/><circle cx="50" cy="25" r="1.25" fill="#122f41"/><circle cx="28" cy="25" r="1.25" fill="#122f41"/><circle cx="72" cy="25" r="1.25" fill="#122f41"/><circle cx="63.2" cy="7.4" r="1.25" fill="#122f41"/><text x="22" y="28" text-anchor="middle" style="font-size:7.3px">A</text><text x="78" y="28" text-anchor="middle" style="font-size:7.3px">B</text><text x="66" y="4" text-anchor="middle" style="font-size:7.3px">C</text><text x="50" y="34" text-anchor="middle" style="font-size:7.3px">O</text></svg>
+   <p>\(AB\) — диаметр. Дуга \(AB\) равна \(180^\circ\), поэтому \(\angle ACB=90^\circ\).</p></div></div>
  <div class="grid2" style="gap:3.5mm;grid-template-columns:repeat(2,minmax(0,1fr))">
   <div class="card"><h3>Вписанный угол</h3><p class="small">Равен половине дуги, на которую опирается. На диаметр — \(90^\circ\). Центральный угол на той же дуге вдвое больше вписанного.</p></div>
   <div class="card"><h3>Хорды</h3><p class="small">\(AM\cdot MB=CM\cdot MD\). Вписанные углы, опирающиеся на одну дугу, равны. Длина хорды \(2R\sin\alpha\), где \(\alpha\) — опирающийся на неё вписанный угол.</p></div>
-  <div class="card"><h3>Касательная</h3><p class="small">Перпендикулярна радиусу в точке касания. Касательная и секущая: \(t^2=a\cdot b\), где \(a\) — внешняя часть, \(b\) — вся секущая. Угол с хордой равен половине градусной меры заключённой в нём дуги.</p></div>
+  <div class="card"><h3>Касательная</h3><p class="small">Перпендикулярна радиусу в точке касания. Касательная и секущая: \(t^2=a\cdot b\), где \(a\) — внешняя часть, \(b\) — расстояние от внешней точки до дальней точки пересечения. Угол с хордой равен половине градусной меры заключённой в нём дуги.</p></div>
   <div class="card"><h3>Четырёхугольники</h3><p class="small">Вписанный: \(\angle A+\angle C=180^\circ\). Описанный: \(a+c=b+d\). Вписанная трапеция — равнобедренная.</p></div>
  </div>
 
@@ -54,7 +60,7 @@
  <ol class="steps tasks" style="gap:5mm">
   <li><b>1.</b><span>Стороны треугольника \(5\), \(6\), \(7\). Найдите косинус наибольшего угла.</span></li>
   <li><b>2.</b><span>Хорды \(AB\) и \(CD\) пересекаются в точке \(M\), \(AM=4\), \(MB=6\), \(CM=3\). Найдите \(MD\).</span></li>
-  <li><b>3.</b><span>Из точки проведены касательная длиной \(6\) и секущая, внешняя часть которой равна \(4\). Найдите длину секущей.</span></li>
+  <li><b>3.</b><span>Из точки проведены касательная длиной \(6\) и секущая, внешняя часть которой равна \(4\). Найдите расстояние от внешней точки до дальней точки пересечения с окружностью.</span></li>
   <li><b>4.</b><span>Катеты прямоугольного треугольника \(6\) и \(8\). Найдите высоту, проведённую к гипотенузе.</span></li>
   <li><b>5.</b><span>Сторона треугольника \(6\), противолежащий угол \(30^\circ\). Найдите радиус описанной окружности.</span></li>
  </ol>

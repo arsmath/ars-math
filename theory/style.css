@@ -89,3 +89,8 @@ table.cheat td:nth-child(3){font-size:9pt;text-align:right}
 .page .g2>.card{padding:4mm;font-size:10pt;line-height:1.42}
 .g2>.card .steps{margin-top:2mm;gap:1.5mm}
 .g2>.card .steps li{grid-template-columns:7mm minmax(0,1fr)}
+
+.geo-row{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin:3mm 0}
+.geo-row .r{background:#f2faf8;border:1px solid #bcdad6;border-radius:3mm;padding:3mm}
+.geo-row h4{font-size:10pt;color:#086558}
+.geo-row p{font-size:10pt;line-height:1.45}
