@@ -82,3 +82,17 @@ for name in ['01-full','01','17','17-full']:
             assert any(p.get('stroke')=='#db7600' for p in svg.findall('path'))
     assert endpoints[0]==endpoints[1]
 print('OK: 120, 60 and 90 degrees, common arc, labels and markers in 4 PDFs')
+
+# Compare slopes with the adjacent derivative graph in screen coordinates.
+function, derivative = [drawing(t,'08-full') for t in ('График обычной функции','График производной')]
+curve, slopes = [numbers(s,1) for s in (function,derivative)]
+assert curve[::2]==slopes[::2]
+axis = numbers(derivative)[1]
+for i in range(3,len(curve)-2,2):
+    dy=curve[i-2]-curve[i+2]
+    value=axis-slopes[i]
+    assert (abs(dy)<0.11 and abs(value)<0.11) or dy*value>0
+for point in function.findall('circle'):
+    x=float(point.get('cx'))
+    check(slopes[2*curve[::2].index(x)+1],axis)
+print('OK: derivative signs and stationary points')

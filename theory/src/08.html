@@ -16,14 +16,14 @@
    <rect x="30" y="66" width="90" height="16" rx="4" fill="#c9f2cf"/><text x="40" y="78">f′ &gt; 0, растёт</text>
    <rect x="158" y="66" width="84" height="16" rx="4" fill="#ffd0d0"/><text x="164" y="78">f′ &lt; 0, убывает</text>
   </svg>
-  <p class="small" style="margin-top:2mm">В вершинах «горок» и «ям» производная равна нулю — это точки экстремума. Пока функция растёт, \(f'(x)&gt;0\); пока убывает — \(f'(x)&lt;0\).</p>
+  <p class="small" style="margin-top:2mm">Внутри интервала в точке экстремума дифференцируемой функции \(f'=0\). Обратное неверно. Например, \(x^3\) растёт и при переходе через ноль.</p>
  </div>
 
  <h2 style="margin-top:8mm">Если дан график <mark>\(f'(x)\)</mark></h2>
  <div class="card"><table class="cheat">
   <tr><td>Функция возрастает</td><td>график выше оси</td><td class="muted">\(f'(x)&gt;0\)</td></tr>
   <tr><td>Функция убывает</td><td>график ниже оси</td><td class="muted">\(f'(x)&lt;0\)</td></tr>
-  <tr><td>Точка экстремума</td><td>пересечение оси</td><td class="muted">касание оси — не экстремум</td></tr>
+  <tr><td>Точка экстремума</td><td>смена знака производной</td><td class="muted">одного нуля мало</td></tr>
   <tr><td>Максимум</td><td>знак «+» → «−»</td><td class="muted">сверху вниз</td></tr>
   <tr><td>Касательная параллельна \(y=kx+b\)</td><td>\(f'(x)=k\)</td><td class="muted">проведи прямую \(y=k\)</td></tr>
  </table></div>
@@ -68,13 +68,13 @@
  <div class="grid2">
   <div class="card">
    <h3>Дан график \(F(x)\)</h3>
-   <p>\(F'(x)=f(x)\). Значит, \(f(x)&gt;0\), где \(F\) растёт, и \(f(x)=0\) в вершинах \(F\).</p>
+   <p>\(F'(x)=f(x)\). Если \(f&gt;0\) на интервале, то \(F\) растёт. При \(f&lt;0\) она убывает.</p>
    <p class="small muted" style="margin-top:2mm">Это то же самое, что «дан график функции — найди знак производной».</p>
   </div>
   <div class="card">
    <h3>Площадь под графиком</h3>
-   <p>\(S=F(b)-F(a)\)</p>
-   <p class="small muted" style="margin-top:2mm">Если фигура — трапеция или треугольник в клетках, площадь проще посчитать геометрически.</p>
+   <p>При \(f\ge0\) на \([a;b]\) имеем \(S=F(b)-F(a)\).</p>
+   <p class="small muted" style="margin-top:2mm">Если \(f\) меняет знак, разбей отрезок по нулям и сложи модули разностей.</p>
   </div>
  </div>
  <div class="card" style="margin-top:6mm">
