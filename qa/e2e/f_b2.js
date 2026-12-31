@@ -1,7 +1,7 @@
 const {chromium,open,go,G,L,ok,done}=require('./h');
 const stTot=async p=>{const s=await L(p,'ars-stats')||{};return Object.values(s).reduce((a,x)=>a+x.all,0)};
 (async()=>{const b=await chromium.launch();const p=await open(b);
- await go(p,'.tabbar a[data-tab-go="num"]');await p.click('#numPick .nb[data-n="1"]');await p.waitForTimeout(200);
+ await go(p,'.tabbar a[data-tab-go="num"]');await p.click('#pickNumber');await p.click('#numPick .nb[data-n="1"]');await p.waitForTimeout(200);
  const t=await p.evaluate(()=>{const ts=BANK_EMBED.tasks.filter(x=>x.n===1).sort((a,b)=>a.idx-b.idx);return ts[0]});
  // B2: неверный ответ
  await p.fill('#numTask input.ans','99999');await p.click('#numTask button:has-text("Проверить")');await p.waitForTimeout(300);
@@ -20,7 +20,7 @@ const stTot=async p=>{const s=await L(p,'ars-stats')||{};return Object.values(s)
  ok(await stTot(p)===1,'B2 повторная попытка не меняет статистику ('+await stTot(p)+')');
  ok(((await G(p)).bal||0)===b1,'B2 повторная попытка не даёт Σ');
  ok(!(await L(p,'ars-errs')||[]).includes(t.id),'B2 задача ушла из списка ошибок после верного повтора');
- await p.reload();await p.waitForTimeout(1500);await go(p,'.tabbar a[data-tab-go="num"]');await p.click('#numPick .nb[data-n="1"]');await p.waitForTimeout(200);
+ await p.reload();await p.waitForTimeout(1500);await go(p,'.tabbar a[data-tab-go="num"]');await p.click('#pickNumber');await p.click('#numPick .nb[data-n="1"]');await p.waitForTimeout(200);
  ok(await p.isDisabled('#numTask input.ans')&&(await p.textContent('#numTask .verdict')).startsWith('верно'),'B2 после перезагрузки задача помечена решённой (верно)');
  // регресс: другая задача засчитывается как обычно
  await p.click('#numHead .dot >> nth=1');await p.waitForTimeout(200);await p.fill('#numTask input.ans','99999');await p.click('#numTask button:has-text("Проверить")');await p.waitForTimeout(200);

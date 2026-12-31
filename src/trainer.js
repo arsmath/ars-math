@@ -149,17 +149,26 @@ if($('fastProgress'))$('fastProgress').onclick=()=>{setTab('prog');$('trainer').
 if($('oneDetail'))$('oneDetail').onclick=()=>detailLab.start();
 function renderNumPicker(){suggestPractice();const mk=(a,b)=>{let h='';for(let n=a;n<=b;n++){const s=stats[n],q=p2s[n];const pct=n<=12?(s&&s.all?Math.round(s.ok/s.all*100):0):(q&&q.max?Math.round(q.sum/q.max*100):0);
   h+=`<button type="button" class="nb" aria-label="№${n}. ${TOP[n]}" data-n="${n}" aria-pressed="${n===cur.n}" title="${TOP[n]}"><b>${n}</b><small>${TOP[n]}</small><i style="width:${pct}%"></i></button>`}return h};
- $('numPick').innerHTML=`<div class="pick-mode"><b>Выбери задание</b><button type="button" id="pickMode"></button></div><div class="prow"><span class="eyebrow">Часть 1 · краткий ответ</span><div class="nbs">${mk(1,12)}</div></div><div class="prow"><span class="eyebrow">Часть 2 · развёрнутое решение</span><div class="nbs p2">${mk(13,19)}</div></div>`;
+ $('numPick').innerHTML=`<div class="pick-mode"><b>Выбери задание</b><button id="pickNumber" type="button" aria-expanded="false" aria-controls="pickFirst pickSecond">Выбрать номер ↓</button><button type="button" id="pickMode"></button></div><div id="pickFirst" class="prow"><span class="eyebrow">Часть 1 · краткий ответ</span><div class="nbs">${mk(1,12)}</div></div><div id="pickSecond" class="prow"><span class="eyebrow">Часть 2 · развёрнутое решение</span><div class="nbs p2">${mk(13,19)}</div></div>`;
  const mode=()=>{$('pickMode').textContent=$('numPick').classList.contains('by-topic')?'Сетка':'По темам'};
- mode();$('pickMode').onclick=()=>{$('numPick').classList.toggle('by-topic');mode()};
- $('numPick').querySelectorAll('.nb').forEach(b=>b.onclick=()=>{streak=0;openNum(+b.dataset.n,0);$('numHead').scrollIntoView({behavior:reduce?'auto':'smooth',block:matchMedia('(max-width:760px)').matches?'start':'nearest'})})}
+ const togglePick=expanded=>{
+  $('numPick').classList.toggle('expanded',expanded);
+  $('pickNumber').setAttribute('aria-expanded',String(expanded));
+  $('pickNumber').textContent=expanded?'Свернуть ↑':'Выбрать номер ↓';
+ };
+ $('pickNumber').onclick=()=>togglePick(!$('numPick').classList.contains('expanded'));
+ mode();$('pickMode').onclick=()=>{$('numPick').classList.toggle('by-topic');togglePick(true);mode()};
+ $('numPick').querySelectorAll('.nb').forEach(b=>b.onclick=()=>{togglePick(false);streak=0;openNum(+b.dataset.n,0);$('numHead').scrollIntoView({behavior:reduce?'auto':'smooth',block:matchMedia('(max-width:760px)').matches?'start':'nearest'})})}
 function openNum(n,i){if(!BANK)return;cur={n,i};const list=BY[n]||[];const fr=list.filter(t=>!locked(t)).length;
  $('numPick').querySelectorAll('.nb').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));
  $('numHead').innerHTML=`<div><div class="eyebrow">Задание ${n}${n>12?` · часть 2 · до ${MAXP[n]} баллов`:' · часть 1'}</div><h3>${TOP[n]}${NEW[n]?' <span class="pill wip">новое в 2027</span>':''}</h3>${theoryBtn(n)}<button type="button" id="jumpPick">↑ Все номера</button><button type="button" id="numRecall" class="linkbtn">Формулы №${n}</button></div>
   <div class="dots" role="group" aria-label="Задачи банка">${list.map((t,k)=>`<button type="button" class="dot${locked(t)?' lk':''}" aria-pressed="${k===i}" aria-label="Задача ${k+1}${locked(t)?', PRO':''}">${locked(t)?arsIcon('lock'):k+1}</button>`).join('')}</div>
   <div class="bankinfo">В банке ${list.length} · доступно тебе ${fr}${fr===list.length?'':' · остальное в PRO'}</div>`;
  $('numRecall').onclick=()=>flash.forNumber(n);
- $('jumpPick').onclick=()=>$('numPick').scrollIntoView({block:'start'});
+ $('jumpPick').onclick=()=>{
+  if(matchMedia('(max-width:760px)').matches&&!$('numPick').classList.contains('expanded'))$('pickNumber').click();
+  $('numPick').scrollIntoView({block:'start'});
+ };
  $('numHead').querySelectorAll('.dot').forEach((b,k)=>b.onclick=()=>openNum(n,k));
  {const ds=$('numHead').querySelector('.dots'),a=ds&&ds.children[i];if(a&&ds.scrollWidth>ds.clientWidth)ds.scrollLeft=a.offsetLeft-ds.clientWidth/2+a.offsetWidth/2}
  const t=list[i];$('numTask').innerHTML='';$('numTask').appendChild(locked(t)?lockedCard(n):taskCard(t,{track:1}));

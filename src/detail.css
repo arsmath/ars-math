@@ -77,3 +77,25 @@ body:has(.detail-lab[open]){overflow:hidden}
  .detail-lab select{margin-top:8px}
  .detail-answers button{min-height:46px}
 }
+
+#pickNumber{display:none}
+@media(max-width:760px){
+ #tab-num #numPick{padding:4px 12px}
+ #numPick .pick-mode{margin:0;gap:6px}
+ #numPick .pick-mode b,#numPick:not(.expanded) .prow{display:none}
+ #numPick #pickNumber{display:inline-flex;align-items:center;font-weight:700}
+ #tab-num #numPick.expanded{padding-bottom:12px}
+ #tab-num #numHead{margin-top:0;padding:0;gap:5px}
+ #numHead .thbtns{margin-block:4px}
+ #tab-num>#daily{order:3}
+ #tab-num>#plan:has(.route-start){order:4}
+}
+
+@media(max-width:760px){
+ #tab-num .study-tools{order:2;margin-block:4px}
+ #trainer #numHead{scroll-margin-top:calc(68px + env(safe-area-inset-top,0px))}
+ #numHead .thbtns .thbtn{min-height:44px}
+}
+@media(max-width:365px){
+ #numHead .thbtns .thbtn svg{display:none}
+}

@@ -1,7 +1,7 @@
 # Сборка сайта: python3 build.py
 #   public/index.html — версия для сервера (банк задач грузится с /api/bank с учётом подписки)
 #   preview.html      — автономная версия для превью (банк встроен, есть демо-режим PRO)
-import json, os, subprocess, sys
+import hashlib, json, os, subprocess, sys
 from urllib.parse import quote
 D = os.path.dirname(os.path.abspath(__file__))
 subprocess.run([sys.executable, os.path.join(D, 'bank', 'build_bank.py')], check=True)
@@ -18,6 +18,10 @@ _tf = os.path.join(D, 'public', 'theory', 'index.json')
 THEORY = json.load(open(_tf, encoding='utf-8')) if os.path.exists(_tf) else []
 _sf = os.path.join(D, 'public', 'theory', 'spravka.json')  # справочные материалы: python3 theory/restyle.py
 THEORY += json.load(open(_sf, encoding='utf-8')) if os.path.exists(_sf) else []
+# Version links by content so WebViews don't reopen an outdated handout.
+for item in THEORY:
+    with open(os.path.join(D, 'public', 'theory', item['file']), 'rb') as pdf:
+        item['version'] = hashlib.sha256(pdf.read()).hexdigest()[:12]
 trainer = 'window.ARS_THEORY=' + json.dumps(THEORY, ensure_ascii=False) + ';\n' + trainer
 bank = json.load(open(os.path.join(D, 'bank', 'bank.json'), encoding='utf-8'))
 skin = open(os.path.join(D, 'src', 'skin.css'), encoding='utf-8').read()
@@ -96,7 +100,6 @@ open(os.path.join(D, 'preview.html'), 'w', encoding='utf-8').write(full(page.rep
 # генераторы задач отдельным файлом — для видео-генератора в админке
 open(os.path.join(D, 'public', 'gens.js'), 'w', encoding='utf-8').write(gens)
 # service worker: версия кэша меняется вместе с содержимым сайта
-import hashlib
 ver = hashlib.sha1(open(os.path.join(D, 'public', 'index.html'), 'rb').read()).hexdigest()[:10]
 sw = open(os.path.join(D, 'src', 'sw.js'), encoding='utf-8').read().replace('%%VERSION%%', ver)
 open(os.path.join(D, 'public', 'sw.js'), 'w', encoding='utf-8').write(sw)

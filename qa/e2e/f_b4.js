@@ -64,7 +64,7 @@ BackButton:{show:C('b'),hide:C('b'),onClick:C('b')},CloudStorage:null}};`;
 
  // 4. Дуэль: A вызывает, ссылка подписана; B играет — сообщение A ровно одно
  await pa.click('.tabbar a[data-tab-go="num"]');await pa.click('#ttabs button[data-tab="duel"]');await pa.fill('#duelName','Ann');await pa.click('#duelGo');await pa.waitForTimeout(500);
- pa.on('dialog',d=>d.accept());await pa.click('#duelDone');await pa.waitForTimeout(300);
+ pa.on('dialog',d=>d.accept());await pa.click('#duelDone');await pa.click('.ars-dialog .btn.red');await pa.waitForTimeout(300);
  await pa.click('#duelShare');await pa.waitForSelector('.shm img');await pa.click('.shm [data-tg]');await pa.click('.shm [data-x]');await pa.waitForTimeout(300);const dc=await pa.evaluate(()=>__calls.filter(c=>c[0]==='openTelegramLink').pop());
  const dl=decodeURIComponent(/url=([^&]+)/.exec(dc[1])[1]);const dp=(/start(?:app)?=(d[\w-]+)/.exec(dl)||[,console.log('DL',dl)])[1];
  const raw=Buffer.from(dp.slice(1),'base64url').toString();ok(/\.u111111111\.s[0-9a-f]{10}\./.test(raw)&&dp.length<=64,'ссылка дуэли подписана: '+raw+' ('+dp.length+' симв.)');
@@ -72,13 +72,13 @@ BackButton:{show:C('b'),hide:C('b'),onClick:C('b')},CloudStorage:null}};`;
  let pd=await page(B,dp);pd.on('dialog',d=>d.accept());
  await pd.$eval('.tabbar a[data-tab-go="num"]',x=>x.click());await pd.$eval('#ttabs button[data-tab="duel"]',x=>x.click());await pd.waitForTimeout(200);
  const hasGo=await pd.$('#duelGo');if(hasGo){await pd.fill('#duelName','Bob');await pd.click('#duelGo');await pd.waitForTimeout(400)}
- await pd.click('#duelDone');await pd.waitForTimeout(1200);
+ await pd.click('#duelDone');await pd.click('.ars-dialog .btn.red');await pd.waitForTimeout(1200);
  const toA=tgSent.filter(x=>x[0]==='sendMessage'&&x[1].chat_id===String(A));ok(toA.length===1&&/сыграл твою дуэль/.test(toA[0][1].text),'соперник доиграл: автору ровно одно сообщение');
  // 5. Подделка: ссылка без подписи — запрос не отправляется вовсе
  tgSent.length=0;const fakeDp='d'+Buffer.from('4242.5.10.u'+A+'.Evil').toString('base64url');
  let pe=await page(C,fakeDp);pe.on('dialog',d=>d.accept());await pe.$eval('.tabbar a[data-tab-go="num"]',x=>x.click());await pe.$eval('#ttabs button[data-tab="duel"]',x=>x.click());await pe.waitForTimeout(200);
  const hg=await pe.$('#duelGo');if(hg){await pe.fill('#duelName','Eve');await pe.click('#duelGo');await pe.waitForTimeout(400)}
- await pe.click('#duelDone');await pe.waitForTimeout(1200);
+ await pe.click('#duelDone');await pe.click('.ars-dialog .btn.red');await pe.waitForTimeout(1200);
  ok(!tgSent.some(x=>x[0]==='sendMessage'&&x[1].chat_id===String(A)),'неподписанная дуэль: автору ничего не приходит');
  for(const [n,p] of [['A',pa],['B',pb],['C',pc],['R',pr],['D',pd],['E',pe]])ok(!p.errs.length,'нет ошибок JS ('+n+')'+(p.errs.length?': '+p.errs.join('; '):''));
  await b.close();console.log(fails?`ИТОГ: ${fails} FAIL`:'ИТОГ: всё PASS');process.exit(fails?1:0)})();

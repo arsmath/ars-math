@@ -5,7 +5,7 @@ const {chromium,open,go,ok,done}=require('./h');
   if(!base)base=links.join(',');
   ok(links.length>=5&&links.join(',')===base,`B1 ${w}px: видно ${links.length} пунктов меню (${links.join(' ')})`);
   // по каждому пункту реально переходим
-  for(const l of links){const [h,g]=l.split('|');const sel=g?`.tabbar a[data-tab-go="${g}"]`:`.tabbar a[href="${h}"]`;await p.click(sel);await p.waitForTimeout(250);
+  for(const l of links){const [h,g]=l.split('|');const sel=g?`.tabbar a[data-tab-go="${g}"]`:`.tabbar a[href="${h}"]`;await p.click(await p.locator(sel).isVisible()?sel:sel.replace('.tabbar','.world-rail'));await p.waitForTimeout(250);
    const vis=await p.$eval(h,s=>{const sec=s.closest('main>section')||s;return !sec.classList.contains('pg-off')&&s.getBoundingClientRect().height>0}).catch(()=>false);
    if(!vis)ok(false,`B1 ${w}px: переход ${l} не показал раздел`)}
   const sw=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);ok(sw<=0,`B1 ${w}px: нет горизонтальной прокрутки (${sw})`);

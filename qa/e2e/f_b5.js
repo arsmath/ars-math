@@ -17,7 +17,7 @@ const toDuel=async p=>{await p.$eval('.tabbar a[data-tab-go="num"]',x=>x.click()
   ok(r.ans[0]==='12'&&r.ans[2]==='-3,5'&&r.ans[1]==='',mode+': ответы сохранены: '+JSON.stringify(r.ans));
   await p.waitForTimeout(1200);const clk=await p.textContent('#duelClock');const sec=t=>{const[m,s]=t.split(':');return +m*60+ +s};
   ok(sec(clk)>=sec(clk0)+1,mode+': время не сбросилось ('+clk0+' → '+clk+')');
-  await p.evaluate(()=>{window.confirm=()=>true});await p.click('#duelDone');await p.waitForTimeout(500);
+  await p.click('#duelDone');await p.click('.ars-dialog .btn.red');await p.waitForTimeout(500);
   ok(await L(p,'ars-duel-run')===null,mode+': после завершения сохранение удалено');
   const res=await p.evaluate(s=>JSON.parse(localStorage.getItem('ars-duels'))[s],seed);ok(res&&res.ans[0]==='12',mode+': результат записан с ответами из до перезагрузки');
   await p.reload();await p.waitForTimeout(2500);await toDuel(p);

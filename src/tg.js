@@ -197,7 +197,12 @@ const CLOUD=(function(){const CS=TGW&&TGW.isVersionAtLeast&&TGW.isVersionAtLeast
    if(kind&&warned!==kind){warned=kind;toast(kind==='quota'?'Облако Telegram заполнено. Новый прогресс сохранён на этом устройстве, обмен временно остановлен.':'Не удалось прочитать облачный прогресс. Данные этого устройства сохранены; облако не перезаписано.')}}
   busy=false;if(touched.size)again=true;
   if(loc.length){if(typeof window.ARS_APPLY_PROGRESS==='function'){
-    for(const k of loc)if(k in collectionBefore)collectionBefore[k]=SYNC.P(LS.getItem(k)||'null');window.ARS_APPLY_PROGRESS()}
+    // The trainer reloads its absolute totals here. Count subsequent edits from these totals.
+    for(const k of loc){
+     if(k in collectionBefore)collectionBefore[k]=SYNC.P(LS.getItem(k)||'null');
+     if(k in counted)counted[k]=SYNC.P(LS.getItem(k)||'{}');
+    }
+    window.ARS_APPLY_PROGRESS()}
    if(show)toast('☁️ Прогресс загружен из Telegram')}
   if(again){if(race){busy=true;setTimeout(()=>{busy=false;sync(show)},200)}else later()}
   else if(failed)later(Math.min(60000,5000*2**Math.min(retries++,4)))}

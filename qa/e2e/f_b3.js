@@ -1,8 +1,8 @@
 const {chromium,open,go,G,L,ok,done}=require('./h');
 async function exam(p,selfMax){await go(p,'.tabbar a[data-tab-go="exam"]');await p.waitForTimeout(200);
  await p.evaluate(()=>{const s=document.getElementById('vSel');s.value=s.options[0].value;s.dispatchEvent(new Event('change'))});await p.waitForTimeout(200);
- await p.click('#vCard [data-start]');await p.waitForTimeout(400);await p.evaluate(()=>{Math.abs=()=>0});
- const n=await p.locator('#exTasks input.ans').count();for(let i=0;i<n;i++){await p.locator('#exTasks input.ans').nth(i).fill('1');await p.locator('#exTasks input.ans').nth(i).dispatchEvent('input');await p.locator('#exTasks input.ans').nth(i).dispatchEvent('change')}
+ await p.click('#vCard [data-start]');await p.waitForTimeout(400);const answers=await p.evaluate(()=>BANK_EMBED.variants[0].tasks.map(id=>BANK_EMBED.tasks.find(t=>t.id===id)).filter(t=>t.n<=12).map(t=>String(t.a)));
+ const n=await p.locator('#exTasks input.ans').count();for(let i=0;i<n;i++){await p.locator('#exTasks input.ans').nth(i).fill(answers[i]);await p.locator('#exTasks input.ans').nth(i).dispatchEvent('input');await p.locator('#exTasks input.ans').nth(i).dispatchEvent('change')}
  await p.click('#exFinish');await p.waitForTimeout(150);await p.click('#exYes');await p.waitForTimeout(500);
  const k=await p.locator('#resP2 .selfscore').count();
  for(let i=0;i<k;i++){const btns=p.locator('#resP2 .selfscore').nth(i).locator('[data-p]');const c=await btns.count();await btns.nth(selfMax?c-1:0).click();await p.waitForTimeout(60)}

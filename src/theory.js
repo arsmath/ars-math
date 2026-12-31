@@ -6,7 +6,11 @@ const theoryOf=(n,kind)=>TH_L().find(t=>t.n===n&&(t.kind||'konspekt')===kind)||n
 const TH_ICO='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>';
 function theoryBtn(n){const k=theoryOf(n,'konspekt'),f=theoryOf(n,'full'),s=theoryOf(n,'spravka');if(!k&&!f&&!s)return'';
  return`<div class="thbtns">${f?`<button class="btn ghost sm thbtn" type="button" data-theory="${esc(f.file)}">${TH_ICO}Полная теория</button>`:''}${k?`<button class="btn ghost sm thbtn" type="button" data-theory="${esc(k.file)}">${TH_ICO}${f?'Кратко':'Конспект'}</button>`:''}${s?`<button class="btn ghost sm thbtn" type="button" data-theory="${esc(s.file)}">${TH_ICO}Справочник</button>`:''}</div>`}
-function theoryGet(file){if(!/^[a-z0-9-]+\.pdf$/.test(file))return;const url=new URL('theory/'+file,location.href).href;
+function theoryGet(file){if(!/^[a-z0-9-]+\.pdf$/.test(file))return;const entry=window.ARS_THEORY.find(item=>item.file===file);
+ if(!entry)return;
+ const target=new URL('theory/'+file,location.href);
+ if(entry.version)target.searchParams.set('v',entry.version);
+ const url=target.href;
  if(TGW){ // в Телеграме: родное окно «Сохранить файл» (Telegram 8.0+), иначе открываем PDF в браузере
   let done=false;try{if(TGW.isVersionAtLeast('8.0')&&TGW.downloadFile){TGW.downloadFile({url,file_name:file});done=true}}catch(e){}
   if(!done)TGW.openLink(url);return}
