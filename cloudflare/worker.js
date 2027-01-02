@@ -118,7 +118,7 @@ export default {
       const fromId = String((m && m.from && m.from.id) || '');
       const fresh = !!fromId && !(await known(env, fromId));
       if (m && m.chat && typeof m.text === 'string' && /^\/start(?:@arsmath_bot)?(?:\s|$)/i.test(m.text)) {
-        const arg = access?.referral || m.text.split(/\s+/)[1] || '';
+        const arg = (access && access.referral) || m.text.split(/\s+/)[1] || '';
         const ok = /^[A-Za-z0-9_-]{1,64}$/.test(arg);
         const app = env.APP_URL + (ok ? '?tgWebAppStartParam=' + arg : '');
         const who = (m.from && m.from.first_name) || 'Друг';
