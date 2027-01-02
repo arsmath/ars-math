@@ -99,3 +99,35 @@ body:has(.detail-lab[open]){overflow:hidden}
 @media(max-width:365px){
  #numHead .thbtns .thbtn svg{display:none}
 }
+
+/* Keep the card stable even with very wide equations on a 320px WebView. */
+.task :is(.q,.sol) mjx-container[jax="SVG"]:not([display="true"]){
+ display:inline-block;vertical-align:middle;max-width:100%;
+ overflow-x:auto;overflow-y:hidden;padding-block:3px;scrollbar-width:thin;
+}
+.task .sol .exam-sheet,.task .exam-work,.task .exam-paragraph{max-width:100%;min-width:0}
+.task .exam-equation mjx-container[display="true"]{max-width:100%;overflow-x:auto;scrollbar-width:thin}
+
+/* A single search for the reference shelf and inline formulas. */
+#formulas #fsearch{max-width:100%;margin:16px 0 0;min-height:48px;font-size:1rem}
+#formulas #theoryList{margin:12px 0 18px}
+#theoryList [hidden],#formulas #fgroups[hidden],#formulas #theoryList[hidden]{display:none!important}
+#theoryList .library{border-block:1px solid var(--line);margin:0;padding:0}
+#theoryList .library summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:68px;cursor:pointer;padding:12px 4px;color:var(--ink)}
+#theoryList .library summary::-webkit-details-marker{display:none}
+#theoryList .library summary svg{width:24px;height:24px;color:var(--pen);flex:none}
+.library summary span{flex:1;min-width:0;line-height:1.28}
+.library summary small{display:block;color:var(--muted);margin-top:4px;font-size:.86rem}
+.library summary i{width:10px;height:10px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:8px;flex:none}
+.library[open] summary i{transform:rotate(225deg)}
+#theoryList .thsection{margin:12px 0 22px}
+#theoryList .thsection h3{margin:0 0 10px;font-size:1.03rem;color:var(--ink)}
+#theoryList .thcard.has-page small{color:var(--pen);font-weight:700;overflow-wrap:anywhere;line-height:1.45;margin-top:3px}
+#theoryList #pdfClose{min-height:44px;margin:0 0 10px}
+#theoryList :is(summary,button):focus-visible{outline:2px solid var(--pen);outline-offset:3px}
+@media(max-width:365px){#theoryList .library summary{gap:8px;padding-inline:0}#formulas #fsearch{padding-inline:10px}}
+
+#theoryList .library summary::after{content:none}
+#formulas #formulaLibraryTitle{font-size:clamp(1.38rem,5.6vw,2rem);line-height:1.2;letter-spacing:-.04em}
+#formulas #fsearch{scroll-margin-block:86px 104px}
+@media(max-width:760px){#formulas #fsearch{margin-top:12px}#formulas:has(#formulaLibraryTitle){padding-top:18px}}

@@ -200,7 +200,7 @@ p1(9, r'Найдите значение производной функции $f
    r'$f^\prime(x)=4x^3-6x+2$, $f^\prime(1)=4-6+2=0$.')
 _der = catmull([(-6, 2), (-4, -1), (-2, 1.5), (0, -2), (2, 1), (4, 2.5), (6, 1.5)])
 p1(9, r'На рисунке изображён график $y=f^\prime(x)$ — производной функции $f(x)$, определённой на интервале $(-6;\,6)$. Найдите количество точек максимума функции $f(x)$ на этом интервале.', 2,
-   r'Точки максимума — это нули производной, где она меняет знак с «+» на «−». По графику таких точек две.',
+   r'Отмечаем переходы графика производной с положительных значений на отрицательные. В этих точках у функции максимум. На рисунке таких переходов $2$.',
    svg=grid_svg(-6, 6, -3, 3, 18, curves=[_der]))
 # 10. Моделирование (прикладные формулы)
 p1(10, r'Высота над землёй подброшенного вверх мяча меняется по закону $h(t)=1{,}6+8t-5t^2$, где $h$ — высота в метрах, $t$ — время в секундах. Сколько секунд мяч будет находиться на высоте не менее трёх метров?', 1.2,
@@ -532,6 +532,17 @@ assert set(new_variant) == set(range(1, 20))
 variants.append({'id': 'v9', 'title': 'Пробник №9 · авторский', 'free': False,
                  'tasks': [new_variant[n] for n in range(1, 20)]})
 NV = len(variants)
+
+# A comparison such as 0<x<1 is an HTML start tag to the browser. Preserve
+# math when questions and worked solutions are inserted into the page.
+import re
+def protect_math(source):
+    return re.sub(r'\$\$[\s\S]*?\$\$|\$[^$]*\$', lambda m: re.sub(r'<(?=[a-zA-Z])',lambda _:r'\lt ',m[0]), source)
+
+for t in T:
+    for key in ('q','sol','ans'):
+        if isinstance(t.get(key),str):
+            t[key]=protect_math(t[key])
 
 # проверки
 for t in T:

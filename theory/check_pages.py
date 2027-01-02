@@ -16,6 +16,9 @@ for name, pages in entries.items():
     assert path.read_bytes() == (root / 'docs' / 'theory' / name).read_bytes(), name
     with pdf.open(path) as book:
         assert len(book) == pages and not book.is_repaired, name
+        toc = book.get_toc()
+        assert [row[2] for row in toc] == list(range(1, pages+1)), (name,toc)
+        assert all(len(row[1])>4 and '\ufffd' not in row[1] for row in toc), name
         for page in book:
             count += 1
             ref = (name, page.number+1)
@@ -23,9 +26,10 @@ for name, pages in entries.items():
             pix = page.get_pixmap(matrix=pdf.Matrix(.5,.5), colorspace=pdf.csGRAY)
             assert sum(v<150 for v in pix.samples)>500, ref
             if name.startswith('spravka-'):
-                header_text = page.get_text(clip=pdf.Rect(0,44,595,82))
-                assert 'Пример' in header_text and 'Главное' in header_text, ref
-                assert len(header_text.splitlines()) >= 4 and '\ufffd' not in header_text, ref
+                text = page.get_text()
+                assert 'ПРИМЕР' in text and 'Главное' in text and 'СПРАВОЧНИК' in text, ref
+                assert len(text.splitlines()) >= 12 and '\ufffd' not in text, ref
+                assert not any(img['bbox'][1]>60 for img in page.get_image_info()), ref
             links = page.get_links()
             assert any(l.get('uri')=='https://t.me/arsmath_bot' for l in links), ref
             targets = {l.get('page') for l in links if l['kind'] in (pdf.LINK_GOTO,pdf.LINK_NAMED)}

@@ -19,7 +19,13 @@ THEORY = json.load(open(_tf, encoding='utf-8')) if os.path.exists(_tf) else []
 _sf = os.path.join(D, 'public', 'theory', 'spravka.json')  # справочные материалы: python3 theory/restyle.py
 THEORY += json.load(open(_sf, encoding='utf-8')) if os.path.exists(_sf) else []
 # Version links by content so WebViews don't reopen an outdated handout.
+topics = {}
+for catalog in ('index','spravka'):
+    with open(os.path.join(D, 'theory', catalog + '-topics.json'), encoding='utf8') as stream:
+        topics.update(json.load(stream))
 for item in THEORY:
+    item['topics'] = topics[item['file']]
+    assert len(item['topics']) == item['pages'], item['file']
     with open(os.path.join(D, 'public', 'theory', item['file']), 'rb') as pdf:
         item['version'] = hashlib.sha256(pdf.read()).hexdigest()[:12]
 trainer = 'window.ARS_THEORY=' + json.dumps(THEORY, ensure_ascii=False) + ';\n' + trainer

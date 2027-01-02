@@ -94,3 +94,38 @@ table.cheat td:nth-child(3){font-size:9pt;text-align:right}
 .geo-row .r{background:#f2faf8;border:1px solid #bcdad6;border-radius:3mm;padding:3mm}
 .geo-row h4{font-size:10pt;color:#086558}
 .geo-row p{font-size:10pt;line-height:1.45}
+
+/* Справочники. Весь текст и схемы остаются векторными при увеличении. */
+.quick .top{margin-bottom:6mm}
+.quick h2{margin-bottom:3.5mm;font-size:21pt}
+.quick .lead{margin:0 0 4.5mm;font-size:10.7pt}
+.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3.5mm}
+.quick-grid.c3{grid-template-columns:repeat(3,minmax(0,1fr));gap:3mm}
+.quick .r{background:white;padding:3.8mm 4.2mm;font-size:10.8pt;line-height:1.45;min-width:0}
+.quick .c3 .r{padding:3mm;font-size:10pt;line-height:1.4}
+.quick .r h4{font-size:11.2pt;line-height:1.2;padding-bottom:2mm;margin-bottom:2.5mm}
+.quick .c3 h4{font-size:10.4pt}
+.quick .r p+p{margin-top:1.4mm}
+.quick .r svg:not(mjx-container svg){display:block;width:100%;height:28mm!important;max-width:100%;margin:1mm auto 2.5mm}
+.quick .c3 .r svg:not(mjx-container svg){height:23mm!important}
+.quick .r .f{font-size:1.04em;margin-block:1.2mm}
+.quick .sample{margin-top:4.5mm;padding:4mm 5mm 4.5mm 6mm;background:#d6f5ee;border-radius:3.5mm;position:relative;font-size:11pt;line-height:1.46}
+.quick .sample:before{content:"";position:absolute;left:0;top:5mm;bottom:5mm;background:#08766a;width:1.2mm;border-radius:1mm}
+.quick .sample h3{margin:0 0 1.4mm;color:#005c53;font-size:10pt;letter-spacing:.045em;text-transform:uppercase}
+.quick .sample p{margin:1.4mm 0 0}
+.quick .sample b{font-weight:800}
+.quick .r.wide-math mjx-container{font-size:var(--fit)!important}
+
+/* Use more of the sheet width before reducing any type. */
+.quick.tight .quick-grid{gap:2.6mm}
+.quick.tight .r{padding:2.6mm 3mm;font-size:10.2pt;line-height:1.36}
+.quick.tight .c3 .r{font-size:9.75pt;padding:2.4mm}
+.quick.tight .r h4{margin-bottom:1.6mm;padding-bottom:1.3mm;font-size:10.3pt}
+.quick.tight .r p+p{margin-top:.8mm}
+.quick.tight .r svg:not(mjx-container svg){height:22mm!important;margin-bottom:1.6mm}
+.quick.tight .sample{margin-top:3mm;padding-block:3.5mm;font-size:10.5pt}
+.quick.tight .lead{margin-bottom:3.5mm}
+.quick.tight .r .f{margin-block:0}
+.quick.extra .r{font-size:9.7pt;line-height:1.31}
+.quick.extra .r h4{font-size:9.9pt}
+.quick.extra .r svg:not(mjx-container svg){height:19.8mm!important}

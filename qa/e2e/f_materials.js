@@ -13,6 +13,28 @@ const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypt
      await p.evaluate(s=>ARS_PAGE(s),screen);await p.waitForTimeout(330);
      const data=await p.evaluate(()=>[document.documentElement.scrollWidth-innerWidth,document.documentElement.dataset.theme]);
      ok(data[0]<=0&&data[1]===theme,[width,screen,theme,data].join(' '));
+     if(screen==='formulas'){
+      const search=p.locator('#fsearch');
+      await search.fill('№ 1');
+      ok(await p.locator('#pdfLibrary .thcard:visible').count()===3,'№1 excludes 10–19');
+      await search.fill('5');
+      ok(await p.locator('#pdfLibrary [data-theory="spravka-04-05.pdf"]:visible').count()===1,'shared 4/5');
+      await search.fill('Вписанный угол');
+      const full=p.locator('#pdfLibrary [data-theory="ege-01-planimetriya-polnyi.pdf"]');
+      ok(await full.isVisible() && (await full.textContent()).includes('стр. 5'),'inscribed angle → page 5');
+      ok((await p.locator('#pdfLibrary [data-theory="spravka-vse.pdf"]').textContent()).includes('стр. 7'),'angle, not quadrilateral');
+      await full.click({timeout:3000});
+      ok(await p.evaluate(()=>files.at(-1).file_name==='ege-01-planimetriya-polnyi.pdf'),'matched guide');
+      await search.fill('номер 19 остатки');
+      ok(await p.locator('#pdfLibrary [data-theory="spravka-19.pdf"]:visible').count()===1,'№19 by topic');
+      await search.fill('');
+      ok(!await p.locator('#pdfLibrary').evaluate(d=>d.open),'clear search');
+      await p.click('#pdfLibrary summary');
+      ok(await p.locator('#pdfLibrary .thcard:visible').count()===56,'all materials available');
+      ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'open library fits');
+      await p.click('#pdfClose');
+      await p.evaluate(()=>{files.length=0});
+     }
      if(screen!=='trainer'||theme!=='light')continue;
      if(width<761){
       await p.click('#pickNumber');

@@ -14,7 +14,7 @@ async function open(b,o={}){const ctx=await b.newContext({viewport:o.vp||{width:
    const headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'Content-Type','Access-Control-Allow-Methods':'POST, OPTIONS'};
    if(r.request().method()==='OPTIONS')return r.fulfill({status:204,headers});
    if(o.guest)return r.fulfill({status:403,headers,body:'{"closed":true}'});
-   return r.fulfill({headers,contentType:'text/html; charset=utf-8',body:fs.readFileSync(path.join(DOCS,'../.release/app.html'))});
+   return r.fulfill({headers,contentType:'text/html; charset=utf-8',body:(o.transform||((s)=>s))(fs.readFileSync(path.join(DOCS,'../.release/app.html'),'utf8'))});
   }
   if(o.worker&&u.hostname==='arsinus.arsenykudin.workers.dev')return o.worker(r,u);
   if(u.hostname==='pages.test'){let f=path.join(DOCS,u.pathname.slice(10)||'index.html');if(f.endsWith('/'))f+='index.html';

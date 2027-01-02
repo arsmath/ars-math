@@ -4,7 +4,7 @@
   "title": "Планиметрия",
   "file": "ege-01-planimetriya-polnyi.pdf",
   "pages": 7,
-  "kb": 969,
+  "kb": 772,
   "kind": "full"
  },
  {
@@ -12,7 +12,7 @@
   "title": "Планиметрия",
   "file": "ege-01-planimetriya.pdf",
   "pages": 5,
-  "kb": 608,
+  "kb": 487,
   "kind": "konspekt"
  },
  {
@@ -20,7 +20,7 @@
   "title": "Векторы",
   "file": "ege-02-vektory-polnyi.pdf",
   "pages": 5,
-  "kb": 604,
+  "kb": 489,
   "kind": "full"
  },
  {
@@ -28,7 +28,7 @@
   "title": "Векторы",
   "file": "ege-02-vektory.pdf",
   "pages": 3,
-  "kb": 424,
+  "kb": 361,
   "kind": "konspekt"
  },
  {
@@ -36,7 +36,7 @@
   "title": "Стереометрия",
   "file": "ege-03-stereometriya-polnyi.pdf",
   "pages": 5,
-  "kb": 693,
+  "kb": 545,
   "kind": "full"
  },
  {
@@ -44,7 +44,7 @@
   "title": "Стереометрия",
   "file": "ege-03-stereometriya.pdf",
   "pages": 4,
-  "kb": 521,
+  "kb": 428,
   "kind": "konspekt"
  },
  {
@@ -52,7 +52,7 @@
   "title": "Вероятность",
   "file": "ege-04-veroyatnost-polnyi.pdf",
   "pages": 5,
-  "kb": 553,
+  "kb": 377,
   "kind": "full"
  },
  {
@@ -60,7 +60,7 @@
   "title": "Теория вероятностей",
   "file": "ege-04-veroyatnost.pdf",
   "pages": 4,
-  "kb": 433,
+  "kb": 325,
   "kind": "konspekt"
  },
  {
@@ -68,7 +68,7 @@
   "title": "Вероятность посложнее",
   "file": "ege-05-veroyatnost-polnyi.pdf",
   "pages": 5,
-  "kb": 686,
+  "kb": 504,
   "kind": "full"
  },
  {
@@ -76,7 +76,7 @@
   "title": "Вероятность посложнее",
   "file": "ege-05-veroyatnost.pdf",
   "pages": 4,
-  "kb": 495,
+  "kb": 379,
   "kind": "konspekt"
  },
  {
@@ -84,7 +84,7 @@
   "title": "Уравнения",
   "file": "ege-06-uravneniya-polnyi.pdf",
   "pages": 5,
-  "kb": 542,
+  "kb": 428,
   "kind": "full"
  },
  {
@@ -92,7 +92,7 @@
   "title": "Уравнения",
   "file": "ege-06-uravneniya.pdf",
   "pages": 4,
-  "kb": 434,
+  "kb": 358,
   "kind": "konspekt"
  },
  {
@@ -100,7 +100,7 @@
   "title": "Вычисления",
   "file": "ege-07-vychisleniya-polnyi.pdf",
   "pages": 5,
-  "kb": 632,
+  "kb": 522,
   "kind": "full"
  },
  {
@@ -108,7 +108,7 @@
   "title": "Вычисления",
   "file": "ege-07-vychisleniya.pdf",
   "pages": 4,
-  "kb": 487,
+  "kb": 409,
   "kind": "konspekt"
  },
  {
@@ -116,7 +116,7 @@
   "title": "Производная и первообразная",
   "file": "ege-08-proizvodnaya-polnyi.pdf",
   "pages": 5,
-  "kb": 697,
+  "kb": 551,
   "kind": "full"
  },
  {
@@ -124,7 +124,7 @@
   "title": "Производная и первообразная",
   "file": "ege-08-proizvodnaya.pdf",
   "pages": 4,
-  "kb": 551,
+  "kb": 461,
   "kind": "konspekt"
  },
  {
@@ -132,7 +132,7 @@
   "title": "Прикладные задачи",
   "file": "ege-09-prikladnye-polnyi.pdf",
   "pages": 5,
-  "kb": 596,
+  "kb": 468,
   "kind": "full"
  },
  {
@@ -140,7 +140,7 @@
   "title": "Прикладные задачи",
   "file": "ege-09-prikladnye.pdf",
   "pages": 4,
-  "kb": 397,
+  "kb": 322,
   "kind": "konspekt"
  },
  {
@@ -148,7 +148,7 @@
   "title": "Текстовые задачи",
   "file": "ege-10-tekstovye-polnyi.pdf",
   "pages": 5,
-  "kb": 594,
+  "kb": 440,
   "kind": "full"
  },
  {
@@ -156,7 +156,7 @@
   "title": "Текстовые задачи",
   "file": "ege-10-tekstovye.pdf",
   "pages": 4,
-  "kb": 372,
+  "kb": 284,
   "kind": "konspekt"
  },
  {
@@ -164,7 +164,7 @@
   "title": "Графики функций",
   "file": "ege-11-grafiki-polnyi.pdf",
   "pages": 5,
-  "kb": 548,
+  "kb": 447,
   "kind": "full"
  },
  {
@@ -172,7 +172,7 @@
   "title": "Графики функций",
   "file": "ege-11-grafiki.pdf",
   "pages": 3,
-  "kb": 368,
+  "kb": 308,
   "kind": "konspekt"
  },
  {
@@ -180,7 +180,7 @@
   "title": "Наибольшее и наименьшее значение",
   "file": "ege-12-ekstremumy-polnyi.pdf",
   "pages": 5,
-  "kb": 631,
+  "kb": 519,
   "kind": "full"
  },
  {
@@ -188,7 +188,7 @@
   "title": "Наибольшее и наименьшее значение",
   "file": "ege-12-ekstremumy.pdf",
   "pages": 3,
-  "kb": 329,
+  "kb": 263,
   "kind": "konspekt"
  },
  {
@@ -196,7 +196,7 @@
   "title": "Тригонометрические уравнения",
   "file": "ege-13-uravneniya-polnyi.pdf",
   "pages": 5,
-  "kb": 866,
+  "kb": 730,
   "kind": "full"
  },
  {
@@ -204,7 +204,7 @@
   "title": "Тригонометрические уравнения",
   "file": "ege-13-uravneniya.pdf",
   "pages": 3,
-  "kb": 536,
+  "kb": 448,
   "kind": "konspekt"
  },
  {
@@ -212,7 +212,7 @@
   "title": "Стереометрия",
   "file": "ege-14-stereometriya-polnyi.pdf",
   "pages": 5,
-  "kb": 631,
+  "kb": 489,
   "kind": "full"
  },
  {
@@ -220,7 +220,7 @@
   "title": "Стереометрия",
   "file": "ege-14-stereometriya.pdf",
   "pages": 3,
-  "kb": 392,
+  "kb": 289,
   "kind": "konspekt"
  },
  {
@@ -228,7 +228,7 @@
   "title": "Неравенства",
   "file": "ege-15-neravenstva-polnyi.pdf",
   "pages": 5,
-  "kb": 559,
+  "kb": 453,
   "kind": "full"
  },
  {
@@ -236,7 +236,7 @@
   "title": "Неравенства",
   "file": "ege-15-neravenstva.pdf",
   "pages": 3,
-  "kb": 338,
+  "kb": 266,
   "kind": "konspekt"
  },
  {
@@ -244,7 +244,7 @@
   "title": "Экономическая задача",
   "file": "ege-16-ekonomika-polnyi.pdf",
   "pages": 4,
-  "kb": 528,
+  "kb": 391,
   "kind": "full"
  },
  {
@@ -252,7 +252,7 @@
   "title": "Экономическая задача",
   "file": "ege-16-ekonomika.pdf",
   "pages": 3,
-  "kb": 345,
+  "kb": 256,
   "kind": "konspekt"
  },
  {
@@ -260,7 +260,7 @@
   "title": "Планиметрия",
   "file": "ege-17-planimetriya-polnyi.pdf",
   "pages": 4,
-  "kb": 579,
+  "kb": 462,
   "kind": "full"
  },
  {
@@ -268,7 +268,7 @@
   "title": "Планиметрия",
   "file": "ege-17-planimetriya.pdf",
   "pages": 3,
-  "kb": 398,
+  "kb": 296,
   "kind": "konspekt"
  },
  {
@@ -276,7 +276,7 @@
   "title": "Параметры",
   "file": "ege-18-parametry-polnyi.pdf",
   "pages": 5,
-  "kb": 681,
+  "kb": 546,
   "kind": "full"
  },
  {
@@ -284,7 +284,7 @@
   "title": "Параметры",
   "file": "ege-18-parametry.pdf",
   "pages": 3,
-  "kb": 407,
+  "kb": 321,
   "kind": "konspekt"
  },
  {
@@ -292,7 +292,7 @@
   "title": "Теория чисел",
   "file": "ege-19-teoriya-chisel-polnyi.pdf",
   "pages": 5,
-  "kb": 541,
+  "kb": 415,
   "kind": "full"
  },
  {
@@ -300,7 +300,7 @@
   "title": "Теория чисел",
   "file": "ege-19-teoriya-chisel.pdf",
   "pages": 3,
-  "kb": 280,
+  "kb": 208,
   "kind": "konspekt"
  }
 ]
